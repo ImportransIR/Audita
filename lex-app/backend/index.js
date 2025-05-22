@@ -24,13 +24,17 @@ app.get("/healthz", (req, res) => {
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
-// Ruta para obtener clientes
-app.get('/clientes', async (req, res) => {
+app.get("/test-db", async (req, res) => {
   try {
-    const clientes = await prisma.cliente.findMany();
-    res.json(clientes);
+    const cliente = await prisma.cliente.findFirst();
+    if (cliente) {
+      res.json({ ok: true, cliente });
+    } else {
+      res.json({ ok: true, message: "No hay clientes en la base de datos." });
+    }
   } catch (error) {
-    console.error('Error al obtener clientes:', error);
-    res.status(500).json({ error: 'Error al obtener clientes' });
+    console.error("Error al conectar con la DB:", error);
+    res.status(500).json({ ok: false, error: "Fallo al consultar la base de datos." });
   }
 });
+
