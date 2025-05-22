@@ -1,28 +1,81 @@
+<script setup>
+import { ref } from 'vue'
+
+const email = ref('')
+const password = ref('')
+
+const handleLogin = () => {
+  if (!email.value || !password.value) {
+    alert('Por favor ingresa tu correo y contraseña.')
+    return
+  }
+
+  console.log('Formulario enviado:', {
+    email: email.value,
+    password: password.value
+  })
+
+  // Aquí podrías hacer la petición al backend con fetch o axios
+  // Ejemplo (desactivado por ahora):
+  // fetch('https://tu-backend.com/login', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ email: email.value, password: password.value })
+  // })
+}
+</script>
+
 <template>
   <div class="login-container">
     <div class="left-panel">
+      <h1>LEX</h1>
       <img src="../assets/hand.png" alt="Handshake" class="handshake" />
-      <h1>Cumplimiento Normativo</h1>
+      <h2>Cumplimiento Normativo</h2>
       <p>Gestiona tus obligaciones legales, asigna tareas y mantente al día con las regulaciones</p>
     </div>
     <div class="right-panel">
       <img src="../assets/logoIR.png" alt="Logo IR" class="logo" />
       <h2>¡Bienvenido a tu panel de cumplimiento!</h2>
       <p class="subtitle">INGRESA</p>
-      <input type="email" placeholder="example@email.com" class="input" />
-      <input type="password" placeholder="***********" class="input" />
-      <button class="btn">Entrar a mi Cuenta →</button>
-      <p class="forgot">¿Problemas con tu contraseña?</p>
+
+      <input
+        v-model="email"
+        type="email"
+        placeholder="example@email.com"
+        class="input"
+      />
+      <input
+        v-model="password"
+        type="password"
+        placeholder="***********"
+        class="input"
+      />
+
+      <button class="btn" @click="handleLogin">Entrar a mi Cuenta →</button>
+
+      <a href="ResetPassword.vue" class="forgot">¿Problemas con tu contraseña?</a>
       <p class="copyright">Copyright 2025. All rights Reserved</p>
     </div>
   </div>
 </template>
 
 <style scoped>
+
 .login-container {
   display: flex;
   height: 100vh;
   font-family: 'Segoe UI', sans-serif;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.login-container h1{
+  margin-top: 2rem;
+}
+
+.login-container h2{
+  margin-top: 1rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 .left-panel {
@@ -37,8 +90,8 @@
 }
 
 .left-panel img.handshake {
-  max-width: 80%;
-  margin: 0 auto 2rem;
+  max-width: 60%;
+  margin: 0 auto 1rem;
 }
 
 .right-panel {
@@ -52,7 +105,7 @@
 }
 
 .right-panel .logo {
-  width: 100px;
+  max-width: 25%;
   margin-bottom: 1.5rem;
 }
 
@@ -61,9 +114,16 @@ h2 {
   margin-bottom: 0.5rem;
 }
 
+.right-panel h2{
+  color: #000000;
+  margin-left: 0;
+  font-size: 1rem;
+}
+
 .subtitle {
-  color: #888;
+  color: #555454;
   margin-bottom: 1rem;
+
 }
 
 .input {
@@ -71,7 +131,9 @@ h2 {
   max-width: 350px;
   padding: 0.75rem;
   margin: 0.5rem 0;
-  border: 1px solid #ccc;
+  border: 1px solid #555454;
+  background-color: #f5f5f5;
+
   border-radius: 5px;
 }
 
@@ -90,7 +152,7 @@ h2 {
   font-size: 0.85rem;
 }
 
-copyright {
+.copyright {
   margin-top: 2rem;
   font-size: 0.75rem;
   color: #999;
