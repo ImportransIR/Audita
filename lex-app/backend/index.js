@@ -20,3 +20,17 @@ app.listen(PORT, () => {
 app.get("/healthz", (req, res) => {
   res.send("OK");
 });
+
+const { PrismaClient } = require('@prisma/client');
+const prisma = new PrismaClient();
+
+// Ruta para obtener clientes
+app.get('/clientes', async (req, res) => {
+  try {
+    const clientes = await prisma.cliente.findMany();
+    res.json(clientes);
+  } catch (error) {
+    console.error('Error al obtener clientes:', error);
+    res.status(500).json({ error: 'Error al obtener clientes' });
+  }
+});
