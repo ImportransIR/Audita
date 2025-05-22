@@ -2,7 +2,7 @@
   <div class="min-h-screen flex">
     <!-- Lado izquierdo -->
     <div class="w-1/2 bg-[#0F1F47] text-white flex flex-col items-center justify-center p-10">
-      <img src="/assets/handshake.png" alt="Handshake" class="w-2/3 mb-8" />
+      <img src="/assets/hand.png" alt="Handshake" class="w-2/3 mb-8" />
       <h1 class="text-3xl font-bold mb-4">Cumplimiento Normativo</h1>
       <p class="text-center text-sm">
         Gestiona tus obligaciones legales, asigna tareas y <br />
@@ -12,7 +12,7 @@
 
     <!-- Lado derecho -->
     <div class="w-1/2 flex flex-col items-center justify-center p-10">
-      <img src="/assets/logo.png" alt="Logo" class="w-24 mb-4" />
+      <img src="/assets/logoIR.png" alt="Logo" class="w-24 mb-4" />
       <h2 class="text-xl font-semibold mb-1"> ¡Bienvenido a tu panel de cumplimiento!</h2>
       <p class="text-sm text-gray-500 mb-8">INGRESA</p>
 
