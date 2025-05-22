@@ -1,59 +1,98 @@
 <template>
-  <div class="min-h-screen flex">
-    <!-- Lado izquierdo -->
-    <div class="w-1/2 bg-[#0F1F47] text-white flex flex-col items-center justify-center p-10">
-      <img src="../assets/hand.png" alt="Handshake" class="w-2/3 mb-8" />
-      <h1 class="text-3xl font-bold mb-4">Cumplimiento Normativo</h1>
-      <p class="text-center text-sm">
-        Gestiona tus obligaciones legales, asigna tareas y <br />
-        mantente al día con las regulaciones
-      </p>
+  <div class="login-container">
+    <div class="left-panel">
+      <img src="../assets/hand.png" alt="Handshake" class="handshake" />
+      <h1>Cumplimiento Normativo</h1>
+      <p>Gestiona tus obligaciones legales, asigna tareas y mantente al día con las regulaciones</p>
     </div>
-
-    <!-- Lado derecho -->
-    <div class="w-1/2 flex flex-col items-center justify-center p-10">
-      <img src="../assets/logoIR.png" alt="Logo" class="w-24 mb-4" />
-      <h2 class="text-xl font-semibold mb-1"> ¡Bienvenido a tu panel de cumplimiento!</h2>
-      <p class="text-sm text-gray-500 mb-8">INGRESA</p>
-
-      <form class="w-full max-w-sm">
-        <div class="mb-4">
-          <label class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico</label>
-          <input
-            type="email"
-            placeholder="example@email.com"
-            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-        </div>
-        <div class="mb-6">
-          <label class="block text-gray-700 text-sm font-bold mb-2">Contraseña</label>
-          <input
-            type="password"
-            placeholder="********"
-            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          />
-        </div>
-        <button
-          type="submit"
-          class="w-full bg-[#0F1F47] text-white py-2 rounded hover:bg-[#1e3168] transition"
-        >
-          Entrar a mi Cuenta
-        </button>
-        <p class="text-xs text-center text-gray-500 mt-4">
-          ¿Problemas con tu contraseña?
-        </p>
-      </form>
-
-      <p class="absolute bottom-4 text-xs text-gray-400">
-        Copyright 2021 - 2022 FoxHub Inc. All rights Reserved
-      </p>
+    <div class="right-panel">
+      <img src="../assets/logoIR.png" alt="Logo IR" class="logo" />
+      <h2>¡Bienvenido a tu panel de cumplimiento!</h2>
+      <p class="subtitle">INGRESA</p>
+      <input type="email" placeholder="example@email.com" class="input" />
+      <input type="password" placeholder="***********" class="input" />
+      <button class="btn">Entrar a mi Cuenta →</button>
+      <p class="forgot">¿Problemas con tu contraseña?</p>
+      <p class="copyright">Copyright 2025. All rights Reserved</p>
     </div>
   </div>
 </template>
 
-<script setup>
-// Lógica futura aquí
-</script>
-
 <style scoped>
+.login-container {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.left-panel {
+  background-color: #0d1e3f;
+  color: white;
+  width: 40%;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.left-panel img.handshake {
+  max-width: 80%;
+  margin: 0 auto 2rem;
+}
+
+.right-panel {
+  background-color: #f5f5f5;
+  width: 60%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-panel .logo {
+  width: 100px;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 1rem;
+}
+
+.input {
+  width: 100%;
+  max-width: 350px;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.btn {
+  background-color: #1f1f3b;
+  color: white;
+  padding: 0.75rem 2rem;
+  margin: 1rem 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.forgot {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+copyright {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: #999;
+}
 </style>
