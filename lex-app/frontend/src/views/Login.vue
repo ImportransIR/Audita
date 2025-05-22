@@ -1,65 +1,59 @@
 <template>
-  <div class="login-container">
-    <div class="login-card">
-      <h1>Iniciar Sesión</h1>
-      <form @submit.prevent="handleLogin">
-        <input type="email" v-model="email" placeholder="Correo electrónico" required />
-        <input type="password" v-model="password" placeholder="Contraseña" required />
-        <button type="submit">Ingresar</button>
+  <div class="min-h-screen flex">
+    <!-- Lado izquierdo -->
+    <div class="w-1/2 bg-[#0F1F47] text-white flex flex-col items-center justify-center p-10">
+      <img src="/assets/handshake.png" alt="Handshake" class="w-2/3 mb-8" />
+      <h1 class="text-3xl font-bold mb-4">Cumplimiento Normativo</h1>
+      <p class="text-center text-sm">
+        Gestiona tus obligaciones legales, asigna tareas y <br />
+        mantente al día con las regulaciones
+      </p>
+    </div>
+
+    <!-- Lado derecho -->
+    <div class="w-1/2 flex flex-col items-center justify-center p-10">
+      <img src="/assets/logo.png" alt="Logo" class="w-24 mb-4" />
+      <h2 class="text-xl font-semibold mb-1"> ¡Bienvenido a tu panel de cumplimiento!</h2>
+      <p class="text-sm text-gray-500 mb-8">INGRESA</p>
+
+      <form class="w-full max-w-sm">
+        <div class="mb-4">
+          <label class="block text-gray-700 text-sm font-bold mb-2">Correo Electrónico</label>
+          <input
+            type="email"
+            placeholder="example@email.com"
+            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-700 text-sm font-bold mb-2">Contraseña</label>
+          <input
+            type="password"
+            placeholder="********"
+            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full bg-[#0F1F47] text-white py-2 rounded hover:bg-[#1e3168] transition"
+        >
+          Entrar a mi Cuenta
+        </button>
+        <p class="text-xs text-center text-gray-500 mt-4">
+          ¿Problemas con tu contraseña?
+        </p>
       </form>
+
+      <p class="absolute bottom-4 text-xs text-gray-400">
+        Copyright 2021 - 2022 FoxHub Inc. All rights Reserved
+      </p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
-const email = ref('')
-const password = ref('')
-
-function handleLogin() {
-  console.log('Email:', email.value)
-  console.log('Password:', password.value)
-  // Aquí irá la lógica real de login
-}
+// Lógica futura aquí
 </script>
 
 <style scoped>
-.login-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-  background: #f4f4f4;
-}
-
-.login-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.1);
-}
-
-form input,
-form button {
-  display: block;
-  width: 100%;
-  margin-top: 1rem;
-  padding: 0.75rem;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-
-form button {
-  background: #42b883;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-form button:hover {
-  background: #369870;
-}
 </style>
