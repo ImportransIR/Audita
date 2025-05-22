@@ -1,0 +1,131 @@
+<script setup>
+import { ref } from 'vue'
+
+const passwordNew = ref('')
+const passwordOld = ref('')
+
+
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+const handleLogin = () => {
+  router.push('/login') 
+}
+</script>
+
+<template>
+  <div class="new-password">
+    <div class="left-panel">
+      <h1>LEX</h1>
+      <img src="../assets/hand.png" alt="Handshake" class="handshake" />
+      <h2>Cumplimiento Normativo</h2>
+      <p>Gestiona tus obligaciones legales, asigna tareas y mantente al día con las regulaciones</p>
+    </div>
+    <div class="right-panel">
+      <img src="../assets/logoIR.png" alt="Logo IR" class="logo" />
+      <h2>Digite la nueva contraseña</h2>
+
+      <input
+        v-model="password"
+        type="password"
+        placeholder="***********"
+        class="input"
+      />
+
+      <input
+        v-model="password"
+        type="password"
+        placeholder="***********"
+        class="input"
+      />
+
+      <button class="btn" @click="handleLogin">Entrar a mi Cuenta →</button>
+
+    </div>
+  </div>
+</template>
+
+<style scoped>
+
+.new-password {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.login-container h1{
+  margin-top: 2rem;
+}
+
+.login-container h2{
+  margin-top: 1rem;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.left-panel {
+  background-color: #0d1e3f;
+  color: white;
+  width: 40%;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.left-panel img.handshake {
+  max-width: 60%;
+  margin: 0 auto 1rem;
+}
+
+.right-panel {
+  background-color: #f5f5f5;
+  width: 60%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.right-panel .logo {
+  max-width: 25%;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.right-panel h2{
+  color: #000000;
+  margin-left: 0;
+  font-size: 1rem;
+}
+
+.input {
+  width: 100%;
+  max-width: 350px;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid #555454;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+}
+
+.btn {
+  background-color: #1f1f3b;
+  color: white;
+  padding: 0.75rem 2rem;
+  margin: 1rem 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+</style>

@@ -4,24 +4,12 @@ import { ref } from 'vue'
 const email = ref('')
 const password = ref('')
 
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
 const handleLogin = () => {
-  if (!email.value || !password.value) {
-    alert('Por favor ingresa tu correo y contraseña.')
-    return
-  }
-
-  console.log('Formulario enviado:', {
-    email: email.value,
-    password: password.value
-  })
-
-  // Aquí podrías hacer la petición al backend con fetch o axios
-  // Ejemplo (desactivado por ahora):
-  // fetch('https://tu-backend.com/login', {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({ email: email.value, password: password.value })
-  // })
+  router.push('/login') 
 }
 </script>
 
