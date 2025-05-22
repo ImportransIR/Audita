@@ -1,0 +1,133 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Rol {
+  id          Int       @id @default(autoincrement())
+  nombre      String    @unique
+  descripcion String?
+  usuarios    Usuario[]
+}
+
+model Usuario {
+  id           Int              @id @default(autoincrement())
+  nombre       String
+  email        String           @unique
+  passwordHash String
+  rolId        Int
+  creadoEn     DateTime         @default(now())
+  rol          Rol              @relation(fields: [rolId], references: [id])
+  tokens       RefreshToken[]
+  clientes     UsuarioCliente[]
+  bitacoras    BitacoraEstado[]
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  usuarioId Int
+  tokenHash String
+  caducaEn  DateTime
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}
+
+model Cliente {
+  id             Int                @id @default(autoincrement())
+  nombre         String
+  nit            String?
+  direccion      String?
+  contactoNombre String?
+  contactoEmail  String?
+  contactoTel    String?
+  creadoEn       DateTime           @default(now())
+  usuarios       UsuarioCliente[]
+  requisitos     RequisitoCliente[]
+}
+
+model UsuarioCliente {
+  usuarioId Int
+  clienteId Int
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  cliente   Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, clienteId])
+}
+
+model TipoRequisito {
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique
+  descripcion String?
+  normas      Norma[]
+}
+
+model Norma {
+  id               Int           @id @default(autoincrement())
+  codigo           String
+  titulo           String
+  tipoId           Int
+  descripcion      String?
+  fechaPublicacion DateTime?
+  urlOficial       String?
+  tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
+  articulos        Articulo[]
+}
+
+model Articulo {
+  id                Int                @id @default(autoincrement())
+  normaId           Int
+  numero            String?
+  titulo            String?
+  texto             String?
+  norma             Norma              @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  requisitosCliente RequisitoCliente[]
+}
+
+model Estado {
+  id                Int                @id @default(autoincrement())
+  nombre            String             @unique
+  colorHex          String?            @map("color_hex")
+  orden             Int?
+  requisitos        RequisitoCliente[]
+  bitacorasAnterior BitacoraEstado[]   @relation("EstadoAnterior")
+  bitacorasNuevo    BitacoraEstado[]   @relation("EstadoNuevo")
+}
+
+model RequisitoCliente {
+  id                 Int              @id @default(autoincrement())
+  clienteId          Int
+  articuloId         Int
+  estadoId           Int?
+  nombreDocEntregado String?
+  fechaEntrega       DateTime?
+  evidenciaUrl       String?
+  observaciones      String?
+  actualizadoEn      DateTime         @default(now())
+  cliente            Cliente          @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  articulo           Articulo         @relation(fields: [articuloId], references: [id], onDelete: Cascade)
+  estado             Estado?          @relation(fields: [estadoId], references: [id])
+  bitacora           BitacoraEstado[]
+}
+
+model BitacoraEstado {
+  id             Int              @id @default(autoincrement())
+  reqClienteId   Int
+  estadoAnterior Int?
+  estadoNuevo    Int
+  usuarioId      Int
+  creadoEn       DateTime         @default(now())
+  requisito      RequisitoCliente @relation(fields: [reqClienteId], references: [id], onDelete: Cascade)
+  anterior       Estado?          @relation("EstadoAnterior", fields: [estadoAnterior], references: [id])
+  nuevo          Estado           @relation("EstadoNuevo", fields: [estadoNuevo], references: [id])
+  usuario        Usuario          @relation(fields: [usuarioId], references: [id])
+}
