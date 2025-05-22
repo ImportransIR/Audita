@@ -53,7 +53,10 @@ const handleLogin = () => {
 
       <button class="btn" @click="handleLogin">Entrar a mi Cuenta →</button>
 
-      <a href="ResetPassword.vue" class="forgot">¿Problemas con tu contraseña?</a>
+      <router-link to="/reset" class="forgot">
+        ¿Problemas con tu contraseña?
+      </router-link>
+
       <p class="copyright">Copyright 2025. All rights Reserved</p>
     </div>
   </div>
@@ -133,7 +136,6 @@ h2 {
   margin: 0.5rem 0;
   border: 1px solid #555454;
   background-color: #f5f5f5;
-
   border-radius: 5px;
 }
 
