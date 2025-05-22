@@ -1,20 +1,18 @@
-const express = require('express')
-const cors = require('cors')
-require('dotenv').config()
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
 
-const app = express()
-app.use(cors())
-app.use(express.json())
+const app = express();
+const PORT = process.env.PORT || 8080;
 
-app.get('/', (req, res) => {
-  res.send('API funcionando 🚀')
-})
+app.use(cors());
+app.use(express.json());
 
-const PORT = process.env.PORT || 3000
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en http://localhost:${PORT}`)
-})
-
+// Ruta de prueba
 app.get("/", (req, res) => {
-  res.send("Backend funcionando correctamente");
+  res.send("¡Backend funcionando correctamente desde Railway!");
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
