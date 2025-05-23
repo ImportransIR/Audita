@@ -2,12 +2,32 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Login from './views/Login.vue'
 import ResetPassword from './views/ResetPassword.vue'
 import New from './views/NewPassword.vue'
+import Layout from './components/Layout.vue'
+import Dashboard from './views/Dashboard.vue'
+import Asignaciones from './views/Asignaciones.vue'
+import Requisito from './views/Requisito.vue'
+import Reportes from './views/Reportes.vue'
+import Usuarios from './views/Usuarios.vue'
+import Seguridad from './views/Seguridad.vue'
 
 const routes = [
-  { path: '/', component: Login },                  // También puedes dejar '/' como login inicial
+  { path: '/', component: Login },
   { path: '/login', component: Login },
   { path: '/reset', component: ResetPassword },
-  { path: '/new', component: New }
+  { path: '/new', component: New },
+  {
+    path: '/lex',
+    component: Layout,
+    children: [
+      { path: 'dashboard', component: Dashboard },
+      { path: 'asignaciones', component: Asignaciones },
+      { path: 'requisito', component: Requisito },
+      { path: 'reportes', component: Reportes },
+      { path: 'usuarios', component: Usuarios },
+      { path: 'seguridad', component: Seguridad }
+
+    ]
+  }
 ]
 
 const router = createRouter({
