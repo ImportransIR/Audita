@@ -8,30 +8,15 @@ generator client {
   provider = "prisma-client-js"
 }
 
-
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model Rol {
-  id          Int       @id @default(autoincrement())
-  nombre      String    @unique
-  descripcion String?
-  usuarios    Usuario[]
-}
-
-model Usuario {
-  id           Int             @id @default(autoincrement())
-  nombre       String
-  email        String          @unique
-  passwordHash String
-  rolId        Int
-  creadoEn     DateTime        @default(now())
-  rol          Rol             @relation(fields: [rolId], references: [id])
-  tokens       RefreshToken[]
-  clientes     UsuarioCliente[]
-  bitacoras    BitacoraEstado[]
+  id      Int       @id @default(autoincrement())
+  nombre  String    @unique
+  Usuario Usuario[]
 }
 
 model RefreshToken {
@@ -43,16 +28,32 @@ model RefreshToken {
 }
 
 model Cliente {
-  id             Int               @id @default(autoincrement())
+  id               Int                @id @default(autoincrement())
+  nombre           String
+  nit              String?
+  direccion        String?
+  contactoNombre   String?
+  contactoEmail    String?
+  contactoTel      String?
+  usuarios         Usuario[]
+  UsuarioCliente   UsuarioCliente[]
+  RequisitoCliente RequisitoCliente[]
+  Evaluacion       Evaluacion[]
+}
+
+model Usuario {
+  id             Int              @id @default(autoincrement())
   nombre         String
-  nit            String?
-  direccion      String?
-  contactoNombre String?
-  contactoEmail  String?
-  contactoTel    String?
-  creadoEn       DateTime          @default(now())
-  usuarios       UsuarioCliente[]
-  requisitos     RequisitoCliente[]
+  email          String           @unique
+  passwordHash   String
+  rolId          Int
+  rol            Rol              @relation(fields: [rolId], references: [id])
+  evaluaciones   Evaluacion[]     @relation("EvaluadorUsuario")
+  RefreshToken   RefreshToken[]
+  Cliente        Cliente?         @relation(fields: [clienteId], references: [id])
+  clienteId      Int?
+  UsuarioCliente UsuarioCliente[]
+  BitacoraEstado BitacoraEstado[]
 }
 
 model UsuarioCliente {
@@ -65,46 +66,47 @@ model UsuarioCliente {
 }
 
 model TipoRequisito {
-  id          Int       @id @default(autoincrement())
-  nombre      String    @unique
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique
   descripcion String?
   normas      Norma[]
 }
 
 model Norma {
-  id              Int       @id @default(autoincrement())
-  codigo          String
-  titulo          String
-  tipoId          Int
-  descripcion     String?
+  id               Int           @id @default(autoincrement())
+  codigo           String
+  titulo           String
+  tipoId           Int
+  descripcion      String?
   fechaPublicacion DateTime?
-  urlOficial      String?
-  tipo            TipoRequisito @relation(fields: [tipoId], references: [id])
-  articulos       Articulo[]
+  urlOficial       String?
+  tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
+  articulos        Articulo[]
+  evaluaciones     Evaluacion[]
 }
 
 model Articulo {
-  id        Int       @id @default(autoincrement())
-  normaId   Int
-  numero    String?
-  titulo    String?
-  texto     String?
-  norma     Norma     @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  id                Int                @id @default(autoincrement())
+  normaId           Int
+  numero            String?
+  titulo            String?
+  texto             String?
+  norma             Norma              @relation(fields: [normaId], references: [id], onDelete: Cascade)
   requisitosCliente RequisitoCliente[]
 }
 
 model Estado {
-  id        Int       @id @default(autoincrement())
-  nombre    String    @unique
-  colorHex  String?   @map("color_hex")
-  orden     Int?
-  requisitos RequisitoCliente[]
-  bitacorasAnterior BitacoraEstado[] @relation("EstadoAnterior")
-  bitacorasNuevo    BitacoraEstado[] @relation("EstadoNuevo")
+  id                Int                @id @default(autoincrement())
+  nombre            String             @unique
+  colorHex          String?            @map("color_hex")
+  orden             Int?
+  requisitos        RequisitoCliente[]
+  bitacorasAnterior BitacoraEstado[]   @relation("EstadoAnterior")
+  bitacorasNuevo    BitacoraEstado[]   @relation("EstadoNuevo")
 }
 
 model RequisitoCliente {
-  id                 Int       @id @default(autoincrement())
+  id                 Int              @id @default(autoincrement())
   clienteId          Int
   articuloId         Int
   estadoId           Int?
@@ -112,22 +114,38 @@ model RequisitoCliente {
   fechaEntrega       DateTime?
   evidenciaUrl       String?
   observaciones      String?
-  actualizadoEn      DateTime  @default(now())
-  cliente            Cliente   @relation(fields: [clienteId], references: [id], onDelete: Cascade)
-  articulo           Articulo  @relation(fields: [articuloId], references: [id], onDelete: Cascade)
-  estado             Estado?   @relation(fields: [estadoId], references: [id])
+  actualizadoEn      DateTime         @default(now())
+  cliente            Cliente          @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  articulo           Articulo         @relation(fields: [articuloId], references: [id], onDelete: Cascade)
+  estado             Estado?          @relation(fields: [estadoId], references: [id])
   bitacora           BitacoraEstado[]
+  evaluacion         Evaluacion?      @relation(fields: [evaluacionId], references: [id])
+  evaluacionId       Int?
+  cumplimiento       Boolean?
 }
 
 model BitacoraEstado {
-  id              Int       @id @default(autoincrement())
-  reqClienteId    Int
-  estadoAnterior  Int?
-  estadoNuevo     Int
-  usuarioId       Int
-  creadoEn        DateTime  @default(now())
-  requisito       RequisitoCliente @relation(fields: [reqClienteId], references: [id], onDelete: Cascade)
-  anterior        Estado?   @relation("EstadoAnterior", fields: [estadoAnterior], references: [id])
-  nuevo           Estado    @relation("EstadoNuevo", fields: [estadoNuevo], references: [id])
-  usuario         Usuario   @relation(fields: [usuarioId], references: [id])
+  id             Int              @id @default(autoincrement())
+  reqClienteId   Int
+  estadoAnterior Int?
+  estadoNuevo    Int
+  usuarioId      Int
+  creadoEn       DateTime         @default(now())
+  requisito      RequisitoCliente @relation(fields: [reqClienteId], references: [id], onDelete: Cascade)
+  anterior       Estado?          @relation("EstadoAnterior", fields: [estadoAnterior], references: [id])
+  nuevo          Estado           @relation("EstadoNuevo", fields: [estadoNuevo], references: [id])
+  usuario        Usuario          @relation(fields: [usuarioId], references: [id])
+}
+
+model Evaluacion {
+  id               Int                @id @default(autoincrement())
+  cliente          Cliente            @relation(fields: [clienteId], references: [id])
+  clienteId        Int
+  norma            Norma              @relation(fields: [normaId], references: [id])
+  normaId          Int
+  evaluador        Usuario            @relation("EvaluadorUsuario", fields: [evaluadorId], references: [id])
+  evaluadorId      Int
+  lugar            String
+  creadoEn         DateTime           @default(now())
+  RequisitoCliente RequisitoCliente[]
 }
