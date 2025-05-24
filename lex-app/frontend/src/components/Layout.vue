@@ -22,16 +22,16 @@ const confirmLogout = () => {
       <div class="side-menu">
         <ul>
           <li>
-            <a href="">
+            <router-link to="/lex/dashboard">
               <font-awesome-icon :icon="['fas', 'square-poll-vertical']" />
               <small>Dashboard</small>
-            </a>
+            </router-link>
           </li>
           <li>
-            <a href="">
+            <router-link to="/lex/asignaciones">
               <font-awesome-icon :icon="['fas', 'sheet-plastic']" />
               <small>Asignaciones</small>
-            </a>
+            </router-link>
           </li>
           <li>
             <router-link to="/lex/requisito">
@@ -40,22 +40,22 @@ const confirmLogout = () => {
             </router-link>
           </li>
           <li>
-            <a href="">
+            <router-link to="/lex/reportes">
               <font-awesome-icon :icon="['fas', 'file-export']" />
               <small>Reportes</small>
-            </a>
+            </router-link>
           </li>
           <li>
-            <a href="">
+            <router-link to="/lex/usuarios">
               <font-awesome-icon :icon="['fas', 'users']" />
               <small>Usuarios</small>
-            </a>
+            </router-link>
           </li>
           <li>
-            <a href="">
+            <router-link to="/lex/seguridad">
               <font-awesome-icon :icon="['fas', 'shield-halved']" />
               <small>Seguridad</small>
-            </a>
+            </router-link>
           </li>
         </ul>
       </div>
@@ -84,7 +84,9 @@ const confirmLogout = () => {
       </div>
     </header>
 
-    <main></main>
+    <main>
+      <router-view />
+    </main>
   </div>
 </template>
 
