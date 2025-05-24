@@ -1,67 +1,60 @@
-// prisma/seed.js
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function main() {
-  // Insertar roles
-  await prisma.rol.createMany({
+  // Roles
+  const roles = await prisma.rol.createMany({
     data: [
-      { nombre: 'admin' },
+      { nombre: 'admin'},
       { nombre: 'evaluador' },
-      { nombre: 'cliente' }
-    ]
+      { nombre: 'cliente' },
+    ],
+    skipDuplicates: true,
   });
 
-  // Insertar usuario
-  await prisma.usuario.create({
-    data: {
-      nombre: 'Laura Riaño',
-      email: 'laura@example.com',
-      passwordHash: '123456',  // Reemplaza con hash real en producción
-      rol: { connect: { nombre: 'admin' } }
-    }
+  // Usuarios
+  await prisma.usuario.createMany({
+    data: [
+      { nombre: 'Admin 1', email: 'admin1@mail.com', passwordHash: '123', rolId: 1 },
+      { nombre: 'Evaluador 1', email: 'eval1@mail.com', passwordHash: '123', rolId: 2 },
+      { nombre: 'Cliente 1', email: 'cliente1@mail.com', passwordHash: '123', rolId: 3 },
+    ],
+    skipDuplicates: true,
   });
 
-  // Insertar un cliente
-  await prisma.cliente.create({
-    data: {
-      nombre: 'ImportTrans Radiactiva S.A.S',
-      nit: '900123456-7',
-      direccion: 'Bogotá',
-      contactoNombre: 'Juan Pérez',
-      contactoEmail: 'contacto@empresa.com',
-      contactoTel: '3012345678'
-    }
+  // Tipos de requisito
+  await prisma.tipoRequisito.createMany({
+    data: [
+      { nombre: 'Resolución', descripcion: 'Requisitos establecidos por resoluciones' },
+      { nombre: 'ISO', descripcion: 'Normas ISO de cumplimiento' },
+    ],
+    skipDuplicates: true,
   });
 
-  // Insertar tipo de requisito
-  await prisma.tipoRequisito.create({
-    data: {
-      nombre: 'Seguridad Física',
-      descripcion: 'Requisitos para la seguridad física del transporte.'
-    }
+  // Normas
+  await prisma.norma.createMany({
+    data: [
+      {
+        codigo: '40234',
+        titulo: 'Resolución 40234 de seguridad física',
+        descripcion: 'Normas específicas sobre seguridad física en el transporte',
+        tipoId: 1,
+        fechaPublicacion: new Date('2024-01-01'),
+        urlOficial: 'https://normas.gov/40234',
+      },
+      {
+        codigo: '40306',
+        titulo: 'Resolución 40306 de protección radiológica',
+        descripcion: 'Checklist y criterios normativos en protección radiológica',
+        tipoId: 1,
+        fechaPublicacion: new Date('2024-02-15'),
+        urlOficial: 'https://normas.gov/40306',
+      },
+    ],
+    skipDuplicates: true,
   });
 
-  // Insertar norma
-  await prisma.norma.create({
-    data: {
-      codigo: 'RES-001',
-      titulo: 'Resolución de Seguridad',
-      tipo: { connect: { nombre: 'Seguridad Física' } },
-      descripcion: 'Norma para control de materiales radiactivos.',
-      fechaPublicacion: new Date('2024-01-01')
-    }
-  });
-
-  // Insertar artículo
-  await prisma.articulo.create({
-    data: {
-      numero: '4',
-      titulo: 'Artículo 4. Seguridad física',
-      texto: 'Se deben adoptar medidas para garantizar la seguridad física durante el transporte.',
-      norma: { connect: { codigo: 'RES-001' } }
-    }
-  });
+  console.log('Datos iniciales insertados ✅');
 }
 
 main()
