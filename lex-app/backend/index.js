@@ -45,3 +45,7 @@ app.use("/api/asignaciones", asignacionesRoutes);
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
+
+import dashboardRoutes from './routes/dashboard.route.js';
+app.use('/api/dashboard', dashboardRoutes);
+
