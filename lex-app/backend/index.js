@@ -1,6 +1,10 @@
-const express = require("express");
-const cors = require("cors");
-require("dotenv").config();
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import { PrismaClient } from "@prisma/client";
+import asignacionesRoutes from "../backend/routes/asignaciones.route.js"; // asegúrate que la ruta sea correcta
+
+dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -13,15 +17,11 @@ app.get("/", (req, res) => {
   res.send("¡Backend funcionando correctamente desde Railway!");
 });
 
-app.listen(PORT, () => {
-  console.log(`Servidor escuchando en http://localhost:${PORT}`);
-});
-
 app.get("/healthz", (req, res) => {
   res.send("OK");
 });
 
-const { PrismaClient } = require('@prisma/client');
+// Prisma
 const prisma = new PrismaClient();
 
 app.get("/test-db", async (req, res) => {
@@ -38,3 +38,10 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
+// Rutas
+app.use("/api/asignaciones", asignacionesRoutes);
+
+// Iniciar servidor
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+});
