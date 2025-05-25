@@ -4,6 +4,7 @@ const API_URL = import.meta.env.MODE === 'production'
   ? 'https://lex-backend-production.up.railway.app'
   : 'http://localhost:3000';
 
+// TEST DB
 export async function getTestDB() {
   try {
     const response = await fetch(`${API_URL}/test-db`);
@@ -15,6 +16,7 @@ export async function getTestDB() {
   }
 }
 
+// ASIGNACIONES
 export async function obtenerAsignaciones() {
   try {
     const res = await fetch(`${API_URL}/api/asignaciones`);
@@ -36,3 +38,38 @@ export async function obtenerResumenAsignaciones() {
     return { total: 0, detalle: [] };
   }
 }
+
+// KPI POR ID DE EVALUACIÓN
+export async function obtenerKpiEvaluacion(id) {
+  const res = await fetch(`${API_URL}/api/dashboard/kpi/${id}`);
+  if (!res.ok) throw new Error('Error al obtener KPI');
+  return await res.json();
+}
+
+// FILTROS DINÁMICOS
+export async function obtenerFiltros() {
+  const res = await fetch(`${API_URL}/api/dashboard/filtros`);
+  if (!res.ok) throw new Error('Error en filtros');
+  return await res.json();
+}
+
+// DASHBOARD: DATOS SEGÚN FILTROS
+export async function obtenerResumenEvaluacion(clienteId, normaId, evaluadorId, lugar) {
+  const url = new URL(`${API_URL}/api/dashboard/resumen-evaluacion`);
+  url.searchParams.append('clienteId', clienteId);
+  url.searchParams.append('normaId', normaId);
+  url.searchParams.append('evaluadorId', evaluadorId);
+  url.searchParams.append('lugar', lugar);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Error en resumen-evaluacion');
+  return await res.json();
+}
+
+// DASHBOARD KPI ESTADÍSTICAS
+export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluadorId, lugar) {
+  const params = new URLSearchParams({ clienteId, normaId, evaluadorId, lugar }).toString();
+  const res = await fetch(`${API_URL}/api/dashboard/estadisticas?${params}`);
+  if (!res.ok) throw new Error('Error al obtener estadísticas');
+  return await res.json();
+}
+
