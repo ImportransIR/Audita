@@ -11,32 +11,34 @@ router.get("/:id/articulos", async (req, res) => {
   // 1. Trae todos los artículos de la norma asociada a la evaluación
   const evaluacion = await prisma.evaluacion.findUnique({
     where: { id: evaluacionId },
-    include: { norma: true }
+    include: { norma: true },
   });
-  if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
+  if (!evaluacion)
+    return res.status(404).json({ error: "Evaluación no encontrada" });
 
   // 2. Artículos de la norma
   const articulos = await prisma.articulo.findMany({
     where: { normaId: evaluacion.normaId },
-    orderBy: { id: "asc" }
+    orderBy: { id: "asc" },
   });
 
   // 3. Busca si ya hay avances guardados para cada artículo
   const avances = await prisma.evaluacionArticulo.findMany({
-    where: { evaluacionid: evaluacionId }
+    where: { evaluacionid: evaluacionId },
   });
 
   // 4. Une info
-  const respuesta = articulos.map(a => {
-    const avance = avances.find(ea => ea.articuloid === a.id) || {};
+  const respuesta = articulos.map((a) => {
+    const avance = avances.find((ea) => ea.articuloid === a.id) || {};
     return {
       id: a.id,
       numero: a.numero,
       titulo: a.titulo,
       texto: a.texto,
+      modoVerificacion: a.modo_verificacion ?? "",
       cumple: avance.cumple ?? null,
-      documento: avance.evidencia ?? ""
-    }
+      documento: avance.evidencia ?? "",
+    };
   });
 
   res.json(respuesta);
@@ -50,7 +52,7 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
 
   // Busca si ya existe
   const existente = await prisma.evaluacionArticulo.findFirst({
-    where: { evaluacionid, articuloid }
+    where: { evaluacionid, articuloid },
   });
 
   if (existente) {
@@ -59,8 +61,8 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
       where: { id: existente.id },
       data: {
         cumple,
-        evidencia: documento
-      }
+        evidencia: documento,
+      },
     });
   } else {
     // Crea
@@ -69,8 +71,8 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
         evaluacionid,
         articuloid,
         cumple,
-        evidencia: documento
-      }
+        evidencia: documento,
+      },
     });
   }
   res.json({ ok: true });
