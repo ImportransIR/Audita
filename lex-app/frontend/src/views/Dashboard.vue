@@ -1,87 +1,141 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
-import { obtenerFiltros, obtenerEstadisticasDashboard } from "@/api";
-import { Chart, DoughnutController, ArcElement, Tooltip, Legend } from "chart.js";
-
+import { ref, onMounted, watch, nextTick, computed } from "vue";
+import {
+  obtenerClientes,
+  obtenerNormas,
+  obtenerEvaluadores,
+  obtenerEstadisticasDashboard,
+  obtenerArticulosNorma,
+} from "@/api";
+import {
+  Chart,
+  DoughnutController,
+  ArcElement,
+  Tooltip,
+  Legend,
+} from "chart.js";
 Chart.register(DoughnutController, ArcElement, Tooltip, Legend);
 
 const clientes = ref([]);
 const normas = ref([]);
 const evaluadores = ref([]);
-const lugares = ref([]);
 
 const clienteId = ref("");
 const normaId = ref("");
 const evaluadorId = ref("");
-const lugar = ref("");
 
 const kpi = ref({
-  totalArticulos: 0,
-  sinIniciar: 0,
-  enProceso: 0,
-  cumplido: 0,
-  revisados: 0,
-  cumplidos: 0,
+  total: 0, // total de artículos de la norma
+  revisados: 0, // revisados (evaluados)
+  cumplidos: 0, // revisados que cumplen
+  noCumplidos: 0, // revisados que NO cumplen
 });
 
+const donutRef = ref(null);
 let donutChart = null;
 
-onMounted(async () => {
-  await cargarFiltros();
+// Semáforo: Rojo=sin iniciar, Amarillo=En proceso, Verde=Todo revisado
+const semaforoColor = computed(() => {
+  if (!kpi.value.total || kpi.value.revisados === 0) return "rojo";
+  if (kpi.value.revisados < kpi.value.total) return "amarillo";
+  if (kpi.value.revisados === kpi.value.total) return "verde";
+  return "rojo";
 });
 
-watch([clienteId, normaId, evaluadorId, lugar], cargarDatos);
+// % Revisión = revisados / total
+const porcentajeRevision = computed(() => {
+  if (!kpi.value.total) return 0;
+  return Math.round((kpi.value.revisados / kpi.value.total) * 100);
+});
 
-async function cargarFiltros() {
-  const filtros = await obtenerFiltros();
-  clientes.value = filtros.clientes;
-  normas.value = filtros.normas;
-  evaluadores.value = filtros.evaluadores;
-  lugares.value = filtros.lugares;
-}
+// % Cumplimiento = cumplidos / revisados (si revisados==0 => 0)
+const porcentajeCumplimiento = computed(() => {
+  if (!kpi.value.revisados) return 0;
+  return Math.round((kpi.value.cumplidos / kpi.value.revisados) * 100);
+});
+
+onMounted(async () => {
+  clientes.value = await obtenerClientes();
+});
+
+watch(clienteId, async () => {
+  normaId.value = "";
+  evaluadorId.value = "";
+  normas.value = clienteId.value ? await obtenerNormas(clienteId.value) : [];
+  evaluadores.value = [];
+  await cargarDatos();
+});
+watch(normaId, async () => {
+  evaluadorId.value = "";
+  evaluadores.value =
+    normaId.value && clienteId.value
+      ? await obtenerEvaluadores(clienteId.value, normaId.value)
+      : [];
+  await cargarDatos();
+});
+watch(evaluadorId, cargarDatos);
 
 async function cargarDatos() {
-  if (clienteId.value && normaId.value && evaluadorId.value && lugar.value) {
+  if (clienteId.value && normaId.value && evaluadorId.value) {
     const data = await obtenerEstadisticasDashboard(
       clienteId.value,
       normaId.value,
-      evaluadorId.value,
-      lugar.value
+      evaluadorId.value
     );
-    kpi.value = data;
-    actualizarDonut();
-  } else {
+    // Asegúrate de mapear correctamente según el backend
     kpi.value = {
-      totalArticulos: 0,
-      sinIniciar: 0,
-      enProceso: 0,
-      cumplido: 0,
+      total: data.totalArticulos ?? data.total ?? 0,
+      revisados: data.revisados ?? 0,
+      cumplidos: data.cumplidos ?? 0,
+      noCumplidos: data.noCumplidos ?? 0,
+    };
+  } else if (normaId.value) {
+    const articulosNorma = await obtenerArticulosNorma(normaId.value);
+    kpi.value = {
+      total: articulosNorma.length,
       revisados: 0,
       cumplidos: 0,
+      noCumplidos: 0,
     };
-    if (donutChart) donutChart.destroy();
+  } else {
+    kpi.value = {
+      total: 0,
+      revisados: 0,
+      cumplidos: 0,
+      noCumplidos: 0,
+    };
   }
+  await nextTick();
+  renderDonut();
 }
 
-function actualizarDonut() {
+// Render gráfico donut (cumplidos / no cumplidos)
+function renderDonut() {
+  if (!donutRef.value) return;
   if (donutChart) donutChart.destroy();
-  const ctx = document.getElementById("donutChart").getContext("2d");
-  donutChart = new Chart(ctx, {
+  let cumplidos = kpi.value.cumplidos ?? 0;
+  let noCumplidos = kpi.value.noCumplidos ?? 0;
+  // Para que siempre se muestre el gráfico aunque todo esté en 0
+  if (cumplidos === 0 && noCumplidos === 0) {
+    cumplidos = 1;
+    noCumplidos = 0;
+  }
+  donutChart = new Chart(donutRef.value.getContext("2d"), {
     type: "doughnut",
     data: {
-      labels: ["Revisados", "Cumplidos"],
+      labels: ["Cumplidos", "No Cumplidos"],
       datasets: [
         {
-          data: [kpi.value.revisados, kpi.value.cumplidos],
-          backgroundColor: ["#FFD966", "#7DD87D"],
+          data: [cumplidos, noCumplidos],
+          backgroundColor: ["#43a047", "#f44236"], // Verde, Rojo
         },
       ],
     },
     options: {
       cutout: "70%",
-      plugins: {
-        legend: { display: false },
-      },
+      plugins: { legend: { display: false } },
+      responsive: false,
+      maintainAspectRatio: false,
     },
   });
 }
@@ -89,22 +143,27 @@ function actualizarDonut() {
 
 <template>
   <div class="dashboard-bg">
-    <!-- Barra de Info -->
     <div class="barra-info">
       <div>
-        Cliente: <strong>{{ clientes.find(c => c.id == clienteId)?.nombre || "-----" }}</strong>
+        Cliente:
+        <strong>{{
+          clientes.find((c) => c.id == clienteId)?.nombre || "-----"
+        }}</strong>
       </div>
       <div>
-        Requisito: <strong>{{ normas.find(n => n.id == normaId)?.titulo || "-----" }}</strong>
+        Requisito:
+        <strong>{{
+          normas.find((n) => n.id == normaId)?.titulo || "-----"
+        }}</strong>
       </div>
       <div>
-        Evaluador: <strong>{{ evaluadores.find(e => e.id == evaluadorId)?.nombre || "-----" }}</strong>
-      </div>
-      <div>
-        Lugar: <strong>{{ lugar || "-----" }}</strong>
+        Evaluador:
+        <strong>{{
+          evaluadores.find((e) => e.id == evaluadorId)?.nombre || "-----"
+        }}</strong>
       </div>
     </div>
-    <!-- Panel principal -->
+
     <div class="dashboard-main">
       <!-- Filtros -->
       <div class="filtros-card">
@@ -112,29 +171,29 @@ function actualizarDonut() {
         <div class="filtro-item">
           <select v-model="clienteId">
             <option value="">Seleccione Cliente</option>
-            <option v-for="c in clientes" :value="c.id">{{ c.nombre }}</option>
+            <option v-for="c in clientes" :key="c.id" :value="c.id">
+              {{ c.nombre }}
+            </option>
           </select>
         </div>
         <div class="filtro-item">
           <select v-model="normaId">
             <option value="">Seleccione Norma</option>
-            <option v-for="n in normas" :value="n.id">{{ n.titulo }}</option>
+            <option v-for="n in normas" :key="n.id" :value="n.id">
+              {{ n.titulo }}
+            </option>
           </select>
         </div>
         <div class="filtro-item">
           <select v-model="evaluadorId">
             <option value="">Seleccione Evaluador</option>
-            <option v-for="e in evaluadores" :value="e.id">{{ e.nombre }}</option>
-          </select>
-        </div>
-        <div class="filtro-item">
-          <select v-model="lugar">
-            <option value="">Seleccione Lugar</option>
-            <option v-for="l in lugares" :key="l" :value="l">{{ l }}</option>
+            <option v-for="e in evaluadores" :key="e.id" :value="e.id">
+              {{ e.nombre }}
+            </option>
           </select>
         </div>
       </div>
-      <!-- KPIs y gráficos -->
+      <!-- KPIs y Graficas -->
       <div class="panel-central">
         <!-- KPIs -->
         <div class="kpi-panel">
@@ -142,56 +201,62 @@ function actualizarDonut() {
           <div class="kpis-row">
             <div class="kpi-box gris">
               <div class="kpi-title">N° Artículos</div>
-              <div class="kpi-value">{{ kpi.totalArticulos }}</div>
+              <div class="kpi-value">{{ kpi.total }}</div>
             </div>
             <div class="kpi-box amarillo">
               <div class="kpi-title">% Revisión</div>
-              <div class="kpi-value">
-                {{
-                  Math.round(
-                    kpi.totalArticulos
-                      ? (kpi.enProceso / kpi.totalArticulos) * 100
-                      : 0
-                  )
-                }}%
-              </div>
+              <div class="kpi-value">{{ porcentajeRevision }}%</div>
             </div>
             <div class="kpi-box verde">
-              <div class="kpi-title">% Cumplido</div>
-              <div class="kpi-value">
-                {{
-                  Math.round(
-                    kpi.totalArticulos
-                      ? (kpi.cumplido / kpi.totalArticulos) * 100
-                      : 0
-                  )
-                }}%
-              </div>
+              <div class="kpi-title">%Cumplimiento</div>
+              <div class="kpi-value">{{ porcentajeCumplimiento }}%</div>
             </div>
           </div>
         </div>
-        <!-- Graficas abajo, alineadas a KPIs -->
+        <!-- Graficas y semaforo -->
         <div class="graficas-row">
           <div class="kpi-semaforo">
             <div class="semaforo-rect">
-              <div class="semaforo-light rojo"></div>
-              <div class="semaforo-light amarillo"></div>
-              <div class="semaforo-light verde"></div>
+              <div
+                class="semaforo-light"
+                :class="{ rojo: semaforoColor === 'rojo' }"
+                :style="{ opacity: semaforoColor === 'rojo' ? 1 : 0.2 }"
+              ></div>
+              <div
+                class="semaforo-light"
+                :class="{ amarillo: semaforoColor === 'amarillo' }"
+                :style="{ opacity: semaforoColor === 'amarillo' ? 1 : 0.2 }"
+              ></div>
+              <div
+                class="semaforo-light"
+                :class="{ verde: semaforoColor === 'verde' }"
+                :style="{ opacity: semaforoColor === 'verde' ? 1 : 0.2 }"
+              ></div>
             </div>
+
             <div class="semaforo-labels">
-              <span class="dot rojo"></span>Sin Iniciar<br>
-              <span class="dot amarillo"></span>En Proceso<br>
-              <span class="dot verde"></span>Cumplido
+              <span class="dot rojo"></span>Sin Iniciar<br />
+              <span class="dot amarillo"></span>En Proceso<br />
+              <span class="dot verde"></span>Finalizado
             </div>
           </div>
           <div class="grafico-donut">
-            <canvas id="donutChart" width="160" height="160"></canvas>
-            <div class="grafico-label">
-              <div>
-                <b>{{ kpi.revisados }}</b> Revisados
+            <canvas
+              ref="donutRef"
+              width="200"
+              height="200"
+              style="display: block"
+            ></canvas>
+            <div class="grafico-label" style="text-align: center">
+              <div class="donut-leyenda">
+                <span class="color-box" style="background: #43a047"></span>
+                <span class="donut-label">Cumplidos</span>
+                <span class="donut-value">{{ kpi.cumplidos ?? 0 }}</span>
               </div>
-              <div>
-                <b>{{ kpi.cumplidos }}</b> Cumplidos
+              <div class="donut-leyenda">
+                <span class="color-box" style="background: #f44236"></span>
+                <span class="donut-label">No Cumplidos</span>
+                <span class="donut-value">{{ kpi.noCumplidos ?? 0 }}</span>
               </div>
             </div>
           </div>
@@ -202,14 +267,51 @@ function actualizarDonut() {
 </template>
 
 <style scoped>
+.color-box {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  border-radius: 4px;
+  margin-right: 8px;
+  border: 1px solid #ccc;
+  vertical-align: middle;
+}
+.donut-leyenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+}
+.donut-label {
+  font-size: 1.09rem;
+  margin-right: 5px;
+  margin-left: 2px;
+}
+.donut-value {
+  font-weight: bold;
+  font-size: 1.12rem;
+  color: #444;
+  margin-left: 5px;
+}
+.kpi-box.verde {
+  background: #e8f7eb;
+  color: #358950;
+}
+.kpi-box.rojo {
+  background: #ffeaea;
+  color: #f44236;
+}
+.kpi-box.amarillo {
+  background: #fff8e1;
+  color: #bc8600;
+}
+/* ...el resto igual... */
 .dashboard-bg {
   background: #f3f5f7;
   min-height: 100vh;
   padding: 2rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
-
-/* Barra superior de info seleccionada */
 .barra-info {
   display: flex;
   justify-content: space-between;
@@ -225,7 +327,6 @@ function actualizarDonut() {
   min-width: 170px;
   text-align: center;
 }
-
 .dashboard-main {
   display: flex;
   gap: 2rem;
@@ -235,8 +336,6 @@ function actualizarDonut() {
   border-radius: 18px;
   box-shadow: 0 1px 10px #0002;
 }
-
-/* Filtros */
 .filtros-card {
   background: #fff;
   border-radius: 15px;
@@ -260,11 +359,6 @@ function actualizarDonut() {
 .filtro-item {
   width: 100%;
 }
-.filtro-item label {
-  font-size: 1rem;
-  font-weight: bold;
-  margin-bottom: 4px;
-}
 .filtro-item select {
   width: 100%;
   border: 1px solid #ccc;
@@ -272,8 +366,6 @@ function actualizarDonut() {
   padding: 8px 12px;
   background: #fff;
 }
-
-/* Panel de KPIs y gráficos */
 .panel-central {
   flex: 1;
   display: flex;
@@ -282,8 +374,6 @@ function actualizarDonut() {
   align-items: stretch;
   justify-content: flex-start;
 }
-
-/* KPIs */
 .kpi-panel {
   background: #b6cabc;
   border-radius: 18px;
@@ -325,16 +415,6 @@ function actualizarDonut() {
   background: #f5f5f5;
   color: #222;
 }
-.kpi-box.amarillo {
-  background: #fff8e1;
-  color: #bc8600;
-}
-.kpi-box.verde {
-  background: #e8f7eb;
-  color: #358950;
-}
-
-/* Graficas y semaforo */
 .graficas-row {
   display: flex;
   gap: 3rem;
@@ -365,15 +445,21 @@ function actualizarDonut() {
   border-radius: 50%;
   margin: 7px 0;
   box-shadow: 0 0 13px #0002;
+  background: #f44236; /* default rojo */
+  opacity: 1;
+  transition: background 0.3s, opacity 0.3s;
 }
 .semaforo-light.rojo {
-  background: #f44236;
+  background: #f44236 !important;
+  opacity: 1;
 }
 .semaforo-light.amarillo {
-  background: #ffc107;
+  background: #ffc107 !important;
+  opacity: 1;
 }
 .semaforo-light.verde {
-  background: #43a047;
+  background: #43a047 !important;
+  opacity: 1;
 }
 .semaforo-labels {
   font-size: 1.04rem;
@@ -388,10 +474,15 @@ function actualizarDonut() {
   margin-right: 7px;
   vertical-align: middle;
 }
-.dot.rojo { background: #f44236; }
-.dot.amarillo { background: #ffc107; }
-.dot.verde { background: #43a047; }
-
+.dot.rojo {
+  background: #f44236;
+}
+.dot.amarillo {
+  background: #ffc107;
+}
+.dot.verde {
+  background: #43a047;
+}
 .grafico-donut {
   background: #fff;
   border-radius: 20px;
@@ -409,21 +500,21 @@ function actualizarDonut() {
   color: #444;
   font-size: 1.16rem;
 }
-.grafico-label b {
-  color: #43a047;
-  font-size: 1.22rem;
-  margin-right: 3px;
-}
-
-/* Responsive */
 @media (max-width: 1200px) {
   .dashboard-main {
     flex-direction: column;
     align-items: stretch;
     gap: 2rem;
   }
-  .panel-central { align-items: stretch; }
-  .kpis-row { flex-direction: column; gap: 1.5rem; }
-  .graficas-row { justify-content: center; }
+  .panel-central {
+    align-items: stretch;
+  }
+  .kpis-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .graficas-row {
+    justify-content: center;
+  }
 }
 </style>

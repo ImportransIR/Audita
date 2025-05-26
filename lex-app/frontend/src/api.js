@@ -1,5 +1,3 @@
-// src/api.js
-
 const API_URL = import.meta.env.MODE === 'production'
   ? 'https://lex-backend-production.up.railway.app'
   : 'http://localhost:3000';
@@ -8,8 +6,7 @@ const API_URL = import.meta.env.MODE === 'production'
 export async function getTestDB() {
   try {
     const response = await fetch(`${API_URL}/test-db`);
-    const data = await response.json();
-    return data;
+    return await response.json();
   } catch (error) {
     console.error("Error al conectar con el backend:", error);
     return { ok: false, error: "No se pudo conectar" };
@@ -39,37 +36,93 @@ export async function obtenerResumenAsignaciones() {
   }
 }
 
-// KPI POR ID DE EVALUACIÓN
-export async function obtenerKpiEvaluacion(id) {
-  const res = await fetch(`${API_URL}/api/dashboard/kpi/${id}`);
-  if (!res.ok) throw new Error('Error al obtener KPI');
-  return await res.json();
+// DASHBOARD - FILTROS Y KPI
+export async function obtenerClientes() {
+  try {
+    const res = await fetch(`${API_URL}/api/dashboard/filtros/clientes`);
+    if (!res.ok) throw new Error('Error al obtener clientes');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener clientes:", error);
+    return [];
+  }
 }
 
-// FILTROS DINÁMICOS
-export async function obtenerFiltros() {
-  const res = await fetch(`${API_URL}/api/dashboard/filtros`);
-  if (!res.ok) throw new Error('Error en filtros');
-  return await res.json();
+export async function obtenerNormas(clienteId) {
+  try {
+    // Si clienteId viene vacío, igual consulta todas
+    const url = clienteId
+      ? `${API_URL}/api/dashboard/filtros/normas?clienteId=${clienteId}`
+      : `${API_URL}/api/dashboard/filtros/normas`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Error al obtener normas');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener normas:", error);
+    return [];
+  }
 }
 
-// DASHBOARD: DATOS SEGÚN FILTROS
-export async function obtenerResumenEvaluacion(clienteId, normaId, evaluadorId, lugar) {
-  const url = new URL(`${API_URL}/api/dashboard/resumen-evaluacion`);
-  url.searchParams.append('clienteId', clienteId);
-  url.searchParams.append('normaId', normaId);
-  url.searchParams.append('evaluadorId', evaluadorId);
-  url.searchParams.append('lugar', lugar);
-  const res = await fetch(url);
-  if (!res.ok) throw new Error('Error en resumen-evaluacion');
-  return await res.json();
+export async function obtenerEvaluadores(clienteId, normaId) {
+  try {
+    if (!clienteId || !normaId) return [];
+    const url = `${API_URL}/api/dashboard/filtros/evaluadores?clienteId=${clienteId}&normaId=${normaId}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Error al obtener evaluadores');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener evaluadores:", error);
+    return [];
+  }
 }
 
-// DASHBOARD KPI ESTADÍSTICAS
+export async function obtenerLugares(clienteId, normaId, evaluadorId) {
+  try {
+    if (!clienteId || !normaId || !evaluadorId) return [];
+    const url = `${API_URL}/api/dashboard/filtros/lugares?clienteId=${clienteId}&normaId=${normaId}&evaluadorId=${evaluadorId}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Error al obtener lugares');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener lugares:", error);
+    return [];
+  }
+}
+
+export async function obtenerArticulosNorma(normaId) {
+  try {
+    if (!normaId) return [];
+    const res = await fetch(`${API_URL}/api/dashboard/articulos?normaId=${normaId}`);
+    if (!res.ok) throw new Error('Error al obtener artículos');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener artículos:", error);
+    return [];
+  }
+}
+
 export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluadorId, lugar) {
-  const params = new URLSearchParams({ clienteId, normaId, evaluadorId, lugar }).toString();
-  const res = await fetch(`${API_URL}/api/dashboard/estadisticas?${params}`);
-  if (!res.ok) throw new Error('Error al obtener estadísticas');
-  return await res.json();
+  try {
+    // Si solo hay normaId, consulta igual
+    let url = `${API_URL}/api/dashboard/estadisticas`;
+    let params = [];
+    if (clienteId) params.push(`clienteId=${clienteId}`);
+    if (normaId) params.push(`normaId=${normaId}`);
+    if (evaluadorId) params.push(`evaluadorId=${evaluadorId}`);
+    if (lugar) params.push(`lugar=${encodeURIComponent(lugar)}`);
+    if (params.length) url += `?${params.join("&")}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Error al obtener estadísticas');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener estadísticas:", error);
+    return {
+      totalArticulos: 0,
+      sinIniciar: null,
+      enProceso: null,
+      cumplido: null,
+      revisados: null,
+      cumplidos: null,
+    };
+  }
 }
-
