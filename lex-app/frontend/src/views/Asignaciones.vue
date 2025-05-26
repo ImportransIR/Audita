@@ -74,7 +74,7 @@ function irAEvaluacion(id) {
 <template>
   <div class="contenedor">
     <div class="encabezado">
-      <h2>📋 Asignaciones</h2>
+      <h2>Asignaciones</h2>
 
       <div class="panel-graficos">
         <div class="kpi-card">
@@ -128,6 +128,7 @@ function irAEvaluacion(id) {
 h2 {
   font-size: 26px;
   margin-bottom: 1rem;
+  color:#2c3e50;
 }
 
 .encabezado {
@@ -147,13 +148,13 @@ h2 {
 }
 
 .kpi-card {
-  background-color: #f1f1f1;
+  background-color: #b6cabc;
   padding: 1rem 1.5rem;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
   font-size: 18px;
-  color: #444;
+  color: #2c3e50;
 }
 
 .kpi-card strong {
@@ -184,7 +185,7 @@ table {
 }
 
 th {
-  background-color: #f3f3f3;
+  background-color: #b6cabc;
   font-weight: bold;
   padding: 0.75rem;
   border-bottom: 1px solid #ddd;
