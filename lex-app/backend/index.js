@@ -50,3 +50,5 @@ import dashboardRoutes from './routes/dashboard.route.js';
 app.use('/api/dashboard', dashboardRoutes);
 
 
+import evaluacionRoutes from './routes/evaluacion.route.js';
+app.use('/api/evaluacion', evaluacionRoutes);

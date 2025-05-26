@@ -1,40 +1,79 @@
-// routes/evaluacion.route.js
 import express from "express";
 import { PrismaClient } from "@prisma/client";
 
 const router = express.Router();
 const prisma = new PrismaClient();
 
-// Obtener KPIs y datos de gráficos de una evaluación específica
-router.get("/dashboard/:id", async (req, res) => {
-  const evaluacionId = parseInt(req.params.id);
+// --- Obtener artículos de la evaluación y su avance ---
+router.get("/:id/articulos", async (req, res) => {
+  const evaluacionId = Number(req.params.id);
 
-  try {
-    const requisitos = await prisma.requisitoCliente.findMany({
-      where: { evaluacionId },
-      include: { estado: true }
-    });
+  // 1. Trae todos los artículos de la norma asociada a la evaluación
+  const evaluacion = await prisma.evaluacion.findUnique({
+    where: { id: evaluacionId },
+    include: { norma: true }
+  });
+  if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
-    const total = requisitos.length;
+  // 2. Artículos de la norma
+  const articulos = await prisma.articulo.findMany({
+    where: { normaId: evaluacion.normaId },
+    orderBy: { id: "asc" }
+  });
 
-    const estadoCount = {
-      sin_iniciar: requisitos.filter(r => r.estado?.nombre === "Sin iniciar").length,
-      en_proceso: requisitos.filter(r => r.estado?.nombre === "En proceso").length,
-      cumplido: requisitos.filter(r => r.estado?.nombre === "Cumplido").length,
-    };
+  // 3. Busca si ya hay avances guardados para cada artículo
+  const avances = await prisma.evaluacionArticulo.findMany({
+    where: { evaluacionid: evaluacionId }
+  });
 
-    res.json({
-      total,
-      estadoCount,
-      donut: {
-        revisados: estadoCount.en_proceso + estadoCount.cumplido,
-        cumplidos: estadoCount.cumplido
+  // 4. Une info
+  const respuesta = articulos.map(a => {
+    const avance = avances.find(ea => ea.articuloid === a.id) || {};
+    return {
+      id: a.id,
+      numero: a.numero,
+      titulo: a.titulo,
+      texto: a.texto,
+      cumple: avance.cumple ?? null,
+      documento: avance.evidencia ?? ""
+    }
+  });
+
+  res.json(respuesta);
+});
+
+// --- Guardar avance en un artículo específico ---
+router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
+  const evaluacionid = Number(req.params.evalId);
+  const articuloid = Number(req.params.articuloId);
+  const { cumple, documento } = req.body;
+
+  // Busca si ya existe
+  const existente = await prisma.evaluacionArticulo.findFirst({
+    where: { evaluacionid, articuloid }
+  });
+
+  if (existente) {
+    // Actualiza
+    await prisma.evaluacionArticulo.update({
+      where: { id: existente.id },
+      data: {
+        cumple,
+        evidencia: documento
       }
     });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "No se pudo cargar la evaluación" });
+  } else {
+    // Crea
+    await prisma.evaluacionArticulo.create({
+      data: {
+        evaluacionid,
+        articuloid,
+        cumple,
+        evidencia: documento
+      }
+    });
   }
+  res.json({ ok: true });
 });
 
 export default router;
