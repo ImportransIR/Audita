@@ -85,6 +85,7 @@ model Articulo {
   numero             String?
   titulo             String?
   texto              String?
+  modo_verificacion  String?
   norma              Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
   EvaluacionArticulo EvaluacionArticulo[]
   requisitosCliente  RequisitoCliente[]
