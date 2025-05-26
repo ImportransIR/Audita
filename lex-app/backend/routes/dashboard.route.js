@@ -4,150 +4,132 @@ import { PrismaClient } from "@prisma/client";
 const router = express.Router();
 const prisma = new PrismaClient();
 
-// /api/dashboard/filtros/clientes
+// Filtro de clientes
 router.get("/filtros/clientes", async (req, res) => {
   const clientes = await prisma.cliente.findMany({ select: { id: true, nombre: true } });
   res.json(clientes);
 });
 
-// /api/dashboard/filtros/normas
+// Filtro de normas
 router.get("/filtros/normas", async (req, res) => {
   const { clienteId } = req.query;
   if (!clienteId) {
-    // Si no se selecciona cliente, devuelve todas las normas
     const normas = await prisma.norma.findMany({
       select: { id: true, titulo: true }
     });
     return res.json(normas);
   }
   const normas = await prisma.norma.findMany({
-    where: { evaluaciones: { some: { clienteid: Number(clienteId) } } },  // <--- CORREGIDO
+    where: {
+      evaluaciones: {
+        some: { clienteId: Number(clienteId) }
+      }
+    },
     select: { id: true, titulo: true }
   });
   res.json(normas);
 });
 
-// /api/dashboard/filtros/evaluadores
+// Filtro de evaluadores
 router.get("/filtros/evaluadores", async (req, res) => {
   const { clienteId, normaId } = req.query;
   if (!clienteId || !normaId) return res.json([]);
   const evaluadores = await prisma.usuario.findMany({
     where: {
       rol: { nombre: { contains: "evaluador", mode: "insensitive" } },
-      evaluaciones: { some: { clienteid: Number(clienteId), normaid: Number(normaId) } } // <--- CORREGIDO
+      evaluaciones: {
+        some: {
+          clienteId: Number(clienteId),
+          normaId: Number(normaId)
+        }
+      }
     },
     select: { id: true, nombre: true }
   });
   res.json(evaluadores);
 });
 
-// /api/dashboard/filtros/lugares
-router.get("/filtros/lugares", async (req, res) => {
-  const { clienteId, normaId, evaluadorId } = req.query;
-  if (!clienteId || !normaId || !evaluadorId) return res.json([]);
-  const lugaresUnicos = await prisma.evaluacion.findMany({
-    where: {
-      clienteid: Number(clienteId),   // <--- CORREGIDO
-      normaid: Number(normaId),       // <--- CORREGIDO
-      evaluadorid: Number(evaluadorId) // <--- CORREGIDO
-    },
-    select: { lugar: true }
-  });
-  const lugares = [...new Set(lugaresUnicos.map(e => e.lugar))].filter(Boolean);
-  res.json(lugares);
-});
-
-// /api/dashboard/articulos
+// Artículos por norma
 router.get("/articulos", async (req, res) => {
   const { normaId } = req.query;
   if (!normaId) return res.json([]);
-  const articulos = await prisma.articulo.findMany({ where: { normaid: Number(normaId) } }); // <--- CORREGIDO
+  const articulos = await prisma.articulo.findMany({ where: { normaId: Number(normaId) } });
   res.json(articulos);
 });
 
-// /api/dashboard/estadisticas
+// Ruta de estadísticas para dashboard (KPI y donut)
 router.get("/estadisticas", async (req, res) => {
-  const { clienteId, normaId, evaluadorId, lugar } = req.query;
+  const { clienteId, normaId, evaluadorId } = req.query;
 
-  // Si solo hay norma seleccionada, solo muestra total artículos de la norma
-  if (normaId && !(clienteId && evaluadorId && lugar)) {
-    const articulosNorma = await prisma.articulo.findMany({
-      where: { normaid: Number(normaId) }  // <--- CORREGIDO
-    });
-    return res.json({
-      totalArticulos: articulosNorma.length,
-      sinIniciar: null,
-      enProceso: null,
-      cumplido: null,
-      revisados: null,
-      cumplidos: null
-    });
-  }
-
-  // Si falta algún filtro, regresa todo vacío
-  if (!clienteId || !normaId || !evaluadorId || !lugar) {
+  // Si falta normaId, devolver todo en 0
+  if (!normaId) {
     return res.json({
       totalArticulos: 0,
-      sinIniciar: null,
-      enProceso: null,
-      cumplido: null,
-      revisados: null,
-      cumplidos: null
+      revisados: 0,
+      cumplidos: 0,
+      noCumplidos: 0,
     });
   }
 
-  // Busca todos los artículos de la norma seleccionada
+  // Total de artículos de la norma
   const articulosNorma = await prisma.articulo.findMany({
-    where: { normaid: Number(normaId) } // <--- CORREGIDO
+    where: { normaId: Number(normaId) }
   });
-  const totalArticulosNorma = articulosNorma.length;
+  const totalArticulos = articulosNorma.length;
 
-  // Busca la evaluación concreta (si existe)
+  // Si falta filtro de cliente o evaluador, devolver solo total de artículos
+  if (!clienteId || !evaluadorId) {
+    return res.json({
+      totalArticulos,
+      revisados: 0,
+      cumplidos: 0,
+      noCumplidos: 0,
+    });
+  }
+
+  // Busca la evaluación concreta (SIN lugar)
   const evaluacion = await prisma.evaluacion.findFirst({
     where: {
-      clienteid: Number(clienteId),    // <--- CORREGIDO
-      normaid: Number(normaId),        // <--- CORREGIDO
-      evaluadorid: Number(evaluadorId),// <--- CORREGIDO
-      lugar: lugar
+      clienteId: Number(clienteId),
+      normaId: Number(normaId),
+      evaluadorId: Number(evaluadorId)
     }
   });
 
-  // Si no hay evaluación, todos los artículos están “sin iniciar”
   if (!evaluacion) {
     return res.json({
-      totalArticulos: totalArticulosNorma,
-      sinIniciar: totalArticulosNorma,
-      enProceso: 0,
-      cumplido: 0,
+      totalArticulos,
       revisados: 0,
-      cumplidos: 0
+      cumplidos: 0,
+      noCumplidos: 0,
     });
   }
 
-  // Trae artículos evaluados en esa evaluación
+  // Artículos evaluados en esa evaluación
   const articulosEval = await prisma.evaluacionArticulo.findMany({
-    where: { evaluacionid: evaluacion.id }, // <--- CORREGIDO
-    include: { estado: true }
+    where: { evaluacionid: evaluacion.id },
+    select: { cumple: true }
   });
 
-  const sinIniciar = articulosEval.filter(a => a.estado?.nombre === "Sin Iniciar").length;
-  const enProceso = articulosEval.filter(a => a.estado?.nombre === "En Proceso").length;
-  const cumplido = articulosEval.filter(a => a.estado?.nombre === "Cumplido").length;
-  const revisados = enProceso + cumplido;
+  const revisados = articulosEval.length;
   const cumplidos = articulosEval.filter(a => a.cumple === true).length;
-
-  // Si faltan artículos por evaluar (no están en evaluacionArticulo)
-  const faltan = totalArticulosNorma - articulosEval.length;
+  const noCumplidos = articulosEval.filter(a => a.cumple === false).length;
 
   res.json({
-    totalArticulos: totalArticulosNorma,
-    sinIniciar: sinIniciar + Math.max(faltan, 0),
-    enProceso,
-    cumplido,
+    totalArticulos,
     revisados,
-    cumplidos
+    cumplidos,
+    noCumplidos,
   });
 });
 
+// Prueba modelos disponibles en prisma (test)
+router.get("/test-prisma", (req, res) => {
+  try {
+    res.json(Object.keys(prisma));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 export default router;
-  
