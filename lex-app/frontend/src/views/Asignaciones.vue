@@ -67,7 +67,7 @@ onUnmounted(() => {
 });
 
 function irAEvaluacion(id) {
-  router.push(`/evaluacion/${id}`);
+  router.push(`/lex/evaluacion/${id}`);
 }
 </script>
 

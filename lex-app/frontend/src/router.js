@@ -9,6 +9,7 @@ import Requisito from './views/Requisito.vue'
 import Reportes from './views/Reportes.vue'
 import Usuarios from './views/Usuarios.vue'
 import Seguridad from './views/Seguridad.vue'
+import Evaluacion from './views/Evaluacion.vue';
 
 const routes = [
   { path: '/', component: Login },
@@ -24,8 +25,8 @@ const routes = [
       { path: 'requisito', component: Requisito },
       { path: 'reportes', component: Reportes },
       { path: 'usuarios', component: Usuarios },
-      { path: 'seguridad', component: Seguridad }
-
+      { path: 'seguridad', component: Seguridad },
+      { path: 'evaluacion', component: Evaluacion }
     ]
   }
 ]
