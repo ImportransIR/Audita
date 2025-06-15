@@ -150,3 +150,32 @@ export async function obtenerResumenRequisitos() {
   }
 }
 
+export async function obtenerNormaPorId(id) {
+  const res = await fetch(`${API_URL}/api/normas/${id}`);
+  return await res.json();
+}
+
+export async function obtenerTiposNorma() {
+  const res = await fetch(`${API_URL}/api/normas/tipos`);
+  return await res.json();
+}
+
+export async function editarNorma(id, datos) {
+  const res = await fetch(`${API_URL}/api/normas/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+  return await res.json();
+}
+
+export async function crearNorma(datos) {
+  const res = await fetch(`${API_URL}/api/normas`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+  return await res.json();
+}
+
+

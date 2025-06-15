@@ -2,9 +2,11 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { obtenerRequisitos, obtenerResumenRequisitos } from '@/api';
 import { Chart, PieController, ArcElement, Tooltip, Legend } from 'chart.js';
+import { useRouter } from 'vue-router';
 
 Chart.register(PieController, ArcElement, Tooltip, Legend);
 
+const router = useRouter();
 const requisitos = ref([]);
 const totalNormas = ref(0);
 const dataPorTipo = ref([]);
@@ -13,12 +15,11 @@ const chartInstance = ref(null);
 async function cargarDatos() {
   try {
     requisitos.value = await obtenerRequisitos();
-
     const resumen = await obtenerResumenRequisitos();
     totalNormas.value = resumen.totalNormas;
     dataPorTipo.value = resumen.detalleTipos;
 
-    // Actualiza o crea el gráfico
+    // Gráfico
     if (chartInstance.value) {
       chartInstance.value.data.labels = dataPorTipo.value.map(d => d.nombre);
       chartInstance.value.data.datasets[0].data = dataPorTipo.value.map(d => d.cantidad);
@@ -39,10 +40,7 @@ async function cargarDatos() {
           plugins: {
             legend: {
               position: 'bottom',
-              labels: {
-                color: '#333',
-                font: { size: 14 }
-              }
+              labels: { color: '#333', font: { size: 14 } }
             },
           },
         },
@@ -54,15 +52,18 @@ async function cargarDatos() {
 }
 
 let intervalo = null;
-
 onMounted(() => {
   cargarDatos();
   intervalo = setInterval(cargarDatos, 30000);
 });
-
 onUnmounted(() => {
   if (intervalo) clearInterval(intervalo);
 });
+
+// Cambia esto: abrir el detalle (NO MODAL) al hacer click
+function irADetalleNorma(req) {
+  router.push(`/lex/requisito/${req.id}`);
+}
 </script>
 
 <template>
@@ -82,7 +83,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <button class="btn-nueva">Nueva</button>
+    <button class="btn-nueva" @click="$router.push('/lex/requisito/nueva')">Nueva</button>
     <button class="btn-buscar">Buscar</button>
 
     <div class="tabla-contenedor">
@@ -98,9 +99,13 @@ onUnmounted(() => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(req, i) in requisitos" :key="req.id">
+          <tr
+            v-for="(req, i) in requisitos"
+            :key="req.id"
+            @click="irADetalleNorma(req)"
+          >
             <td>{{ i + 1 }}</td>
-            <td>{{ req.tipo }}</td>
+            <td>{{ req.tipo?.nombre || req.tipo }}</td>
             <td>{{ req.codigo }}</td>
             <td>{{ req.parametros }}</td>
             <td>{{ req.descripcion }}</td>
@@ -171,7 +176,6 @@ h2 {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* Centrar la tabla y sus celdas */
 .tabla-contenedor {
   margin-top: 1.5rem;
   overflow-x: auto;

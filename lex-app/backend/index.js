@@ -55,3 +55,7 @@ app.use('/api/evaluacion', evaluacionRoutes);
 
 import requisitosRoutes from './routes/requisitos.route.js';
 app.use('/api/requisitos', requisitosRoutes);
+
+import normaRoutes from './routes/norma.route.js';
+app.use('/api/normas', normaRoutes);
+
