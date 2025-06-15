@@ -127,3 +127,26 @@ export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluador
   }
 }
 
+// Para requisitos:
+export async function obtenerRequisitos() {
+  try {
+    const res = await fetch(`${API_URL}/api/requisitos`);
+    if (!res.ok) throw new Error('Error al obtener requisitos');
+    return await res.json();
+  } catch (error) {
+    console.error('Error en obtenerRequisitos:', error);
+    return [];
+  }
+}
+
+export async function obtenerResumenRequisitos() {
+  try {
+    const res = await fetch(`${API_URL}/api/requisitos/resumen`);
+    if (!res.ok) throw new Error('Error al obtener resumen');
+    return await res.json();
+  } catch (error) {
+    console.error('Error en obtenerResumenRequisitos:', error);
+    return { totalNormas: 0, detalleTipos: [] };
+  }
+}
+
