@@ -4,11 +4,10 @@ import { PrismaClient } from "@prisma/client";
 const router = express.Router();
 const prisma = new PrismaClient();
 
-// --- Obtener artículos de la evaluación y su avance ---
 router.get("/:id/articulos", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
-  // 1. Trae todos los artículos de la norma asociada a la evaluación
+  // Busca la evaluación y la norma asociada
   const evaluacion = await prisma.evaluacion.findUnique({
     where: { id: evaluacionId },
     include: { norma: true },
@@ -16,18 +15,18 @@ router.get("/:id/articulos", async (req, res) => {
   if (!evaluacion)
     return res.status(404).json({ error: "Evaluación no encontrada" });
 
-  // 2. Artículos de la norma
+  // Artículos de la norma
   const articulos = await prisma.articulo.findMany({
     where: { normaId: evaluacion.normaId },
     orderBy: { id: "asc" },
   });
 
-  // 3. Busca si ya hay avances guardados para cada artículo
+  // Avances por artículo en la evaluación
   const avances = await prisma.evaluacionArticulo.findMany({
     where: { evaluacionid: evaluacionId },
   });
 
-  // 4. Une info
+  // Respuesta con todos los campos necesarios
   const respuesta = articulos.map((a) => {
     const avance = avances.find((ea) => ea.articuloid === a.id) || {};
     return {
@@ -36,32 +35,35 @@ router.get("/:id/articulos", async (req, res) => {
       titulo: a.titulo,
       texto: a.texto,
       modoVerificacion: a.modo_verificacion ?? "",
+      contenido_entregable: a.contenido_entregable ?? "", // <--- NUEVO
       cumple: avance.cumple ?? null,
       documento: avance.evidencia ?? "",
+      observaciones: avance.observaciones ?? "", // <--- si ya quieres enviar observaciones
     };
   });
 
   res.json(respuesta);
 });
 
-// --- Guardar avance en un artículo específico ---
+
 router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
   const evaluacionid = Number(req.params.evalId);
   const articuloid = Number(req.params.articuloId);
-  const { cumple, documento } = req.body;
+  const { cumple, documento, observaciones } = req.body; 
 
-  // Busca si ya existe
+
   const existente = await prisma.evaluacionArticulo.findFirst({
     where: { evaluacionid, articuloid },
   });
 
   if (existente) {
-    // Actualiza
+
     await prisma.evaluacionArticulo.update({
       where: { id: existente.id },
       data: {
         cumple,
         evidencia: documento,
+        observaciones   
       },
     });
   } else {
@@ -72,6 +74,7 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
         articuloid,
         cumple,
         evidencia: documento,
+        observaciones  
       },
     });
   }

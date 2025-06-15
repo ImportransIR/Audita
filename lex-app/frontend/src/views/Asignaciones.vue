@@ -15,18 +15,16 @@ const router = useRouter();
 async function cargarDatos() {
   try {
     asignaciones.value = await obtenerAsignaciones();
-
     const resumen = await obtenerResumenAsignaciones();
     totalAsignaciones.value = resumen.total;
     dataPorTipo.value = resumen.detalle;
 
-    // Actualiza el gráfico si ya existe
     if (chartInstance.value) {
       chartInstance.value.data.labels = dataPorTipo.value.map(d => d.nombre);
       chartInstance.value.data.datasets[0].data = dataPorTipo.value.map(d => d.cantidad);
       chartInstance.value.update();
     } else {
-      const ctx = document.getElementById('graficoTipo').getContext('2d');
+      const ctx = document.getElementById('graficoTipoAsignacion').getContext('2d');
       chartInstance.value = new Chart(ctx, {
         type: 'pie',
         data: {
@@ -41,10 +39,7 @@ async function cargarDatos() {
           plugins: {
             legend: {
               position: 'bottom',
-              labels: {
-                color: '#333',
-                font: { size: 14 }
-              }
+              labels: { color: '#333', font: { size: 14 } }
             },
           },
         },
@@ -56,12 +51,10 @@ async function cargarDatos() {
 }
 
 let intervalo = null;
-
 onMounted(() => {
   cargarDatos();
-  intervalo = setInterval(cargarDatos, 30000); // cada 30 segundos
+  intervalo = setInterval(cargarDatos, 30000);
 });
-
 onUnmounted(() => {
   if (intervalo) clearInterval(intervalo);
 });
@@ -74,19 +67,22 @@ function irAEvaluacion(id) {
 <template>
   <div class="contenedor">
     <div class="encabezado">
-      <h2>Asignaciones</h2>
-
+      <div class="encabezado-izq">
+        <h2>Asignaciones</h2>
+      </div>
       <div class="panel-graficos">
+        <div class="grafico">
+          <canvas id="graficoTipoAsignacion" width="180" height="180"></canvas>
+        </div>
         <div class="kpi-card">
           <p>N° Asignaciones</p>
           <strong>{{ totalAsignaciones }}</strong>
         </div>
-
-        <div class="grafico">
-          <canvas id="graficoTipo" width="220" height="220"></canvas>
-        </div>
       </div>
     </div>
+
+    <button class="btn-nueva" @click="$router.push('/lex/asignacion/nueva')">Nueva</button>
+    <button class="btn-buscar">Buscar</button>
 
     <div class="tabla-contenedor">
       <table>
@@ -100,11 +96,7 @@ function irAEvaluacion(id) {
           </tr>
         </thead>
         <tbody>
-          <tr
-            v-for="(asig, index) in asignaciones"
-            :key="asig.id"
-            @click="irAEvaluacion(asig.id)"
-          >
+          <tr v-for="(asig, index) in asignaciones" :key="asig.id" @click="irAEvaluacion(asig.id)">
             <td>{{ index + 1 }}</td>
             <td>{{ asig.cliente }}</td>
             <td>{{ asig.norma }}</td>
@@ -124,85 +116,95 @@ function irAEvaluacion(id) {
   background-color: #fdfdfd;
   min-height: 100vh;
 }
-
 h2 {
   font-size: 26px;
   margin-bottom: 1rem;
-  color:#2c3e50;
+  color: #2c3e50;
 }
-
 .encabezado {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  flex-wrap: wrap;
   gap: 2rem;
   margin-bottom: 2rem;
 }
-
+.encabezado-izq {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+}
 .panel-graficos {
   display: flex;
   gap: 2rem;
   align-items: center;
-  flex-wrap: wrap;
 }
-
 .kpi-card {
-  background-color: #b6cabc;
+  background-color: #e0e5e9;
   padding: 1rem 1.5rem;
   border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
   text-align: center;
   font-size: 18px;
   color: #2c3e50;
+  min-width: 100px;
 }
-
 .kpi-card strong {
   font-size: 28px;
   display: block;
   margin-top: 0.25rem;
   color: #2c3e50;
 }
-
 .grafico {
   background-color: #fff;
   border-radius: 10px;
   padding: 1rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
-
 .tabla-contenedor {
+  margin-top: 1.5rem;
   overflow-x: auto;
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
   background-color: #fff;
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
 }
-
+th, td {
+  text-align: center;
+  padding: 0.75rem;
+}
 th {
-  background-color: #b6cabc;
+  background-color: #e0e5e9;
   font-weight: bold;
-  padding: 0.75rem;
   border-bottom: 1px solid #ddd;
-  text-align: left;
 }
-
 td {
-  padding: 0.75rem;
   border-bottom: 1px solid #eee;
 }
-
 tbody tr {
   transition: background-color 0.2s ease;
   cursor: pointer;
 }
-
 tbody tr:hover {
   background-color: #eef4ff;
+}
+.btn-nueva, .btn-buscar {
+  margin: 0.5rem 1rem 1.5rem 0;
+  padding: 0.5rem 1.2rem;
+  border-radius: 16px;
+  border: none;
+  background-color: #212f55;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.btn-buscar {
+  background-color: #ffe66d;
+  color: #222;
+  border: 1px solid #d8c200;
 }
 </style>
