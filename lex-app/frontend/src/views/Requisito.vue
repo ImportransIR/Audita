@@ -60,7 +60,6 @@ onUnmounted(() => {
   if (intervalo) clearInterval(intervalo);
 });
 
-// Cambia esto: abrir el detalle (NO MODAL) al hacer click
 function irADetalleNorma(req) {
   router.push(`/lex/requisito/${req.id}`);
 }
@@ -93,7 +92,6 @@ function irADetalleNorma(req) {
             <th>#</th>
             <th>Tipo</th>
             <th>ID</th>
-            <th>Parámetros</th>
             <th>Descripción</th>
             <th># Requisitos</th>
           </tr>
@@ -107,7 +105,6 @@ function irADetalleNorma(req) {
             <td>{{ i + 1 }}</td>
             <td>{{ req.tipo?.nombre || req.tipo }}</td>
             <td>{{ req.codigo }}</td>
-            <td>{{ req.parametros }}</td>
             <td>{{ req.descripcion }}</td>
             <td>{{ req.cantidad }}</td>
           </tr>

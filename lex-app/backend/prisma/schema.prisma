@@ -80,15 +80,16 @@ model Norma {
 }
 
 model Articulo {
-  id                 Int                  @id @default(autoincrement())
-  normaId            Int
-  numero             String?
-  titulo             String?
-  texto              String?
-  modo_verificacion  String?
-  norma              Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
-  EvaluacionArticulo EvaluacionArticulo[]
-  requisitosCliente  RequisitoCliente[]
+  id                   Int                  @id @default(autoincrement())
+  normaId              Int
+  numero               String?
+  titulo               String?
+  texto                String?
+  modo_verificacion    String?
+  contenido_entregable String?
+  norma                Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  EvaluacionArticulo   EvaluacionArticulo[]
+  requisitosCliente    RequisitoCliente[]
 }
 
 model Estado {
