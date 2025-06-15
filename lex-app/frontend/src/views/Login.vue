@@ -9,7 +9,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 const handleLogin = () => {
-  router.push('/lex/dashboard') 
+  router.push('/lex/asignaciones') 
 }
 </script>
 
