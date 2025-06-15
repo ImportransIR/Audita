@@ -15,8 +15,8 @@ async function cargarDatos() {
     requisitos.value = await obtenerRequisitos();
 
     const resumen = await obtenerResumenRequisitos();
-    totalNormas.value = resumen.totalNormas;  // Número total de normas
-    dataPorTipo.value = resumen.detalleTipos; // Array con {nombre, cantidad}
+    totalNormas.value = resumen.totalNormas;
+    dataPorTipo.value = resumen.detalleTipos;
 
     // Actualiza o crea el gráfico
     if (chartInstance.value) {
@@ -57,7 +57,7 @@ let intervalo = null;
 
 onMounted(() => {
   cargarDatos();
-  intervalo = setInterval(cargarDatos, 30000); // Actualiza cada 30s
+  intervalo = setInterval(cargarDatos, 30000);
 });
 
 onUnmounted(() => {
@@ -68,7 +68,9 @@ onUnmounted(() => {
 <template>
   <div class="contenedor">
     <div class="encabezado">
-      <h2>Requisito</h2>
+      <div class="encabezado-izq">
+        <h2>Requisito</h2>
+      </div>
       <div class="panel-graficos">
         <div class="grafico">
           <canvas id="graficoTipoRequisito" width="180" height="180"></canvas>
@@ -126,18 +128,22 @@ h2 {
 
 .encabezado {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: flex-start;
-  flex-wrap: wrap;
   gap: 2rem;
   margin-bottom: 2rem;
+}
+
+.encabezado-izq {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
 }
 
 .panel-graficos {
   display: flex;
   gap: 2rem;
   align-items: center;
-  flex-wrap: wrap;
 }
 
 .kpi-card {
@@ -165,6 +171,7 @@ h2 {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+/* Centrar la tabla y sus celdas */
 .tabla-contenedor {
   margin-top: 1.5rem;
   overflow-x: auto;
@@ -179,16 +186,18 @@ table {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
 }
 
+th, td {
+  text-align: center;
+  padding: 0.75rem;
+}
+
 th {
   background-color: #e0e5e9;
   font-weight: bold;
-  padding: 0.75rem;
   border-bottom: 1px solid #ddd;
-  text-align: left;
 }
 
 td {
-  padding: 0.75rem;
   border-bottom: 1px solid #eee;
 }
 
