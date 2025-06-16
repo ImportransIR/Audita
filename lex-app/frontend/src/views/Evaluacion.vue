@@ -15,7 +15,6 @@ onMounted(async () => {
   cargando.value = true;
   error.value = null;
   try {
-    // Cambia URL si usas producción
     const res = await fetch(
       `http://localhost:3000/api/evaluacion/${evaluacionId}/articulos`
     );
@@ -26,6 +25,7 @@ onMounted(async () => {
         cumple: a.cumple ?? null,
         documento: a.documento || "",
         modoVerificacion: a.modoVerificacion || "",
+        observaciones: a.observaciones || ""
       }));
       cargando.value = false;
     } else {
@@ -56,6 +56,7 @@ async function guardarArticulo() {
       body: JSON.stringify({
         cumple: articulo.cumple,
         documento: articulo.documento,
+        observaciones: articulo.observaciones
       }),
     }
   );
@@ -67,139 +68,158 @@ function toggleAyuda() {
 </script>
 
 <template>
-  <div class="evaluacion-bg">
-    <div class="evaluacion-card">
-      <div v-if="cargando" class="loading">Cargando evaluación...</div>
-      <div v-else-if="error" class="error">{{ error }}</div>
-      <div v-else-if="articulos.length === 0">No hay artículos asignados.</div>
-      <div v-else>
-        <h2 class="titulo-evaluacion">Evaluación #{{ evaluacionId }}</h2>
-        <!-- Artículo -->
-        <div class="titulo-articulo">
-          <span class="articulo-num">Artículo {{ articuloActual.numero }}</span>
-          <span class="articulo-titulo">{{ articuloActual.titulo }}</span>
+  <div class="form-norma-eval">
+    <div v-if="cargando" class="cargando">Cargando evaluación...</div>
+    <div v-else-if="error" class="error-msg">{{ error }}</div>
+    <div v-else-if="articulos.length === 0" class="error-msg">No hay artículos asignados.</div>
+    <div v-else>
+      <div class="header-eval">
+        <h2 class="titulo-eval">
+          Evaluación #{{ evaluacionId }}
+        </h2>
+        <div class="progreso-art">
+          {{ current + 1 }} / {{ articulos.length }}
         </div>
-        <div class="articulo-descripcion">
-          {{ articuloActual.texto }}
-        </div>
+      </div>
+      <!-- Artículo -->
+      <div class="titulo-articulo-eval">
+        <span class="articulo-label">Artículo</span>
+        <span class="articulo-titulo-eval">{{ articuloActual.titulo }}</span>
+      </div>
+      <div class="articulo-descripcion-eval">
+        {{ articuloActual.texto }}
+      </div>
 
-        <!-- Campo Modo de verificación con botón ayuda -->
-        <div class="campo-modo">
-          <label class="label-modo">
-            Modo de verificación:
-            <button class="btn-ayuda" @click="toggleAyuda" type="button">
-              {{ mostrarAyuda ? "Ocultar ayuda" : "Ver ayuda" }}
-            </button>
-          </label>
-          <transition name="fade">
-            <div v-if="mostrarAyuda" class="modo-verif-ayuda">
-              {{ articuloActual.modoVerificacion }}
-            </div>
-          </transition>
-        </div>
-
-        <!-- Datos del documento y cumplimiento, en dos columnas -->
-        <div class="row-datos">
-          <div class="col">
-            <label>Nombre del documento:</label>
-            <input
-              v-model="articuloActual.documento"
-              @blur="guardarArticulo"
-              type="text"
-              placeholder="Ej: Manual de seguridad física"
-            />
-          </div>
-          <div class="col">
-            <label>¿Cumple?</label>
-            <select v-model="articuloActual.cumple" @change="guardarArticulo">
-              <option :value="null">Seleccione</option>
-              <option :value="true">Sí cumple</option>
-              <option :value="false">No cumple</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Botones navegación -->
-        <div class="botones-nav">
-          <button @click="anterior" :disabled="current === 0" class="btn-nav">
-            Anterior
+      <!-- Campo Modo de verificación con botón ayuda -->
+      <div class="campo-modo-eval">
+        <label class="label-modo-eval">
+          <span>Modo de verificación:</span>
+          <button class="btn-ayuda-eval" @click="toggleAyuda" type="button">
+            {{ mostrarAyuda ? "Ocultar ayuda" : "Ver ayuda" }}
           </button>
-          <button
-            @click="siguiente"
-            :disabled="current === articulos.length - 1"
-            class="btn-nav btn-principal"
-          >
-            Siguiente
-          </button>
+        </label>
+        <transition name="fade">
+          <div v-if="mostrarAyuda" class="modo-verif-ayuda-eval">
+            {{ articuloActual.modoVerificacion }}
+          </div>
+        </transition>
+      </div>
+
+      <!-- Fila de campos -->
+      <div class="row-eval">
+        <div class="col-eval">
+          <label>Nombre del documento:</label>
+          <input
+            v-model="articuloActual.documento"
+            @blur="guardarArticulo"
+            type="text"
+            class="input-eval"
+            placeholder="Ej: Manual de seguridad física"
+          />
         </div>
+        <div class="col-eval">
+          <label>¿Cumple?</label>
+          <select v-model="articuloActual.cumple" @change="guardarArticulo" class="input-eval">
+            <option :value="null">Seleccione</option>
+            <option :value="true">Sí cumple</option>
+            <option :value="false">No cumple</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Observación -->
+      <div class="observacion-row">
+        <label>Observación:</label>
+        <textarea
+          v-model="articuloActual.observaciones"
+          @blur="guardarArticulo"
+          class="textarea-eval"
+          placeholder="Observaciones o comentarios relevantes"
+        ></textarea>
+      </div>
+
+      <!-- Botones navegación -->
+      <div class="form-actions-eval">
+        <button @click="anterior" :disabled="current === 0">Anterior</button>
+        <button
+          @click="siguiente"
+          :disabled="current === articulos.length - 1"
+          class="btn-primario"
+        >Siguiente</button>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-
-
-.evaluacion-bg {
-  min-height: 100vh;
-  background: #f3f6fa;
-  padding: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.evaluacion-card {
+.form-norma-eval {
   max-width: 950px;
-  margin: 2.5rem auto 0 0;
+  margin: 2.5rem auto 0 auto;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 2px 18px #0001;
-  padding: 2.5rem 3.5rem 2.2rem 3.5rem;
-  min-height: 60vh;
+  padding: 2.2rem 2.7rem 2.5rem 2.7rem;
+  box-shadow: 0 2px 12px rgba(44, 62, 80, 0.10);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-.titulo-evaluacion {
-  text-align: left;
-  color: #2c3e50;
-  margin-bottom: 1.7rem;
-  font-size: 26px;
-  font-weight: bold;
+.header-eval {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.titulo-articulo {
-  margin-bottom: 0.6rem;
+.titulo-eval {
+  font-size: 2rem;
+  color: #233c7a;
+  font-weight: 700;
+}
+.progreso-art {
+  font-size: 1.2rem;
+  color: #233c7a;
+  background: #e9eefc;
+  padding: 6px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  min-width: 68px;
+  text-align: center;
+}
+.titulo-articulo-eval {
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
   display: flex;
   align-items: baseline;
   gap: 1.2rem;
 }
-.articulo-num {
-  color: #456253;
+.articulo-label {
+  color: #487659;
   font-weight: bold;
   font-size: 1.23rem;
 }
-.articulo-titulo {
-  color: #333;
+.articulo-titulo-eval {
+  color: #222;
   font-weight: bold;
-  font-size: 1.32rem;
+  font-size: 1.28rem;
 }
-.articulo-descripcion {
+.articulo-descripcion-eval {
   font-size: 1.12rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 1.7rem;
   color: #222;
   background: #f5f8fa;
   padding: 1.1rem 1.2rem;
   border-radius: 9px;
   box-shadow: 0 1px 6px #0001;
 }
-.campo-modo {
-  margin-bottom: 2rem;
+.campo-modo-eval {
+  margin-bottom: 1.6rem;
 }
-.label-modo {
+.label-modo-eval {
   font-weight: bold;
-  color: #456253;
-  font-size: 1.11rem;
+  color: #487659;
+  font-size: 1.13rem;
   display: flex;
   align-items: center;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
+  gap: 14px;
 }
-.btn-ayuda {
-  margin-left: 14px;
+.btn-ayuda-eval {
   background: #e1eaff;
   border: 1px solid #496ac8;
   color: #496ac8;
@@ -209,10 +229,10 @@ function toggleAyuda() {
   font-size: 1rem;
   transition: background 0.2s;
 }
-.btn-ayuda:hover {
+.btn-ayuda-eval:hover {
   background: #c8d8fd;
 }
-.modo-verif-ayuda {
+.modo-verif-ayuda-eval {
   white-space: pre-line;     
   word-break: break-word;    
   font-family: inherit; 
@@ -221,90 +241,111 @@ function toggleAyuda() {
   border-radius: 9px;
   padding: 0.9rem 1.3rem;
   margin: 0.3rem 0 0.7rem 0;
-  font-size: 1.11rem;
+  font-size: 1.08rem;
   border: 1px solid #c9ebd4;
   box-shadow: 0 1px 3px #0001;
-  max-width: 90%;
+  max-width: 98%;
 }
-
-.row-datos {
+.row-eval {
   display: flex;
   gap: 2.2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0.6rem;
   align-items: flex-end;
 }
-.col {
+.col-eval {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
-.col label {
+.col-eval label {
   font-weight: 500;
   color: #223a6b;
   margin-bottom: 0.6rem;
   font-size: 1.06rem;
 }
-.col input,
-.col select {
-  font-size: 1.09rem;
-  padding: 0.7rem 1rem;
+.input-eval {
+  font-size: 1.08rem;
+  padding: 0.62rem 1rem;
   border-radius: 8px;
-  border: 1px solid #bccbe4;
-  background: #f6faff;
-  margin-bottom: 0.2rem;
+  border: 1.5px solid #bfcbe7;
+  background: #f8fbff;
+  margin-bottom: 0.15rem;
+  transition: border-color 0.15s, box-shadow 0.13s;
 }
-.col input:focus,
-.col select:focus {
+.input-eval:focus {
   outline: none;
-  border-color: #496ac8;
+  border-color: #4469c8;
+  box-shadow: 0 0 0 2px #b3c8fa33;
 }
-.botones-nav {
+.observacion-row {
+  margin-bottom: 2.1rem;
+}
+.observacion-row label {
+  font-weight: 500;
+  color: #223a6b;
+  margin-bottom: 0.6rem;
+  font-size: 1.06rem;
+  display: block;
+}
+.textarea-eval {
+  width: 100%;
+  font-size: 1.09rem;
+  padding: 0.74rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #bfcbe7;
+  background: #f8fbff;
+  min-height: 60px;
+  max-height: 120px;
+  margin-bottom: 0.2rem;
+  transition: border-color 0.15s, box-shadow 0.13s;
+  resize: vertical;
+}
+.textarea-eval:focus {
+  border-color: #4469c8;
+  box-shadow: 0 0 0 2px #b3c8fa33;
+}
+.form-actions-eval {
+  margin-top: 1.1rem;
+  text-align: right;
   display: flex;
   gap: 1.2rem;
   justify-content: flex-end;
-  margin-top: 1.2rem;
 }
-.btn-nav {
-  background: #bccbe4;
-  color: #1c3458;
+button {
+  background: #212f55;
+  color: #fff;
   border: none;
   border-radius: 8px;
-  padding: 0.7rem 2.2rem;
-  font-size: 1.09rem;
-  font-weight: 500;
+  padding: 0.5rem 1.7rem;
+  font-size: 1.04rem;
   cursor: pointer;
-  transition: background 0.2s;
+  font-family: inherit;
+  transition: background 0.18s;
 }
-.btn-principal {
+button[disabled] {
+  background: #b4b4b4;
+  cursor: not-allowed;
+}
+.btn-primario {
   background: #639765;
   color: #fff;
 }
-.btn-nav:disabled {
-  background: #e3e7ef;
-  color: #a2a2a2;
-  cursor: not-allowed;
-}
-.loading,
-.error {
+.cargando {
   text-align: center;
-  font-size: 1.5rem;
-  margin-top: 2rem;
+  padding: 2rem;
+  font-size: 1.15rem;
+  color: #2c3e50;
 }
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.22s;
+.error-msg {
+  color: #c0392b;
+  margin-bottom: 0.7rem;
+  font-weight: bold;
+  text-align: center;
 }
-.fade-enter,
-.fade-leave-to {
-  opacity: 0;
-}
+.fade-enter-active, .fade-leave-active { transition: opacity .4s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
 @media (max-width: 900px) {
-  .evaluacion-card {
-    padding: 1.4rem 0.7rem;
-  }
-  .row-datos {
-    flex-direction: column;
-    gap: 1.2rem;
-  }
+  .form-norma-eval { padding: 1.4rem 0.7rem; }
+  .row-eval { flex-direction: column; gap: 1.2rem; }
 }
 </style>

@@ -13,18 +13,6 @@ export async function getTestDB() {
   }
 }
 
-// ASIGNACIONES
-export async function obtenerAsignaciones() {
-  try {
-    const res = await fetch(`${API_URL}/api/asignaciones`);
-    if (!res.ok) throw new Error('Error al obtener asignaciones');
-    return await res.json();
-  } catch (error) {
-    console.error("Error en obtener asignaciones:", error);
-    return [];
-  }
-}
-
 export async function obtenerResumenAsignaciones() {
   try {
     const res = await fetch(`${API_URL}/api/asignaciones/resumen`);
@@ -178,4 +166,17 @@ export async function crearNorma(datos) {
   return await res.json();
 }
 
+export async function obtenerAsignaciones() {
+  const API_URL = import.meta.env.MODE === 'production'
+    ? 'https://lex-backend-production.up.railway.app'
+    : 'http://localhost:3000';
+  try {
+    const res = await fetch(`${API_URL}/api/asignaciones`);
+    if (!res.ok) throw new Error('Error al obtener asignaciones');
+    return await res.json();
+  } catch (error) {
+    console.error("Error en obtener asignaciones:", error);
+    return [];
+  }
+}
 
