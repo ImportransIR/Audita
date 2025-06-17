@@ -81,4 +81,43 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
   res.json({ ok: true });
 });
 
+router.get("/:id/progreso", async (req, res) => {
+  const evaluacionId = Number(req.params.id);
+
+  try {
+    const evaluacion = await prisma.evaluacion.findUnique({
+      where: { id: evaluacionId },
+    });
+
+    if (!evaluacion) {
+      return res.status(404).json({ error: "Evaluación no encontrada" });
+    }
+
+    const articulosEvaluacion = await prisma.evaluacionArticulo.findMany({
+      where: { evaluacionid: evaluacionId },
+      orderBy: { articuloid: "asc" },
+    });
+
+    if (articulosEvaluacion.length === 0) {
+      const primero = await prisma.articulo.findFirst({
+        where: { normaId: evaluacion.normaId },
+        orderBy: { id: "asc" }
+      });
+      return res.json({ articuloId: primero?.id });
+    }
+
+    const siguientePendiente = articulosEvaluacion.find((a) => a.cumple === null);
+    const articuloId = siguientePendiente
+      ? siguientePendiente.articuloid
+      : articulosEvaluacion[0].articuloid;
+
+    res.json({ articuloId });
+  } catch (error) {
+    console.error("Error en /:id/progreso:", error);
+    res.status(500).json({ error: "Error al obtener progreso de evaluación" });
+  }
+});
+
+
+
 export default router;

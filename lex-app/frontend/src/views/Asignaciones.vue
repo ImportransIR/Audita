@@ -72,9 +72,22 @@ onUnmounted(() => {
   if (intervalo) clearInterval(intervalo);
 });
 
-function irAEvaluacion(id) {
-  router.push(`/lex/evaluacion/${id}`);
+async function irAEvaluacion(id) {
+  try {
+    const res = await fetch(`http://localhost:3000/api/evaluacion/${id}/progreso`);
+    if (!res.ok) throw new Error("No se pudo obtener el progreso");
+
+    const { articuloId } = await res.json();
+    router.push({
+      path: `/lex/evaluacion/${id}`,
+      query: { a: articuloId }, // redirige al artículo en progreso
+    });
+  } catch (error) {
+    console.error("Error obteniendo el progreso:", error);
+    router.push(`/lex/evaluacion/${id}`); // si falla, redirige al inicio
+  }
 }
+
 </script>
 
 <template>
