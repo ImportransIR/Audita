@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 const route = useRoute();
+const router = useRouter();
 const evaluacionId = route.params.id;
 
 const articulos = ref([]);
@@ -39,11 +40,17 @@ onMounted(async () => {
 
 const articuloActual = computed(() => articulos.value[current.value] || {});
 
-function siguiente() {
-  if (current.value < articulos.value.length - 1) current.value++;
-}
-function anterior() {
-  if (current.value > 0) current.value--;
+function validarCampos() {
+  const art = articuloActual.value;
+  if (
+    art.documento.trim() === "" ||
+    art.cumple === null ||
+    art.observaciones.trim() === ""
+  ) {
+    alert("Por favor completa todos los campos antes de continuar.");
+    return false;
+  }
+  return true;
 }
 
 async function guardarArticulo() {
@@ -62,8 +69,25 @@ async function guardarArticulo() {
   );
 }
 
+async function siguiente() {
+  if (!validarCampos()) return;
+  await guardarArticulo();
+  if (current.value < articulos.value.length - 1) current.value++;
+}
+
+async function anterior() {
+  if (current.value > 0) current.value--;
+}
+
 function toggleAyuda() {
   mostrarAyuda.value = !mostrarAyuda.value;
+}
+
+async function finalizar() {
+  if (!validarCampos()) return;
+  await guardarArticulo();
+  alert("La evaluación se ha finalizado correctamente. Serás redirigido a la página de asignaciones.");
+  router.push("/lex/asignaciones");
 }
 </script>
 
@@ -81,6 +105,7 @@ function toggleAyuda() {
           {{ current + 1 }} / {{ articulos.length }}
         </div>
       </div>
+
       <!-- Artículo -->
       <div class="titulo-articulo-eval">
         <span class="articulo-label">Artículo</span>
@@ -111,7 +136,6 @@ function toggleAyuda() {
           <label>Nombre del documento:</label>
           <input
             v-model="articuloActual.documento"
-            @blur="guardarArticulo"
             type="text"
             class="input-eval"
             placeholder="Ej: Manual de seguridad física"
@@ -119,7 +143,7 @@ function toggleAyuda() {
         </div>
         <div class="col-eval">
           <label>¿Cumple?</label>
-          <select v-model="articuloActual.cumple" @change="guardarArticulo" class="input-eval">
+          <select v-model="articuloActual.cumple" class="input-eval">
             <option :value="null">Seleccione</option>
             <option :value="true">Sí cumple</option>
             <option :value="false">No cumple</option>
@@ -132,7 +156,6 @@ function toggleAyuda() {
         <label>Observación:</label>
         <textarea
           v-model="articuloActual.observaciones"
-          @blur="guardarArticulo"
           class="textarea-eval"
           placeholder="Observaciones o comentarios relevantes"
         ></textarea>
@@ -142,10 +165,15 @@ function toggleAyuda() {
       <div class="form-actions-eval">
         <button @click="anterior" :disabled="current === 0">Anterior</button>
         <button
+          v-if="current < articulos.length - 1"
           @click="siguiente"
-          :disabled="current === articulos.length - 1"
           class="btn-primario"
         >Siguiente</button>
+        <button
+          v-else
+          @click="finalizar"
+          class="btn-primario"
+        >Finalizar</button>
       </div>
     </div>
   </div>
