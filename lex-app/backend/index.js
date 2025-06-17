@@ -2,7 +2,13 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import { PrismaClient } from "@prisma/client";
-import asignacionesRoutes from "../backend/routes/asignaciones.route.js"; // asegúrate que la ruta sea correcta
+
+// IMPORTS DE TUS RUTAS (AJUSTA las rutas si están en otra carpeta)
+import asignacionesRoutes from "../backend/routes/asignaciones.route.js";
+import dashboardRoutes from "./routes/dashboard.route.js";
+import evaluacionRoutes from "./routes/evaluacion.route.js";
+import requisitosRoutes from "./routes/requisitos.route.js";
+import normaRoutes from "./routes/norma.route.js";
 
 dotenv.config();
 
@@ -21,11 +27,11 @@ app.get("/healthz", (req, res) => {
   res.send("OK");
 });
 
-// Prisma
+// Prisma test
 const prisma = new PrismaClient();
 
 app.get("/test-db", async (req, res) => {
-  try {
+  try {a
     const cliente = await prisma.cliente.findFirst();
     if (cliente) {
       res.json({ ok: true, cliente });
@@ -38,24 +44,14 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
-// Rutas
+// TUS RUTAS API
 app.use("/api/asignaciones", asignacionesRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/evaluacion", evaluacionRoutes);
+app.use("/api/requisitos", requisitosRoutes);
+app.use("/api/normas", normaRoutes);
 
 // Iniciar servidor
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
-
-import dashboardRoutes from './routes/dashboard.route.js';
-app.use('/api/dashboard', dashboardRoutes);
-
-
-import evaluacionRoutes from './routes/evaluacion.route.js';
-app.use('/api/evaluacion', evaluacionRoutes);
-
-import requisitosRoutes from './routes/requisitos.route.js';
-app.use('/api/requisitos', requisitosRoutes);
-
-import normaRoutes from './routes/norma.route.js';
-app.use('/api/normas', normaRoutes);
-

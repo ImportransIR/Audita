@@ -11,6 +11,7 @@ import Usuarios from './views/Usuarios.vue'
 import Seguridad from './views/Seguridad.vue'
 import Evaluacion from './views/Evaluacion.vue'
 import Norma from './views/Norma.vue' 
+import NuevaAsignacion from './views/NuevaAsignacion.vue'
 
 const routes = [
   { path: '/', component: Login },
@@ -23,6 +24,7 @@ const routes = [
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'asignaciones', component: Asignaciones },
+      { path: 'asignaciones/nueva', component: NuevaAsignacion },
       { path: 'requisito', component: Requisito },
       { path: 'requisito/:id', component: Norma }, 
       { path: 'reportes', component: Reportes },

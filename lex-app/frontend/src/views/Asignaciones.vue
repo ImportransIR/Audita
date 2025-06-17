@@ -94,7 +94,10 @@ function irAEvaluacion(id) {
       </div>
     </div>
     <div class="acciones">
-      <button class="btn-nueva" @click="$router.push('/lex/asignacion/nueva')">
+      <button
+        class="btn-nueva"
+        @click="$router.push('/lex/asignaciones/nueva')"
+      >
         Nueva
       </button>
       <button class="btn-buscar">Buscar</button>
@@ -210,7 +213,8 @@ h2 {
   margin-bottom: 1.5rem;
   margin-left: 0.2rem;
 }
-.btn-nueva, .btn-buscar {
+.btn-nueva,
+.btn-buscar {
   margin: 0.5rem 1rem 1.5rem 0;
   padding: 0.5rem 1.2rem;
   border-radius: 16px;

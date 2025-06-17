@@ -180,3 +180,22 @@ export async function obtenerAsignaciones() {
   }
 }
 
+export async function crearAsignacion(datos) {
+  const API_URL = import.meta.env.MODE === 'production'
+    ? 'https://lex-backend-production.up.railway.app'
+    : 'http://localhost:3000';
+
+  try {
+    const res = await fetch(`${API_URL}/api/asignaciones`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos)
+    });
+    return await res.json();
+  } catch (error) {
+    console.error("Error en crearAsignacion:", error);
+    return { error: "No se pudo crear la asignación" };
+  }
+}
+
+
