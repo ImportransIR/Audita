@@ -131,13 +131,13 @@ function irAEvaluacion(id) {
                 class="estado-pill"
                 :style="{
                   backgroundColor:
-                    asig.estado === 'Cumplido'
+                    asig.estado === 'Terminado'
                       ? '#b6e9cc'
                       : asig.estado === 'En proceso'
                       ? '#fff8cc'
                       : '#e7e7e7',
                   color:
-                    asig.estado === 'Cumplido'
+                    asig.estado === 'Terminado'
                       ? '#217a4b'
                       : asig.estado === 'En proceso'
                       ? '#ab8800'

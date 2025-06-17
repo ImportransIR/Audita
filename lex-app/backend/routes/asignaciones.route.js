@@ -32,7 +32,7 @@ router.get("/", async (req, res) => {
       let estadoNombre = "Sin iniciar";
       if (evaluados === 0) estadoNombre = "Sin iniciar";
       else if (evaluados < totalArticulos) estadoNombre = "En proceso";
-      else if (evaluados === totalArticulos) estadoNombre = "Cumplido";
+      else if (evaluados === totalArticulos) estadoNombre = "Terminado";
 
       // Busca color desde la tabla estado
       const estadoObj = estados.find(e => e.nombre === estadoNombre);
