@@ -9,6 +9,7 @@ import dashboardRoutes from "./routes/dashboard.route.js";
 import evaluacionRoutes from "./routes/evaluacion.route.js";
 import requisitosRoutes from "./routes/requisitos.route.js";
 import normaRoutes from "./routes/norma.route.js";
+import reportesRoute from "./routes/reportes.route.js";
 
 dotenv.config();
 
@@ -18,7 +19,6 @@ const PORT = process.env.PORT || 8080;
 app.use(cors());
 app.use(express.json());
 
-// Ruta de prueba
 app.get("/", (req, res) => {
   res.send("¡Backend funcionando correctamente desde Railway!");
 });
@@ -27,7 +27,6 @@ app.get("/healthz", (req, res) => {
   res.send("OK");
 });
 
-// Prisma test
 const prisma = new PrismaClient();
 
 app.get("/test-db", async (req, res) => {
@@ -44,14 +43,16 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
-// TUS RUTAS API
+
 app.use("/api/asignaciones", asignacionesRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/evaluacion", evaluacionRoutes);
 app.use("/api/requisitos", requisitosRoutes);
 app.use("/api/normas", normaRoutes);
+app.use("/api/reportes", reportesRoute);
 
-// Iniciar servidor
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
+
+
