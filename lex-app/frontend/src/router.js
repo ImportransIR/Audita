@@ -30,7 +30,7 @@ const routes = [
       { path: 'reportes', component: Reportes },
       { path: 'usuarios', component: Usuarios },
       { path: 'seguridad', component: Seguridad },
-      { path: 'evaluacion/:id', component: Evaluacion }
+      { path: 'evaluacion/:id', component: Evaluacion, props: true }
     ]
   }
 ]
