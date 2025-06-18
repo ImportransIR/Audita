@@ -3,8 +3,8 @@ import cors from "cors";
 import dotenv from "dotenv";
 import { PrismaClient } from "@prisma/client";
 
-// IMPORTS DE TUS RUTAS (AJUSTA las rutas si están en otra carpeta)
-import asignacionesRoutes from "../backend/routes/asignaciones.route.js";
+// IMPORTS DE TUS RUTAS
+import asignacionesRoutes from "./routes/asignaciones.route.js";
 import dashboardRoutes from "./routes/dashboard.route.js";
 import evaluacionRoutes from "./routes/evaluacion.route.js";
 import requisitosRoutes from "./routes/requisitos.route.js";
@@ -30,7 +30,7 @@ app.get("/healthz", (req, res) => {
 const prisma = new PrismaClient();
 
 app.get("/test-db", async (req, res) => {
-  try {a
+  try {
     const cliente = await prisma.cliente.findFirst();
     if (cliente) {
       res.json({ ok: true, cliente });
@@ -43,7 +43,6 @@ app.get("/test-db", async (req, res) => {
   }
 });
 
-
 app.use("/api/asignaciones", asignacionesRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/evaluacion", evaluacionRoutes);
@@ -54,5 +53,3 @@ app.use("/api/reportes", reportesRoute);
 app.listen(PORT, () => {
   console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
-
-

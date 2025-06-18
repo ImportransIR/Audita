@@ -2,9 +2,10 @@ import { Router } from "express";
 import { PrismaClient } from "@prisma/client";
 import fs from "fs";
 import path from "path";
+import https from "https";
+import { fileURLToPath } from "url";
 import puppeteer from "puppeteer";
 import handlebars from "handlebars";
-import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,10 +13,7 @@ const __dirname = path.dirname(__filename);
 const router = Router();
 const prisma = new PrismaClient();
 
-/**
- * GET /api/reportes
- * Devuelve evaluaciones 100% finalizadas (todos sus artículos con estadoid = 3)
- */
+// 🔹 Ruta 1: Devuelve reportes 100% finalizados
 router.get("/", async (req, res) => {
   try {
     const evaluaciones = await prisma.evaluacion.findMany({
@@ -24,16 +22,13 @@ router.get("/", async (req, res) => {
         norma: { select: { titulo: true, codigo: true } },
         EvaluacionArticulo: { select: { estadoid: true } },
       },
-      orderBy: {
-        creadoEn: "desc",
-      },
+      orderBy: { creadoEn: "desc" },
     });
 
     const reportes = evaluaciones
-      .filter(
-        (ev) =>
-          ev.EvaluacionArticulo.length > 0 &&
-          ev.EvaluacionArticulo.every((art) => art.estadoid === 3)
+      .filter((ev) =>
+        ev.EvaluacionArticulo.length > 0 &&
+        ev.EvaluacionArticulo.every((art) => art.estadoid === 3)
       )
       .map((ev) => ({
         id: ev.id,
@@ -50,13 +45,35 @@ router.get("/", async (req, res) => {
   }
 });
 
-/**
- * GET /api/reportes/:id/descargar
- * Genera PDF del reporte de una evaluación específica
- */
+// 🔹 Función: genera gráfico tipo donut como base64
+async function obtenerGraficoDonutBase64(cumplidos, noCumplidos) {
+  const chartUrl = `https://quickchart.io/chart?c=${encodeURIComponent(JSON.stringify({
+    type: "doughnut",
+    data: {
+      labels: ["Cumplidos", "No Cumplidos"],
+      datasets: [{
+        data: [cumplidos, noCumplidos],
+        backgroundColor: ["#43a047", "#f44236"]
+      }]
+    },
+    options: { plugins: { legend: { display: false } } }
+  }))}`;
+
+  return new Promise((resolve, reject) => {
+    https.get(chartUrl, (res) => {
+      const data = [];
+      res.on("data", chunk => data.push(chunk));
+      res.on("end", () => {
+        const base64 = Buffer.concat(data).toString("base64");
+        resolve(`data:image/png;base64,${base64}`);
+      });
+    }).on("error", reject);
+  });
+}
+
+// 🔹 Ruta 2: Genera PDF del reporte
 router.get("/:id/descargar", async (req, res) => {
   const id = Number(req.params.id);
-
   try {
     const evaluacion = await prisma.evaluacion.findUnique({
       where: { id },
@@ -68,59 +85,46 @@ router.get("/:id/descargar", async (req, res) => {
             Articulo: {
               select: {
                 titulo: true,
-                texto: true,
-                modo_verificacion: true,
-                contenido_entregable: true,
-              },
-            },
-          },
-        },
-      },
+                contenido_entregable: true
+              }
+            }
+          }
+        }
+      }
     });
 
-    if (!evaluacion) {
-      return res.status(404).send("Evaluación no encontrada");
-    }
+    if (!evaluacion) return res.status(404).send("Evaluación no encontrada");
 
     const { cliente, norma, EvaluacionArticulo } = evaluacion;
     const fecha = new Date().toLocaleDateString("es-CO", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
+      year: "numeric", month: "long", day: "numeric"
     });
 
-    const codigoNorma = norma.codigo || norma.titulo;
-    let templateFile = "40234.html";
-
-    if (!codigoNorma.includes("40234")) {
-      return res
-        .status(400)
-        .send("Tipo de resolución no soportado aún. Solo 40234 disponible.");
-    }
-
-    // ✅ Ruta absoluta y segura a la imagen
+    // Imagen de categoría de fuentes
     const imagePath = path.join(__dirname, "../assets/calculo.jpg");
-
-    if (!fs.existsSync(imagePath)) {
-      console.error("❌ Imagen no encontrada en:", imagePath);
-      return res.status(500).send("Imagen no encontrada");
-    }
-
-    // ✅ Convertir imagen a base64
-    const imageBase64 = fs.readFileSync(imagePath).toString("base64");
+    const imageBase64 = fs.existsSync(imagePath)
+      ? fs.readFileSync(imagePath).toString("base64")
+      : "";
     const imageDataUri = `data:image/jpeg;base64,${imageBase64}`;
 
-    // ✅ Armar los artículos con las claves correctas
     const articulos = EvaluacionArticulo.map((ea, index) => ({
       numero: index + 1,
       titulo: ea.Articulo?.titulo || "",
       contenido_entregable: ea.Articulo?.contenido_entregable || "",
       observaciones: ea.observaciones || "",
-      cumple: ea.cumple ? "Sí" : "No",
+      cumple: ea.cumple ? "Sí" : "No"
     }));
 
-    // ✅ Compilar plantilla HTML con Handlebars
-    const templatePath = path.join(process.cwd(), "templates", templateFile);
+    const total = articulos.length;
+    const revisados = total;
+    const cumplidos = articulos.filter(a => a.cumple === "Sí").length;
+    const noCumplidos = articulos.filter(a => a.cumple === "No").length;
+    const revision = total ? Math.round((revisados / total) * 100) : 0;
+    const cumplimiento = revisados ? Math.round((cumplidos / revisados) * 100) : 0;
+
+    const grafico = await obtenerGraficoDonutBase64(cumplidos, noCumplidos);
+
+    const templatePath = path.join(process.cwd(), "templates", "40234.html");
     const source = fs.readFileSync(templatePath, "utf-8");
     const template = handlebars.compile(source);
 
@@ -129,37 +133,27 @@ router.get("/:id/descargar", async (req, res) => {
       fecha,
       articulos,
       imagen: imageDataUri,
+      grafico,
+      kpis: { total, revision, cumplimiento }
     });
 
-    // ✅ Generar PDF con Puppeteer
-    const browser = await puppeteer.launch({
-      headless: true,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    });
-
+    const browser = await puppeteer.launch({ headless: true, args: ["--no-sandbox"] });
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
-    await page.emulateMediaType("screen");
 
     const pdfBuffer = await page.pdf({
       format: "A4",
       printBackground: true,
-      margin: {
-        top: "40px",
-        bottom: "40px",
-        left: "40px",
-        right: "40px",
-      },
+      margin: { top: "40px", bottom: "40px", left: "40px", right: "40px" }
     });
 
     await browser.close();
-
     res.set({
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="informe-evaluacion-${id}.pdf"`,
+      "Content-Disposition": `attachment; filename="informe-evaluacion-${id}.pdf"`
     });
-
     res.send(pdfBuffer);
+
   } catch (error) {
     console.error("Error al generar PDF:", error.message);
     res.status(500).send("Error al generar el informe");
