@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Informe de Cumplimiento</title>
+  <style>
+    @page {
+      margin: 120px 40px 80px 40px;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      font-size: 10pt;
+      color: #333;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      font-size: 45pt;
+      color: rgba(33, 47, 85, 0.07);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .cover {
+      margin-top: 140px;
+      text-align: right;
+      padding-right: 20px;
+    }
+
+    .cover .title {
+      font-size: 22pt;
+      font-weight: bold;
+      margin-bottom: 2cm;
+    }
+
+    .cover p {
+      font-size: 12pt;
+      margin: 0.5cm 0;
+    }
+
+    .block-center {
+      text-align: center;
+      font-size: 13pt;
+      line-height: 1.6;
+      margin-top: 3cm;
+    }
+
+    h2, h3 {
+      color: #212f55;
+      margin-bottom: 0.4cm;
+    }
+
+    p {
+      text-align: justify;
+      line-height: 1.6;
+      margin-bottom: 0.6cm;
+    }
+
+    ul {
+      margin-left: 2em;
+      margin-bottom: 1cm;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      table-layout: fixed;
+    }
+
+    thead {
+      background-color: #e5ecf6;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+      word-break: break-word;
+      vertical-align: top;
+    }
+
+    th:nth-child(1), td:nth-child(1) { width: 4%; text-align: center; }
+    th:nth-child(2), td:nth-child(2) { width: 20%; font-weight: bold; }
+    th:nth-child(3), td:nth-child(3) { width: 30%; }
+    th:nth-child(4), td:nth-child(4) { width: 6%; text-align: center; }
+    th:nth-child(5), td:nth-child(5) { width: 40%; }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">COPIA NO CONTROLADA</div>
+
+  <div class="content">
+
+    <!-- Portada -->
+    <div class="cover">
+      <div class="title">INFORME DE RESULTADOS DEL DIAGNÓSTICO DE CUMPLIMIENTO</div>
+      <p><strong>Cliente:</strong> {{cliente}}</p>
+      <p><strong>Fecha:</strong> {{fecha}}</p>
+    </div>
+
+    <!-- Introducción legal -->
+    <div class="page-break"></div>
+    <div class="block-center">
+      INFORME DE RESULTADOS DE DIAGNÓSTICO DE CUMPLIMIENTO<br><br>
+      CUMPLIMIENTO DE LOS REQUISITOS DEFINIDOS EN LA RESOLUCIÓN 40234 DE 2024<br>
+      POR LA CUAL SE ESTABLECEN LOS REQUISITOS PARA LA SEGURIDAD FÍSICA EN EL EMPLEO DE FUENTES RADIACTIVAS DE CATEGORÍA 1, 2 Y 3<br><br>
+      COTA – CUNDINAMARCA, {{fecha}}
+    </div>
+
+    <!-- Introducción -->
+    <div class="page-break"></div>
+    <h2>INTRODUCCIÓN</h2>
+    <p>En el marco de la Resolución 40234 de 2024, mediante la cual se establecen los requisitos para la seguridad física en el empleo de fuentes radiactivas de categoría 1, 2 y 3, se llevó a cabo un diagnóstico técnico a la empresa {{cliente}} con el objetivo de evaluar su nivel de cumplimiento frente a los requisitos establecidos por la normatividad vigente.</p>
+
+    <!-- Objetivo -->
+    <h3>OBJETIVO</h3>
+    <p>Evaluar el grado de cumplimiento de cada una de las sedes de la empresa {{cliente}}, con los requisitos técnicos, administrativos y operacionales establecidos en la Resolución 40234 de 2024, con el fin de identificar posibles brechas, riesgos asociados y oportunidades de mejora.</p>
+
+    <!-- Alcance -->
+    <h3>ALCANCE</h3>
+    <p>Este diagnóstico comprende la evaluación integral de los procesos, procedimientos, infraestructura y documentación técnica y operativa asociados al empleo de fuentes radiactivas de categoría 1, 2 y 3.</p>
+
+    <!-- Responsables -->
+    <div class="page-break"></div>
+    <h3>RESPONSABLES DEL DIAGNÓSTICO</h3>
+    <ul>
+      <li>Angela Patricia Diaz Espitia – Responsable Asuntos Regulatorios</li>
+      <li>Laura Milena Riaño Ruiz – Coordinadora Tics</li>
+      <li>Lily Camila Leuro Diaz – Asistente Protección Radiológica</li>
+      <li>Julián Santiago Vargas Rojas – Oficial Protección Radiológica</li>
+    </ul>
+
+    <!-- Tabla -->
+    <h3>RESULTADOS DEL DIAGNÓSTICO</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Título</th>
+          <th>Texto</th>
+          <th>Cumple</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each articulos}}
+        <tr>
+          <td>{{numero}}</td>
+          <td>{{titulo}}</td>
+          <td>{{texto}}</td>
+          <td>{{cumple}}</td>
+          <td>{{observaciones}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+  </div>
+</body>
+</html>

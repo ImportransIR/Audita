@@ -1,4 +1,3 @@
-
 <script setup>
 import { ref, onMounted } from 'vue';
 
@@ -50,7 +49,6 @@ function descargar(id) {
     </div>
   </div>
 </template>
-
 
 <style scoped>
 .contenedor {

@@ -1,15 +1,23 @@
 import { Router } from "express";
 import { PrismaClient } from "@prisma/client";
+import fs from "fs";
+import path from "path";
+import puppeteer from "puppeteer";
+import handlebars from "handlebars";
 
 const router = Router();
 const prisma = new PrismaClient();
 
+/**
+ * GET /api/reportes
+ * Devuelve evaluaciones 100% finalizadas (todos sus artículos con estadoid = 3)
+ */
 router.get("/", async (req, res) => {
   try {
     const evaluaciones = await prisma.evaluacion.findMany({
       include: {
         cliente: { select: { nombre: true } },
-        norma: { select: { titulo: true } },
+        norma: { select: { titulo: true, codigo: true } },
         EvaluacionArticulo: { select: { estadoid: true } },
       },
       orderBy: {
@@ -17,15 +25,15 @@ router.get("/", async (req, res) => {
       },
     });
 
-    // Evaluaciones donde todos los artículos tienen estadoid = 3 (finalizado)
     const reportes = evaluaciones
-      .filter(ev =>
-        ev.EvaluacionArticulo.length > 0 &&
-        ev.EvaluacionArticulo.every(art => art.estadoid === 3)
+      .filter(
+        (ev) =>
+          ev.EvaluacionArticulo.length > 0 &&
+          ev.EvaluacionArticulo.every((art) => art.estadoid === 3)
       )
-      .map(ev => ({
+      .map((ev) => ({
         id: ev.id,
-        cliente: ev.cliente,
+        cliente: { nombre: ev.cliente.nombre },
         requisito: { nombre: ev.norma.titulo },
         fecha: ev.creadoEn,
         documentoUrl: `/api/reportes/${ev.id}/descargar`,
@@ -35,6 +43,107 @@ router.get("/", async (req, res) => {
   } catch (error) {
     console.error("Error al obtener reportes:", error.message);
     res.status(500).json({ error: "Error al obtener reportes" });
+  }
+});
+
+/**
+ * GET /api/reportes/:id/descargar
+ * Genera PDF del reporte de una evaluación específica
+ */
+router.get("/:id/descargar", async (req, res) => {
+  const id = Number(req.params.id);
+
+  try {
+    const evaluacion = await prisma.evaluacion.findUnique({
+      where: { id },
+      include: {
+        cliente: { select: { nombre: true } },
+        norma: { select: { titulo: true, codigo: true } },
+        EvaluacionArticulo: {
+          include: {
+            Articulo: {
+              select: {
+                titulo: true,
+                texto: true,
+                modo_verificacion: true,
+                contenido_entregable: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    if (!evaluacion) {
+      return res.status(404).send("Evaluación no encontrada");
+    }
+
+    const { cliente, norma, EvaluacionArticulo } = evaluacion;
+    const fecha = new Date().toLocaleDateString("es-CO", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+
+    const codigoNorma = norma.codigo || norma.titulo;
+    let templateFile = "40234.html"; // Puedes extender esto a otros códigos
+
+    if (!codigoNorma.includes("40234")) {
+      return res
+        .status(400)
+        .send("Tipo de resolución no soportado aún. Solo 40234 disponible.");
+    }
+
+    const articulos = EvaluacionArticulo.map((ea, index) => ({
+      numero: index + 1,
+      titulo: ea.Articulo?.titulo || "",
+      texto: ea.Articulo?.texto || "",
+      modoVerificacion: ea.Articulo?.modo_verificacion || "",
+      contenidoEntregable: ea.Articulo?.contenido_entregable || "",
+      cumple: ea.cumple ? "Sí" : "No",
+      observaciones: ea.observaciones || "",
+    }));
+
+    const templatePath = path.join(process.cwd(), "templates", templateFile);
+    const source = fs.readFileSync(templatePath, "utf-8");
+    const template = handlebars.compile(source);
+
+    const html = template({
+      cliente: cliente.nombre,
+      fecha,
+      articulos,
+    });
+
+    const browser = await puppeteer.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+
+    const page = await browser.newPage();
+    await page.setContent(html, { waitUntil: "networkidle0" });
+
+    const pdfBuffer = await page.pdf({
+      format: "A4",
+      printBackground: true,
+      margin: {
+        top: "40px",
+        bottom: "40px",
+        left: "40px",
+        right: "40px",
+      },
+    });
+
+    await browser.close();
+
+    res.set({
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="informe-evaluacion-${id}.pdf"`,
+    });
+
+    res.send(pdfBuffer);
+  } catch (error) {
+    console.error("Error al generar PDF:", error.message);
+    res.status(500).send("Error al generar el informe");
   }
 });
 
