@@ -4,6 +4,10 @@ import fs from "fs";
 import path from "path";
 import puppeteer from "puppeteer";
 import handlebars from "handlebars";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const router = Router();
 const prisma = new PrismaClient();
@@ -86,7 +90,7 @@ router.get("/:id/descargar", async (req, res) => {
     });
 
     const codigoNorma = norma.codigo || norma.titulo;
-    let templateFile = "40234.html"; // Puedes extender esto a otros códigos
+    let templateFile = "40234.html";
 
     if (!codigoNorma.includes("40234")) {
       return res
@@ -94,16 +98,28 @@ router.get("/:id/descargar", async (req, res) => {
         .send("Tipo de resolución no soportado aún. Solo 40234 disponible.");
     }
 
+    // ✅ Ruta absoluta y segura a la imagen
+    const imagePath = path.join(__dirname, "../assets/calculo.jpg");
+
+    if (!fs.existsSync(imagePath)) {
+      console.error("❌ Imagen no encontrada en:", imagePath);
+      return res.status(500).send("Imagen no encontrada");
+    }
+
+    // ✅ Convertir imagen a base64
+    const imageBase64 = fs.readFileSync(imagePath).toString("base64");
+    const imageDataUri = `data:image/jpeg;base64,${imageBase64}`;
+
+    // ✅ Armar los artículos con las claves correctas
     const articulos = EvaluacionArticulo.map((ea, index) => ({
       numero: index + 1,
       titulo: ea.Articulo?.titulo || "",
-      texto: ea.Articulo?.texto || "",
-      modoVerificacion: ea.Articulo?.modo_verificacion || "",
-      contenidoEntregable: ea.Articulo?.contenido_entregable || "",
-      cumple: ea.cumple ? "Sí" : "No",
+      contenido_entregable: ea.Articulo?.contenido_entregable || "",
       observaciones: ea.observaciones || "",
+      cumple: ea.cumple ? "Sí" : "No",
     }));
 
+    // ✅ Compilar plantilla HTML con Handlebars
     const templatePath = path.join(process.cwd(), "templates", templateFile);
     const source = fs.readFileSync(templatePath, "utf-8");
     const template = handlebars.compile(source);
@@ -112,8 +128,10 @@ router.get("/:id/descargar", async (req, res) => {
       cliente: cliente.nombre,
       fecha,
       articulos,
+      imagen: imageDataUri,
     });
 
+    // ✅ Generar PDF con Puppeteer
     const browser = await puppeteer.launch({
       headless: true,
       args: ["--no-sandbox", "--disable-setuid-sandbox"],
@@ -121,6 +139,7 @@ router.get("/:id/descargar", async (req, res) => {
 
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
+    await page.emulateMediaType("screen");
 
     const pdfBuffer = await page.pdf({
       format: "A4",
