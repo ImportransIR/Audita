@@ -1,80 +1,278 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <title>Informe de Cumplimiento</title>
-  <style>
-    @page { margin: 120px 40px 80px 40px; }
-    body { font-family: "Segoe UI", sans-serif; font-size: 10pt; color: #333; }
-    .watermark { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); font-size: 45pt; color: rgba(33, 47, 85, 0.06); z-index: 0; white-space: nowrap; pointer-events: none; }
-    .content { position: relative; z-index: 1; }
-    .page-break { page-break-before: always; }
-    .cover { margin-top: 140px; display: flex; flex-direction: column; align-items: flex-end; padding-right: 60px; width: 100%; box-sizing: border-box; }
-    .cover .title { font-size: 24pt; font-weight: bold; margin-bottom: 3cm; text-align: right; align-self: flex-end; }
-    .cover p { font-size: 12pt; margin: 0.8cm 0; text-align: right; }
-    .block-center { text-align: center; font-size: 13pt; line-height: 2.8; margin-top: 3cm; }
-    h2, h3 { color: #212f55; margin-top: 1.6cm; margin-bottom: 0.6cm; font-weight: bold; text-align: left; text-transform: uppercase; }
-    p { text-align: justify; line-height: 2.4; margin-bottom: 1.6cm; }
-    ul.responsables { list-style-type: disc; padding-left: 2.5em; margin-bottom: 1.5cm; }
-    ul.responsables li { margin-bottom: 0.5em; }
-    .img-section { text-align: left; margin: 2cm 0 1cm; }
-    .img-section img { max-width: 90%; height: auto; border: 1px solid #ccc; }
-    table { width: 100%; border-collapse: collapse; font-size: 9pt; table-layout: fixed; page-break-inside: auto; }
-    thead { background-color: #e5ecf6; }
-    th, td { border: 1px solid #ccc; padding: 6px; word-break: break-word; vertical-align: top; }
-    th:nth-child(1), td:nth-child(1) { width: 6%; text-align: center; }
-    th:nth-child(2), td:nth-child(2) { width: 20%; font-weight: bold; }
-    th:nth-child(3), td:nth-child(3) { width: 28%; }
-    th:nth-child(4), td:nth-child(4) { width: 30%; }
-    th:nth-child(5), td:nth-child(5) { width: 16%; text-align: center; }
-    .dashboard-kpis { display: flex; gap: 2cm; margin-top: 1.8cm; margin-bottom: 2cm; justify-content: flex-start; }
-    .kpi-box { background-color: #e5ecf6; border: 1px solid #ccc; padding: 0.8cm 1.2cm; font-size: 11pt; border-radius: 8px; }
-    .donut-grafico { text-align: center; margin-top: 1cm; }
-    .donut-grafico img { max-width: 250px; }
-  </style>
-</head>
-<body>
-  <div class="watermark">COPIA NO CONTROLADA</div>
-  <div class="content">
-    <div class="cover">
-      <div class="title">INFORME DE RESULTADOS DEL DIAGNÓSTICO DE CUMPLIMIENTO</div>
-      <p><strong>Cliente:</strong> {{cliente}}</p>
-      <p><strong>Fecha:</strong> {{fecha}}</p>
-    </div>
-    <div class="page-break block-center">
-      <strong>IMPORTRANS RADIÁCTIVOS LTDA</strong><br><br>
-      INFORME DE RESULTADOS DE DIAGNÓSTICO DE CUMPLIMIENTO<br><br>
-      CUMPLIMIENTO DE LOS REQUISITOS DEFINIDOS EN LA RESOLUCIÓN 40234 DE 2024<br><br>
-      {{fecha}}, COTA – CUNDINAMARCA
-    </div>
-    <div class="page-break">
-      <h2>INTRODUCCIÓN</h2>
-      <p>En el marco de la Resolución 40234 de 2024, se desarrolló un diagnóstico técnico que permite identificar el grado de cumplimiento normativo de {{cliente}}, con respecto a los requisitos físicos, técnicos y administrativos asociados al uso seguro de fuentes radiactivas.</p>
-      <h3>OBJETIVO</h3>
-      <p>Evaluar el nivel de cumplimiento frente a los requisitos establecidos en la Resolución 40234 de 2024 por parte de la empresa {{cliente}}, como parte de su sistema de protección física y regulatoria.</p>
-      <h3>ALCANCE</h3>
-      <p>El diagnóstico comprende la revisión documental, inspección de infraestructura y entrevistas clave con personal responsable de seguridad, con el fin de verificar el cumplimiento integral de los requisitos aplicables.</p>
-    </div>
-    <div class="page-break">
-      <h3>RESPONSABLES DEL DIAGNÓSTICO</h3>
-      <ul class="responsables">
-        <li>Angela Patricia Diaz Espitia – Responsable Asuntos Regulatorios</li>
-        <li>Laura Milena Riaño Ruiz – Coordinador Tics</li>
-        <li>Lily Camila Leuro Diaz – Asistente en Protección Radiológica</li>
-        <li>Julián Santiago Vargas Rojas – Oficial de Protección Radiológica</li>
-      </ul>
-      <h3>CATEGORÍA DE LAS FUENTES</h3>
-      <div class="img-section"><img src="{{imagen}}" alt="Categoría de las fuentes" /></div>
-      <h3>RESULTADOS DEL DIAGNÓSTICO</h3>
-      <table><thead><tr><th>Item</th><th>Requisito</th><th>Entregable</th><th>Observaciones</th><th>Cumplimiento</th></tr></thead><tbody>{{#each articulos}}<tr><td>{{numero}}</td><td>{{titulo}}</td><td>{{contenido_entregable}}</td><td>{{observaciones}}</td><td>{{cumple}}</td></tr>{{/each}}</tbody></table>
-      <h3>GRÁFICAS % DE CUMPLIMIENTO</h3>
-      <div class="dashboard-kpis">
-        <div class="kpi-box"><strong>N° Artículos:</strong> {{kpis.total}}</div>
-        <div class="kpi-box"><strong>% Revisión:</strong> {{kpis.revision}}%</div>
-        <div class="kpi-box"><strong>% Cumplimiento:</strong> {{kpis.cumplimiento}}%</div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Informe de Cumplimiento</title>
+    <style>
+      @page {
+        margin: 120px 40px 80px 40px;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        font-size: 10pt;
+        color: #333;
+      }
+      .watermark {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        font-size: 45pt;
+        color: rgba(33, 47, 85, 0.06);
+        z-index: 0;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+      .cover {
+        margin-top: 140px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        padding-right: 60px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .cover .title {
+        font-size: 24pt;
+        font-weight: bold;
+        margin-bottom: 3cm;
+        text-align: right;
+        align-self: flex-end;
+      }
+      .cover p {
+        font-size: 12pt;
+        margin: 0.8cm 0;
+        text-align: right;
+      }
+      .block-center {
+        text-align: center;
+        font-size: 13pt;
+        line-height: 2.8;
+        margin-top: 3cm;
+      }
+      h2,
+      h3 {
+        color: #212f55;
+        margin-top: 1.6cm;
+        margin-bottom: 0.6cm;
+        font-weight: bold;
+        text-align: left;
+        text-transform: uppercase;
+      }
+      p {
+        text-align: justify;
+        line-height: 1.6;
+        margin-bottom: 1cm;
+        font-size: 10pt;
+      }
+      ul.responsables {
+        list-style-type: disc;
+        padding-left: 2.5em;
+        margin-bottom: 1.5cm;
+      }
+      ul.responsables li {
+        margin-bottom: 0.5em;
+      }
+      .img-section {
+        text-align: left;
+        margin: 2cm 0 1cm;
+      }
+      .img-section img {
+        max-width: 90%;
+        height: auto;
+        border: 1px solid #ccc;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+        table-layout: fixed;
+        page-break-inside: auto;
+      }
+      thead {
+        background-color: #e5ecf6;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 6px;
+        word-break: break-word;
+        vertical-align: top;
+      }
+      th:nth-child(1),
+      td:nth-child(1) {
+        width: 6%;
+        text-align: center;
+      }
+      th:nth-child(2),
+      td:nth-child(2) {
+        width: 20%;
+        font-weight: bold;
+      }
+      th:nth-child(3),
+      td:nth-child(3) {
+        width: 28%;
+      }
+      th:nth-child(4),
+      td:nth-child(4) {
+        width: 30%;
+      }
+      th:nth-child(5),
+      td:nth-child(5) {
+        width: 16%;
+        text-align: center;
+      }
+      .dashboard-kpis {
+        display: flex;
+        gap: 2cm;
+        margin-top: 1.8cm;
+        margin-bottom: 2cm;
+        justify-content: flex-start;
+      }
+      .kpi-box {
+        background-color: #e5ecf6;
+        border: 1px solid #ccc;
+        padding: 0.8cm 1.2cm;
+        font-size: 11pt;
+        border-radius: 8px;
+      }
+      .donut-grafico {
+        text-align: center;
+        margin-top: 1cm;
+      }
+      .donut-grafico img {
+        max-width: 250px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="watermark">COPIA NO CONTROLADA</div>
+    <div class="content">
+      <div class="cover">
+        <div class="title">
+          INFORME DE RESULTADOS DEL DIAGNÓSTICO DE CUMPLIMIENTO
+        </div>
+        <p><strong>Cliente:</strong> {{cliente}}</p>
+        <p><strong>Fecha:</strong> {{fecha}}</p>
       </div>
-      <div class="donut-grafico"><img src="{{grafico}}" alt="Gráfico de cumplimiento" /></div>
+      <div class="page-break block-center">
+        INFORME DE RESULTADOS DE DIAGNÓSTICO DE CUMPLIMIENTO<br /><br /><br /><br />
+        CUMPLIMIENTO DE LOS REQUISITOS DEFINIDOS EN LA RESOLUCIÓN 40234 DE
+        2024<br /><br /><br /><br />
+        IMPORTRANS RADIÁCTIVOS LTDA<br /><br /><br /><br />
+        {{fecha}}, COTA – CUNDINAMARCA
+      </div>
+      <div class="page-break">
+        <h2>INTRODUCCIÓN</h2>
+        <p>
+          En el marco de la Resolución 40234 de 2024, mediante la cual se
+          establecen los requisitos para la seguridad física en el empleo de
+          fuentes radiactivas de categoría 1.2 y 3 y se modifica parcialmente la
+          resolución 90874 de 2014, se llevó a cabo un diagnóstico técnico a la
+          empresa {{cliente}} con el objetivo de evaluar su nivel de
+          cumplimiento frente a los requisitos establecidos por la normatividad
+          vigente. Esta resolución, expedida por el Ministerio de Minas y
+          Energía, busca garantizar que las actividades relacionadas con la
+          seguridad física en el empleo de fuentes radiactivas se realicen bajo
+          condiciones que aseguren la protección de las personas, el ambiente y
+          la seguridad nacional. El diagnóstico se desarrolló mediante la
+          revisión documental, recorrido virtual a las instalaciones,
+          entrevistas con el personal responsable y verificación in situ del
+          proceso de Protección Radiológica. Este informe presenta los
+          resultados del análisis realizado, identificando fortalezas, brechas
+          de cumplimiento y recomendaciones orientadas al mejoramiento continuo
+          y al aseguramiento del cumplimiento legal y técnico por parte de la
+          empresa.
+        </p>
+        <h3>OBJETIVO</h3>
+        <p>
+          Evaluar el grado de cumplimiento de la empresa {{cliente}}, con los
+          requisitos técnicos, administrativos y operacionales establecidos en
+          la Resolución 40234 de 2024, por la cual se establecen los requisitos
+          para la seguridad física en el empleo de fuentes radiactivas de
+          categoría 1.2 y 3 y se modifica parcialmente la resolución 90874 de
+          2014, con el fin de identificar posibles brechas, riesgos asociados y
+          oportunidades de mejora que permitan fortalecer la seguridad
+          radiológica, la protección del personal, el medio ambiente y la
+          infraestructura.
+        </p>
+        <h3>ALCANCE</h3>
+        <p>
+          El presente diagnóstico comprende la evaluación integral de los
+          procesos, procedimientos, infraestructura, y documentación técnica y
+          operativa asociados al empleo de fuentes radiactivas de categoría 1,2
+          y 3 gestionado por la empresa {{cliente}}, dentro del territorio
+          nacional. La revisión se enfocó en verificar el cumplimiento de los
+          requisitos establecidos en la Resolución 40234 de 2024, abarcando
+          aspectos clave como programa de garantía de calidad, seguridad física
+          y ciberseguridad. Este diagnóstico se limita exclusivamente a la
+          práctica de medidores nucleares móviles que están bajo la
+          responsabilidad directa de {{cliente}} dentro del programa de
+          protección radiológica de la instalación.
+        </p>
+      </div>
+      <div class="page-break">
+        <h3>RESPONSABLES DEL DIAGNÓSTICO</h3>
+        <ul class="responsables">
+          <li>
+            Angela Patricia Diaz Espitia – Responsable Asuntos Regulatorios
+          </li>
+          <li>Laura Milena Riaño Ruiz – Coordinador Tics</li>
+          <li>Lily Camila Leuro Diaz – Asistente en Protección Radiológica</li>
+          <li>
+            Julián Santiago Vargas Rojas – Oficial de Protección Radiológica
+          </li>
+        </ul>
+        <h3>CATEGORÍA DE LAS FUENTES</h3>
+        <div class="img-section">
+          <img src="{{imagen}}" alt="Categoría de las fuentes" />
+        </div>
+        <h3>RESULTADOS DEL DIAGNÓSTICO</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Requisito</th>
+              <th>Entregable</th>
+              <th>Observaciones</th>
+              <th>Cumplimiento</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each articulos}}
+            <tr>
+              <td>{{numero}}</td>
+              <td>{{titulo}}</td>
+              <td>{{contenido_entregable}}</td>
+              <td>{{observaciones}}</td>
+              <td>{{cumple}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <h3>GRÁFICAS % DE CUMPLIMIENTO</h3>
+        <div class="dashboard-kpis">
+          <div class="kpi-box">
+            <strong>N° Artículos:</strong> {{kpis.total}}
+          </div>
+          <div class="kpi-box">
+            <strong>% Revisión:</strong> {{kpis.revision}}%
+          </div>
+          <div class="kpi-box">
+            <strong>% Cumplimiento:</strong> {{kpis.cumplimiento}}%
+          </div>
+        </div>
+        <div class="donut-grafico">
+          <img src="{{grafico}}" alt="Gráfico de cumplimiento" />
+        </div>
+      </div>
     </div>
-  </div>
-</body>
+  </body>
 </html>
