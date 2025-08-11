@@ -166,19 +166,29 @@ export async function crearNorma(datos) {
   return await res.json();
 }
 
+// api.js
 export async function obtenerAsignaciones() {
   const API_URL = import.meta.env.MODE === 'production'
     ? 'https://lex-backend-production.up.railway.app'
     : 'http://localhost:3000';
-  try {
-    const res = await fetch(`${API_URL}/api/asignaciones`);
-    if (!res.ok) throw new Error('Error al obtener asignaciones');
-    return await res.json();
-  } catch (error) {
-    console.error("Error en obtener asignaciones:", error);
-    return [];
-  }
+
+  const res = await fetch(`${API_URL}/api/evaluacion/asignaciones`, {
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error('Error al obtener asignaciones');
+
+  const data = await res.json();
+  // Normaliza a lo que espera tu tabla
+  return data.map(e => ({
+    id: e.id,
+    cliente: e.cliente?.nombre ?? '',
+    norma: e.norma?.titulo ?? '',
+    evaluador: e.evaluador?.nombre ?? '',
+    fecha: e.creadoEn,                         // ISO string
+    estado: e.estado?.nombre ?? 'Sin iniciar', // 👈 clave: nombre del estado
+  }));
 }
+
 
 export async function crearAsignacion(datos) {
   const API_URL = import.meta.env.MODE === 'production'

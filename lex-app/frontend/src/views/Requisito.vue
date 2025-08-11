@@ -61,8 +61,13 @@ onUnmounted(() => {
 });
 
 function irADetalleNorma(req) {
-  router.push(`/lex/requisito/${req.id}`);
+  if (req.tipoId === 3 || req.tipo?.nombre === 'Auditoría') {
+    router.push(`/lex/auditoria/${req.id}`);
+  } else {
+    router.push(`/lex/requisito/${req.id}`);
+  }
 }
+
 </script>
 
 <template>

@@ -5,6 +5,7 @@ import { useRoute, useRouter } from "vue-router";
 const route = useRoute();
 const router = useRouter();
 const evaluacionId = route.params.id;
+
 const articulos = ref([]);
 const current = ref(0);
 const cargando = ref(true);
@@ -15,53 +16,98 @@ const evaluacionFinalizada = ref(false);
 
 const articuloActual = computed(() => articulos.value[current.value] || {});
 
-onMounted(async () => {
-  cargando.value = true;
-  error.value = null;
+// ---- progreso por grupo ----
+const grupoActual = computed(() => articuloActual.value?.grupo || null);
 
+const itemsDelGrupoActual = computed(() => {
+  if (!grupoActual.value) return [];
+  return articulos.value.filter(
+    (a) =>
+      (a.grupo?.id ?? a.grupo?.orden) ===
+      (grupoActual.value.id ?? grupoActual.value.orden)
+  );
+});
+
+const indiceEnGrupo = computed(() => {
+  if (!grupoActual.value) return 0;
+  const ids = itemsDelGrupoActual.value.map((a) => a.idEA);
+  return Math.max(0, ids.indexOf(articuloActual.value?.idEA));
+});
+
+// opciones 3 vías
+const opcionesResultado = [
+  { value: "CUMPLE", label: "Cumple" },
+  { value: "PARCIAL", label: "Cumple parcialmente" },
+  { value: "NO_CUMPLE", label: "No cumple" },
+];
+
+async function cargarFinalizada() {
   try {
-    // 1. Consultar si la evaluación ya está finalizada
     const resEval = await fetch(
-      `http://localhost:3000/api/evaluacion/${evaluacionId}/finalizada`
+      `http://localhost:3000/api/evaluacion/${evaluacionId}/auditoria/finalizada`,
+      { cache: "no-store" }
     );
     if (resEval.ok) {
       const data = await resEval.json();
       evaluacionFinalizada.value = data.finalizada === true;
     }
+  } catch {
+    /* ignore */
+  }
+}
 
-    // 2. Obtener artículos
+onMounted(async () => {
+  cargando.value = true;
+  error.value = null;
+
+  try {
+    // finalizada?
+    await cargarFinalizada();
+
+    // artículos auditoría
     const res = await fetch(
-      `http://localhost:3000/api/evaluacion/${evaluacionId}/articulos`
+      `http://localhost:3000/api/evaluacion/${evaluacionId}/auditoria/articulos`,
+      { cache: "no-store" }
     );
-    if (res.ok) {
-      const data = await res.json();
-      articulos.value = data.map((a) => ({
-        ...a,
-        cumple: a.cumple ?? null,
-        documento: a.documento || "",
-        modoVerificacion: a.modoVerificacion || "",
-        observaciones: a.observaciones || "",
-        contenidoEntregable: a.contenidoEntregable || "",
-      }));
-    } else {
-      throw new Error("No se pudieron cargar los artículos");
+    if (!res.ok) throw new Error("No se pudieron cargar los artículos de auditoría");
+
+    const data = await res.json();
+    // 👇 asegúrate que el backend incluya articuloId
+    articulos.value = data.map((a) => ({
+      idEA: a.idEA,
+      articuloId: a.articuloId, // <-- necesario para recibir ?a=<articuloId>
+      grupo: a.grupo || null,
+      numero: a.numero || "",
+      titulo: a.titulo || "",
+      texto: a.texto || "",
+      modoVerificacion: a.modoVerificacion || "",
+      contenidoEntregable: a.contenidoEntregable || "",
+      resultado3: a.resultado3 ?? null,
+      documento: a.documento || "",
+      observaciones: a.observaciones || "",
+    }));
+
+    // posicionamiento por query (?a=<articuloId>)
+    const qArt = route.query.a ? Number(route.query.a) : null;
+    if (qArt) {
+      const idx = articulos.value.findIndex((x) => x.articuloId === qArt);
+      if (idx >= 0) current.value = idx;
     }
   } catch (err) {
-    error.value = "Error cargando datos";
     console.error(err);
+    error.value = "Error cargando datos de auditoría";
   } finally {
     cargando.value = false;
   }
-
-  console.log("¿Evaluación finalizada?", evaluacionFinalizada.value);
 });
 
 function validarCampos() {
   const art = articuloActual.value;
   if (
-    art.documento.trim() === "" ||
-    art.cumple === null ||
-    art.observaciones.trim() === ""
+    !art ||
+    (art.documento || "").trim() === "" ||
+    art.resultado3 === null ||
+    (art.observaciones || "").trim() === ""
   ) {
     alert("Por favor completa todos los campos antes de continuar.");
     return false;
@@ -69,30 +115,57 @@ function validarCampos() {
   return true;
 }
 
+// guardar (PUT auditoría por idEA)
 async function guardarArticulo() {
-  const articulo = articuloActual.value;
+  const art = articuloActual.value;
   try {
-    await fetch(
-      `http://localhost:3000/api/evaluacion/${evaluacionId}/articulo/${articulo.id}/guardar`,
+    // normaliza por si el select deja "null" como string
+    const resultado3 =
+      art.resultado3 === "null" ? null : (art.resultado3 ?? null);
+
+    const body = {
+      resultado3,
+      documento: art.documento ?? "",
+      observaciones: art.observaciones ?? "",
+    };
+
+    const res = await fetch(
+      `http://localhost:3000/api/evaluacion/auditoria/item/${art.idEA}`,
       {
-        method: "POST",
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cumple: articulo.cumple,
-          documento: articulo.documento,
-          observaciones: articulo.observaciones,
-        }),
+        body: JSON.stringify(body),
       }
     );
-  } catch (error) {
-    console.error("Error guardando artículo:", error);
+
+    if (!res.ok) {
+      let msg = "Error al guardar el ítem de auditoría";
+      try {
+        const j = await res.json();
+        if (j?.error) msg = j.error;
+      } catch {}
+      throw new Error(msg);
+    }
+
+    await res.json();
+
+    // refresca flag de finalización
+    await cargarFinalizada();
+  } catch (e) {
+    console.error("Error guardando artículo:", e);
+    alert(e.message || "No se pudo guardar el ítem. Intenta de nuevo.");
+    throw e;
   }
 }
 
 async function siguiente() {
   if (!validarCampos()) return;
-  await guardarArticulo();
-  if (current.value < articulos.value.length - 1) current.value++;
+  try {
+    await guardarArticulo();
+    if (current.value < articulos.value.length - 1) current.value++;
+  } catch {
+    // ya se notificó arriba
+  }
 }
 
 function anterior() {
@@ -105,11 +178,15 @@ function toggleAyuda() {
 
 async function finalizar() {
   if (!validarCampos()) return;
-  await guardarArticulo();
-  alert(
-    "La evaluación se ha finalizado correctamente. Serás redirigido a la página de asignaciones."
-  );
-  router.push("/lex/asignaciones");
+  try {
+    await guardarArticulo();
+    alert(
+      "La evaluación se ha finalizado correctamente. Serás redirigido a la página de asignaciones."
+    );
+    router.push("/lex/asignaciones");
+  } catch {
+    // error ya mostrado
+  }
 }
 
 function cambiarArticulo(index) {
@@ -118,7 +195,7 @@ function cambiarArticulo(index) {
 }
 
 watch(mostrarMenu, (val) => {
-  console.log("mostrarMenu:", val);
+  // hook opcional
 });
 </script>
 
@@ -135,20 +212,14 @@ watch(mostrarMenu, (val) => {
         <div class="progreso-art">
           {{ current + 1 }} / {{ articulos.length }}
         </div>
-        <!-- BOTÓN MENÚ HAMBURGUESA -->
-        <button
-          v-if="evaluacionFinalizada"
-          class="menu-toggle-eval"
-          @click="mostrarMenu = true"
-        >
-          ☰
-        </button>
+        <!-- 👇 siempre visible -->
+        <button class="menu-toggle-eval" @click="mostrarMenu = true">☰</button>
       </div>
 
-      <!-- MENÚ LATERAL (FLOATING DRAWER) -->
       <transition name="fade">
+        <!-- 👇 sin el check de finalizada -->
         <aside
-          v-if="evaluacionFinalizada && mostrarMenu"
+          v-if="mostrarMenu"
           class="sidebar-eval"
           @click.self="mostrarMenu = false"
         >
@@ -160,21 +231,31 @@ watch(mostrarMenu, (val) => {
             <ul class="sidebar-list">
               <li
                 v-for="(art, index) in articulos"
-                :key="art.id"
+                :key="art.idEA"
                 :class="{ activo: index === current }"
                 @click="cambiarArticulo(index)"
               >
-                Artículo {{ index + 1 }}
+                {{ art.numero }} — {{ art.titulo }}
               </li>
             </ul>
           </div>
         </aside>
       </transition>
 
+      <div class="grupo-top">
+        <span class="badge-grupo">
+          Grupo {{ articuloActual.grupo?.nombre ?? articuloActual.grupo?.orden }}
+        </span>
+        <span class="contador">
+          {{ indiceEnGrupo + 1 }} / {{ itemsDelGrupoActual.length }}
+        </span>
+      </div>
+
       <div class="titulo-articulo-eval">
-        <span class="articulo-label">Item</span>
+        <span class="articulo-numero">{{ articuloActual.numero }}</span>
         <span class="articulo-titulo-eval">{{ articuloActual.titulo }}</span>
       </div>
+
       <div class="articulo-descripcion-eval">
         {{ articuloActual.texto }}
       </div>
@@ -192,10 +273,7 @@ watch(mostrarMenu, (val) => {
               <strong>Entregable:</strong><br />
               {{ articuloActual.modoVerificacion }}
             </div>
-            <div
-              v-if="articuloActual.contenidoEntregable"
-              style="margin-top: 1rem"
-            >
+            <div v-if="articuloActual.contenidoEntregable" style="margin-top: 1rem">
               <strong>Contenido entregable:</strong><br />
               {{ articuloActual.contenidoEntregable }}
             </div>
@@ -215,10 +293,11 @@ watch(mostrarMenu, (val) => {
         </div>
         <div class="col-eval">
           <label>¿Cumple?</label>
-          <select v-model="articuloActual.cumple" class="input-eval">
+          <select v-model="articuloActual.resultado3" class="input-eval">
             <option :value="null">Seleccione</option>
-            <option :value="true">Sí cumple</option>
-            <option :value="false">No cumple</option>
+            <option v-for="op in opcionesResultado" :key="op.value" :value="op.value">
+              {{ op.label }}
+            </option>
           </select>
         </div>
       </div>
@@ -234,28 +313,22 @@ watch(mostrarMenu, (val) => {
 
       <div class="form-actions-eval">
         <button @click="anterior" :disabled="current === 0">Anterior</button>
-        <button
-          v-if="current < articulos.length - 1"
-          @click="siguiente"
-          class="btn-primario"
-        >
+        <button v-if="current < articulos.length - 1" @click="siguiente" class="btn-primario">
           Siguiente
         </button>
-        <button v-else @click="finalizar" class="btn-primario">
-          Finalizar
-        </button>
+        <button v-else @click="finalizar" class="btn-primario">Finalizar</button>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-
+/* Drawer */
 .sidebar-eval {
   position: fixed;
   top: 0;
   right: 0;
-  width: 280px;
+  width: 320px;
   height: 100%;
   background: #fdfdfd;
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
@@ -313,6 +386,8 @@ watch(mostrarMenu, (val) => {
   font-weight: bold;
   color: #233c7a;
 }
+
+/* Contenedor */
 .form-norma-eval {
   max-width: 950px;
   margin: 2.5rem auto 0 auto;
@@ -342,23 +417,48 @@ watch(mostrarMenu, (val) => {
   min-width: 68px;
   text-align: center;
 }
+
+/* Grupo + contador superior */
+.grupo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.1rem;
+}
+.badge-grupo {
+  background: #eef2ff;
+  color: #1f3a8a;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 700;
+}
+.contador {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* Título del artículo con número primero */
 .titulo-articulo-eval {
-  margin-top: 2rem;
+  margin-top: 1rem;
   margin-bottom: 0.8rem;
   display: flex;
   align-items: baseline;
-  gap: 1.2rem;
+  gap: 12px;
 }
-.articulo-label {
-  color: #487659;
-  font-weight: bold;
-  font-size: 1.23rem;
+.articulo-numero {
+  background: #111827;
+  color: #fff;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-weight: 800;
 }
 .articulo-titulo-eval {
   color: #222;
-  font-weight: bold;
+  font-weight: 800;
   font-size: 1.28rem;
 }
+
+/* Texto */
 .articulo-descripcion-eval {
   font-size: 1.12rem;
   margin-bottom: 1.7rem;
@@ -368,6 +468,8 @@ watch(mostrarMenu, (val) => {
   border-radius: 9px;
   box-shadow: 0 1px 6px #0001;
 }
+
+/* Modo verificación */
 .campo-modo-eval {
   margin-bottom: 1.6rem;
 }
@@ -407,6 +509,8 @@ watch(mostrarMenu, (val) => {
   box-shadow: 0 1px 3px #0001;
   max-width: 98%;
 }
+
+/* Form */
 .row-eval {
   display: flex;
   gap: 2.2rem;
@@ -438,6 +542,7 @@ watch(mostrarMenu, (val) => {
   border-color: #4469c8;
   box-shadow: 0 0 0 2px #b3c8fa33;
 }
+
 .observacion-row {
   margin-bottom: 2.1rem;
 }
@@ -465,6 +570,7 @@ watch(mostrarMenu, (val) => {
   border-color: #4469c8;
   box-shadow: 0 0 0 2px #b3c8fa33;
 }
+
 .form-actions-eval {
   margin-top: 1.1rem;
   text-align: right;
@@ -491,6 +597,8 @@ button[disabled] {
   background: #639765;
   color: #fff;
 }
+
+/* Estado */
 .cargando {
   text-align: center;
   padding: 2rem;
@@ -503,6 +611,8 @@ button[disabled] {
   font-weight: bold;
   text-align: center;
 }
+
+/* Animaciones */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.4s;
@@ -511,6 +621,8 @@ button[disabled] {
 .fade-leave-to {
   opacity: 0;
 }
+
+/* Responsive */
 @media (max-width: 900px) {
   .form-norma-eval {
     padding: 1.4rem 0.7rem;
