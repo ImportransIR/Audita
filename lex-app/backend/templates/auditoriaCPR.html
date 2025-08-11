@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Informe de Auditoría</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color:#222; }
+    h1 { font-size:22px; margin:6px 0 2px 0; }
+    .sub { color:#555; font-size:12px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border:1px solid #dcdcdc; padding:8px; font-size:12px; text-align:center; }
+    th { background:#eaf1ff; }
+    tfoot td { font-weight:bold; background:#eaf7ea; }
+    .row-left { text-align:left; }
+    .seccion { margin-top:18px; }
+    .grafico { text-align:center; margin:16px 0 6px 0; }
+    .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <h1>{{titulo}}</h1>
+  <div class="sub">
+    <div><strong>Cliente:</strong> {{cliente}}</div>
+    <div><strong>Fecha:</strong> {{fecha}}</div>
+  </div>
+
+  <!-- 1) TABLA DE RESULTADOS POR GRUPO -->
+  <table>
+    <thead>
+      <tr>
+        <th class="row-left">Elemento (Grupo)</th>
+        <th>Puntaje posible</th>
+        <th>Puntaje obtenido</th>
+        <th>% de cumplimiento</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each filas}}
+      <tr>
+        <td class="row-left">{{this.elemento}}</td>
+        <td>{{this.posible}}</td>
+        <td>{{this.obtenido}}</td>
+        <td>{{this.pct}}%</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="row-left">RESULTADO FINAL</td>
+        <td>{{total.posible}}</td>
+        <td>{{total.obtenido}}</td>
+        <td>{{total.pct}}%</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <!-- 2) GRÁFICA DE % POR GRUPO (después de la tabla) -->
+  <div class="grafico seccion">
+    <img src="{{graficoBarras}}" alt="Gráfica de % por grupo" style="height:220px;" />
+  </div>
+
+  <!-- 3) TABLA DETALLADA POR ÍTEM -->
+  <div class="seccion titulo-seccion">Detalle por ítem</div>
+  <table>
+    <thead>
+      <tr>
+        <th class="row-left">Grupo</th>
+        <th>Nº Ítem</th>
+        <th class="row-left">Ítem</th>
+        <th>Estado</th>
+        <th class="row-left">Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each detalle}}
+      <tr>
+        <td class="row-left">{{this.grupo}}</td>
+        <td>{{this.numero}}</td>
+        <td class="row-left">{{this.item}}</td>
+        <td>{{this.estado}}</td>
+        <td class="row-left">{{this.observaciones}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</body>
+</html>

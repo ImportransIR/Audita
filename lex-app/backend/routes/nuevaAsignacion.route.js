@@ -1,3 +1,7 @@
+import express from "express";
+import { prisma } from "../prisma.js";  
+
+
 // routes/nuevaAsignacion.route.js
 const express = require('express');
 const router = express.Router();

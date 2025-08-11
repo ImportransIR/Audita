@@ -1,9 +1,8 @@
+// backend/routes/dashboard.route.js
 import express from "express";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../prisma.js";  // ✅ usa el singleton, nada de new PrismaClient aquí
 
 const router = express.Router();
-const prisma = new PrismaClient();
-
 // Filtro de clientes
 router.get("/filtros/clientes", async (req, res) => {
   const clientes = await prisma.cliente.findMany({ select: { id: true, nombre: true } });

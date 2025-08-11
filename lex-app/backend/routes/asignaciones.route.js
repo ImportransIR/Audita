@@ -1,8 +1,9 @@
-// routes/asignaciones.route.js
 import express from "express";
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../prisma.js";  
+
 const router = express.Router();
-const prisma = new PrismaClient();
+
+
 
 router.get("/", async (req, res) => {
   try {

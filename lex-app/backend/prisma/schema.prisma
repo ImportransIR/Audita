@@ -7,6 +7,19 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+/**
+ * ===================== ENUMS NUEVOS =====================
+ */
+enum Resultado3 {
+  CUMPLE
+  PARCIAL
+  NO_CUMPLE
+}
+
+/**
+ * ===================== MODELOS EXISTENTES =====================
+ */
+
 model Rol {
   id      Int       @id @default(autoincrement())
   nombre  String    @unique
@@ -19,6 +32,10 @@ model RefreshToken {
   tokenHash String
   caducaEn  DateTime
   usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, tokenHash])
+  @@index([usuarioId])
+  @@index([caducaEn])
 }
 
 model Cliente {
@@ -77,6 +94,8 @@ model Norma {
   articulos        Articulo[]
   evaluaciones     Evaluacion[]
   tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
+
+  @@index([tipoId])
 }
 
 model Articulo {
@@ -90,6 +109,8 @@ model Articulo {
   norma                Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
   EvaluacionArticulo   EvaluacionArticulo[]
   requisitosCliente    RequisitoCliente[]
+
+  @@index([normaId])
 }
 
 model Estado {
@@ -101,6 +122,9 @@ model Estado {
   bitacorasNuevo     BitacoraEstado[]     @relation("EstadoNuevo")
   EvaluacionArticulo EvaluacionArticulo[]
   requisitos         RequisitoCliente[]
+
+  // 🔹 Back-relation con Evaluacion
+  evaluaciones Evaluacion[]
 }
 
 model RequisitoCliente {
@@ -120,6 +144,9 @@ model RequisitoCliente {
   cliente            Cliente          @relation(fields: [clienteId], references: [id], onDelete: Cascade)
   estado             Estado?          @relation(fields: [estadoId], references: [id])
   evaluacion         Evaluacion?      @relation(fields: [evaluacionId], references: [id])
+
+  @@unique([clienteId, articuloId])
+  @@index([estadoId])
 }
 
 model BitacoraEstado {
@@ -147,18 +174,56 @@ model Evaluacion {
   norma              Norma                @relation(fields: [normaId], references: [id])
   EvaluacionArticulo EvaluacionArticulo[]
   RequisitoCliente   RequisitoCliente[]
+  Grupos             GrupoEvaluacion[]
+
+  // relación a Estado (lado “fields/references”)
+  estadoId Int?    @map("estadoid")
+  estado   Estado? @relation(fields: [estadoId], references: [id])
+
+  @@index([clienteId, normaId, evaluadorId])
 }
 
+/**
+ * ===================== NUEVO: Grupos por evaluación =====================
+ */
+model GrupoEvaluacion {
+  id          Int                  @id @default(autoincrement())
+  auditoriaId Int // = Evaluacion.id
+  nombre      String
+  orden       Int?
+  peso        Float? // opcional: ponderación (default 1 en lógica)
+  evaluacion  Evaluacion           @relation(fields: [auditoriaId], references: [id], onDelete: Cascade)
+  items       EvaluacionArticulo[]
+
+  @@unique([auditoriaId, nombre])
+  @@index([auditoriaId])
+}
+
+/**
+ * ===================== EXISTENTE + CAMPOS NUEVOS =====================
+ */
 model EvaluacionArticulo {
   id            Int         @id @default(autoincrement())
   evaluacionid  Int?
   articuloid    Int?
   estadoid      Int?
   cumple        Boolean?
+  resultado3    Resultado3? // NUEVO: CUMPLE / PARCIAL / NO_CUMPLE
   observaciones String?
   fecharevision DateTime?   @db.Timestamp(6)
   evidencia     String?
-  Articulo      Articulo?   @relation(fields: [articuloid], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Estado        Estado?     @relation(fields: [estadoid], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Evaluacion    Evaluacion? @relation(fields: [evaluacionid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  // NUEVO: relación al grupo (nullable para no romper)
+  grupoId Int?
+  grupo   GrupoEvaluacion? @relation(fields: [grupoId], references: [id])
+
+  Articulo   Articulo?   @relation(fields: [articuloid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Estado     Estado?     @relation(fields: [estadoid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Evaluacion Evaluacion? @relation(fields: [evaluacionid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  // Si más adelante confirmas que no hay duplicados:
+  // @@unique([evaluacionid, articuloid])
+
+  @@index([evaluacionid])
+  @@index([grupoId])
+  @@index([estadoid])
 }
