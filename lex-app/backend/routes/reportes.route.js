@@ -3,13 +3,19 @@ import { Router } from "express";
 import https from "https";
 import fs from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import puppeteer from "puppeteer";
 import handlebars from "handlebars";
 import { prisma } from "../prisma.js";
 
 const router = Router();
 
-/** Pequeño helper para generar un gráfico con quickchart y retornarlo en base64 */
+// __dirname para ESModules (rutas robustas a templates)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const TEMPLATES_DIR = path.resolve(__dirname, "../templates");
+
+/** Genera un gráfico con quickchart y lo retorna en base64 */
 function chartToBase64(chartConfig) {
   const chartUrl = `https://quickchart.io/chart?c=${encodeURIComponent(
     JSON.stringify(chartConfig)
@@ -34,7 +40,7 @@ function chartToBase64(chartConfig) {
    ========================= */
 router.get("/", async (_req, res) => {
   try {
-    // Tomamos solo evaluaciones TERMINADAS (estadoId = 3)
+    // Solo evaluaciones TERMINADAS (estadoId = 3)
     const evaluaciones = await prisma.evaluacion.findMany({
       where: { estadoId: 3 },
       include: { cliente: true, norma: true },
@@ -81,6 +87,7 @@ router.get("/:id/descargar", async (req, res) => {
                 normaId: true,
               },
             },
+            // Ajusta el nombre si en tu Prisma no es "grupo"
             grupo: { select: { id: true, nombre: true, orden: true } },
           },
         },
@@ -96,19 +103,17 @@ router.get("/:id/descargar", async (req, res) => {
       day: "numeric",
     });
 
-    // ¿Es auditoría?
     const esAuditoria =
       norma?.tipo?.nombre === "Auditoría" || norma?.tipoId === 3;
 
     let html;
 
     if (esAuditoria) {
-      // ===================== AUDITORÍA (resultado3: CUMPLE=2, PARCIAL=1, NO_CUMPLE=0) =====================
+      // ===== AUDITORÍA (CUMPLE=2, PARCIAL=1, NO_CUMPLE=0) =====
       const score = { CUMPLE: 2, PARCIAL: 1, NO_CUMPLE: 0 };
 
-      // Agrupación por grupo + detalle final
-      const gruposMap = new Map(); // key: orden (o 999), value: { nombre, items:[...] }
-      const detalleFilas = []; // tabla detallada final
+      const gruposMap = new Map(); // {orden -> {nombre, items[]}}
+      const detalleFilas = [];
 
       for (const ea of EvaluacionArticulo) {
         const r = ea.resultado3 ?? null;
@@ -117,9 +122,7 @@ router.get("/:id/descargar", async (req, res) => {
           ea.grupo?.nombre ??
           (ea.grupo?.orden ? `Grupo ${ea.grupo.orden}` : "Sin grupo");
 
-        if (!gruposMap.has(key)) {
-          gruposMap.set(key, { nombre: nombreGrupo, items: [] });
-        }
+        if (!gruposMap.has(key)) gruposMap.set(key, { nombre: nombreGrupo, items: [] });
         gruposMap.get(key).items.push({
           numero: ea.Articulo?.numero ?? "",
           titulo: ea.Articulo?.titulo ?? "",
@@ -142,7 +145,6 @@ router.get("/:id/descargar", async (req, res) => {
         });
       }
 
-      // Tabla de resultados por grupo
       const filas = [];
       let totalPosible = 0;
       let totalObtenido = 0;
@@ -150,7 +152,7 @@ router.get("/:id/descargar", async (req, res) => {
       const claves = Array.from(gruposMap.keys()).sort((a, b) => a - b);
       for (const k of claves) {
         const g = gruposMap.get(k);
-        const posible = g.items.length * 2; // cada ítem vale 2
+        const posible = g.items.length * 2;
         const obtenido = g.items.reduce((acc, it) => acc + (it.puntaje ?? 0), 0);
         const pct = posible ? Math.round((obtenido / posible) * 100) : 0;
 
@@ -163,7 +165,6 @@ router.get("/:id/descargar", async (req, res) => {
         ? Math.round((totalObtenido / totalPosible) * 100)
         : 0;
 
-      // Gráfico de barras horizontal con % por grupo
       const graficoBarras = await chartToBase64({
         type: "bar",
         data: {
@@ -185,11 +186,7 @@ router.get("/:id/descargar", async (req, res) => {
         },
       });
 
-      const templatePath = path.join(
-        process.cwd(),
-        "templates",
-        "auditoriaCPR.html"
-      );
+      const templatePath = path.join(TEMPLATES_DIR, "auditoriaCPR.html");
       const source = fs.readFileSync(templatePath, "utf-8");
       const template = handlebars.compile(source);
 
@@ -197,19 +194,17 @@ router.get("/:id/descargar", async (req, res) => {
         titulo: norma?.titulo ?? "Auditoría",
         cliente: cliente?.nombre ?? "",
         fecha,
-        filas, // [{elemento, posible, obtenido, pct}]
+        filas,
         total: { posible: totalPosible, obtenido: totalObtenido, pct: pctFinal },
         graficoBarras,
         detalle: detalleFilas.sort(
           (a, b) =>
             a.grupo.localeCompare(b.grupo, "es", { sensitivity: "base" }) ||
-            String(a.numero).localeCompare(String(b.numero), "es", {
-              numeric: true,
-            })
+            String(a.numero).localeCompare(String(b.numero), "es", { numeric: true })
         ),
       });
     } else {
-      // ===================== RAMA RESOLUCIÓN / SÍ-NO =====================
+      // ===== Resolución (Sí/No) =====
       const articulos = EvaluacionArticulo.map((ea, i) => ({
         numero: i + 1,
         titulo: ea.Articulo?.titulo || "",
@@ -239,7 +234,7 @@ router.get("/:id/descargar", async (req, res) => {
       });
 
       const templateFile = norma?.codigo === "40306" ? "40306.html" : "40234.html";
-      const templatePath = path.join(process.cwd(), "templates", templateFile);
+      const templatePath = path.join(TEMPLATES_DIR, templateFile);
       const source = fs.readFileSync(templatePath, "utf-8");
       const template = handlebars.compile(source);
 
@@ -252,26 +247,43 @@ router.get("/:id/descargar", async (req, res) => {
       });
     }
 
-    // Generación del PDF
-    const browser = await puppeteer.launch({
-      headless: true,
-      args: ["--no-sandbox"],
-    });
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0" });
+    // ===== Generación del PDF con Puppeteer =====
+    const executablePath =
+      process.env.PUPPETEER_EXECUTABLE_PATH ||
+      undefined; // local usa el binario que instala puppeteer
 
-    const pdfBuffer = await page.pdf({
-      format: "A4",
-      printBackground: true,
-      margin: { top: "40px", bottom: "40px", left: "40px", right: "40px" },
-    });
+    let browser;
+    try {
+      browser = await puppeteer.launch({
+        headless: "new",
+        executablePath,
+        args: [
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          "--disable-gpu",
+          "--no-zygote",
+          "--single-process",
+          "--disable-dev-shm-usage",
+        ],
+      });
 
-    await browser.close();
-    res.set({
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="informe-evaluacion-${id}.pdf"`,
-    });
-    res.send(pdfBuffer);
+      const page = await browser.newPage();
+      await page.setContent(html, { waitUntil: "networkidle0" });
+
+      const pdfBuffer = await page.pdf({
+        format: "A4",
+        printBackground: true,
+        margin: { top: "40px", bottom: "40px", left: "40px", right: "40px" },
+      });
+
+      res.set({
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="informe-evaluacion-${id}.pdf"`,
+      });
+      res.send(pdfBuffer);
+    } finally {
+      if (browser) await browser.close();
+    }
   } catch (err) {
     console.error("GET /api/reportes/:id/descargar", err);
     res.status(500).send("Error al generar el informe");
