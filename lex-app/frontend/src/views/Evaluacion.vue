@@ -35,6 +35,8 @@ const indiceEnGrupo = computed(() => {
 });
 
 // opciones 3 vías
+// opciones 3 vías
+// opciones 3 vías
 const opcionesResultado = [
   { value: "CUMPLE", label: "Cumple" },
   { value: "PARCIAL", label: "Cumple parcialmente" },
