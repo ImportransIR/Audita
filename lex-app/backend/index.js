@@ -1,11 +1,9 @@
 import express from "express";
 import cors from "cors";
-import 'dotenv/config';                // 👈 asegúrate de cargar .env al inicio
-
-// IMPORTA EL SINGLETON (no crees un PrismaClient aquí)
+import "dotenv/config";
 import { prisma } from "./prisma.js";
 
-// IMPORTS DE TUS RUTAS
+// Rutas
 import asignacionesRoutes from "./routes/asignaciones.route.js";
 import dashboardRoutes from "./routes/dashboard.route.js";
 import evaluacionRoutes from "./routes/evaluacion.route.js";
@@ -17,18 +15,30 @@ import auditoriaRoutes from "./routes/auditorias.route.js";
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-app.use(cors());
+// --- CORS ---
+const allowlist = (process.env.ALLOWED_ORIGINS || "")
+  .split(",")
+  .map(s => s.trim())
+  .filter(Boolean);
+
+app.use(
+  cors(
+    allowlist.length
+      ? { origin: allowlist, credentials: true }
+      : {} // si no defines ALLOWED_ORIGINS, permite todo (útil para pruebas)
+  )
+);
+
 app.use(express.json());
 
+// --- Health & root ---
 app.get("/", (_req, res) => {
-  res.send("¡Backend funcionando correctamente desde Railway!");
+  res.send("¡Backend LEX funcionando correctamente en Render!");
 });
+app.get("/health", (_req, res) => res.send("ok"));
+app.get("/healthz", (_req, res) => res.send("ok")); // alias
 
-app.get("/healthz", (_req, res) => {
-  res.send("OK");
-});
-
-// test rápido de DB usando el singleton
+// --- Test DB ---
 app.get("/test-db", async (_req, res) => {
   try {
     const cliente = await prisma.cliente.findFirst();
@@ -39,7 +49,7 @@ app.get("/test-db", async (_req, res) => {
   }
 });
 
-// monta rutas
+// --- Rutas API ---
 app.use("/api/asignaciones", asignacionesRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/evaluacion", evaluacionRoutes);
@@ -48,7 +58,7 @@ app.use("/api/normas", normaRoutes);
 app.use("/api/reportes", reportesRoute);
 app.use("/api/auditorias", auditoriaRoutes);
 
-// 🔁 Conexión con reintentos (Neon a veces “despierta”)
+// --- Conexión Prisma con reintentos ---
 async function connectWithRetry(retries = 6, delay = 2000) {
   for (let i = 1; i <= retries; i++) {
     try {
@@ -64,13 +74,19 @@ async function connectWithRetry(retries = 6, delay = 2000) {
   process.exit(1);
 }
 
-app.listen(PORT, async () => {
+// --- Arranque (bind a 0.0.0.0) ---
+app.listen(PORT, "0.0.0.0", async () => {
   await connectWithRetry();
-  console.log(`Servidor escuchando en http://localhost:${PORT}`);
+  console.log(`Servidor escuchando en http://0.0.0.0:${PORT}`);
 });
 
-// cierre ordenado
-process.on("SIGINT", async () => {
-  await prisma.$disconnect();
-  process.exit(0);
-});
+// --- Cierre ordenado ---
+async function shutdown() {
+  try {
+    await prisma.$disconnect();
+  } finally {
+    process.exit(0);
+  }
+}
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
