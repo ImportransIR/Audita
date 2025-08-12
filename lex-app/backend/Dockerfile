@@ -1,45 +1,36 @@
-# ===== Stage 1: Build =====
-FROM node:20-alpine AS builder
+# ===== 1) Build =====
+FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Copiar package.json y package-lock.json primero (mejor cache)
-COPY package*.json ./
+# Herramientas para compilar deps nativas (bcrypt, sharp, etc.)
+RUN apk add --no-cache python3 make g++ pkgconfig
 
-# Instalar todas las dependencias (dev y prod) para build
+COPY package*.json ./
 RUN npm ci
 
-# Copiar el resto del código
 COPY . .
-
-# Generar Prisma Client
+# Prisma Client
 RUN npx prisma generate
-
-# Si usas TypeScript, descomenta:
+# Si usas TS:
 # RUN npm run build
 
-# ===== Stage 2: Runtime =====
-FROM node:20-alpine AS runner
+# ===== 2) Runtime =====
+FROM node:22-alpine AS runner
 WORKDIR /app
-
 ENV NODE_ENV=production
 ENV PORT=8080
 
-# Copiar solo package.json para instalar deps de producción
-COPY package*.json ./
+# OpenSSL para Prisma en runtime
+RUN apk add --no-cache openssl
 
-# Instalar solo dependencias de producción
+COPY package*.json ./
 RUN npm ci --omit=dev
 
-# Copiar Prisma Client y esquema desde el builder
+# Copiamos Prisma y código
 COPY --from=builder /app/node_modules/.prisma /app/node_modules/.prisma
 COPY --from=builder /app/node_modules/@prisma /app/node_modules/@prisma
 COPY --from=builder /app/prisma /app/prisma
-
-# Copiar código de la app
 COPY --from=builder /app ./
 
-# Exponer el puerto
 EXPOSE 8080
-
-# Arrancar la app (ajusta si usas npm start)
-CMD ["node", "index.js"]
+CMD ["node","index.js"]
