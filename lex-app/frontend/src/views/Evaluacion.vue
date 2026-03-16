@@ -34,9 +34,6 @@ const indiceEnGrupo = computed(() => {
   return Math.max(0, ids.indexOf(articuloActual.value?.idEA));
 });
 
-// opciones 3 vías
-// opciones 3 vías
-// opciones 3 vías
 const opcionesResultado = [
   { value: "CUMPLE", label: "Cumple" },
   { value: "PARCIAL", label: "Cumple parcialmente" },
@@ -71,7 +68,8 @@ onMounted(async () => {
       `http://localhost:3000/api/evaluacion/${evaluacionId}/auditoria/articulos`,
       { cache: "no-store" }
     );
-    if (!res.ok) throw new Error("No se pudieron cargar los artículos de auditoría");
+    if (!res.ok)
+      throw new Error("No se pudieron cargar los artículos de auditoría");
 
     const data = await res.json();
     // 👇 asegúrate que el backend incluya articuloId
@@ -87,6 +85,8 @@ onMounted(async () => {
       resultado3: a.resultado3 ?? null,
       documento: a.documento || "",
       observaciones: a.observaciones || "",
+      imagenUrl: a.imagenUrl || "",
+      archivoImagen: null,
     }));
 
     // posicionamiento por query (?a=<articuloId>)
@@ -121,23 +121,19 @@ function validarCampos() {
 async function guardarArticulo() {
   const art = articuloActual.value;
   try {
-    // normaliza por si el select deja "null" como string
     const resultado3 =
-      art.resultado3 === "null" ? null : (art.resultado3 ?? null);
+      art.resultado3 === "null" ? null : art.resultado3 ?? null;
 
-    const body = {
-      resultado3,
-      documento: art.documento ?? "",
-      observaciones: art.observaciones ?? "",
-    };
+    const fd = new FormData();
+    if (resultado3 !== null) fd.append("resultado3", resultado3);
+    if (art.documento) fd.append("documento", art.documento);
+    if (art.observaciones) fd.append("observaciones", art.observaciones);
+    if (art.imagenUrl) fd.append("imagen_url", art.imagenUrl);
+    if (art.archivoImagen) fd.append("imagen", art.archivoImagen); // <input type="file">
 
     const res = await fetch(
       `http://localhost:3000/api/evaluacion/auditoria/item/${art.idEA}`,
-      {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      }
+      { method: "PUT", body: fd } // NO pongas Content-Type manualmente
     );
 
     if (!res.ok) {
@@ -150,8 +146,6 @@ async function guardarArticulo() {
     }
 
     await res.json();
-
-    // refresca flag de finalización
     await cargarFinalizada();
   } catch (e) {
     console.error("Error guardando artículo:", e);
@@ -228,7 +222,9 @@ watch(mostrarMenu, (val) => {
           <div class="sidebar-content">
             <div class="sidebar-header">
               <span>Artículos</span>
-              <button class="cerrar-sidebar" @click="mostrarMenu = false">✕</button>
+              <button class="cerrar-sidebar" @click="mostrarMenu = false">
+                ✕
+              </button>
             </div>
             <ul class="sidebar-list">
               <li
@@ -246,7 +242,8 @@ watch(mostrarMenu, (val) => {
 
       <div class="grupo-top">
         <span class="badge-grupo">
-          Grupo {{ articuloActual.grupo?.nombre ?? articuloActual.grupo?.orden }}
+          Grupo
+          {{ articuloActual.grupo?.nombre ?? articuloActual.grupo?.orden }}
         </span>
         <span class="contador">
           {{ indiceEnGrupo + 1 }} / {{ itemsDelGrupoActual.length }}
@@ -275,7 +272,10 @@ watch(mostrarMenu, (val) => {
               <strong>Entregable:</strong><br />
               {{ articuloActual.modoVerificacion }}
             </div>
-            <div v-if="articuloActual.contenidoEntregable" style="margin-top: 1rem">
+            <div
+              v-if="articuloActual.contenidoEntregable"
+              style="margin-top: 1rem"
+            >
               <strong>Contenido entregable:</strong><br />
               {{ articuloActual.contenidoEntregable }}
             </div>
@@ -297,7 +297,11 @@ watch(mostrarMenu, (val) => {
           <label>¿Cumple?</label>
           <select v-model="articuloActual.resultado3" class="input-eval">
             <option :value="null">Seleccione</option>
-            <option v-for="op in opcionesResultado" :key="op.value" :value="op.value">
+            <option
+              v-for="op in opcionesResultado"
+              :key="op.value"
+              :value="op.value"
+            >
               {{ op.label }}
             </option>
           </select>
@@ -313,12 +317,62 @@ watch(mostrarMenu, (val) => {
         ></textarea>
       </div>
 
+      <!-- Evidencia: URL y/o archivo -->
+      <div class="row-eval" style="margin-top: -0.5rem">
+        <div class="col-eval">
+          <label>URL de imagen (opcional):</label>
+          <input
+            v-model="articuloActual.imagenUrl"
+            type="url"
+            class="input-eval"
+            placeholder="https://…"
+          />
+        </div>
+        <div class="col-eval">
+          <label>Subir imagen (opcional):</label>
+          <input
+            type="file"
+            accept="image/*"
+            class="input-eval"
+            @change="
+              (e) =>
+                (articuloActual.archivoImagen = e.target.files?.[0] || null)
+            "
+          />
+        </div>
+      </div>
+
+      <!-- Vista previa si hay URL -->
+      <div v-if="articuloActual.imagenUrl" style="margin: 0.4rem 0 1rem">
+        <img
+          :src="articuloActual.imagenUrl"
+          alt="Evidencia URL"
+          style="max-width: 260px; border-radius: 8px; border: 1px solid #ddd"
+        />
+      </div>
+
+      <!-- Enlace a la imagen binaria guardada en DB (si existe) -->
+      <div style="margin: 0.2rem 0 1rem">
+        <a
+          :href="`http://localhost:3000/api/evaluacion/auditoria/item/${articuloActual.idEA}/imagen`"
+          target="_blank"
+        >
+          Ver imagen guardada en la base de datos
+        </a>
+      </div>
+
       <div class="form-actions-eval">
         <button @click="anterior" :disabled="current === 0">Anterior</button>
-        <button v-if="current < articulos.length - 1" @click="siguiente" class="btn-primario">
+        <button
+          v-if="current < articulos.length - 1"
+          @click="siguiente"
+          class="btn-primario"
+        >
           Siguiente
         </button>
-        <button v-else @click="finalizar" class="btn-primario">Finalizar</button>
+        <button v-else @click="finalizar" class="btn-primario">
+          Finalizar
+        </button>
       </div>
     </div>
   </div>

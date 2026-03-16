@@ -2,30 +2,115 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Informe de Auditoría</title>
+  <title>Lista de Chequeo PR</title>
   <style>
     body { font-family: Arial, Helvetica, sans-serif; color:#222; }
     h1 { font-size:22px; margin:6px 0 2px 0; }
     .sub { color:#555; font-size:12px; margin-bottom:16px; }
+
     table { width:100%; border-collapse:collapse; margin-top:10px; }
-    th, td { border:1px solid #dcdcdc; padding:8px; font-size:12px; text-align:center; }
+    th, td { border:1px solid #dcdcdc; padding:6px; font-size:11px; text-align:center; }
     th { background:#eaf1ff; }
     tfoot td { font-weight:bold; background:#eaf7ea; }
     .row-left { text-align:left; }
+
+    /* Ajuste de anchos detalle */
+    #tabla-detalle th:nth-child(2), #tabla-detalle td:nth-child(2) { width:6%; }
+    #tabla-detalle th:nth-child(4), #tabla-detalle td:nth-child(4) { width:8%; }
+    #tabla-detalle th:nth-child(3), #tabla-detalle td:nth-child(3) { width:28%; }
+    #tabla-detalle th:nth-child(5), #tabla-detalle td:nth-child(5) { width:50%; }
+
     .seccion { margin-top:18px; }
-    .grafico { text-align:center; margin:16px 0 6px 0; }
-    .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; }
+    .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; text-align:left; }
+
+    /* Marco de la gráfica */
+    .chart-frame {
+      width: 100%;
+      max-width: 920px;
+      margin: 6px auto;
+      padding: 10px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      page-break-inside: avoid;
+    }
+    .chart-frame canvas {
+      width: 100% !important;
+      height: 210px !important;
+      display: block;
+    }
+    .highlight-block {
+      display: inline-block;
+      padding: 3px 6px;
+      margin-bottom: 4px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    .tag-om { background-color: #eaf1ff; border-left: 3px solid #5a97e2; color: #1e3a5f; }
+    .tag-nc { background-color: #ffeaea; border-left: 3px solid #e74c3c; color: #5a1913; }
+    .tag-ncm { background-color: #fff3e0; border-left: 3px solid #f39c12; color: #5a3c00; }
+    .tag-obs { background-color: #f7f7f7; border-left: 3px solid #7f8c8d; color: #2c3e50; }
+    
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      font-size: 11px;
+    }
+    .header-table td {
+      border: 1px solid #000;
+      padding: 6px;
+      vertical-align: middle;
+    }
+    .header-table .center-bold {
+      text-align: center;
+      font-weight: bold;
+    }
+    .header-table .uppercase { text-transform: uppercase; }
   </style>
 </head>
 <body>
-  <h1>{{titulo}}</h1>
-  <div class="sub">
-    <div><strong>Cliente:</strong> {{cliente}}</div>
-    <div><strong>Fecha:</strong> {{fecha}}</div>
-  </div>
+  <!-- HEADER FORMATO (EXCEL-LIKE) -->
+  <table class="header-table">
+    <tr>
+      <!-- Logo placeholder -->
+      <td rowspan="3" style="width: 20%; text-align: center; background: #fff;">
+         <!-- Se puede reemplazar el src por un logo en base64 o URL real -->
+         <img src="https://via.placeholder.com/120x60?text=LOGO+LEX" alt="Logo" style="max-width: 100%; max-height: 60px;" />
+      </td>
+      <td rowspan="2" class="center-bold uppercase" style="width: 60%; font-size: 14px;">
+        FORMATO<br>
+        {{titulo}}
+      </td>
+      <td style="width: 20%; font-weight: bold;">
+        CÓDIGO: {{codigoNorma}}
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>VERSIÓN:</strong> 01
+      </td>
+    </tr>
+    <tr>
+      <td class="center-bold" style="background-color: #f0f0f0;">
+        EMPRESA: {{cliente}} - NIT: {{clienteNit}}
+      </td>
+      <td>
+        <strong>FECHA:</strong> {{fecha}}
+      </td>
+    </tr>
+    <tr>
+      <td colspan="3">
+        <strong>LUGAR/INSTALACIÓN:</strong> {{lugar}} &nbsp;|&nbsp; 
+        <strong>DIRECCIÓN:</strong> {{clienteDireccion}} &nbsp;|&nbsp;
+        <strong>EVALUADOR:</strong> {{evaluador}}
+      </td>
+    </tr>
+  </table>
 
-  <!-- 1) TABLA DE RESULTADOS POR GRUPO -->
-  <table>
+  <!-- TABLA DE RESULTADOS -->
+  <table id="tabla-grupos">
     <thead>
       <tr>
         <th class="row-left">Elemento (Grupo)</th>
@@ -37,7 +122,7 @@
     <tbody>
       {{#each filas}}
       <tr>
-        <td class="row-left">{{this.elemento}}</td>
+        <td class="row-left" data-grupo="{{this.elemento}}">{{this.elemento}}</td>
         <td>{{this.posible}}</td>
         <td>{{this.obtenido}}</td>
         <td>{{this.pct}}%</td>
@@ -54,18 +139,21 @@
     </tfoot>
   </table>
 
-  <!-- 2) GRÁFICA DE % POR GRUPO (después de la tabla) -->
-  <div class="grafico seccion">
-    <img src="{{graficoBarras}}" alt="Gráfica de % por grupo" style="height:220px;" />
+  <!-- TÍTULO DE LA GRÁFICA -->
+  <div class="titulo-seccion">Resultados por grupo</div>
+
+  <!-- GRÁFICA -->
+  <div class="chart-frame seccion">
+    <canvas id="barPR" width="1840" height="420"></canvas>
   </div>
 
-  <!-- 3) TABLA DETALLADA POR ÍTEM -->
+  <!-- TABLA DETALLE -->
   <div class="seccion titulo-seccion">Detalle por ítem</div>
-  <table>
+  <table id="tabla-detalle">
     <thead>
       <tr>
         <th class="row-left">Grupo</th>
-        <th>Nº Ítem</th>
+        <th>Nº ítem</th>
         <th class="row-left">Ítem</th>
         <th>Estado</th>
         <th class="row-left">Observaciones</th>
@@ -74,14 +162,105 @@
     <tbody>
       {{#each detalle}}
       <tr>
-        <td class="row-left">{{this.grupo}}</td>
+        <td class="row-left" data-grupo="{{this.grupo}}">{{this.grupo}}</td>
         <td>{{this.numero}}</td>
         <td class="row-left">{{this.item}}</td>
         <td>{{this.estado}}</td>
-        <td class="row-left">{{this.observaciones}}</td>
+        <td class="row-left">{{{highlightTags this.observaciones}}}</td>
       </tr>
       {{/each}}
     </tbody>
   </table>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script>
+    (function () {
+      Chart.defaults.devicePixelRatio = 2;
+
+      const nombresGrupo = {
+        1: "Información Normativa y Legal",
+        2: "Requisitos Generales - Estructura Empresarial",
+        3: "Organización del personal de la Instalación - Capacitación y entrenamiento",
+        4: "Memoria Descriptiva de la Instalación",
+        5: "Instalaciones y fuentes radiactivas",
+        6: "Protección Radiológica",
+        7: "Comunicación y manejo de Incidentes",
+        8: "Gestión y Mejora Continua",
+        9: "Gestión Documental"
+      };
+
+      const filasGrupos = Array.from(document.querySelectorAll('#tabla-grupos tbody tr'));
+      const labels = [], dataPct = [];
+      filasGrupos.forEach(tr => {
+        const tdGrupo = tr.querySelector('td[data-grupo]');
+        const n = parseInt(tdGrupo.getAttribute('data-grupo'), 10);
+        tdGrupo.textContent = n + '. ' + (nombresGrupo[n] || '');
+        const tdPct = tr.querySelector('td:last-child');
+        const pct = parseFloat(tdPct.textContent.replace('%','').trim());
+        labels.push(String(n));
+        dataPct.push(isNaN(pct) ? 0 : pct);
+      });
+
+      document.querySelectorAll('#tabla-detalle td[data-grupo]').forEach(td => {
+        const n = parseInt(td.getAttribute('data-grupo'), 10);
+        td.textContent = n + '. ' + (nombresGrupo[n] || '');
+      });
+
+      const colorBarra = "#4e79a7";
+      const colorBorde = "#2f5c8a";
+
+      new Chart(document.getElementById('barPR'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            data: dataPct,
+            backgroundColor: colorBarra,
+            borderColor: colorBorde,
+            borderWidth: 1.5
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          layout: { padding: { top: 14, right: 8, left: 8, bottom: 8 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (ctx) => ctx[0].label + '. ' + nombresGrupo[ctx[0].label],
+                label: (ctx) => ctx.parsed.y + '%'
+              }
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'start',
+              offset: -2,
+              clamp: true,
+              color: '#333',
+              font: { size: 10, weight: 'bold' },
+              formatter: (v) => '%' + Math.round(v)
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: 'Grupos', font: { size: 12 } },
+              grid: { color: 'rgba(0,0,0,.08)' }
+            },
+            y: {
+              beginAtZero: true,
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, callback: v => v + '%' },
+              title: { display: true, text: '% de cumplimiento', font: { size: 12 } },
+              grid: { color: 'rgba(0,0,0,.08)' }
+            }
+          }
+        },
+        plugins: [ChartDataLabels]
+      });
+    })();
+  </script>
 </body>
 </html>

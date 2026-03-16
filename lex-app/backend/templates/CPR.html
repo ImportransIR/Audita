@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Lista de Chequeo PR</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; color:#222; }
+    h1 { font-size:22px; margin:6px 0 2px 0; }
+    .sub { color:#555; font-size:12px; margin-bottom:16px; }
+
+    table { width:100%; border-collapse:collapse; margin-top:10px; }
+    th, td { border:1px solid #dcdcdc; padding:6px; font-size:11px; text-align:center; }
+    th { background:#eaf1ff; }
+    tfoot td { font-weight:bold; background:#eaf7ea; }
+    .row-left { text-align:left; }
+
+    /* TABLA DE LICENCIA / DATOS DE LA INSTALACIÓN */
+    .licencia-block{
+      margin-bottom:18px;
+      border:1px solid #00385b;
+    }
+    .tipo-operacion{
+      background:#00385b;
+      color:#fff;
+      font-size:11px;
+      font-weight:bold;
+      padding:4px 6px;
+    }
+    .tabla-licencia{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:0;
+      font-size:11px;
+    }
+    .tabla-licencia th{
+      background:#dde7f7;
+      border:1px solid #dcdcdc;
+      padding:4px;
+      text-align:center;
+      font-weight:bold;
+    }
+    .tabla-licencia td{
+      border:1px solid #dcdcdc;
+      padding:4px;
+      text-align:left;
+      vertical-align:top;
+    }
+    .tabla-licencia .lab{
+      font-weight:bold;
+      white-space:nowrap;
+      width:16%;
+    }
+    .tabla-licencia .niveles span{
+      display:inline-block;
+      margin-right:10px;
+    }
+    .tabla-licencia .niveles .check{
+      font-weight:bold;
+    }
+    .lista-practica{
+      margin:0;
+      padding-left:16px;
+    }
+    .lista-practica li{
+      margin-bottom:2px;
+    }
+    .objetivo,
+    .criterios{
+      font-size:11px;
+      margin:4px 0 0;
+    }
+
+    /* Ajuste de anchos detalle */
+    #tabla-detalle th:nth-child(2), #tabla-detalle td:nth-child(2) { width:6%; }
+    #tabla-detalle th:nth-child(4), #tabla-detalle td:nth-child(4) { width:8%; }
+    #tabla-detalle th:nth-child(3), #tabla-detalle td:nth-child(3) { width:28%; }
+    #tabla-detalle th:nth-child(5), #tabla-detalle td:nth-child(5) { width:50%; }
+
+    .seccion { margin-top:18px; }
+    .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; text-align:left; }
+
+    /* Marco de la gráfica */
+    .chart-frame {
+      width: 100%;
+      max-width: 920px;
+      margin: 6px auto;
+      padding: 10px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      page-break-inside: avoid;
+    }
+    .chart-frame canvas {
+      width: 100% !important;
+      height: 210px !important;
+      display: block;
+    }
+    .om-highlight{
+      background:#5a97e2;
+      padding:0 2px;
+      border-radius:3px;
+      font-weight:600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BLOQUE LICENCIA / DATOS DE LA INSTALACIÓN -->
+  <div class="licencia-block">
+    <div class="tipo-operacion">
+      <strong>TIPO DE OPERACIÓN:</strong>
+      Licencia de operación LO-SGC-0032 - Vigencia 6 años - Fuente Categoría 2
+    </div>
+
+    <table class="tabla-licencia">
+      <tr>
+        <th colspan="6">DATOS DE LA INSTALACIÓN</th>
+      </tr>
+      <tr>
+        <td class="lab">FECHA</td>
+        <td>29/10/2025</td>
+        <td class="lab">NOMBRE O RAZÓN SOCIAL</td>
+        <td>INNERGY SAS S.A.S</td>
+        <td class="lab">NIT</td>
+        <td>900360001-6</td>
+      </tr>
+      <tr>
+        <td class="lab">PRÁCTICA AUTORIZADA</td>
+        <td colspan="3">
+          <ul class="lista-practica">
+            <li>Perfilaje y registro de pozos petroleros</li>
+            <li>Trazadores radiactivos</li>
+            <li>Transporte terrestre dentro del territorio nacional del material radiactivo autorizado en el título III de la presente autorización</li>
+            <li>Empleo de fuentes radiactivas abiertas de I-131 para su uso como trazadores en los perfiles de inyección de pozo para definir las distribuciones del fluido inyectado.</li>
+            <li>Importación, Reexportación y almacenamiento temporal de las fuentes asociadas a la práctica.</li>
+          </ul>
+        </td>
+        <td class="lab">CATEGORÍA</td>
+        <td>Categoría 2</td>
+      </tr>
+      <tr>
+        <td class="lab">NIVEL DE SEGURIDAD FÍSICA</td>
+        <td colspan="2">
+          Reforzado:<br>
+          Básico:<br>
+          Prudente:
+        </td>
+        <td class="lab">NIVEL DE SEGURIDAD</td>
+        <td colspan="2" class="niveles">
+          <span>A ☐</span>
+          <span class="check">B ☑</span>
+          <span>C ☐</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="lab">DIRECCIÓN ADMINISTRATIVA</td>
+        <td colspan="5">Calle 11A # 97 A - 19, Piso 5</td>
+      </tr>
+      <tr>
+        <td class="lab">DIRECCIÓN EMPLAZAMIENTO</td>
+        <td colspan="5">Kilómetro 11 Vía al centro de Ecopetrol - Costado derecho Bodega No 1</td>
+      </tr>
+      <tr>
+        <td class="lab">TELÉFONO</td>
+        <td>601 211 60 90</td>
+        <td class="lab">CIUDAD / DEPARTAMENTO</td>
+        <td colspan="3">Barrancabermeja - Santander</td>
+      </tr>
+      <tr>
+        <td class="lab">NOMBRE REPRESENTANTE LEGAL</td>
+        <td colspan="5">Leonardo Lozano Sanabria</td>
+      </tr>
+      <tr>
+        <td class="lab">NOMBRE OPR - PRINCIPAL</td>
+        <td colspan="5">Diego Fernando Pérez Plata</td>
+      </tr>
+      <tr>
+        <td class="lab">NOMBRE OPR - SUPLENTE</td>
+        <td colspan="5">Alejandro José Linares Rincón</td>
+      </tr>
+      <tr>
+        <td class="lab">AUDITOR LÍDER</td>
+        <td colspan="5">Angela Patricia Diaz Espitia</td>
+      </tr>
+      <tr>
+        <td class="lab">AUDITADO</td>
+        <td colspan="5">
+          * Diego Fernando Pérez Plata - Oficial de protección Radiológica<br>
+          * Alejandro José Linares Rincón – Oficial de protección radiológica – Suplente<br>
+          * Adriana Henao – Coordinador HSEQ
+        </td>
+      </tr>
+    </table>
+
+    <p class="objetivo">
+      <strong>Objetivo:</strong>
+      Verificar el cumplimiento de las normas de protección radiológica y evaluar la efectividad de las medidas adoptadas en el área de trabajo.
+    </p>
+    <p class="criterios">
+      <strong>Criterios de Calificación:</strong>
+      El aspecto analizado no está implementado (0), el aspecto analizado está implementado parcialmente (1),
+      el aspecto analizado está implementado totalmente (2), el aspecto analizado No Aplica al proceso a auditar.
+    </p>
+  </div>
+
+  <!-- CONTENIDO ORIGINAL DEL INFORME -->
+  <h1>Lista de Chequeo PR</h1>
+  <div class="sub">
+    <div><strong>Cliente:</strong> {{cliente}}</div>
+    <div><strong>Fecha:</strong> {{fecha}}</div>
+  </div>
+
+  <!-- TABLA DE RESULTADOS -->
+  <table id="tabla-grupos">
+    <thead>
+      <tr>
+        <th class="row-left">Elemento (Grupo)</th>
+        <th>Puntaje posible</th>
+        <th>Puntaje obtenido</th>
+        <th>% de cumplimiento</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each filas}}
+      <tr>
+        <td class="row-left" data-grupo="{{this.elemento}}">{{this.elemento}}</td>
+        <td>{{this.posible}}</td>
+        <td>{{this.obtenido}}</td>
+        <td>{{this.pct}}%</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="row-left">RESULTADO FINAL</td>
+        <td>{{total.posible}}</td>
+        <td>{{total.obtenido}}</td>
+        <td>{{total.pct}}%</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <!-- TÍTULO DE LA GRÁFICA -->
+  <div class="titulo-seccion">Resultados por grupo</div>
+
+  <!-- GRÁFICA -->
+  <div class="chart-frame seccion">
+    <canvas id="barPR" width="1840" height="420"></canvas>
+  </div>
+
+  <!-- TABLA DETALLE -->
+  <div class="seccion titulo-seccion">Detalle por ítem</div>
+  <table id="tabla-detalle">
+    <thead>
+      <tr>
+        <th class="row-left">Grupo</th>
+        <th>Nº ítem</th>
+        <th class="row-left">Ítem</th>
+        <th>Estado</th>
+        <th class="row-left">Observaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each detalle}}
+      <tr>
+        <td class="row-left" data-grupo="{{this.grupo}}">{{this.grupo}}</td>
+        <td>{{this.numero}}</td>
+        <td class="row-left">{{this.item}}</td>
+        <td>{{this.estado}}</td>
+        <td class="row-left">{{this.observaciones}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+  <script>
+    (function () {
+      Chart.defaults.devicePixelRatio = 2;
+
+      const nombresGrupo = {
+        1: "Información Normativa y Legal",
+        2: "Requisitos Generales - Estructura Empresarial",
+        3: "Organización del personal de la Instalación - Capacitación y entrenamiento",
+        4: "Memoria Descriptiva de la Instalación",
+        5: "Instalaciones y fuentes radiactivas",
+        6: "Protección Radiológica",
+        7: "Comunicación y manejo de Incidentes",
+        8: "Gestión y Mejora Continua",
+        9: "Gestión Documental"
+      };
+
+      const filasGrupos = Array.from(document.querySelectorAll('#tabla-grupos tbody tr'));
+      const labels = [], dataPct = [];
+      filasGrupos.forEach(tr => {
+        const tdGrupo = tr.querySelector('td[data-grupo]');
+        const n = parseInt(tdGrupo.getAttribute('data-grupo'), 10);
+        tdGrupo.textContent = n + '. ' + (nombresGrupo[n] || '');
+        const tdPct = tr.querySelector('td:last-child');
+        const pct = parseFloat(tdPct.textContent.replace('%','').trim());
+        labels.push(String(n));
+        dataPct.push(isNaN(pct) ? 0 : pct);
+      });
+
+      document.querySelectorAll('#tabla-detalle td[data-grupo]').forEach(td => {
+        const n = parseInt(td.getAttribute('data-grupo'), 10);
+        td.textContent = n + '. ' + (nombresGrupo[n] || '');
+      });
+
+      const colorBarra = "#4e79a7";
+      const colorBorde = "#2f5c8a";
+
+      new Chart(document.getElementById('barPR'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            data: dataPct,
+            backgroundColor: colorBarra,
+            borderColor: colorBorde,
+            borderWidth: 1.5
+          }]
+        },
+        options: {
+          maintainAspectRatio: false,
+          layout: { padding: { top: 14, right: 8, left: 8, bottom: 8 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (ctx) => ctx[0].label + '. ' + nombresGrupo[ctx[0].label],
+                label: (ctx) => ctx.parsed.y + '%'
+              }
+            },
+            datalabels: {
+              anchor: 'end',
+              align: 'start',
+              offset: -2,
+              clamp: true,
+              color: '#333',
+              font: { size: 10, weight: 'bold' },
+              formatter: (v) => '%' + Math.round(v)
+            }
+          },
+          scales: {
+            x: {
+              title: { display: true, text: 'Grupos', font: { size: 12 } },
+              grid: { color: 'rgba(0,0,0,.08)' }
+            },
+            y: {
+              beginAtZero: true,
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, callback: v => v + '%' },
+              title: { display: true, text: '% de cumplimiento', font: { size: 12 } },
+              grid: { color: 'rgba(0,0,0,.08)' }
+            }
+          }
+        },
+        plugins: [ChartDataLabels]
+      });
+    })();
+
+    (function () {
+      // Resalta en todas las celdas de OBSERVACIONES (columna 5 de #tabla-detalle)
+      const obsCells = document.querySelectorAll('#tabla-detalle tbody td:nth-child(5)');
+
+      obsCells.forEach(cell => highlightOM(cell));
+
+      function highlightOM(root){
+        // Repite hasta que ya no queden más "OM:"
+        while (true){
+          const startInfo = findNextOMStart(root);
+          if (!startInfo) break;
+
+          const { node: startNode, offset: startOffset } = startInfo;
+
+          // Si "OM:" no empieza al inicio del textNode, separamos
+          let sNode = startNode;
+          if (startOffset > 0) sNode = startNode.splitText(startOffset);  // ahora sNode empieza con "OM:"
+
+          // Construye lista de text nodes (excluyendo los ya resaltados)
+          const nodes = getTextNodes(root);
+
+          // Encuentra el índice de sNode en la lista
+          let i = nodes.indexOf(sNode);
+          if (i === -1) return; // seguridad
+
+          // Busca el primer punto desde sNode hacia adelante
+          let endNode = nodes[i];
+          let endOffset = endNode.nodeValue.indexOf('.');
+          while (endOffset === -1 && i < nodes.length - 1){
+            i++;
+            endNode = nodes[i];
+            endOffset = endNode.nodeValue.indexOf('.');
+          }
+          // Si no se encontró punto, resalta hasta el final del último nodo
+          if (endOffset === -1) endOffset = endNode.nodeValue.length;
+
+          // Corta justo DESPUÉS del punto para incluirlo
+          if (endOffset < endNode.nodeValue.length) endNode.splitText(endOffset);
+
+          // Envuelve con <span class="om-highlight"> ... </span>
+          const range = document.createRange();
+          range.setStart(sNode, 0);
+          range.setEnd(endNode, endOffset);
+          const span = document.createElement('span');
+          span.className = 'om-highlight';
+          range.surroundContents(span);
+        }
+      }
+
+      // Busca el próximo "OM:" (case-insensitive) en text nodes que no estén ya resaltados
+      function findNextOMStart(root){
+        const nodes = getTextNodes(root);
+        for (const n of nodes){
+          const txtUpper = n.nodeValue.toUpperCase();
+          const idx = txtUpper.indexOf('OM:');
+          if (idx !== -1) return { node: n, offset: idx };
+        }
+        return null;
+      }
+
+      // Devuelve todos los text nodes dentro de root, excluyendo los que ya están dentro de .om-highlight
+      function getTextNodes(root){
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node){
+            return node.parentElement && !node.parentElement.closest('.om-highlight')
+              ? NodeFilter.FILTER_ACCEPT
+              : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const out = [];
+        let n;
+        while ((n = walker.nextNode())) out.push(n);
+        return out;
+      }
+    })();
+  </script>
+</body>
+</html>

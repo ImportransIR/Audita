@@ -1,8 +1,14 @@
 import express from "express";
-import { prisma } from "../prisma.js";  
+import multer from "multer";
+import { prisma } from "../prisma.js";
 
 const router = express.Router();
 
+// Multer en memoria (hasta 10 MB)
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 },
+});
 
 /* ========================
    ESTADOS y HELPERS
@@ -51,8 +57,6 @@ async function actualizarEstadoEvaluacion(evaluacionId) {
 /* ========================
    LISTADO DE ASIGNACIONES
 ======================== */
-// Devuelve evaluaciones con cliente, norma, evaluador y el estado PERSISTIDO.
-// Si alguna no tiene estadoId, lo calcula y lo guarda al vuelo.
 router.get("/asignaciones", async (_req, res) => {
   try {
     const evaluaciones = await prisma.evaluacion.findMany({
@@ -111,17 +115,30 @@ router.get("/:id/articulos", async (req, res) => {
       cumple: avance.cumple ?? null,
       documento: avance.evidencia ?? "",
       observaciones: avance.observaciones ?? "",
+      // si quieres exponer también en SÍ/NO:
+      imagenUrl: avance.imagenUrl ?? null,
     };
   });
 
   res.json(respuesta);
 });
 
-// Guardar (sí/no) y ACTUALIZAR estado persistido
-router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
+// Guardar (sí/no) con URL/imagen y ACTUALIZAR estado
+router.post("/:evalId/articulo/:articuloId/guardar", upload.single("imagen"), async (req, res) => {
   const evaluacionid = Number(req.params.evalId);
-  const articuloid = Number(req.params.articuloId);
-  const { cumple, documento, observaciones } = req.body;
+  const articuloid   = Number(req.params.articuloId);
+
+  // soporta JSON o multipart: en multipart todos llegan como string
+  const cumpleStr = req.body.cumple;
+  const cumple =
+    cumpleStr === undefined ? null :
+    (cumpleStr === true || cumpleStr === "true" ? true :
+     (cumpleStr === false || cumpleStr === "false" ? false : null));
+
+  const documento     = req.body.documento ?? null;
+  const observaciones = req.body.observaciones ?? null;
+  const imagen_url    = (req.body.imagen_url?.trim() || null);
+  const archivo       = req.file; // Buffer en memoria si se subió
 
   try {
     const existente = await prisma.evaluacionArticulo.findFirst({
@@ -129,25 +146,18 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
       select: { id: true },
     });
 
+    const data = {
+      cumple,
+      evidencia: documento,
+      observaciones,
+      imagenUrl: imagen_url,
+      ...(archivo ? { imagen: archivo.buffer } : {}), // solo si se sube
+    };
+
     if (existente) {
-      await prisma.evaluacionArticulo.update({
-        where: { id: existente.id },
-        data: {
-          cumple,
-          evidencia: documento ?? null,
-          observaciones: observaciones ?? null,
-        },
-      });
+      await prisma.evaluacionArticulo.update({ where: { id: existente.id }, data });
     } else {
-      await prisma.evaluacionArticulo.create({
-        data: {
-          evaluacionid,
-          articuloid,
-          cumple,
-          evidencia: documento ?? null,
-          observaciones: observaciones ?? null,
-        },
-      });
+      await prisma.evaluacionArticulo.create({ data: { evaluacionid, articuloid, ...data } });
     }
 
     const estado = await actualizarEstadoEvaluacion(evaluacionid);
@@ -158,18 +168,15 @@ router.post("/:evalId/articulo/:articuloId/guardar", async (req, res) => {
   }
 });
 
-// Progreso (sí/no): siguiente artículo pendiente
+/* ========================
+   PROGRESO SÍ/NO y FINALIZADA
+======================== */
 router.get("/:id/progreso", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const evaluacion = await prisma.evaluacion.findUnique({
-      where: { id: evaluacionId },
-    });
-
-    if (!evaluacion) {
-      return res.status(404).json({ error: "Evaluación no encontrada" });
-    }
+    const evaluacion = await prisma.evaluacion.findUnique({ where: { id: evaluacionId } });
+    if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
     const articulosEvaluacion = await prisma.evaluacionArticulo.findMany({
       where: { evaluacionid: evaluacionId },
@@ -185,9 +192,7 @@ router.get("/:id/progreso", async (req, res) => {
       return res.json({ articuloId: primero?.id ?? null });
     }
 
-    const pendiente = articulosEvaluacion.find(
-      (a) => a.cumple === null && a.resultado3 === null
-    );
+    const pendiente = articulosEvaluacion.find((a) => a.cumple === null && a.resultado3 === null);
     const articuloId = pendiente ? pendiente.articuloid : articulosEvaluacion[0].articuloid;
 
     res.json({ articuloId });
@@ -197,22 +202,15 @@ router.get("/:id/progreso", async (req, res) => {
   }
 });
 
-// ¿Finalizada? (sí/no o auditoría): todas las filas respondidas
 router.get("/:id/finalizada", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const total = await prisma.evaluacionArticulo.count({
-      where: { evaluacionid: evaluacionId },
-    });
-
+    const total = await prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } });
     if (total === 0) return res.json({ finalizada: false });
 
     const contestadas = await prisma.evaluacionArticulo.count({
-      where: {
-        evaluacionid: evaluacionId,
-        OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }],
-      },
+      where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
     });
 
     res.json({ finalizada: total > 0 && total === contestadas });
@@ -222,23 +220,16 @@ router.get("/:id/finalizada", async (req, res) => {
   }
 });
 
-// Datos generales de la evaluación (incluye estado persistido)
+// Datos generales
 router.get("/:id", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
     const evaluacion = await prisma.evaluacion.findUnique({
       where: { id: evaluacionId },
-      include: {
-        norma: true,
-        cliente: true,
-        estado: true,
-      },
+      include: { norma: true, cliente: true, estado: true },
     });
-
-    if (!evaluacion) {
-      return res.status(404).json({ error: "Evaluación no encontrada" });
-    }
+    if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
     res.json(evaluacion);
   } catch (error) {
@@ -251,7 +242,7 @@ router.get("/:id", async (req, res) => {
    AUDITORÍA (Resultado3)
 ======================== */
 
-// Artículos de auditoría con grupo, número y resultado3 (incluye articuloId)
+// Artículos de auditoría (incluye imagenUrl)
 router.get("/:id/auditoria/articulos", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
@@ -267,29 +258,20 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
       (evaluacion.norma?.tipoId === 3);
     if (!esAuditoria) return res.status(400).json({ error: "Solo aplica para Auditoría" });
 
-    // Trae datos + orden inicial por grupo e ID (estable)
     const rows = await prisma.evaluacionArticulo.findMany({
       where: { evaluacionid: evaluacionId },
       include: {
         Articulo: {
           select: {
-            id: true,
-            numero: true,
-            titulo: true,
-            texto: true,
-            modo_verificacion: true,
-            contenido_entregable: true,
+            id: true, numero: true, titulo: true, texto: true,
+            modo_verificacion: true, contenido_entregable: true,
           },
         },
         grupo: { select: { id: true, nombre: true, orden: true } },
       },
-      orderBy: [
-        { grupo: { orden: "asc" } },
-        { Articulo: { id: "asc" } },
-      ],
+      orderBy: [{ grupo: { orden: "asc" } }, { Articulo: { id: "asc" } }],
     });
 
-    // Mapeo para el front (incluye articuloId)
     const items = rows.map((e) => ({
       idEA: e.id,
       articuloId: e.articuloid ?? e.Articulo?.id ?? null,
@@ -302,9 +284,9 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
       resultado3: e.resultado3 ?? null,
       documento: e.evidencia || "",
       observaciones: e.observaciones || "",
+      imagenUrl: e.imagenUrl ?? null, // <- añadimos la URL si existe
     }));
 
-    // Orden robusto por número (1.2 < 1.10)
     const norm = (num = "") =>
       String(num).split(".")
         .map((n) => n.replace(/\D+/g, ""))
@@ -319,38 +301,43 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
 
     return res.json(items);
   } catch (e) {
-    console.error('GET /:id/auditoria/articulos', e);
+    console.error("GET /:id/auditoria/articulos", e);
     return res.status(500).json({ error: "Error al obtener artículos de auditoría" });
   }
 });
 
-
-// Guardar ítem de auditoría (3 vías) y ACTUALIZAR estado persistido
-router.put("/auditoria/item/:idEA", async (req, res) => {
+// Guardar auditoría (3 vías) con URL/imagen
+router.put("/auditoria/item/:idEA", upload.single("imagen"), async (req, res) => {
   const idEA = Number(req.params.idEA);
-  const { resultado3, documento, observaciones } = req.body || {};
+
+  const resultado3Raw = req.body.resultado3 ?? null;
+  const permitidos = [null, "CUMPLE", "PARCIAL", "NO_CUMPLE", "null"];
+  if (!permitidos.includes(resultado3Raw)) {
+    return res.status(400).json({ error: "resultado3 inválido" });
+  }
+  const resultado3 = (resultado3Raw === "null") ? null : resultado3Raw;
+
+  const documento     = req.body.documento ?? null;
+  const observaciones = req.body.observaciones ?? null;
+  const imagen_url    = (req.body.imagen_url?.trim() || null);
+  const archivo       = req.file;
 
   try {
-    const permitidos = [null, "CUMPLE", "PARCIAL", "NO_CUMPLE"];
-    const valor = resultado3 ?? null;
-    if (!permitidos.includes(valor)) {
-      return res.status(400).json({ error: "resultado3 inválido" });
-    }
-
     const ea = await prisma.evaluacionArticulo.findUnique({
       where: { id: idEA },
       select: { evaluacionid: true },
     });
     if (!ea) return res.status(404).json({ error: "Ítem no encontrado" });
 
-    await prisma.evaluacionArticulo.update({
-      where: { id: idEA },
-      data: {
-        resultado3: valor,
-        evidencia: documento ?? null,
-        observaciones: observaciones ?? null,
-      },
-    });
+    const data = {
+      resultado3,
+      evidencia: documento,
+      observaciones,
+      imagenUrl: imagen_url,
+      ...(archivo ? { imagen: archivo.buffer } : {}),
+    };
+
+    await prisma.evaluacionArticulo.update({ where: { id: idEA }, data });
 
     const estado = await actualizarEstadoEvaluacion(ea.evaluacionid);
     return res.status(200).json({ ok: true, estado });
@@ -360,45 +347,23 @@ router.put("/auditoria/item/:idEA", async (req, res) => {
   }
 });
 
-// Progreso de auditoría: siguiente con resultado3 === null
-router.get("/:id/auditoria/progreso", async (req, res) => {
-  const evaluacionId = Number(req.params.id);
-
+/* ========================
+   IMAGEN BINARIA: VIEW/DOWNLOAD
+======================== */
+router.get("/auditoria/item/:idEA/imagen", async (req, res) => {
+  const idEA = Number(req.params.idEA);
   try {
-    const ea = await prisma.evaluacionArticulo.findMany({
-      where: { evaluacionid: evaluacionId },
-      orderBy: { articuloid: "asc" },
-      select: { articuloid: true, resultado3: true },
+    const row = await prisma.evaluacionArticulo.findUnique({
+      where: { id: idEA },
+      select: { imagen: true },
     });
-
-    if (ea.length === 0) return res.json({ articuloId: null });
-
-    const pendiente = ea.find((x) => x.resultado3 === null);
-    const articuloId = pendiente ? pendiente.articuloid : ea[0].articuloid;
-
-    res.json({ articuloId });
+    if (!row || !row.imagen) return res.status(404).send("Sin imagen");
+    // Si decides guardar mimetype en el futuro, úsalo aquí:
+    res.set("Content-Type", "application/octet-stream");
+    res.send(Buffer.from(row.imagen));
   } catch (e) {
-    console.error("GET /:id/auditoria/progreso", e);
-    res.status(500).json({ error: "Error al obtener progreso de auditoría" });
-  }
-});
-
-// ¿Finalizada auditoría? (todas con resultado3 != null)
-router.get("/:id/auditoria/finalizada", async (req, res) => {
-  const evaluacionId = Number(req.params.id);
-
-  try {
-    const total = await prisma.evaluacionArticulo.count({
-      where: { evaluacionid: evaluacionId },
-    });
-    const contestadas = await prisma.evaluacionArticulo.count({
-      where: { evaluacionid: evaluacionId, NOT: { resultado3: null } },
-    });
-
-    res.json({ finalizada: total > 0 && total === contestadas });
-  } catch (e) {
-    console.error("GET /:id/auditoria/finalizada", e);
-    res.status(500).json({ error: "Error al verificar finalización" });
+    console.error("GET /auditoria/item/:idEA/imagen", e);
+    res.status(500).send("Error al obtener imagen");
   }
 });
 

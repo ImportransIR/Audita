@@ -15,9 +15,12 @@ const normaForm = ref({
   codigo: '',
   tipoId: '',
   descripcion: '',
-  cantidadArticulos: 1,
-  articulos: [
-    { titulo: '', descripcion: '', entregable: '', contenido_entregable: '' }
+  grupos: [
+    {
+      nombre: '',
+      descripcion: '',
+      articulos: [{ titulo: '', numero: '', descripcion: '', entregable: '', contenido_entregable: '' }]
+    }
   ]
 });
 
@@ -42,22 +45,45 @@ onMounted(async () => {
     if (isEdit.value) {
       const data = await obtenerNormaPorId(route.params.id);
       if (!data) throw new Error('No se encontró la norma');
+
+      const gruposFormateados = data.grupos?.length > 0
+        ? data.grupos.map(g => ({
+            nombre: g.nombre || '',
+            descripcion: g.descripcion || '',
+            articulos: (g.articulos || []).map(a => ({
+              numero: a.numero || '',
+              titulo: a.titulo || '',
+              descripcion: a.texto || '',
+              entregable: a.modo_verificacion || '',
+              contenido_entregable: a.contenido_entregable || ''
+            }))
+          }))
+        : [];
+
+      // Mapear artículos sin grupo si los hubiese (old data)
+      if (data.articulos && data.articulos.length > 0) {
+          gruposFormateados.push({
+            nombre: 'Artículos generales',
+            descripcion: '',
+            articulos: data.articulos.map(a => ({
+              numero: a.numero || '',
+              titulo: a.titulo || '',
+              descripcion: a.texto || '',
+              entregable: a.modo_verificacion || '',
+              contenido_entregable: a.contenido_entregable || ''
+            }))
+          })
+      }
+
       normaForm.value = {
         titulo: data.titulo,
         codigo: data.codigo,
         tipoId: data.tipoId,
         descripcion: data.descripcion || '',
-        cantidadArticulos: data.articulos?.length || 1,
-        articulos: (data.articulos || []).map(a => ({
-          titulo: a.titulo || '',
-          descripcion: a.texto || '',
-          entregable: a.modo_verificacion || '',
-          contenido_entregable: a.contenido_entregable || ''
-        }))
+        grupos: gruposFormateados.length > 0 ? gruposFormateados : [{
+          nombre: '', descripcion: '', articulos: [{ titulo: '', numero: '', descripcion: '', entregable: '', contenido_entregable: '' }]
+        }]
       };
-      if (!normaForm.value.articulos.length) {
-        normaForm.value.articulos = [{ titulo: '', descripcion: '', entregable: '', contenido_entregable: '' }];
-      }
     }
   } catch (e) {
     showError(e.message || 'Error cargando datos');
@@ -65,17 +91,29 @@ onMounted(async () => {
   loading.value = false;
 });
 
-function setCantidadArticulos() {
-  let n = parseInt(normaForm.value.cantidadArticulos) || 1;
-  if (n < 1) n = 1;
-  if (n > 50) n = 50;
-  normaForm.value.cantidadArticulos = n;
-  while (normaForm.value.articulos.length < n) {
-    normaForm.value.articulos.push({ titulo: '', descripcion: '', entregable: '', contenido_entregable: '' });
+function agregarGrupo() {
+  normaForm.value.grupos.push({
+    nombre: '',
+    descripcion: '',
+    articulos: [{ titulo: '', numero: '', descripcion: '', entregable: '', contenido_entregable: '' }]
+  });
+}
+
+function eliminarGrupo(index) {
+  normaForm.value.grupos.splice(index, 1);
+  if (normaForm.value.grupos.length === 0) {
+    agregarGrupo();
   }
-  while (normaForm.value.articulos.length > n) {
-    normaForm.value.articulos.pop();
-  }
+}
+
+function agregarArticulo(grupoIndex) {
+  normaForm.value.grupos[grupoIndex].articulos.push({
+    titulo: '', numero: '', descripcion: '', entregable: '', contenido_entregable: ''
+  });
+}
+
+function eliminarArticulo(grupoIndex, articuloIndex) {
+  normaForm.value.grupos[grupoIndex].articulos.splice(articuloIndex, 1);
 }
 
 async function guardar() {
@@ -93,13 +131,20 @@ async function guardar() {
       codigo: normaForm.value.codigo,
       tipoId: Number(normaForm.value.tipoId),
       descripcion: normaForm.value.descripcion,
-      articulos: normaForm.value.articulos.map(a => ({
-        titulo: a.titulo,
-        texto: a.descripcion, // Backend espera campo 'texto'
-        modo_verificacion: a.entregable,
-        contenido_entregable: a.contenido_entregable
+      grupos: normaForm.value.grupos.map((g, gi) => ({
+         nombre: g.nombre || `Grupo ${gi + 1}`,
+         orden: gi + 1,
+         descripcion: g.descripcion,
+         articulos: g.articulos.map(a => ({
+           numero: a.numero,
+           titulo: a.titulo,
+           texto: a.descripcion,
+           modo_verificacion: a.entregable,
+           contenido_entregable: a.contenido_entregable
+         }))
       }))
     };
+    
     let result;
     if (isEdit.value) {
       result = await editarNorma(route.params.id, payload);
@@ -132,6 +177,7 @@ function volver() {
     <transition name="fade">
       <div v-if="showMsg" class="success-msg">{{ mensaje }}</div>
     </transition>
+    
     <div class="form-row">
       <label>Nombre:</label>
       <input v-model="normaForm.titulo" class="input-form" placeholder="Nombre de la norma" />
@@ -151,52 +197,70 @@ function volver() {
       <label>Descripción:</label>
       <textarea v-model="normaForm.descripcion" class="input-form" placeholder="Descripción completa..." rows="3" />
     </div>
-    <div class="form-row">
-      <label>Cantidad de artículos:</label>
-      <input type="number" min="1" max="50" v-model.number="normaForm.cantidadArticulos" class="input-form" @change="setCantidadArticulos" />
-      <button @click="setCantidadArticulos" type="button" class="btn-apply">Aplicar</button>
+
+    <!-- Grupos de norma -->
+    <div class="grupos-container">
+      <div class="grupos-header">
+        <h4>Estructura (Grupos y Artículos)</h4>
+        <button @click="agregarGrupo" type="button" class="btn-apply btn-add-grupo">+ Agregar Grupo</button>
+      </div>
+
+      <div v-for="(grupo, gIdx) in normaForm.grupos" :key="gIdx" class="grupo-card">
+        <div class="grupo-header-row">
+          <input v-model="grupo.nombre" class="input-form grupo-title" :placeholder="`Nombre del Grupo ${gIdx + 1}`" />
+          <button @click="eliminarGrupo(gIdx)" class="btn-delete" title="Eliminar Grupo">🗑</button>
+        </div>
+        
+        <table class="tabla-editable">
+          <thead>
+            <tr>
+              <th width="80px">Número</th>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Entregable</th>
+              <th>Contenido entregable</th>
+              <th width="50px"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(art, aIdx) in grupo.articulos" :key="aIdx">
+              <td>
+                <input v-model="art.numero" class="input-celda" placeholder="Ej: 1.1" />
+              </td>
+              <td>
+                <input v-model="art.titulo" class="input-celda" placeholder="Título" />
+              </td>
+              <td>
+                <textarea v-model="art.descripcion" class="textarea-celda" placeholder="Descripción detallada"></textarea>
+              </td>
+              <td>
+                <input v-model="art.entregable" class="input-celda" placeholder="Entregable" />
+              </td>
+              <td>
+                <input v-model="art.contenido_entregable" class="input-celda" placeholder="Contenido esperado" />
+              </td>
+              <td style="text-align:center;">
+                <button @click="eliminarArticulo(gIdx, aIdx)" class="btn-delete btn-sm" title="Eliminar artículo">✕</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <button @click="agregarArticulo(gIdx)" type="button" class="btn-apply btn-add-articulo">+ Agregar Artículo</button>
+      </div>
     </div>
-    <h4 style="margin-top:2rem">Artículos</h4>
-    <div class="tabla-edit-contenedor">
-      <table class="tabla-editable">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Título</th>
-            <th>Descripción</th>
-            <th>Entregable</th>
-            <th>Contenido entregable</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(art, idx) in normaForm.articulos" :key="idx">
-            <td>{{ idx + 1 }}</td>
-            <td>
-              <input v-model="art.titulo" class="input-celda" placeholder="Título" />
-            </td>
-            <td>
-              <textarea v-model="art.descripcion" class="textarea-celda" placeholder="Descripción"></textarea>
-            </td>
-            <td>
-              <input v-model="art.entregable" class="input-celda" placeholder="Entregable" />
-            </td>
-            <td>
-              <input v-model="art.contenido_entregable" class="input-celda" placeholder="Contenido entregable" />
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+
     <div class="form-actions">
-      <button :disabled="guardando" @click="guardar">{{ isEdit ? 'Actualizar' : 'Guardar' }}</button>
+      <button :disabled="guardando" @click="guardar">{{ isEdit ? 'Actualizar Norma' : 'Guardar Norma' }}</button>
     </div>
   </div>
   <div v-else class="cargando">Cargando...</div>
 </template>
 
 <style scoped>
+/* .. existing base styles .. */
 .form-norma {
-  max-width: 950px;
+  max-width: 1000px;
   margin: 0 auto;
   background: #fff;
   border-radius: 16px;
@@ -208,7 +272,6 @@ h2 {
   margin-top: 0.5rem;
   font-size: 2rem;
   color: #233c7a;
-  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 .form-row {
   margin-bottom: 1.25rem;
@@ -239,9 +302,54 @@ h2 {
   border-color: #4469c8;
   box-shadow: 0 0 0 2px #b3c8fa33;
 }
-.form-row textarea {
-  min-height: 44px;
+
+/* Nuevos Estilos de Grupos y Articulos */
+.grupos-container {
+  margin-top: 2rem;
 }
+.grupos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.grupos-header h4 {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin: 0;
+}
+.grupo-card {
+  background: #f4f7fc;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.grupo-header-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.grupo-title {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+}
+.btn-delete:hover {
+  background: #c0392b;
+}
+.btn-delete.btn-sm {
+  padding: 0.3rem 0.6rem;
+}
+
 .btn-apply {
   background: #2d53a6;
   color: #fff;
@@ -250,115 +358,62 @@ h2 {
   padding: 0.52rem 1.2rem;
   font-size: 1rem;
   font-weight: 600;
-  margin-left: 0.2rem;
   cursor: pointer;
   transition: background 0.14s;
 }
-.btn-apply:hover {
-  background: #29458a;
-}
-.form-actions {
-  margin-top: 1.6rem;
-  text-align: right;
-}
-button {
-  background: #212f55;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  padding: 0.5rem 1.7rem;
-  font-size: 1.05rem;
-  cursor: pointer;
-  font-family: inherit;
-}
-button[disabled] {
-  background: #b4b4b4;
-  cursor: not-allowed;
-}
-.btn-back {
-  margin-bottom: 0.6rem;
-  background: #233c7a;
-  color: #fff;
-  padding: 0.5rem 1.3rem;
-}
-.error-msg {
-  color: #c0392b;
-  margin-bottom: 0.7rem;
-  font-weight: bold;
-}
-.success-msg {
-  color: #2ecc71;
-  margin-bottom: 0.7rem;
-  font-weight: bold;
-}
-.cargando {
-  text-align: center;
-  padding: 2rem;
-  font-size: 1.2rem;
-  color: #2c3e50;
-}
-.tabla-edit-contenedor {
-  margin-top: 1rem;
-  background: transparent;
-  border-radius: 15px;
-  overflow-x: auto;
-}
+.btn-apply:hover { background: #29458a; }
+.btn-add-grupo { background: #27ae60; }
+.btn-add-grupo:hover { background: #2ecc71; }
+.btn-add-articulo { background: #8e44ad; margin-top: 0.8rem;}
+.btn-add-articulo:hover { background: #9b59b6; }
+
+/* Styles tabla */
 .tabla-editable {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   background: #fff;
-  border-radius: 15px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 6px 22px 0 #3c4b6220;
-  font-family: inherit;
-  font-size: 1.01rem;
+  box-shadow: 0 4px 15px 0 #3c4b6215;
+  font-size: 0.95rem;
 }
 .tabla-editable th, .tabla-editable td {
-  padding: 0.85rem 0.7rem;
+  padding: 0.6rem;
   text-align: left;
 }
 .tabla-editable th {
-  background: #f2f6fb;
+  background: #e4ebf5;
   color: #233c7a;
   font-weight: 700;
-  border-bottom: 2px solid #e5eaf3;
-  font-size: 1.04rem;
+  border-bottom: 2px solid #dce4f0;
 }
 .tabla-editable td {
   border-bottom: 1px solid #ecf1f7;
-  background: #fff;
-  color: #232c3c;
-}
-.tabla-editable tr:last-child td { border-bottom: none; }
-.tabla-editable tbody tr {
-  transition: background 0.13s;
-}
-.tabla-editable tbody tr:hover td {
-  background: #f7faff;
+  vertical-align: top;
 }
 .input-celda, .textarea-celda {
   width: 100%;
-  font-size: 1rem;
-  padding: 0.48rem 0.7rem;
-  border-radius: 8px;
-  border: 1.5px solid #bfcbe7;
+  font-size: 0.95rem;
+  padding: 0.4rem;
+  border-radius: 6px;
+  border: 1px solid #bfcbe7;
   background: #f8fbff;
-  color: #232c3c;
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.13s;
   box-sizing: border-box;
-  resize: none;
-}
-.input-celda:focus, .textarea-celda:focus {
-  border-color: #2d53a6;
-  box-shadow: 0 0 0 2px #b3c8fa44;
 }
 .textarea-celda {
-  min-height: 44px;
-  max-height: 95px;
+  min-height: 40px;
+  max-height: 100px;
+  resize: vertical;
 }
 
+.form-actions { margin-top: 2rem; text-align: right; }
+button { font-family: inherit; }
+.btn-back { background: #233c7a; color: #fff; padding: 0.5rem 1.3rem; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 1rem; }
+
+.error-msg { color: #c0392b; margin-bottom: 0.7rem; font-weight: bold; }
+.success-msg { color: #2ecc71; margin-bottom: 0.7rem; font-weight: bold; }
 .fade-enter-active, .fade-leave-active { transition: opacity .5s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 </style>

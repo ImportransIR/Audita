@@ -8,6 +8,30 @@ import puppeteer from "puppeteer";
 import handlebars from "handlebars";
 import { prisma } from "../prisma.js";
 
+// Helper para resaltar etiquetas
+handlebars.registerHelper('highlightTags', function(text) {
+  if (!text) return '';
+  let escaped = handlebars.Utils.escapeExpression(text);
+  
+  // Buscar etiquetas OM:, NC:, NCM:, NCm:, OBS: ignorando mayúsculas/minúsculas
+  // Captura hasta el primer punto, salto de línea o final del string
+  const regex = /\b(OM|NCM|NC|OBS)\s*:([^.\n]*)(\.?)/gi;
+  escaped = escaped.replace(regex, (match, tagRaw, content, dot) => {
+    let tag = tagRaw.toUpperCase().replace(/\s/g, ''); 
+    let colorClass = '';
+    if (tag === 'OM') colorClass = 'tag-om';
+    else if (tag === 'NCM') colorClass = 'tag-ncm';
+    else if (tag === 'NC') colorClass = 'tag-nc';
+    else if (tag === 'OBS') colorClass = 'tag-obs';
+    
+    return `<span class="highlight-block ${colorClass}"><strong>${tagRaw}:</strong>${content}${dot}</span>`;
+  });
+  
+  // Convertir saltos de línea a <br>
+  escaped = escaped.replace(/\n/g, '<br>');
+  return new handlebars.SafeString(escaped);
+});
+
 const router = Router();
 
 // __dirname para ESModules (rutas robustas a templates)
@@ -15,7 +39,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const TEMPLATES_DIR = path.resolve(__dirname, "../templates");
 
-/** Genera un gráfico con quickchart y lo retorna en base64 */
+/** Genera un gráfico con quickchart y lo retorna en base64 (con verificación de status) */
 function chartToBase64(chartConfig) {
   const chartUrl = `https://quickchart.io/chart?c=${encodeURIComponent(
     JSON.stringify(chartConfig)
@@ -24,6 +48,10 @@ function chartToBase64(chartConfig) {
   return new Promise((resolve, reject) => {
     https
       .get(chartUrl, (res) => {
+        if (res.statusCode !== 200) {
+          res.resume(); // drenar para liberar socket
+          return reject(new Error(`QuickChart status ${res.statusCode}`));
+        }
         const chunks = [];
         res.on("data", (c) => chunks.push(c));
         res.on("end", () => {
@@ -35,9 +63,37 @@ function chartToBase64(chartConfig) {
   });
 }
 
+/** Espera a que la página esté totalmente renderizada: DOM, fuentes, imágenes y red ociosa */
+async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } = {}) {
+  try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
+  try {
+    await page.evaluate(() => {
+      if (document && document.fonts && document.fonts.ready) {
+        return document.fonts.ready;
+      }
+      return null;
+    });
+  } catch {}
+  try {
+    await page.evaluate(async () => {
+      const imgs = Array.from(document.images || []);
+      await Promise.allSettled(
+        imgs.map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((res) => {
+            img.addEventListener("load", () => res(), { once: true });
+            img.addEventListener("error", () => res(), { once: true });
+          });
+        })
+      );
+    });
+  } catch {}
+  try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
+}
+
 /* =========================
-   Listado de reportes
-   ========================= */
+  Listado de reportes
+  ========================= */
 router.get("/", async (_req, res) => {
   try {
     // Solo evaluaciones TERMINADAS (estadoId = 3)
@@ -63,8 +119,8 @@ router.get("/", async (_req, res) => {
 });
 
 /* =========================
-   Descargar PDF del reporte
-   ========================= */
+  Descargar PDF del reporte
+  ========================= */
 router.get("/:id/descargar", async (req, res) => {
   const id = Number(req.params.id);
 
@@ -73,6 +129,7 @@ router.get("/:id/descargar", async (req, res) => {
       where: { id },
       include: {
         cliente: true,
+        evaluador: true,
         norma: { include: { tipo: true } },
         EvaluacionArticulo: {
           include: {
@@ -80,14 +137,13 @@ router.get("/:id/descargar", async (req, res) => {
               select: {
                 id: true,
                 numero: true,
-                titulo: true,
-                texto: true,
+                titulo: true,              // 👈 lo necesitamos para la nueva columna
+                texto: true,               // 👈 “Ítem” (enunciado)
                 modo_verificacion: true,
                 contenido_entregable: true,
                 normaId: true,
               },
             },
-            // Ajusta el nombre si en tu Prisma no es "grupo"
             grupo: { select: { id: true, nombre: true, orden: true } },
           },
         },
@@ -96,11 +152,11 @@ router.get("/:id/descargar", async (req, res) => {
 
     if (!evaluacion) return res.status(404).send("Evaluación no encontrada");
 
-    const { cliente, norma, EvaluacionArticulo } = evaluacion;
-    const fecha = new Date().toLocaleDateString("es-CO", {
+    const { cliente, evaluador, norma, EvaluacionArticulo, creadoEn, lugar } = evaluacion;
+    const fecha = new Date(creadoEn).toLocaleDateString("es-CO", {
       year: "numeric",
-      month: "long",
-      day: "numeric",
+      month: "2-digit",
+      day: "2-digit",
     });
 
     const esAuditoria =
@@ -111,6 +167,10 @@ router.get("/:id/descargar", async (req, res) => {
     if (esAuditoria) {
       // ===== AUDITORÍA (CUMPLE=2, PARCIAL=1, NO_CUMPLE=0) =====
       const score = { CUMPLE: 2, PARCIAL: 1, NO_CUMPLE: 0 };
+      const estadoEtiqueta = (r) =>
+        r === "CUMPLE" ? "Cumple" :
+        r === "PARCIAL" ? "Cumple parcialmente" :
+        r === "NO_CUMPLE" ? "No cumple" : "Sin revisar";
 
       const gruposMap = new Map(); // {orden -> {nombre, items[]}}
       const detalleFilas = [];
@@ -129,19 +189,18 @@ router.get("/:id/descargar", async (req, res) => {
           resultado3: r,
           puntaje: score[r] ?? 0,
           observaciones: ea.observaciones ?? "",
+          evidencia: ea.evidencia ?? "",
         });
 
+        // 👇 Ahora “titulo” y “item” (texto) van por separado, como en tu HTML:
         detalleFilas.push({
           grupo: nombreGrupo,
           numero: ea.Articulo?.numero ?? "",
-          item: ea.Articulo?.titulo ?? "",
-          estado:
-            r === "CUMPLE"
-              ? "Cumple"
-              : r === "PARCIAL"
-              ? "Cumple parcialmente"
-              : "No cumple",
+          titulo: ea.Articulo?.titulo ?? "",   // 👈 NUEVA COLUMNA “Título”
+          item: ea.Articulo?.texto ?? "",      // 👈 COLUMNA “Ítem” (texto del artículo)
+          estado: estadoEtiqueta(r),
           observaciones: ea.observaciones ?? "",
+          evidencia: ea.evidencia ?? "",
         });
       }
 
@@ -170,18 +229,13 @@ router.get("/:id/descargar", async (req, res) => {
         data: {
           labels: filas.map((f) => f.elemento),
           datasets: [
-            {
-              label: "% de cumplimiento",
-              data: filas.map((f) => f.pct),
-            },
+            { label: "% de cumplimiento", data: filas.map((f) => f.pct) },
           ],
         },
         options: {
           indexAxis: "y",
           plugins: { legend: { display: false } },
-          scales: {
-            x: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 10 } },
-          },
+          scales: { x: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 10 } } },
           layout: { padding: 8 },
         },
       });
@@ -193,6 +247,11 @@ router.get("/:id/descargar", async (req, res) => {
       html = template({
         titulo: norma?.titulo ?? "Auditoría",
         cliente: cliente?.nombre ?? "",
+        clienteNit: cliente?.nit ?? "No especificado",
+        clienteDireccion: cliente?.direccion ?? "No especificada",
+        lugar: lugar ?? "",
+        evaluador: evaluador?.nombre ?? "",
+        codigoNorma: norma?.codigo ?? "",
         fecha,
         filas,
         total: { posible: totalPosible, obtenido: totalObtenido, pct: pctFinal },
@@ -208,11 +267,13 @@ router.get("/:id/descargar", async (req, res) => {
       const articulos = EvaluacionArticulo.map((ea, i) => ({
         numero: i + 1,
         titulo: ea.Articulo?.titulo || "",
+        // En estos formatos "texto" es el cuerpo del requisito; dejamos evidencia aparte
         texto: ea.Articulo?.texto || "",
         modo_verificacion: ea.Articulo?.modo_verificacion || "",
         contenido_entregable: ea.Articulo?.contenido_entregable || "",
         observaciones: ea.observaciones || "",
         cumple: ea.cumple ? "Sí" : "No",
+        evidencia: ea.evidencia || "",
       }));
 
       const total = articulos.length;
@@ -248,27 +309,29 @@ router.get("/:id/descargar", async (req, res) => {
     }
 
     // ===== Generación del PDF con Puppeteer =====
-    const executablePath =
-      process.env.PUPPETEER_EXECUTABLE_PATH ||
-      undefined; // local usa el binario que instala puppeteer
-
     let browser;
     try {
+      // Si defines PUPPETEER_EXECUTABLE_PATH usará tu Chrome; si no, usará el Chromium de puppeteer
+      const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH || undefined;
+
       browser = await puppeteer.launch({
         headless: "new",
         executablePath,
         args: [
           "--no-sandbox",
           "--disable-setuid-sandbox",
-          "--disable-gpu",
-          "--no-zygote",
-          "--single-process",
           "--disable-dev-shm-usage",
+          "--disable-gpu",
         ],
+        timeout: 90000,
       });
 
       const page = await browser.newPage();
-      await page.setContent(html, { waitUntil: "networkidle0" });
+      await page.setViewport({ width: 1280, height: 900 });
+      await page.emulateMediaType("screen");
+
+      await page.setContent(html, { waitUntil: "domcontentloaded", timeout: 90000 });
+      await waitFullyRendered(page, { idleMs: 800, totalTimeoutMs: 60000 });
 
       const pdfBuffer = await page.pdf({
         format: "A4",
@@ -282,7 +345,9 @@ router.get("/:id/descargar", async (req, res) => {
       });
       res.send(pdfBuffer);
     } finally {
-      if (browser) await browser.close();
+      if (browser) {
+        try { await browser.close(); } catch {}
+      }
     }
   } catch (err) {
     console.error("GET /api/reportes/:id/descargar", err);

@@ -4,10 +4,8 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")         
-  directUrl = env("SHADOW_DATABASE_URL") 
+  url      = env("DATABASE_URL")
 }
-
 
 /**
  * ===================== ENUMS NUEVOS =====================
@@ -95,6 +93,7 @@ model Norma {
   urlOficial       String?
   articulos        Articulo[]
   evaluaciones     Evaluacion[]
+  grupos           NormaGrupo[]
   tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
 
   @@index([tipoId])
@@ -108,9 +107,28 @@ model Articulo {
   texto                String?
   modo_verificacion    String?
   contenido_entregable String?
+  
+  // NUEVO: relación al grupo de la norma (nullable para backwards compatibility)
+  grupoNormaId         Int?
+  grupo                NormaGrupo?          @relation(fields: [grupoNormaId], references: [id], onDelete: SetNull)
+
   norma                Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
   EvaluacionArticulo   EvaluacionArticulo[]
   requisitosCliente    RequisitoCliente[]
+
+  @@index([normaId])
+  @@index([grupoNormaId])
+}
+
+model NormaGrupo {
+  id          Int        @id @default(autoincrement())
+  normaId     Int
+  nombre      String
+  orden       Int?
+  descripcion String?
+
+  norma       Norma      @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  articulos   Articulo[]
 
   @@index([normaId])
 }
@@ -214,6 +232,8 @@ model EvaluacionArticulo {
   observaciones String?
   fecharevision DateTime?   @db.Timestamp(6)
   evidencia     String?
+  imagenUrl     String?   @map("imagen_url")
+  imagen    Bytes?
 
   // NUEVO: relación al grupo (nullable para no romper)
   grupoId Int?
