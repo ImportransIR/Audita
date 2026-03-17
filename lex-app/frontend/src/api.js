@@ -96,7 +96,6 @@ export async function obtenerArticulosNorma(normaId) {
 
 export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluadorId, lugar) {
   try {
-    // Si solo hay normaId, consulta igual
     let url = `${API_URL}/api/dashboard/estadisticas`;
     let params = [];
     if (clienteId) params.push(`clienteId=${clienteId}`);
@@ -109,7 +108,23 @@ export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluador
     return await res.json();
   } catch (error) {
     console.error("Error en obtener estadísticas:", error);
-    return { completitudGeneral: 0 };
+    return {
+      kpis: {
+        cumplimientoGlobal: 0,
+        cobertura: 0,
+        riesgoNormativo: 0,
+        backlogCritico: 0,
+      },
+      conteos: {
+        totalRequisitos: 0,
+        evaluados: 0,
+        cumple: 0,
+        parcial: 0,
+        noCumple: 0,
+        sinResponder: 0,
+      },
+      porNorma: [],
+    };
   }
 }
 

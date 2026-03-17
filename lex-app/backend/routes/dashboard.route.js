@@ -58,68 +58,101 @@ router.get("/articulos", async (req, res) => {
 
 // Ruta de estadísticas para dashboard (KPI y donut)
 router.get("/estadisticas", async (req, res) => {
-  const { clienteId, normaId, evaluadorId } = req.query;
+  try {
+    const { clienteId, normaId, evaluadorId } = req.query;
 
-  // Si falta normaId, devolver todo en 0
-  if (!normaId) {
-    return res.json({
-      totalArticulos: 0,
-      revisados: 0,
-      cumplidos: 0,
-      noCumplidos: 0,
+    const evalWhere = {};
+    if (clienteId) evalWhere.clienteId = Number(clienteId);
+    if (normaId) evalWhere.normaId = Number(normaId);
+    if (evaluadorId) evalWhere.evaluadorId = Number(evaluadorId);
+
+    const items = await prisma.evaluacionArticulo.findMany({
+      where: {
+        evaluacionid: { not: null },
+        ...(Object.keys(evalWhere).length ? { Evaluacion: evalWhere } : {}),
+      },
+      select: {
+        cumple: true,
+        resultado3: true,
+        Articulo: {
+          select: {
+            norma: {
+              select: {
+                titulo: true,
+              },
+            },
+          },
+        },
+      },
     });
-  }
 
-  // Total de artículos de la norma
-  const articulosNorma = await prisma.articulo.findMany({
-    where: { normaId: Number(normaId) }
-  });
-  const totalArticulos = articulosNorma.length;
+    const totalRequisitos = items.length;
 
-  // Si falta filtro de cliente o evaluador, devolver solo total de artículos
-  if (!clienteId || !evaluadorId) {
-    return res.json({
-      totalArticulos,
-      revisados: 0,
-      cumplidos: 0,
-      noCumplidos: 0,
-    });
-  }
+    let cumple = 0;
+    let parcial = 0;
+    let noCumple = 0;
+    let sinResponder = 0;
 
-  // Busca la evaluación concreta (SIN lugar)
-  const evaluacion = await prisma.evaluacion.findFirst({
-    where: {
-      clienteId: Number(clienteId),
-      normaId: Number(normaId),
-      evaluadorId: Number(evaluadorId)
+    for (const it of items) {
+      if (it.resultado3 === "CUMPLE" || it.cumple === true) {
+        cumple += 1;
+      } else if (it.resultado3 === "PARCIAL") {
+        parcial += 1;
+      } else if (it.resultado3 === "NO_CUMPLE" || it.cumple === false) {
+        noCumple += 1;
+      } else {
+        sinResponder += 1;
+      }
     }
-  });
 
-  if (!evaluacion) {
-    return res.json({
-      totalArticulos,
-      revisados: 0,
-      cumplidos: 0,
-      noCumplidos: 0,
+    const evaluados = Math.max(totalRequisitos - sinResponder, 0);
+    const cumplimientoGlobal = evaluados ? Number(((cumple / evaluados) * 100).toFixed(1)) : 0;
+    const cobertura = totalRequisitos ? Number(((evaluados / totalRequisitos) * 100).toFixed(1)) : 0;
+    const riesgoNormativo = evaluados
+      ? Number((((noCumple + parcial * 0.5) / evaluados) * 100).toFixed(1))
+      : 0;
+    const backlogCritico = noCumple;
+
+    const porNormaMap = new Map();
+    for (const it of items) {
+      const nombreNorma = it.Articulo?.norma?.titulo || "Sin norma";
+      if (!porNormaMap.has(nombreNorma)) {
+        porNormaMap.set(nombreNorma, { nombre: nombreNorma, total: 0, cumple: 0 });
+      }
+      const row = porNormaMap.get(nombreNorma);
+      row.total += 1;
+      if (it.resultado3 === "CUMPLE" || it.cumple === true) row.cumple += 1;
+    }
+
+    const porNorma = Array.from(porNormaMap.values())
+      .map((n) => ({
+        nombre: n.nombre,
+        cumplimiento: n.total ? Number(((n.cumple / n.total) * 100).toFixed(1)) : 0,
+      }))
+      .sort((a, b) => a.cumplimiento - b.cumplimiento)
+      .slice(0, 8);
+
+    res.json({
+      kpis: {
+        cumplimientoGlobal,
+        cobertura,
+        riesgoNormativo,
+        backlogCritico,
+      },
+      conteos: {
+        totalRequisitos,
+        evaluados,
+        cumple,
+        parcial,
+        noCumple,
+        sinResponder,
+      },
+      porNorma,
     });
+  } catch (error) {
+    console.error("GET /api/dashboard/estadisticas", error);
+    res.status(500).json({ error: "Error al obtener estadísticas de dashboard" });
   }
-
-  // Artículos evaluados en esa evaluación
-  const articulosEval = await prisma.evaluacionArticulo.findMany({
-    where: { evaluacionid: evaluacion.id },
-    select: { cumple: true }
-  });
-
-  const revisados = articulosEval.length;
-  const cumplidos = articulosEval.filter(a => a.cumple === true).length;
-  const noCumplidos = articulosEval.filter(a => a.cumple === false).length;
-
-  res.json({
-    totalArticulos,
-    revisados,
-    cumplidos,
-    noCumplidos,
-  });
 });
 
 // Prueba modelos disponibles en prisma (test)

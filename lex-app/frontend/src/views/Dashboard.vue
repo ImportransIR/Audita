@@ -1,520 +1,444 @@
 <script setup>
-import { ref, onMounted, watch, nextTick, computed } from "vue";
+import { ref, onMounted, watch, nextTick } from 'vue';
 import {
   obtenerClientes,
   obtenerNormas,
   obtenerEvaluadores,
   obtenerEstadisticasDashboard,
-  obtenerArticulosNorma,
-} from "@/api";
+} from '@/api';
 import {
   Chart,
   DoughnutController,
+  BarController,
   ArcElement,
+  BarElement,
+  CategoryScale,
+  LinearScale,
   Tooltip,
   Legend,
-} from "chart.js";
-Chart.register(DoughnutController, ArcElement, Tooltip, Legend);
+} from 'chart.js';
+
+Chart.register(
+  DoughnutController,
+  BarController,
+  ArcElement,
+  BarElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend
+);
+
+const cargando = ref(false);
+const error = ref('');
 
 const clientes = ref([]);
 const normas = ref([]);
 const evaluadores = ref([]);
 
-const clienteId = ref("");
-const normaId = ref("");
-const evaluadorId = ref("");
+const clienteId = ref('');
+const normaId = ref('');
+const evaluadorId = ref('');
 
-const kpi = ref({
-  total: 0, // total de artículos de la norma
-  revisados: 0, // revisados (evaluados)
-  cumplidos: 0, // revisados que cumplen
-  noCumplidos: 0, // revisados que NO cumplen
+const stats = ref({
+  kpis: {
+    cumplimientoGlobal: 0,
+    cobertura: 0,
+    riesgoNormativo: 0,
+    backlogCritico: 0,
+  },
+  conteos: {
+    totalRequisitos: 0,
+    evaluados: 0,
+    cumple: 0,
+    parcial: 0,
+    noCumple: 0,
+    sinResponder: 0,
+  },
+  porNorma: [],
 });
 
 const donutRef = ref(null);
+const barsRef = ref(null);
 let donutChart = null;
-
-// Semáforo: Rojo=sin iniciar, Amarillo=En proceso, Verde=Todo revisado
-const semaforoColor = computed(() => {
-  if (!kpi.value.total || kpi.value.revisados === 0) return "rojo";
-  if (kpi.value.revisados < kpi.value.total) return "amarillo";
-  if (kpi.value.revisados === kpi.value.total) return "verde";
-  return "rojo";
-});
-
-// % Revisión = revisados / total
-const porcentajeRevision = computed(() => {
-  if (!kpi.value.total) return 0;
-  return Math.round((kpi.value.revisados / kpi.value.total) * 100);
-});
-
-// % Cumplimiento = cumplidos / revisados (si revisados==0 => 0)
-const porcentajeCumplimiento = computed(() => {
-  if (!kpi.value.revisados) return 0;
-  return Math.round((kpi.value.cumplidos / kpi.value.revisados) * 100);
-});
+let barsChart = null;
 
 onMounted(async () => {
-  clientes.value = await obtenerClientes();
+  try {
+    clientes.value = await obtenerClientes();
+    await cargarDashboard();
+  } catch (e) {
+    error.value = 'No se pudieron cargar filtros iniciales';
+    console.error(e);
+  }
 });
 
 watch(clienteId, async () => {
-  normaId.value = "";
-  evaluadorId.value = "";
+  normaId.value = '';
+  evaluadorId.value = '';
   normas.value = clienteId.value ? await obtenerNormas(clienteId.value) : [];
   evaluadores.value = [];
-  await cargarDatos();
+  await cargarDashboard();
 });
+
 watch(normaId, async () => {
-  evaluadorId.value = "";
+  evaluadorId.value = '';
   evaluadores.value =
-    normaId.value && clienteId.value
+    clienteId.value && normaId.value
       ? await obtenerEvaluadores(clienteId.value, normaId.value)
       : [];
-  await cargarDatos();
+  await cargarDashboard();
 });
-watch(evaluadorId, cargarDatos);
 
-async function cargarDatos() {
-  if (clienteId.value && normaId.value && evaluadorId.value) {
-    const data = await obtenerEstadisticasDashboard(
+watch(evaluadorId, async () => {
+  await cargarDashboard();
+});
+
+async function cargarDashboard() {
+  cargando.value = true;
+  error.value = '';
+
+  try {
+    stats.value = await obtenerEstadisticasDashboard(
       clienteId.value,
       normaId.value,
       evaluadorId.value
     );
-    // Asegúrate de mapear correctamente según el backend
-    kpi.value = {
-      total: data.totalArticulos ?? data.total ?? 0,
-      revisados: data.revisados ?? 0,
-      cumplidos: data.cumplidos ?? 0,
-      noCumplidos: data.noCumplidos ?? 0,
-    };
-  } else if (normaId.value) {
-    const articulosNorma = await obtenerArticulosNorma(normaId.value);
-    kpi.value = {
-      total: articulosNorma.length,
-      revisados: 0,
-      cumplidos: 0,
-      noCumplidos: 0,
-    };
-  } else {
-    kpi.value = {
-      total: 0,
-      revisados: 0,
-      cumplidos: 0,
-      noCumplidos: 0,
-    };
+
+    // El canvas debe estar montado antes de dibujar las gráficas.
+    cargando.value = false;
+    await nextTick();
+    renderCharts();
+  } catch (e) {
+    error.value = 'No se pudieron cargar indicadores';
+    console.error(e);
+    cargando.value = false;
+  } finally {
+    // noop: manejado dentro de try/catch para controlar el momento de pintado.
   }
-  await nextTick();
-  renderDonut();
 }
 
-// Render gráfico donut (cumplidos / no cumplidos)
-function renderDonut() {
-  if (!donutRef.value) return;
-  if (donutChart) donutChart.destroy();
-  let cumplidos = kpi.value.cumplidos ?? 0;
-  let noCumplidos = kpi.value.noCumplidos ?? 0;
-  // Para que siempre se muestre el gráfico aunque todo esté en 0
-  if (cumplidos === 0 && noCumplidos === 0) {
-    cumplidos = 1;
-    noCumplidos = 0;
-  }
-  donutChart = new Chart(donutRef.value.getContext("2d"), {
-    type: "doughnut",
-    data: {
-      labels: ["Cumplidos", "No Cumplidos"],
-      datasets: [
-        {
-          data: [cumplidos, noCumplidos],
-          backgroundColor: ["#43a047", "#f44236"], // Verde, Rojo
+function renderCharts() {
+  const c = stats.value.conteos;
+
+  if (donutRef.value) {
+    if (donutChart) donutChart.destroy();
+
+    donutChart = new Chart(donutRef.value.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Cumple', 'Parcial', 'No cumple', 'Sin responder'],
+        datasets: [
+          {
+            data: [c.cumple, c.parcial, c.noCumple, c.sinResponder],
+            backgroundColor: ['#1f9d55', '#f4b740', '#d64545', '#98a2b3'],
+            borderWidth: 0,
+          },
+        ],
+      },
+      options: {
+        cutout: '70%',
+        plugins: {
+          legend: { position: 'bottom' },
         },
-      ],
-    },
-    options: {
-      cutout: "70%",
-      plugins: { legend: { display: false } },
-      responsive: false,
-      maintainAspectRatio: false,
-    },
-  });
+        maintainAspectRatio: false,
+      },
+    });
+  }
+
+  if (barsRef.value) {
+    if (barsChart) barsChart.destroy();
+
+    barsChart = new Chart(barsRef.value.getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: stats.value.porNorma.map((n) => n.nombre),
+        datasets: [
+          {
+            label: '% Cumplimiento',
+            data: stats.value.porNorma.map((n) => n.cumplimiento),
+            backgroundColor: '#1f4d8f',
+            borderRadius: 8,
+          },
+        ],
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { callback: (v) => `${v}%` },
+          },
+        },
+        maintainAspectRatio: false,
+      },
+    });
+  }
 }
 </script>
 
 <template>
-  <div class="dashboard-bg">
-    <div class="barra-info">
-      <div>
-        Cliente:
-        <strong>{{
-          clientes.find((c) => c.id == clienteId)?.nombre || "-----"
-        }}</strong>
-      </div>
-      <div>
-        Requisito:
-        <strong>{{
-          normas.find((n) => n.id == normaId)?.titulo || "-----"
-        }}</strong>
-      </div>
-      <div>
-        Evaluador:
-        <strong>{{
-          evaluadores.find((e) => e.id == evaluadorId)?.nombre || "-----"
-        }}</strong>
+  <section class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado-izq">
+        <h2>Dashboard</h2>
+        <p class="subtitulo">Panel de riesgo normativo y seguimiento operativo.</p>
       </div>
     </div>
 
-    <div class="dashboard-main">
-      <!-- Filtros -->
-      <div class="filtros-card">
-        <div class="filtros-titulo">Filtros</div>
-        <div class="filtro-item">
-          <select v-model="clienteId">
-            <option value="">Seleccione Cliente</option>
-            <option v-for="c in clientes" :key="c.id" :value="c.id">
-              {{ c.nombre }}
-            </option>
-          </select>
-        </div>
-        <div class="filtro-item">
-          <select v-model="normaId">
-            <option value="">Seleccione Norma</option>
-            <option v-for="n in normas" :key="n.id" :value="n.id">
-              {{ n.titulo }}
-            </option>
-          </select>
-        </div>
-        <div class="filtro-item">
-          <select v-model="evaluadorId">
-            <option value="">Seleccione Evaluador</option>
-            <option v-for="e in evaluadores" :key="e.id" :value="e.id">
-              {{ e.nombre }}
-            </option>
-          </select>
+    <div class="filters-card">
+      <select v-model="clienteId">
+        <option value="">Todos los clientes</option>
+        <option v-for="c in clientes" :key="c.id" :value="c.id">{{ c.nombre }}</option>
+      </select>
+
+      <select v-model="normaId">
+        <option value="">Todas las normas</option>
+        <option v-for="n in normas" :key="n.id" :value="n.id">{{ n.titulo }}</option>
+      </select>
+
+      <select v-model="evaluadorId">
+        <option value="">Todos los evaluadores</option>
+        <option v-for="e in evaluadores" :key="e.id" :value="e.id">{{ e.nombre }}</option>
+      </select>
+    </div>
+
+    <p v-if="error" class="error">{{ error }}</p>
+
+    <div class="kpi-grid">
+      <article class="kpi-card good">
+        <p>Cumplimiento global</p>
+        <strong>{{ stats.kpis.cumplimientoGlobal }}%</strong>
+      </article>
+
+      <article class="kpi-card info">
+        <p>Cobertura de evaluación</p>
+        <strong>{{ stats.kpis.cobertura }}%</strong>
+      </article>
+
+      <article class="kpi-card warn">
+        <p>Riesgo normativo</p>
+        <strong>{{ stats.kpis.riesgoNormativo }}%</strong>
+      </article>
+
+      <article class="kpi-card bad">
+        <p>Backlog crítico</p>
+        <strong>{{ stats.kpis.backlogCritico }}</strong>
+      </article>
+    </div>
+
+    <div class="charts-grid" :class="{ 'is-loading': cargando }">
+      <div class="chart-card">
+        <h3>Distribución de estado</h3>
+        <div class="chart-wrap">
+          <canvas ref="donutRef"></canvas>
         </div>
       </div>
-      <!-- KPIs y Graficas -->
-      <div class="panel-central">
-        <!-- KPIs -->
-        <div class="kpi-panel">
-          <div class="kpi-title-main">KPIs</div>
-          <div class="kpis-row">
-            <div class="kpi-box gris">
-              <div class="kpi-title">N° Artículos</div>
-              <div class="kpi-value">{{ kpi.total }}</div>
-            </div>
-            <div class="kpi-box amarillo">
-              <div class="kpi-title">% Revisión</div>
-              <div class="kpi-value">{{ porcentajeRevision }}%</div>
-            </div>
-            <div class="kpi-box verde">
-              <div class="kpi-title">%Cumplimiento</div>
-              <div class="kpi-value">{{ porcentajeCumplimiento }}%</div>
-            </div>
-          </div>
-        </div>
-        <!-- Graficas y semaforo -->
-        <div class="graficas-row">
-          <div class="kpi-semaforo">
-            <div class="semaforo-rect">
-              <div
-                class="semaforo-light"
-                :class="{ rojo: semaforoColor === 'rojo' }"
-                :style="{ opacity: semaforoColor === 'rojo' ? 1 : 0.2 }"
-              ></div>
-              <div
-                class="semaforo-light"
-                :class="{ amarillo: semaforoColor === 'amarillo' }"
-                :style="{ opacity: semaforoColor === 'amarillo' ? 1 : 0.2 }"
-              ></div>
-              <div
-                class="semaforo-light"
-                :class="{ verde: semaforoColor === 'verde' }"
-                :style="{ opacity: semaforoColor === 'verde' ? 1 : 0.2 }"
-              ></div>
-            </div>
 
-            <div class="semaforo-labels">
-              <span class="dot rojo"></span>Sin Iniciar<br />
-              <span class="dot amarillo"></span>En Proceso<br />
-              <span class="dot verde"></span>Finalizado
-            </div>
-          </div>
-          <div class="grafico-donut">
-            <canvas
-              ref="donutRef"
-              width="200"
-              height="200"
-              style="display: block"
-            ></canvas>
-            <div class="grafico-label" style="text-align: center">
-              <div class="donut-leyenda">
-                <span class="color-box" style="background: #43a047"></span>
-                <span class="donut-label">Cumplidos</span>
-                <span class="donut-value">{{ kpi.cumplidos ?? 0 }}</span>
-              </div>
-              <div class="donut-leyenda">
-                <span class="color-box" style="background: #f44236"></span>
-                <span class="donut-label">No Cumplidos</span>
-                <span class="donut-value">{{ kpi.noCumplidos ?? 0 }}</span>
-              </div>
-            </div>
-          </div>
+      <div class="chart-card">
+        <h3>Normas con menor cumplimiento</h3>
+        <div class="chart-wrap bars">
+          <canvas ref="barsRef"></canvas>
         </div>
       </div>
     </div>
-  </div>
+
+    <div class="summary-card" :class="{ 'is-loading': cargando }">
+      <h3>Resumen operativo</h3>
+      <div class="summary-grid">
+        <div>
+          <span>Total requisitos</span>
+          <strong>{{ stats.conteos.totalRequisitos }}</strong>
+        </div>
+        <div>
+          <span>Evaluados</span>
+          <strong>{{ stats.conteos.evaluados }}</strong>
+        </div>
+        <div>
+          <span>Cumple</span>
+          <strong>{{ stats.conteos.cumple }}</strong>
+        </div>
+        <div>
+          <span>Parcial</span>
+          <strong>{{ stats.conteos.parcial }}</strong>
+        </div>
+        <div>
+          <span>No cumple</span>
+          <strong>{{ stats.conteos.noCumple }}</strong>
+        </div>
+        <div>
+          <span>Sin responder</span>
+          <strong>{{ stats.conteos.sinResponder }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-.color-box {
-  width: 16px;
-  height: 16px;
-  display: inline-block;
-  border-radius: 4px;
-  margin-right: 8px;
-  border: 1px solid #ccc;
-  vertical-align: middle;
-}
-.donut-leyenda {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 6px 0;
-}
-.donut-label {
-  font-size: 1.09rem;
-  margin-right: 5px;
-  margin-left: 2px;
-}
-.donut-value {
-  font-weight: bold;
-  font-size: 1.12rem;
-  color: #444;
-  margin-left: 5px;
-}
-.kpi-box.verde {
-  background: #e8f7eb;
-  color: #358950;
-}
-.kpi-box.rojo {
-  background: #ffeaea;
-  color: #f44236;
-}
-.kpi-box.amarillo {
-  background: #fff8e1;
-  color: #bc8600;
-}
-/* ...el resto igual... */
-.dashboard-bg {
-  background: #f3f5f7;
+.contenedor {
   min-height: 100vh;
+  background-color: #fdfdfd;
   padding: 2rem;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-.barra-info {
+
+.encabezado {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  background: #c9dbc7;
-  padding: 1rem 2rem;
-  margin-bottom: 2rem;
-  border-radius: 15px;
-  font-size: 1.13rem;
-  box-shadow: 0 1px 6px #0002;
-}
-.barra-info > div {
-  min-width: 170px;
-  text-align: center;
-}
-.dashboard-main {
-  display: flex;
-  gap: 2rem;
   align-items: flex-start;
-  background: #dadada;
-  padding: 2rem 2.5rem 2.5rem 2.5rem;
-  border-radius: 18px;
-  box-shadow: 0 1px 10px #0002;
+  gap: 2rem;
+  margin-bottom: 1.3rem;
 }
-.filtros-card {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 1px 12px #0001;
-  padding: 2rem 2.3rem 2rem 2.3rem;
-  min-width: 280px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.3rem;
-  align-items: center;
-  justify-content: flex-start;
-  margin-top: 0;
-}
-.filtros-titulo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #456253;
-  margin-bottom: 12px;
-  align-self: center;
-}
-.filtro-item {
-  width: 100%;
-}
-.filtro-item select {
-  width: 100%;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 8px 12px;
-  background: #fff;
-}
-.panel-central {
+
+.encabezado-izq {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
-  align-items: stretch;
-  justify-content: flex-start;
 }
-.kpi-panel {
-  background: #b6cabc;
-  border-radius: 18px;
-  padding: 1.2rem 2.2rem 1.2rem 2.2rem;
-  box-shadow: 0 2px 14px #0001;
-  margin-bottom: 0;
-  position: relative;
+
+h2 {
+  font-size: 26px;
+  margin: 0;
+  color: #2c3e50;
 }
-.kpi-title-main {
-  font-weight: bold;
-  font-size: 1.28rem;
-  color: #244a39;
-  margin-bottom: 1.1rem;
-}
-.kpis-row {
-  display: flex;
-  gap: 2rem;
-  justify-content: center;
+
+.subtitulo {
   margin-top: 0.3rem;
+  color: #6b7280;
 }
-.kpi-box {
-  background: #f8f8f8;
-  border-radius: 15px;
-  padding: 1.2rem 2.3rem;
-  box-shadow: 0 2px 10px #0001;
-  text-align: center;
-  min-width: 100px;
+
+.filters-card {
+  margin-top: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 0.7rem;
 }
-.kpi-title {
-  font-size: 1.13rem;
-  color: #555;
-  margin-bottom: 0.5rem;
-}
-.kpi-value {
-  font-size: 2rem;
-  font-weight: bold;
-}
-.kpi-box.gris {
-  background: #f5f5f5;
-  color: #222;
-}
-.graficas-row {
-  display: flex;
-  gap: 3rem;
-  align-items: flex-start;
-  justify-content: flex-start;
-  margin-top: 1.3rem;
-}
-.kpi-semaforo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 130px;
-}
-.semaforo-rect {
+
+.filters-card select {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
   background: #fff;
-  border-radius: 36px;
-  padding: 19px 31px;
-  box-shadow: 0 2px 14px #0001;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 9px;
 }
-.semaforo-light {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  margin: 7px 0;
-  box-shadow: 0 0 13px #0002;
-  background: #f44236; /* default rojo */
-  opacity: 1;
-  transition: background 0.3s, opacity 0.3s;
+
+.kpi-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 0.8rem;
 }
-.semaforo-light.rojo {
-  background: #f44236 !important;
-  opacity: 1;
-}
-.semaforo-light.amarillo {
-  background: #ffc107 !important;
-  opacity: 1;
-}
-.semaforo-light.verde {
-  background: #43a047 !important;
-  opacity: 1;
-}
-.semaforo-labels {
-  font-size: 1.04rem;
-  text-align: center;
-  color: #555;
-}
-.dot {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  margin-right: 7px;
-  vertical-align: middle;
-}
-.dot.rojo {
-  background: #f44236;
-}
-.dot.amarillo {
-  background: #ffc107;
-}
-.dot.verde {
-  background: #43a047;
-}
-.grafico-donut {
+
+.kpi-card {
+  border-radius: 14px;
+  padding: 0.95rem 1.1rem;
   background: #fff;
-  border-radius: 20px;
-  padding: 1.3rem 2rem 1.5rem 2rem;
-  box-shadow: 0 2px 10px #0001;
+  border: 1px solid #e6ebf2;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  min-height: 96px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-width: 220px;
   justify-content: center;
 }
-.grafico-label {
-  text-align: center;
-  margin-top: 12px;
-  color: #444;
-  font-size: 1.16rem;
+
+.kpi-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #5a6472;
+  letter-spacing: 0.02em;
 }
-@media (max-width: 1200px) {
-  .dashboard-main {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2rem;
-  }
-  .panel-central {
-    align-items: stretch;
-  }
-  .kpis-row {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .graficas-row {
-    justify-content: center;
-  }
+
+.kpi-card strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.kpi-card.good { border-left: 6px solid #1f9d55; }
+.kpi-card.info { border-left: 6px solid #1f4d8f; }
+.kpi-card.warn { border-left: 6px solid #d38a10; }
+.kpi-card.bad { border-left: 6px solid #c03737; }
+
+.charts-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.9rem;
+}
+
+.chart-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.9rem;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.09);
+}
+
+.chart-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.chart-wrap {
+  height: 270px;
+}
+
+.chart-wrap.bars {
+  height: 300px;
+}
+
+.summary-card {
+  margin-top: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  padding: 0.9rem;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.09);
+}
+
+.summary-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(100px, 1fr));
+  gap: 0.8rem;
+}
+
+.summary-grid span {
+  display: block;
+  color: #667085;
+  font-size: 0.84rem;
+}
+
+.summary-grid strong {
+  font-size: 1.2rem;
+}
+
+.error {
+  margin-top: 0.8rem;
+  color: #b42318;
+}
+
+.is-loading {
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+  .charts-grid { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: repeat(3, minmax(100px, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .filters-card { grid-template-columns: 1fr; }
+  .summary-grid { grid-template-columns: repeat(2, minmax(100px, 1fr)); }
 }
 </style>
