@@ -32,20 +32,40 @@ router.get("/filtros/normas", async (req, res) => {
 // Filtro de evaluadores
 router.get("/filtros/evaluadores", async (req, res) => {
   const { clienteId, normaId } = req.query;
-  if (!clienteId || !normaId) return res.json([]);
+  const baseWhere = {
+    rol: { nombre: { contains: "evaluador", mode: "insensitive" } },
+  };
+
+  if (!clienteId || !normaId) {
+    const evaluadores = await prisma.usuario.findMany({
+      where: baseWhere,
+      select: { id: true, nombre: true },
+    });
+    return res.json(evaluadores);
+  }
+
   const evaluadores = await prisma.usuario.findMany({
     where: {
-      rol: { nombre: { contains: "evaluador", mode: "insensitive" } },
+      ...baseWhere,
       evaluaciones: {
         some: {
           clienteId: Number(clienteId),
-          normaId: Number(normaId)
-        }
-      }
+          normaId: Number(normaId),
+        },
+      },
     },
-    select: { id: true, nombre: true }
+    select: { id: true, nombre: true },
   });
-  res.json(evaluadores);
+
+  if (evaluadores.length > 0) {
+    return res.json(evaluadores);
+  }
+
+  const fallback = await prisma.usuario.findMany({
+    where: baseWhere,
+    select: { id: true, nombre: true },
+  });
+  return res.json(fallback);
 });
 
 // Artículos por norma

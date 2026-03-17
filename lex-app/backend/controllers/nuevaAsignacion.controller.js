@@ -9,13 +9,15 @@ const crearAsignacion = async (req, res) => {
     }
 
     // Usar la entidad base Evaluacion, y crear sus Grupos y Artículos.
+    const creadoEn = fecha ? new Date(`${fecha}T12:00:00Z`) : new Date();
+
     const evaluacion = await prisma.evaluacion.create({
       data: {
         clienteId: Number(clienteId),
         normaId: Number(requisitoId), // En tu req es requisitoId para norma
         evaluadorId: Number(evaluadorId),
         lugar,
-        creadoEn: new Date(fecha),
+        creadoEn,
       }
     });
 

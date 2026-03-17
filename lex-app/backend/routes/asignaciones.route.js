@@ -1,9 +1,12 @@
 import express from "express";
-import { prisma } from "../prisma.js";  
+import { prisma } from "../prisma.js";
+import nuevaAsignacionController from "../controllers/nuevaAsignacion.controller.js";
 
 const router = express.Router();
 
 
+
+router.post("/", nuevaAsignacionController.crearAsignacion);
 
 router.get("/", async (req, res) => {
   try {
