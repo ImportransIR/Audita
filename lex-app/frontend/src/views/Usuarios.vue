@@ -1,14 +1,21 @@
 <template>
-  <div class="clientes-container">
-    <div class="header">
-      <h1>Gestión de Clientes</h1>
-      <button class="btn-nuevo" @click="abrirModal(null)">+ Nuevo Cliente</button>
+  <div class="contenedor">
+    <div class="encabezado">
+      <div class="encabezado-izq">
+        <h2>Clientes</h2>
+      </div>
     </div>
 
-    <div class="table-container">
-      <table class="clientes-table">
+    <div class="acciones">
+      <button class="btn-nueva" @click="abrirModal(null)">Nueva</button>
+      <button class="btn-buscar">Buscar</button>
+    </div>
+
+    <div class="tabla-contenedor">
+      <table>
         <thead>
           <tr>
+            <th>#</th>
             <th>Nombre</th>
             <th>NIT</th>
             <th>Email Contacto</th>
@@ -18,7 +25,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="cliente in clientes" :key="cliente.id">
+          <tr v-for="(cliente, index) in clientes" :key="cliente.id">
+            <td>{{ index + 1 }}</td>
             <td>{{ cliente.nombre }}</td>
             <td>{{ cliente.nit || '-' }}</td>
             <td>{{ cliente.contactoEmail || '-' }}</td>
@@ -35,7 +43,7 @@
             </td>
           </tr>
           <tr v-if="clientes.length === 0">
-            <td colspan="6" class="text-center">No hay clientes registrados.</td>
+            <td colspan="7" class="text-center">No hay clientes registrados.</td>
           </tr>
         </tbody>
       </table>
@@ -108,6 +116,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { listarClientesAPI, crearClienteAPI, actualizarClienteAPI, eliminarClienteAPI } from '../api';
+import { getRole } from '../auth';
 
 const clientes = ref([]);
 const mostrarModal = ref(false);
@@ -115,10 +124,8 @@ const editando = ref(false);
 const cargando = ref(false);
 const clienteIdEdit = ref(null);
 
-// Simulación de rol admin (en una app real vendría de un store/auth)
 const isAdmin = computed(() => {
-    const role = localStorage.getItem('userRole') || 'admin';
-    return role === 'admin';
+  return getRole() === 'admin';
 });
 
 const form = ref({
@@ -199,68 +206,100 @@ const confirmarEliminar = async (id) => {
 };
 
 onMounted(() => {
-    // Para el ejercicio forzamos rol admin si no existe
-    if (!localStorage.getItem('userRole')) {
-        localStorage.setItem('userRole', 'admin');
-    }
     cargarClientes();
 });
 </script>
 
 <style scoped>
-.clientes-container {
+.contenedor {
   padding: 2rem;
-  background-color: #f4f7f6;
-  min-height: calc(100vh - 60px);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fdfdfd;
+  min-height: 100vh;
 }
 
-.header {
+h2 {
+  font-size: 26px;
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+.encabezado {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.header h1 {
-    color: #0d1e3f;
-    font-size: 1.8rem;
+.encabezado-izq {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
 }
 
-.btn-nuevo {
-  background: #0d1e3f;
-  color: white;
+.acciones {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  margin-left: 0.2rem;
+}
+
+.btn-nueva,
+.btn-buscar {
+  margin: 0.5rem 1rem 1.5rem 0;
+  padding: 0.5rem 1.2rem;
+  border-radius: 16px;
   border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 4px;
-  cursor: pointer;
+  background-color: #212f55;
+  color: #fff;
   font-weight: 600;
+  transition: background 0.2s;
+  cursor: pointer;
 }
 
-.table-container {
-  background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  overflow: hidden;
+.btn-buscar {
+  background-color: #ffe66d;
+  color: #222;
+  border: 1px solid #d8c200;
 }
 
-.clientes-table {
+.tabla-contenedor {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+table {
   width: 100%;
   border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
 }
 
-.clientes-table th, .clientes-table td {
-  padding: 1.25rem 1rem;
-  text-align: left;
-  border-bottom: 1px solid #f0f0f0;
+th,
+td {
+  text-align: center;
+  padding: 0.75rem;
 }
 
-.clientes-table th {
-  background: #fcfcfc;
-  color: #444;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
+th {
+  background-color: #e0e5e9;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+td {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover td {
+  background-color: #eef4ff;
 }
 
 .btn-icon {
@@ -291,17 +330,17 @@ onMounted(() => {
 .modal-content {
   background: white;
   padding: 2.5rem;
-  border-radius: 12px;
+  border-radius: 10px;
   width: 95%;
   max-width: 700px;
   max-height: 85vh;
   overflow-y: auto;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .modal-content h2 {
     margin-bottom: 2rem;
-    color: #0d1e3f;
+    color: #2c3e50;
 }
 
 .form-section {
@@ -312,8 +351,8 @@ onMounted(() => {
 .form-section h3 {
   font-size: 1rem;
   margin-bottom: 1.25rem;
-  color: #0d1e3f;
-  border-left: 4px solid #0d1e3f;
+  color: #2c3e50;
+  border-left: 4px solid #212f55;
   padding-left: 0.75rem;
 }
 
@@ -338,10 +377,10 @@ onMounted(() => {
 }
 
 .security-section {
-  background: #f8f9fa;
+  background: #f7f9fc;
   padding: 1.5rem;
-  border: 1px dashed #0d1e3f;
-  border-radius: 8px;
+  border: 1px dashed #212f55;
+  border-radius: 10px;
 }
 
 .section-desc {
@@ -370,11 +409,11 @@ onMounted(() => {
 }
 
 .btn-save {
-  background: #0d1e3f;
+  background: #212f55;
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  border-radius: 16px;
   cursor: pointer;
   font-weight: 600;
 }

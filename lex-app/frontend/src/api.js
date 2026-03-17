@@ -2,6 +2,11 @@ const API_URL = import.meta.env.MODE === 'production'
   ? 'https://lex-backend-production.up.railway.app'
   : 'http://localhost:3000';
 
+const authHeaders = () => {
+  const token = localStorage.getItem('lex_token') || '';
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
 // TEST DB
 export async function getTestDB() {
   try {
@@ -111,7 +116,9 @@ export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluador
 // CLIENTES CRUD
 export async function listarClientesAPI() {
   try {
-    const res = await fetch(`${API_URL}/api/clientes`);
+    const res = await fetch(`${API_URL}/api/clientes`, {
+      headers: authHeaders()
+    });
     if (!res.ok) throw new Error('Error al listar clientes');
     return await res.json();
   } catch (error) {
@@ -126,7 +133,7 @@ export async function crearClienteAPI(data) {
       method: 'POST',
       headers: { 
         'Content-Type': 'application/json',
-        'x-user-role': localStorage.getItem('userRole') || 'admin'
+        ...authHeaders()
       },
       body: JSON.stringify(data)
     });
@@ -147,7 +154,7 @@ export async function actualizarClienteAPI(id, data) {
       method: 'PUT',
       headers: { 
         'Content-Type': 'application/json',
-        'x-user-role': localStorage.getItem('userRole') || 'admin'
+        ...authHeaders()
       },
       body: JSON.stringify(data)
     });
@@ -166,9 +173,7 @@ export async function eliminarClienteAPI(id) {
   try {
     const res = await fetch(`${API_URL}/api/clientes/${id}`, {
       method: 'DELETE',
-      headers: { 
-        'x-user-role': localStorage.getItem('userRole') || 'admin'
-      }
+      headers: authHeaders()
     });
     if (!res.ok) throw new Error('Error al eliminar cliente');
     return await res.json();

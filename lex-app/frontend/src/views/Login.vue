@@ -1,15 +1,41 @@
 <script setup>
 import { ref } from 'vue'
+import { setSession } from '../auth'
 
 const email = ref('')
 const password = ref('')
+const error = ref('')
+const loading = ref(false)
 
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-const handleLogin = () => {
-  router.push('/lex/asignaciones') 
+const API_URL = import.meta.env.MODE === 'production'
+  ? 'https://lex-backend-production.up.railway.app'
+  : 'http://localhost:3000'
+
+const handleLogin = async () => {
+  error.value = ''
+  loading.value = true
+
+  try {
+    const res = await fetch(`${API_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.value, password: password.value })
+    })
+
+    const data = await res.json()
+    if (!res.ok) throw new Error(data.error || 'No se pudo iniciar sesión')
+
+    setSession(data.token, data.user)
+    router.push('/lex/dashboard')
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 
@@ -39,7 +65,11 @@ const handleLogin = () => {
         class="input"
       />
 
-      <button class="btn" @click="handleLogin">Entrar a mi Cuenta →</button>
+      <button class="btn" @click="handleLogin" :disabled="loading">
+        {{ loading ? 'Ingresando...' : 'Entrar a mi Cuenta →' }}
+      </button>
+
+      <p v-if="error" class="error-msg">{{ error }}</p>
 
       <router-link to="/reset" class="forgot">
         ¿Problemas con tu contraseña?
@@ -146,5 +176,11 @@ h2 {
   margin-top: 2rem;
   font-size: 0.75rem;
   color: #999;
+}
+
+.error-msg {
+  color: #b42318;
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
 }
 </style>

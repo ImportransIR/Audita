@@ -1,11 +1,16 @@
 <script setup>
 import { useRouter } from "vue-router";
 import logo from "../assets/logoBlanco.png";
+import { computed } from "vue";
+import { clearSession, getUser, isAdmin } from "../auth";
 
 const router = useRouter();
+const user = computed(() => getUser());
+const admin = computed(() => isAdmin());
 
 const confirmLogout = () => {
   if (confirm("¿Estás seguro de que deseas cerrar sesión?")) {
+    clearSession();
     router.push("/login");
   }
 };
@@ -46,12 +51,12 @@ const confirmLogout = () => {
             </router-link>
           </li>
           <li>
-            <router-link to="/lex/usuarios">
+            <router-link to="/lex/clientes">
               <font-awesome-icon :icon="['fas', 'building']" />
               <small>Clientes</small>
             </router-link>
           </li>
-          <li>
+          <li v-if="admin">
             <router-link to="/lex/seguridad">
               <font-awesome-icon :icon="['fas', 'users']" />
               <small>Usuarios</small>
@@ -73,7 +78,12 @@ const confirmLogout = () => {
 
       <!-- DERECHA -->
       <div class="header-menu">
-        <router-link to="/lex/usuarios" class="user-icon">
+        <div class="user-meta" v-if="user">
+          <span>{{ user.nombre }}</span>
+          <small>{{ user.rol }}</small>
+        </div>
+
+        <router-link to="/lex/dashboard" class="user-icon">
           <font-awesome-icon :icon="['fas', 'user']" />
         </router-link>
 
@@ -208,6 +218,20 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.user-meta small {
+  color: #cfd6df;
+  text-transform: uppercase;
+  font-size: 0.72rem;
 }
 
 .user-icon,

@@ -1,26 +1,47 @@
-const { PrismaClient } = require('@prisma/client');
+import bcrypt from 'bcryptjs';
+import { PrismaClient } from '../generated/prisma/index.js';
+
 const prisma = new PrismaClient();
+const SALT_ROUNDS = 10;
 
 async function main() {
-  // Roles
-  const roles = await prisma.rol.createMany({
-    data: [
-      { nombre: 'admin'},
-      { nombre: 'evaluador' },
-      { nombre: 'cliente' },
-    ],
-    skipDuplicates: true,
-  });
+  // Roles base
+  const roleNames = ['admin', 'evaluador', 'cliente', 'inactivo'];
+  for (const nombre of roleNames) {
+    await prisma.rol.upsert({
+      where: { nombre },
+      update: {},
+      create: { nombre },
+    });
+  }
 
-  // Usuarios
-  await prisma.usuario.createMany({
-    data: [
-      { nombre: 'Admin 1', email: 'admin1@mail.com', passwordHash: '123', rolId: 1 },
-      { nombre: 'Evaluador 1', email: 'eval1@mail.com', passwordHash: '123', rolId: 2 },
-      { nombre: 'Cliente 1', email: 'cliente1@mail.com', passwordHash: '123', rolId: 3 },
-    ],
-    skipDuplicates: true,
-  });
+  const roles = await prisma.rol.findMany();
+  const roleMap = Object.fromEntries(roles.map((r) => [r.nombre.toLowerCase(), r.id]));
+
+  // Usuarios de desarrollo (solo local)
+  const devUsers = [
+    { nombre: 'Admin LEX', email: 'admin@lex.local', password: 'Admin123*', rol: 'admin' },
+    { nombre: 'Evaluador LEX', email: 'evaluador@lex.local', password: 'Eval123*', rol: 'evaluador' },
+    { nombre: 'Cliente LEX', email: 'cliente@lex.local', password: 'Cliente123*', rol: 'cliente' },
+  ];
+
+  for (const u of devUsers) {
+    const passwordHash = await bcrypt.hash(u.password, SALT_ROUNDS);
+    await prisma.usuario.upsert({
+      where: { email: u.email },
+      update: {
+        nombre: u.nombre,
+        rolId: roleMap[u.rol],
+        passwordHash,
+      },
+      create: {
+        nombre: u.nombre,
+        email: u.email,
+        passwordHash,
+        rolId: roleMap[u.rol],
+      },
+    });
+  }
 
   // Tipos de requisito
   await prisma.tipoRequisito.createMany({
@@ -54,7 +75,7 @@ async function main() {
     skipDuplicates: true,
   });
 
-  console.log('Datos iniciales insertados ✅');
+  console.log('Datos iniciales y usuarios dev insertados ✅');
 }
 
 main()
