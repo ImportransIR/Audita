@@ -150,6 +150,24 @@
       .donut-grafico img {
         max-width: 250px;
       }
+
+      .anexos {
+        margin-top: 1cm;
+      }
+      .anexo-item {
+        margin-bottom: 1cm;
+        page-break-inside: avoid;
+      }
+      .anexo-title {
+        font-weight: bold;
+        margin-bottom: 0.3cm;
+      }
+      .anexo-item img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
     </style>
   </head>
   <body>
@@ -272,6 +290,19 @@
         <div class="donut-grafico">
           <img src="{{grafico}}" alt="Gráfico de cumplimiento" />
         </div>
+
+        {{#if evidenciasCount}}
+        <div class="page-break"></div>
+        <h3>ANEXOS DE EVIDENCIA</h3>
+        <div class="anexos">
+          {{#each evidencias}}
+            <div class="anexo-item">
+              <div class="anexo-title">Item {{this.numero}} - {{this.titulo}}</div>
+              <img src="{{this.dataUrl}}" alt="Evidencia {{this.numero}}" />
+            </div>
+          {{/each}}
+        </div>
+        {{/if}}
       </div>
     </div>
   </body>

@@ -68,6 +68,11 @@
       font-weight: bold;
     }
     .header-table .uppercase { text-transform: uppercase; }
+
+    .anexos { margin-top: 18px; }
+    .anexo-item { margin: 10px 0 16px; page-break-inside: avoid; }
+    .anexo-title { font-size: 12px; font-weight: bold; margin-bottom: 6px; }
+    .anexo-item img { max-width: 100%; border: 1px solid #dcdcdc; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -171,6 +176,18 @@
       {{/each}}
     </tbody>
   </table>
+
+  {{#if evidenciasCount}}
+  <div class="seccion titulo-seccion">Anexos de evidencia</div>
+  <div class="anexos">
+    {{#each evidencias}}
+      <div class="anexo-item">
+        <div class="anexo-title">Item {{this.numero}} - {{this.titulo}} ({{this.grupo}})</div>
+        <img src="{{this.dataUrl}}" alt="Evidencia {{this.numero}}" />
+      </div>
+    {{/each}}
+  </div>
+  {{/if}}
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

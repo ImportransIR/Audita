@@ -63,6 +63,18 @@ function chartToBase64(chartConfig) {
   });
 }
 
+function imageBufferToDataUrl(buffer) {
+  if (!buffer) return null;
+  const b = Buffer.from(buffer);
+  let mime = "image/jpeg";
+  if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    mime = "image/png";
+  } else if (b.length >= 2 && b[0] === 0xff && b[1] === 0xd8) {
+    mime = "image/jpeg";
+  }
+  return `data:${mime};base64,${b.toString("base64")}`;
+}
+
 /** Espera a que la página esté totalmente renderizada: DOM, fuentes, imágenes y red ociosa */
 async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } = {}) {
   try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
@@ -180,6 +192,8 @@ router.get("/:id/descargar", async (req, res) => {
       const gruposMap = new Map(); // {orden -> {nombre, items[]}}
       const detalleFilas = [];
 
+      const evidencias = [];
+
       for (const ea of EvaluacionArticulo) {
         const r = ea.resultado3 ?? null;
         const key = ea.grupo?.orden ?? 999;
@@ -207,6 +221,15 @@ router.get("/:id/descargar", async (req, res) => {
           observaciones: ea.observaciones ?? "",
           evidencia: ea.evidencia ?? "",
         });
+
+        if (ea.imagen) {
+          evidencias.push({
+            grupo: nombreGrupo,
+            numero: ea.Articulo?.numero ?? "",
+            titulo: ea.Articulo?.titulo ?? "",
+            dataUrl: imageBufferToDataUrl(ea.imagen),
+          });
+        }
       }
 
       const filas = [];
@@ -266,9 +289,12 @@ router.get("/:id/descargar", async (req, res) => {
             a.grupo.localeCompare(b.grupo, "es", { sensitivity: "base" }) ||
             String(a.numero).localeCompare(String(b.numero), "es", { numeric: true })
         ),
+        evidencias,
+        evidenciasCount: evidencias.length,
       });
     } else {
       // ===== Resolución (Sí/No) =====
+      const evidencias = [];
       const articulos = EvaluacionArticulo.map((ea, i) => ({
         numero: i + 1,
         titulo: ea.Articulo?.titulo || "",
@@ -280,6 +306,16 @@ router.get("/:id/descargar", async (req, res) => {
         cumple: ea.cumple ? "Sí" : "No",
         evidencia: ea.evidencia || "",
       }));
+
+      for (const ea of EvaluacionArticulo) {
+        if (ea.imagen) {
+          evidencias.push({
+            numero: ea.Articulo?.numero ?? "",
+            titulo: ea.Articulo?.titulo ?? "",
+            dataUrl: imageBufferToDataUrl(ea.imagen),
+          });
+        }
+      }
 
       const total = articulos.length;
       const revisados = total;
@@ -310,6 +346,8 @@ router.get("/:id/descargar", async (req, res) => {
         articulos,
         grafico,
         kpis: { total, revision, cumplimiento },
+        evidencias,
+        evidenciasCount: evidencias.length,
       });
     }
 
