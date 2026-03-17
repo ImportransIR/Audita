@@ -122,17 +122,7 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 
 exports.Prisma.RolScalarFieldEnum = {
   id: 'id',
-  nombre: 'nombre',
-  descripcion: 'descripcion'
-};
-
-exports.Prisma.UsuarioScalarFieldEnum = {
-  id: 'id',
-  nombre: 'nombre',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  rolId: 'rolId',
-  creadoEn: 'creadoEn'
+  nombre: 'nombre'
 };
 
 exports.Prisma.RefreshTokenScalarFieldEnum = {
@@ -149,8 +139,16 @@ exports.Prisma.ClienteScalarFieldEnum = {
   direccion: 'direccion',
   contactoNombre: 'contactoNombre',
   contactoEmail: 'contactoEmail',
-  contactoTel: 'contactoTel',
-  creadoEn: 'creadoEn'
+  contactoTel: 'contactoTel'
+};
+
+exports.Prisma.UsuarioScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  rolId: 'rolId',
+  clienteId: 'clienteId'
 };
 
 exports.Prisma.UsuarioClienteScalarFieldEnum = {
@@ -179,7 +177,18 @@ exports.Prisma.ArticuloScalarFieldEnum = {
   normaId: 'normaId',
   numero: 'numero',
   titulo: 'titulo',
-  texto: 'texto'
+  texto: 'texto',
+  modo_verificacion: 'modo_verificacion',
+  contenido_entregable: 'contenido_entregable',
+  grupoNormaId: 'grupoNormaId'
+};
+
+exports.Prisma.NormaGrupoScalarFieldEnum = {
+  id: 'id',
+  normaId: 'normaId',
+  nombre: 'nombre',
+  orden: 'orden',
+  descripcion: 'descripcion'
 };
 
 exports.Prisma.EstadoScalarFieldEnum = {
@@ -198,7 +207,9 @@ exports.Prisma.RequisitoClienteScalarFieldEnum = {
   fechaEntrega: 'fechaEntrega',
   evidenciaUrl: 'evidenciaUrl',
   observaciones: 'observaciones',
-  actualizadoEn: 'actualizadoEn'
+  actualizadoEn: 'actualizadoEn',
+  cumplimiento: 'cumplimiento',
+  evaluacionId: 'evaluacionId'
 };
 
 exports.Prisma.BitacoraEstadoScalarFieldEnum = {
@@ -208,6 +219,39 @@ exports.Prisma.BitacoraEstadoScalarFieldEnum = {
   estadoNuevo: 'estadoNuevo',
   usuarioId: 'usuarioId',
   creadoEn: 'creadoEn'
+};
+
+exports.Prisma.EvaluacionScalarFieldEnum = {
+  id: 'id',
+  clienteId: 'clienteId',
+  normaId: 'normaId',
+  evaluadorId: 'evaluadorId',
+  lugar: 'lugar',
+  creadoEn: 'creadoEn',
+  estadoId: 'estadoId'
+};
+
+exports.Prisma.GrupoEvaluacionScalarFieldEnum = {
+  id: 'id',
+  auditoriaId: 'auditoriaId',
+  nombre: 'nombre',
+  orden: 'orden',
+  peso: 'peso'
+};
+
+exports.Prisma.EvaluacionArticuloScalarFieldEnum = {
+  id: 'id',
+  evaluacionid: 'evaluacionid',
+  articuloid: 'articuloid',
+  estadoid: 'estadoid',
+  cumple: 'cumple',
+  resultado3: 'resultado3',
+  observaciones: 'observaciones',
+  fecharevision: 'fecharevision',
+  evidencia: 'evidencia',
+  imagenUrl: 'imagenUrl',
+  imagen: 'imagen',
+  grupoId: 'grupoId'
 };
 
 exports.Prisma.SortOrder = {
@@ -224,20 +268,28 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-
+exports.Resultado3 = exports.$Enums.Resultado3 = {
+  CUMPLE: 'CUMPLE',
+  PARCIAL: 'PARCIAL',
+  NO_CUMPLE: 'NO_CUMPLE'
+};
 
 exports.Prisma.ModelName = {
   Rol: 'Rol',
-  Usuario: 'Usuario',
   RefreshToken: 'RefreshToken',
   Cliente: 'Cliente',
+  Usuario: 'Usuario',
   UsuarioCliente: 'UsuarioCliente',
   TipoRequisito: 'TipoRequisito',
   Norma: 'Norma',
   Articulo: 'Articulo',
+  NormaGrupo: 'NormaGrupo',
   Estado: 'Estado',
   RequisitoCliente: 'RequisitoCliente',
-  BitacoraEstado: 'BitacoraEstado'
+  BitacoraEstado: 'BitacoraEstado',
+  Evaluacion: 'Evaluacion',
+  GrupoEvaluacion: 'GrupoEvaluacion',
+  EvaluacionArticulo: 'EvaluacionArticulo'
 };
 
 /**

@@ -47,14 +47,14 @@ const confirmLogout = () => {
           </li>
           <li>
             <router-link to="/lex/usuarios">
-              <font-awesome-icon :icon="['fas', 'users']" />
-              <small>Usuarios</small>
+              <font-awesome-icon :icon="['fas', 'building']" />
+              <small>Clientes</small>
             </router-link>
           </li>
           <li>
             <router-link to="/lex/seguridad">
-              <font-awesome-icon :icon="['fas', 'shield-halved']" />
-              <small>Seguridad</small>
+              <font-awesome-icon :icon="['fas', 'users']" />
+              <small>Usuarios</small>
             </router-link>
           </li>
         </ul>
@@ -73,7 +73,7 @@ const confirmLogout = () => {
 
       <!-- DERECHA -->
       <div class="header-menu">
-        <router-link to="/lex/usuario" class="user-icon">
+        <router-link to="/lex/usuarios" class="user-icon">
           <font-awesome-icon :icon="['fas', 'user']" />
         </router-link>
 

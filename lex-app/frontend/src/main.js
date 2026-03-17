@@ -13,6 +13,7 @@ import {
   faSheetPlastic,
   faGavel,
   faFileExport,
+  faBuilding,
   faUsers,
   faShieldHalved
 } from '@fortawesome/free-solid-svg-icons'
@@ -24,6 +25,7 @@ library.add(
   faSheetPlastic,
   faGavel,
   faFileExport,
+  faBuilding,
   faUsers,
   faShieldHalved
 )

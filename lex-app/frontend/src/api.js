@@ -98,20 +98,83 @@ export async function obtenerEstadisticasDashboard(clienteId, normaId, evaluador
     if (normaId) params.push(`normaId=${normaId}`);
     if (evaluadorId) params.push(`evaluadorId=${evaluadorId}`);
     if (lugar) params.push(`lugar=${encodeURIComponent(lugar)}`);
-    if (params.length) url += `?${params.join("&")}`;
+    if (params.length) url += `?${params.join('&')}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('Error al obtener estadísticas');
     return await res.json();
   } catch (error) {
     console.error("Error en obtener estadísticas:", error);
-    return {
-      totalArticulos: 0,
-      sinIniciar: null,
-      enProceso: null,
-      cumplido: null,
-      revisados: null,
-      cumplidos: null,
-    };
+    return { completitudGeneral: 0 };
+  }
+}
+
+// CLIENTES CRUD
+export async function listarClientesAPI() {
+  try {
+    const res = await fetch(`${API_URL}/api/clientes`);
+    if (!res.ok) throw new Error('Error al listar clientes');
+    return await res.json();
+  } catch (error) {
+    console.error("Error al listar clientes:", error);
+    return [];
+  }
+}
+
+export async function crearClienteAPI(data) {
+  try {
+    const res = await fetch(`${API_URL}/api/clientes`, {
+      method: 'POST',
+      headers: { 
+        'Content-Type': 'application/json',
+        'x-user-role': localStorage.getItem('userRole') || 'admin'
+      },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Error al crear cliente');
+    }
+    return await res.json();
+  } catch (error) {
+    console.error("Error al crear cliente:", error);
+    throw error;
+  }
+}
+
+export async function actualizarClienteAPI(id, data) {
+  try {
+    const res = await fetch(`${API_URL}/api/clientes/${id}`, {
+      method: 'PUT',
+      headers: { 
+        'Content-Type': 'application/json',
+        'x-user-role': localStorage.getItem('userRole') || 'admin'
+      },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error || 'Error al actualizar cliente');
+    }
+    return await res.json();
+  } catch (error) {
+    console.error("Error al actualizar cliente:", error);
+    throw error;
+  }
+}
+
+export async function eliminarClienteAPI(id) {
+  try {
+    const res = await fetch(`${API_URL}/api/clientes/${id}`, {
+      method: 'DELETE',
+      headers: { 
+        'x-user-role': localStorage.getItem('userRole') || 'admin'
+      }
+    });
+    if (!res.ok) throw new Error('Error al eliminar cliente');
+    return await res.json();
+  } catch (error) {
+    console.error("Error al eliminar cliente:", error);
+    throw error;
   }
 }
 

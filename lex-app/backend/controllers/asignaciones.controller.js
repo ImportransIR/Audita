@@ -1,5 +1,5 @@
 // backend/controllers/asignaciones.controller.js
-import prisma from "../prisma/client.js";
+import { prisma } from "../prisma.js";
 
 export const obtenerAsignaciones = async (req, res) => {
   try {

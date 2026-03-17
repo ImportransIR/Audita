@@ -1,5 +1,5 @@
 // backend/prisma.js
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from './generated/prisma/index.js';
 
 const globalForPrisma = globalThis;
 

@@ -1,13 +1,24 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import { prisma } from '../prisma.js';
 
 // Lista de requisitos para la tabla principal
 export async function obtenerRequisitos(req, res) {
   try {
     const normas = await prisma.norma.findMany({
       include: {
-        tipo: true,
-        articulos: true,
+        tipo: {
+          select: {
+            id: true,
+            nombre: true
+          }
+        },
+        // Evitamos select all porque en algunos entornos la columna
+        // Articulo.grupoNormaId no existe todavia en la DB.
+        articulos: {
+          select: {
+            id: true,
+            titulo: true
+          }
+        }
       }
     });
 
@@ -22,7 +33,7 @@ export async function obtenerRequisitos(req, res) {
 
     res.json(requisitos);
   } catch (error) {
-    console.error(error);
+    console.error('Error en obtenerRequisitos:', error);
     res.status(500).json({ error: 'Error al obtener requisitos' });
   }
 }
@@ -48,7 +59,7 @@ export async function obtenerResumenRequisitos(req, res) {
       detalleTipos
     });
   } catch (error) {
-    console.error(error);
+    console.error('Error en obtenerResumenRequisitos:', error);
     res.status(500).json({ error: 'Error al obtener resumen de requisitos' });
   }
 }

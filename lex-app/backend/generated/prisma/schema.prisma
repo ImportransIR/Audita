@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
   output   = "../generated/prisma"
@@ -14,24 +8,23 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Rol {
-  id          Int       @id @default(autoincrement())
-  nombre      String    @unique
-  descripcion String?
-  usuarios    Usuario[]
+/**
+ * ===================== ENUMS NUEVOS =====================
+ */
+enum Resultado3 {
+  CUMPLE
+  PARCIAL
+  NO_CUMPLE
 }
 
-model Usuario {
-  id           Int              @id @default(autoincrement())
-  nombre       String
-  email        String           @unique
-  passwordHash String
-  rolId        Int
-  creadoEn     DateTime         @default(now())
-  rol          Rol              @relation(fields: [rolId], references: [id])
-  tokens       RefreshToken[]
-  clientes     UsuarioCliente[]
-  bitacoras    BitacoraEstado[]
+/**
+ * ===================== MODELOS EXISTENTES =====================
+ */
+
+model Rol {
+  id      Int       @id @default(autoincrement())
+  nombre  String    @unique
+  Usuario Usuario[]
 }
 
 model RefreshToken {
@@ -40,26 +33,46 @@ model RefreshToken {
   tokenHash String
   caducaEn  DateTime
   usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@unique([usuarioId, tokenHash])
+  @@index([usuarioId])
+  @@index([caducaEn])
 }
 
 model Cliente {
-  id             Int                @id @default(autoincrement())
+  id               Int                @id @default(autoincrement())
+  nombre           String
+  nit              String?
+  direccion        String?
+  contactoNombre   String?
+  contactoEmail    String?
+  contactoTel      String?
+  Evaluacion       Evaluacion[]
+  RequisitoCliente RequisitoCliente[]
+  usuarios         Usuario[]
+  UsuarioCliente   UsuarioCliente[]
+}
+
+model Usuario {
+  id             Int              @id @default(autoincrement())
   nombre         String
-  nit            String?
-  direccion      String?
-  contactoNombre String?
-  contactoEmail  String?
-  contactoTel    String?
-  creadoEn       DateTime           @default(now())
-  usuarios       UsuarioCliente[]
-  requisitos     RequisitoCliente[]
+  email          String           @unique
+  passwordHash   String
+  rolId          Int
+  clienteId      Int?
+  BitacoraEstado BitacoraEstado[]
+  evaluaciones   Evaluacion[]     @relation("EvaluadorUsuario")
+  RefreshToken   RefreshToken[]
+  Cliente        Cliente?         @relation(fields: [clienteId], references: [id])
+  rol            Rol              @relation(fields: [rolId], references: [id])
+  UsuarioCliente UsuarioCliente[]
 }
 
 model UsuarioCliente {
   usuarioId Int
   clienteId Int
-  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
   cliente   Cliente @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
 
   @@id([usuarioId, clienteId])
 }
@@ -79,28 +92,60 @@ model Norma {
   descripcion      String?
   fechaPublicacion DateTime?
   urlOficial       String?
-  tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
   articulos        Articulo[]
+  evaluaciones     Evaluacion[]
+  grupos           NormaGrupo[]
+  tipo             TipoRequisito @relation(fields: [tipoId], references: [id])
+
+  @@index([tipoId])
 }
 
 model Articulo {
-  id                Int                @id @default(autoincrement())
-  normaId           Int
-  numero            String?
-  titulo            String?
-  texto             String?
-  norma             Norma              @relation(fields: [normaId], references: [id], onDelete: Cascade)
-  requisitosCliente RequisitoCliente[]
+  id                   Int     @id @default(autoincrement())
+  normaId              Int
+  numero               String?
+  titulo               String?
+  texto                String?
+  modo_verificacion    String?
+  contenido_entregable String?
+
+  // NUEVO: relación al grupo de la norma (nullable para backwards compatibility)
+  grupoNormaId Int?
+  grupo        NormaGrupo? @relation(fields: [grupoNormaId], references: [id], onDelete: SetNull)
+
+  norma              Norma                @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  EvaluacionArticulo EvaluacionArticulo[]
+  requisitosCliente  RequisitoCliente[]
+
+  @@index([normaId])
+  @@index([grupoNormaId])
+}
+
+model NormaGrupo {
+  id          Int     @id @default(autoincrement())
+  normaId     Int
+  nombre      String
+  orden       Int?
+  descripcion String?
+
+  norma     Norma      @relation(fields: [normaId], references: [id], onDelete: Cascade)
+  articulos Articulo[]
+
+  @@index([normaId])
 }
 
 model Estado {
-  id                Int                @id @default(autoincrement())
-  nombre            String             @unique
-  colorHex          String?            @map("color_hex")
-  orden             Int?
-  requisitos        RequisitoCliente[]
-  bitacorasAnterior BitacoraEstado[]   @relation("EstadoAnterior")
-  bitacorasNuevo    BitacoraEstado[]   @relation("EstadoNuevo")
+  id                 Int                  @id @default(autoincrement())
+  nombre             String               @unique
+  colorHex           String?              @map("color_hex")
+  orden              Int?
+  bitacorasAnterior  BitacoraEstado[]     @relation("EstadoAnterior")
+  bitacorasNuevo     BitacoraEstado[]     @relation("EstadoNuevo")
+  EvaluacionArticulo EvaluacionArticulo[]
+  requisitos         RequisitoCliente[]
+
+  // 🔹 Back-relation con Evaluacion
+  evaluaciones Evaluacion[]
 }
 
 model RequisitoCliente {
@@ -113,10 +158,16 @@ model RequisitoCliente {
   evidenciaUrl       String?
   observaciones      String?
   actualizadoEn      DateTime         @default(now())
-  cliente            Cliente          @relation(fields: [clienteId], references: [id], onDelete: Cascade)
-  articulo           Articulo         @relation(fields: [articuloId], references: [id], onDelete: Cascade)
-  estado             Estado?          @relation(fields: [estadoId], references: [id])
+  cumplimiento       Boolean?
+  evaluacionId       Int?
   bitacora           BitacoraEstado[]
+  articulo           Articulo         @relation(fields: [articuloId], references: [id], onDelete: Cascade)
+  cliente            Cliente          @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+  estado             Estado?          @relation(fields: [estadoId], references: [id])
+  evaluacion         Evaluacion?      @relation(fields: [evaluacionId], references: [id])
+
+  @@unique([clienteId, articuloId])
+  @@index([estadoId])
 }
 
 model BitacoraEstado {
@@ -126,8 +177,76 @@ model BitacoraEstado {
   estadoNuevo    Int
   usuarioId      Int
   creadoEn       DateTime         @default(now())
-  requisito      RequisitoCliente @relation(fields: [reqClienteId], references: [id], onDelete: Cascade)
   anterior       Estado?          @relation("EstadoAnterior", fields: [estadoAnterior], references: [id])
   nuevo          Estado           @relation("EstadoNuevo", fields: [estadoNuevo], references: [id])
+  requisito      RequisitoCliente @relation(fields: [reqClienteId], references: [id], onDelete: Cascade)
   usuario        Usuario          @relation(fields: [usuarioId], references: [id])
+}
+
+model Evaluacion {
+  id                 Int                  @id @default(autoincrement())
+  clienteId          Int
+  normaId            Int
+  evaluadorId        Int
+  lugar              String
+  creadoEn           DateTime             @default(now())
+  cliente            Cliente              @relation(fields: [clienteId], references: [id])
+  evaluador          Usuario              @relation("EvaluadorUsuario", fields: [evaluadorId], references: [id])
+  norma              Norma                @relation(fields: [normaId], references: [id])
+  EvaluacionArticulo EvaluacionArticulo[]
+  RequisitoCliente   RequisitoCliente[]
+  Grupos             GrupoEvaluacion[]
+
+  // relación a Estado (lado “fields/references”)
+  estadoId Int?    @map("estadoid")
+  estado   Estado? @relation(fields: [estadoId], references: [id])
+
+  @@index([clienteId, normaId, evaluadorId])
+}
+
+/**
+ * ===================== NUEVO: Grupos por evaluación =====================
+ */
+model GrupoEvaluacion {
+  id          Int                  @id @default(autoincrement())
+  auditoriaId Int // = Evaluacion.id
+  nombre      String
+  orden       Int?
+  peso        Float? // opcional: ponderación (default 1 en lógica)
+  evaluacion  Evaluacion           @relation(fields: [auditoriaId], references: [id], onDelete: Cascade)
+  items       EvaluacionArticulo[]
+
+  @@unique([auditoriaId, nombre])
+  @@index([auditoriaId])
+}
+
+/**
+ * ===================== EXISTENTE + CAMPOS NUEVOS =====================
+ */
+model EvaluacionArticulo {
+  id            Int         @id @default(autoincrement())
+  evaluacionid  Int?
+  articuloid    Int?
+  estadoid      Int?
+  cumple        Boolean?
+  resultado3    Resultado3? // NUEVO: CUMPLE / PARCIAL / NO_CUMPLE
+  observaciones String?
+  fecharevision DateTime?   @db.Timestamp(6)
+  evidencia     String?
+  imagenUrl     String?     @map("imagen_url")
+  imagen        Bytes?
+
+  // NUEVO: relación al grupo (nullable para no romper)
+  grupoId Int?
+  grupo   GrupoEvaluacion? @relation(fields: [grupoId], references: [id])
+
+  Articulo   Articulo?   @relation(fields: [articuloid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Estado     Estado?     @relation(fields: [estadoid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Evaluacion Evaluacion? @relation(fields: [evaluacionid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  // Si más adelante confirmas que no hay duplicados:
+  // @@unique([evaluacionid, articuloid])
+
+  @@index([evaluacionid])
+  @@index([grupoId])
+  @@index([estadoid])
 }

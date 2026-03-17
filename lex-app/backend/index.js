@@ -11,6 +11,7 @@ import requisitosRoutes from "./routes/requisitos.route.js";
 import normaRoutes from "./routes/norma.route.js";
 import reportesRoute from "./routes/reportes.route.js";
 import auditoriaRoutes from "./routes/auditorias.route.js";
+import clientesRoutes from "./routes/clientes.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -57,6 +58,7 @@ app.use("/api/requisitos", requisitosRoutes);
 app.use("/api/normas", normaRoutes);
 app.use("/api/reportes", reportesRoute);
 app.use("/api/auditorias", auditoriaRoutes);
+app.use("/api/clientes", clientesRoutes);
 
 // --- Conexión Prisma con reintentos ---
 async function connectWithRetry(retries = 6, delay = 2000) {

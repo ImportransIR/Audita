@@ -19,11 +19,6 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type Rol = $Result.DefaultSelection<Prisma.$RolPayload>
 /**
- * Model Usuario
- * 
- */
-export type Usuario = $Result.DefaultSelection<Prisma.$UsuarioPayload>
-/**
  * Model RefreshToken
  * 
  */
@@ -33,6 +28,11 @@ export type RefreshToken = $Result.DefaultSelection<Prisma.$RefreshTokenPayload>
  * 
  */
 export type Cliente = $Result.DefaultSelection<Prisma.$ClientePayload>
+/**
+ * Model Usuario
+ * 
+ */
+export type Usuario = $Result.DefaultSelection<Prisma.$UsuarioPayload>
 /**
  * Model UsuarioCliente
  * 
@@ -54,6 +54,11 @@ export type Norma = $Result.DefaultSelection<Prisma.$NormaPayload>
  */
 export type Articulo = $Result.DefaultSelection<Prisma.$ArticuloPayload>
 /**
+ * Model NormaGrupo
+ * 
+ */
+export type NormaGrupo = $Result.DefaultSelection<Prisma.$NormaGrupoPayload>
+/**
  * Model Estado
  * 
  */
@@ -68,6 +73,41 @@ export type RequisitoCliente = $Result.DefaultSelection<Prisma.$RequisitoCliente
  * 
  */
 export type BitacoraEstado = $Result.DefaultSelection<Prisma.$BitacoraEstadoPayload>
+/**
+ * Model Evaluacion
+ * 
+ */
+export type Evaluacion = $Result.DefaultSelection<Prisma.$EvaluacionPayload>
+/**
+ * Model GrupoEvaluacion
+ * *
+ *  * ===================== NUEVO: Grupos por evaluación =====================
+ */
+export type GrupoEvaluacion = $Result.DefaultSelection<Prisma.$GrupoEvaluacionPayload>
+/**
+ * Model EvaluacionArticulo
+ * *
+ *  * ===================== EXISTENTE + CAMPOS NUEVOS =====================
+ */
+export type EvaluacionArticulo = $Result.DefaultSelection<Prisma.$EvaluacionArticuloPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const Resultado3: {
+  CUMPLE: 'CUMPLE',
+  PARCIAL: 'PARCIAL',
+  NO_CUMPLE: 'NO_CUMPLE'
+};
+
+export type Resultado3 = (typeof Resultado3)[keyof typeof Resultado3]
+
+}
+
+export type Resultado3 = $Enums.Resultado3
+
+export const Resultado3: typeof $Enums.Resultado3
 
 /**
  * ##  Prisma Client ʲˢ
@@ -205,16 +245,6 @@ export class PrismaClient<
   get rol(): Prisma.RolDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.usuario`: Exposes CRUD operations for the **Usuario** model.
-    * Example usage:
-    * ```ts
-    * // Fetch zero or more Usuarios
-    * const usuarios = await prisma.usuario.findMany()
-    * ```
-    */
-  get usuario(): Prisma.UsuarioDelegate<ExtArgs, ClientOptions>;
-
-  /**
    * `prisma.refreshToken`: Exposes CRUD operations for the **RefreshToken** model.
     * Example usage:
     * ```ts
@@ -233,6 +263,16 @@ export class PrismaClient<
     * ```
     */
   get cliente(): Prisma.ClienteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.usuario`: Exposes CRUD operations for the **Usuario** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Usuarios
+    * const usuarios = await prisma.usuario.findMany()
+    * ```
+    */
+  get usuario(): Prisma.UsuarioDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.usuarioCliente`: Exposes CRUD operations for the **UsuarioCliente** model.
@@ -275,6 +315,16 @@ export class PrismaClient<
   get articulo(): Prisma.ArticuloDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.normaGrupo`: Exposes CRUD operations for the **NormaGrupo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NormaGrupos
+    * const normaGrupos = await prisma.normaGrupo.findMany()
+    * ```
+    */
+  get normaGrupo(): Prisma.NormaGrupoDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.estado`: Exposes CRUD operations for the **Estado** model.
     * Example usage:
     * ```ts
@@ -303,6 +353,36 @@ export class PrismaClient<
     * ```
     */
   get bitacoraEstado(): Prisma.BitacoraEstadoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.evaluacion`: Exposes CRUD operations for the **Evaluacion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Evaluacions
+    * const evaluacions = await prisma.evaluacion.findMany()
+    * ```
+    */
+  get evaluacion(): Prisma.EvaluacionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.grupoEvaluacion`: Exposes CRUD operations for the **GrupoEvaluacion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GrupoEvaluacions
+    * const grupoEvaluacions = await prisma.grupoEvaluacion.findMany()
+    * ```
+    */
+  get grupoEvaluacion(): Prisma.GrupoEvaluacionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.evaluacionArticulo`: Exposes CRUD operations for the **EvaluacionArticulo** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EvaluacionArticulos
+    * const evaluacionArticulos = await prisma.evaluacionArticulo.findMany()
+    * ```
+    */
+  get evaluacionArticulo(): Prisma.EvaluacionArticuloDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -744,16 +824,20 @@ export namespace Prisma {
 
   export const ModelName: {
     Rol: 'Rol',
-    Usuario: 'Usuario',
     RefreshToken: 'RefreshToken',
     Cliente: 'Cliente',
+    Usuario: 'Usuario',
     UsuarioCliente: 'UsuarioCliente',
     TipoRequisito: 'TipoRequisito',
     Norma: 'Norma',
     Articulo: 'Articulo',
+    NormaGrupo: 'NormaGrupo',
     Estado: 'Estado',
     RequisitoCliente: 'RequisitoCliente',
-    BitacoraEstado: 'BitacoraEstado'
+    BitacoraEstado: 'BitacoraEstado',
+    Evaluacion: 'Evaluacion',
+    GrupoEvaluacion: 'GrupoEvaluacion',
+    EvaluacionArticulo: 'EvaluacionArticulo'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -772,7 +856,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "rol" | "usuario" | "refreshToken" | "cliente" | "usuarioCliente" | "tipoRequisito" | "norma" | "articulo" | "estado" | "requisitoCliente" | "bitacoraEstado"
+      modelProps: "rol" | "refreshToken" | "cliente" | "usuario" | "usuarioCliente" | "tipoRequisito" | "norma" | "articulo" | "normaGrupo" | "estado" | "requisitoCliente" | "bitacoraEstado" | "evaluacion" | "grupoEvaluacion" | "evaluacionArticulo"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -847,80 +931,6 @@ export namespace Prisma {
           count: {
             args: Prisma.RolCountArgs<ExtArgs>
             result: $Utils.Optional<RolCountAggregateOutputType> | number
-          }
-        }
-      }
-      Usuario: {
-        payload: Prisma.$UsuarioPayload<ExtArgs>
-        fields: Prisma.UsuarioFieldRefs
-        operations: {
-          findUnique: {
-            args: Prisma.UsuarioFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload> | null
-          }
-          findUniqueOrThrow: {
-            args: Prisma.UsuarioFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          findFirst: {
-            args: Prisma.UsuarioFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload> | null
-          }
-          findFirstOrThrow: {
-            args: Prisma.UsuarioFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          findMany: {
-            args: Prisma.UsuarioFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
-          }
-          create: {
-            args: Prisma.UsuarioCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          createMany: {
-            args: Prisma.UsuarioCreateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          createManyAndReturn: {
-            args: Prisma.UsuarioCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
-          }
-          delete: {
-            args: Prisma.UsuarioDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          update: {
-            args: Prisma.UsuarioUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          deleteMany: {
-            args: Prisma.UsuarioDeleteManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateMany: {
-            args: Prisma.UsuarioUpdateManyArgs<ExtArgs>
-            result: BatchPayload
-          }
-          updateManyAndReturn: {
-            args: Prisma.UsuarioUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
-          }
-          upsert: {
-            args: Prisma.UsuarioUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
-          }
-          aggregate: {
-            args: Prisma.UsuarioAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregateUsuario>
-          }
-          groupBy: {
-            args: Prisma.UsuarioGroupByArgs<ExtArgs>
-            result: $Utils.Optional<UsuarioGroupByOutputType>[]
-          }
-          count: {
-            args: Prisma.UsuarioCountArgs<ExtArgs>
-            result: $Utils.Optional<UsuarioCountAggregateOutputType> | number
           }
         }
       }
@@ -1069,6 +1079,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ClienteCountArgs<ExtArgs>
             result: $Utils.Optional<ClienteCountAggregateOutputType> | number
+          }
+        }
+      }
+      Usuario: {
+        payload: Prisma.$UsuarioPayload<ExtArgs>
+        fields: Prisma.UsuarioFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.UsuarioFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.UsuarioFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          findFirst: {
+            args: Prisma.UsuarioFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.UsuarioFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          findMany: {
+            args: Prisma.UsuarioFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
+          }
+          create: {
+            args: Prisma.UsuarioCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          createMany: {
+            args: Prisma.UsuarioCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.UsuarioCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
+          }
+          delete: {
+            args: Prisma.UsuarioDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          update: {
+            args: Prisma.UsuarioUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          deleteMany: {
+            args: Prisma.UsuarioDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.UsuarioUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.UsuarioUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>[]
+          }
+          upsert: {
+            args: Prisma.UsuarioUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$UsuarioPayload>
+          }
+          aggregate: {
+            args: Prisma.UsuarioAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateUsuario>
+          }
+          groupBy: {
+            args: Prisma.UsuarioGroupByArgs<ExtArgs>
+            result: $Utils.Optional<UsuarioGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.UsuarioCountArgs<ExtArgs>
+            result: $Utils.Optional<UsuarioCountAggregateOutputType> | number
           }
         }
       }
@@ -1368,6 +1452,80 @@ export namespace Prisma {
           }
         }
       }
+      NormaGrupo: {
+        payload: Prisma.$NormaGrupoPayload<ExtArgs>
+        fields: Prisma.NormaGrupoFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NormaGrupoFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NormaGrupoFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          findFirst: {
+            args: Prisma.NormaGrupoFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NormaGrupoFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          findMany: {
+            args: Prisma.NormaGrupoFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>[]
+          }
+          create: {
+            args: Prisma.NormaGrupoCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          createMany: {
+            args: Prisma.NormaGrupoCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NormaGrupoCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>[]
+          }
+          delete: {
+            args: Prisma.NormaGrupoDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          update: {
+            args: Prisma.NormaGrupoUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          deleteMany: {
+            args: Prisma.NormaGrupoDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NormaGrupoUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NormaGrupoUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>[]
+          }
+          upsert: {
+            args: Prisma.NormaGrupoUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NormaGrupoPayload>
+          }
+          aggregate: {
+            args: Prisma.NormaGrupoAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNormaGrupo>
+          }
+          groupBy: {
+            args: Prisma.NormaGrupoGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NormaGrupoGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NormaGrupoCountArgs<ExtArgs>
+            result: $Utils.Optional<NormaGrupoCountAggregateOutputType> | number
+          }
+        }
+      }
       Estado: {
         payload: Prisma.$EstadoPayload<ExtArgs>
         fields: Prisma.EstadoFieldRefs
@@ -1590,6 +1748,228 @@ export namespace Prisma {
           }
         }
       }
+      Evaluacion: {
+        payload: Prisma.$EvaluacionPayload<ExtArgs>
+        fields: Prisma.EvaluacionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EvaluacionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EvaluacionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          findFirst: {
+            args: Prisma.EvaluacionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EvaluacionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          findMany: {
+            args: Prisma.EvaluacionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>[]
+          }
+          create: {
+            args: Prisma.EvaluacionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          createMany: {
+            args: Prisma.EvaluacionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EvaluacionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>[]
+          }
+          delete: {
+            args: Prisma.EvaluacionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          update: {
+            args: Prisma.EvaluacionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          deleteMany: {
+            args: Prisma.EvaluacionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EvaluacionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EvaluacionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>[]
+          }
+          upsert: {
+            args: Prisma.EvaluacionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionPayload>
+          }
+          aggregate: {
+            args: Prisma.EvaluacionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEvaluacion>
+          }
+          groupBy: {
+            args: Prisma.EvaluacionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EvaluacionCountArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionCountAggregateOutputType> | number
+          }
+        }
+      }
+      GrupoEvaluacion: {
+        payload: Prisma.$GrupoEvaluacionPayload<ExtArgs>
+        fields: Prisma.GrupoEvaluacionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GrupoEvaluacionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GrupoEvaluacionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          findFirst: {
+            args: Prisma.GrupoEvaluacionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GrupoEvaluacionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          findMany: {
+            args: Prisma.GrupoEvaluacionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>[]
+          }
+          create: {
+            args: Prisma.GrupoEvaluacionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          createMany: {
+            args: Prisma.GrupoEvaluacionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GrupoEvaluacionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>[]
+          }
+          delete: {
+            args: Prisma.GrupoEvaluacionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          update: {
+            args: Prisma.GrupoEvaluacionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          deleteMany: {
+            args: Prisma.GrupoEvaluacionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GrupoEvaluacionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.GrupoEvaluacionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>[]
+          }
+          upsert: {
+            args: Prisma.GrupoEvaluacionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrupoEvaluacionPayload>
+          }
+          aggregate: {
+            args: Prisma.GrupoEvaluacionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGrupoEvaluacion>
+          }
+          groupBy: {
+            args: Prisma.GrupoEvaluacionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GrupoEvaluacionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GrupoEvaluacionCountArgs<ExtArgs>
+            result: $Utils.Optional<GrupoEvaluacionCountAggregateOutputType> | number
+          }
+        }
+      }
+      EvaluacionArticulo: {
+        payload: Prisma.$EvaluacionArticuloPayload<ExtArgs>
+        fields: Prisma.EvaluacionArticuloFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EvaluacionArticuloFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EvaluacionArticuloFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          findFirst: {
+            args: Prisma.EvaluacionArticuloFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EvaluacionArticuloFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          findMany: {
+            args: Prisma.EvaluacionArticuloFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>[]
+          }
+          create: {
+            args: Prisma.EvaluacionArticuloCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          createMany: {
+            args: Prisma.EvaluacionArticuloCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EvaluacionArticuloCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>[]
+          }
+          delete: {
+            args: Prisma.EvaluacionArticuloDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          update: {
+            args: Prisma.EvaluacionArticuloUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          deleteMany: {
+            args: Prisma.EvaluacionArticuloDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EvaluacionArticuloUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EvaluacionArticuloUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>[]
+          }
+          upsert: {
+            args: Prisma.EvaluacionArticuloUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EvaluacionArticuloPayload>
+          }
+          aggregate: {
+            args: Prisma.EvaluacionArticuloAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEvaluacionArticulo>
+          }
+          groupBy: {
+            args: Prisma.EvaluacionArticuloGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionArticuloGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EvaluacionArticuloCountArgs<ExtArgs>
+            result: $Utils.Optional<EvaluacionArticuloCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1675,16 +2055,20 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     rol?: RolOmit
-    usuario?: UsuarioOmit
     refreshToken?: RefreshTokenOmit
     cliente?: ClienteOmit
+    usuario?: UsuarioOmit
     usuarioCliente?: UsuarioClienteOmit
     tipoRequisito?: TipoRequisitoOmit
     norma?: NormaOmit
     articulo?: ArticuloOmit
+    normaGrupo?: NormaGrupoOmit
     estado?: EstadoOmit
     requisitoCliente?: RequisitoClienteOmit
     bitacoraEstado?: BitacoraEstadoOmit
+    evaluacion?: EvaluacionOmit
+    grupoEvaluacion?: GrupoEvaluacionOmit
+    evaluacionArticulo?: EvaluacionArticuloOmit
   }
 
   /* Types for Logging */
@@ -1779,11 +2163,11 @@ export namespace Prisma {
    */
 
   export type RolCountOutputType = {
-    usuarios: number
+    Usuario: number
   }
 
   export type RolCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    usuarios?: boolean | RolCountOutputTypeCountUsuariosArgs
+    Usuario?: boolean | RolCountOutputTypeCountUsuarioArgs
   }
 
   // Custom InputTypes
@@ -1800,57 +2184,8 @@ export namespace Prisma {
   /**
    * RolCountOutputType without action
    */
-  export type RolCountOutputTypeCountUsuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolCountOutputTypeCountUsuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UsuarioWhereInput
-  }
-
-
-  /**
-   * Count Type UsuarioCountOutputType
-   */
-
-  export type UsuarioCountOutputType = {
-    tokens: number
-    clientes: number
-    bitacoras: number
-  }
-
-  export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tokens?: boolean | UsuarioCountOutputTypeCountTokensArgs
-    clientes?: boolean | UsuarioCountOutputTypeCountClientesArgs
-    bitacoras?: boolean | UsuarioCountOutputTypeCountBitacorasArgs
-  }
-
-  // Custom InputTypes
-  /**
-   * UsuarioCountOutputType without action
-   */
-  export type UsuarioCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UsuarioCountOutputType
-     */
-    select?: UsuarioCountOutputTypeSelect<ExtArgs> | null
-  }
-
-  /**
-   * UsuarioCountOutputType without action
-   */
-  export type UsuarioCountOutputTypeCountTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: RefreshTokenWhereInput
-  }
-
-  /**
-   * UsuarioCountOutputType without action
-   */
-  export type UsuarioCountOutputTypeCountClientesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UsuarioClienteWhereInput
-  }
-
-  /**
-   * UsuarioCountOutputType without action
-   */
-  export type UsuarioCountOutputTypeCountBitacorasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: BitacoraEstadoWhereInput
   }
 
 
@@ -1859,13 +2194,17 @@ export namespace Prisma {
    */
 
   export type ClienteCountOutputType = {
+    Evaluacion: number
+    RequisitoCliente: number
     usuarios: number
-    requisitos: number
+    UsuarioCliente: number
   }
 
   export type ClienteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Evaluacion?: boolean | ClienteCountOutputTypeCountEvaluacionArgs
+    RequisitoCliente?: boolean | ClienteCountOutputTypeCountRequisitoClienteArgs
     usuarios?: boolean | ClienteCountOutputTypeCountUsuariosArgs
-    requisitos?: boolean | ClienteCountOutputTypeCountRequisitosArgs
+    UsuarioCliente?: boolean | ClienteCountOutputTypeCountUsuarioClienteArgs
   }
 
   // Custom InputTypes
@@ -1882,15 +2221,87 @@ export namespace Prisma {
   /**
    * ClienteCountOutputType without action
    */
-  export type ClienteCountOutputTypeCountUsuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UsuarioClienteWhereInput
+  export type ClienteCountOutputTypeCountEvaluacionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionWhereInput
   }
 
   /**
    * ClienteCountOutputType without action
    */
-  export type ClienteCountOutputTypeCountRequisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ClienteCountOutputTypeCountRequisitoClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RequisitoClienteWhereInput
+  }
+
+  /**
+   * ClienteCountOutputType without action
+   */
+  export type ClienteCountOutputTypeCountUsuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsuarioWhereInput
+  }
+
+  /**
+   * ClienteCountOutputType without action
+   */
+  export type ClienteCountOutputTypeCountUsuarioClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsuarioClienteWhereInput
+  }
+
+
+  /**
+   * Count Type UsuarioCountOutputType
+   */
+
+  export type UsuarioCountOutputType = {
+    BitacoraEstado: number
+    evaluaciones: number
+    RefreshToken: number
+    UsuarioCliente: number
+  }
+
+  export type UsuarioCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    BitacoraEstado?: boolean | UsuarioCountOutputTypeCountBitacoraEstadoArgs
+    evaluaciones?: boolean | UsuarioCountOutputTypeCountEvaluacionesArgs
+    RefreshToken?: boolean | UsuarioCountOutputTypeCountRefreshTokenArgs
+    UsuarioCliente?: boolean | UsuarioCountOutputTypeCountUsuarioClienteArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsuarioCountOutputType
+     */
+    select?: UsuarioCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountBitacoraEstadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BitacoraEstadoWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountEvaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountRefreshTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefreshTokenWhereInput
+  }
+
+  /**
+   * UsuarioCountOutputType without action
+   */
+  export type UsuarioCountOutputTypeCountUsuarioClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsuarioClienteWhereInput
   }
 
 
@@ -1931,10 +2342,14 @@ export namespace Prisma {
 
   export type NormaCountOutputType = {
     articulos: number
+    evaluaciones: number
+    grupos: number
   }
 
   export type NormaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     articulos?: boolean | NormaCountOutputTypeCountArticulosArgs
+    evaluaciones?: boolean | NormaCountOutputTypeCountEvaluacionesArgs
+    grupos?: boolean | NormaCountOutputTypeCountGruposArgs
   }
 
   // Custom InputTypes
@@ -1955,16 +2370,32 @@ export namespace Prisma {
     where?: ArticuloWhereInput
   }
 
+  /**
+   * NormaCountOutputType without action
+   */
+  export type NormaCountOutputTypeCountEvaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionWhereInput
+  }
+
+  /**
+   * NormaCountOutputType without action
+   */
+  export type NormaCountOutputTypeCountGruposArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NormaGrupoWhereInput
+  }
+
 
   /**
    * Count Type ArticuloCountOutputType
    */
 
   export type ArticuloCountOutputType = {
+    EvaluacionArticulo: number
     requisitosCliente: number
   }
 
   export type ArticuloCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    EvaluacionArticulo?: boolean | ArticuloCountOutputTypeCountEvaluacionArticuloArgs
     requisitosCliente?: boolean | ArticuloCountOutputTypeCountRequisitosClienteArgs
   }
 
@@ -1982,8 +2413,46 @@ export namespace Prisma {
   /**
    * ArticuloCountOutputType without action
    */
+  export type ArticuloCountOutputTypeCountEvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionArticuloWhereInput
+  }
+
+  /**
+   * ArticuloCountOutputType without action
+   */
   export type ArticuloCountOutputTypeCountRequisitosClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RequisitoClienteWhereInput
+  }
+
+
+  /**
+   * Count Type NormaGrupoCountOutputType
+   */
+
+  export type NormaGrupoCountOutputType = {
+    articulos: number
+  }
+
+  export type NormaGrupoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    articulos?: boolean | NormaGrupoCountOutputTypeCountArticulosArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * NormaGrupoCountOutputType without action
+   */
+  export type NormaGrupoCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupoCountOutputType
+     */
+    select?: NormaGrupoCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * NormaGrupoCountOutputType without action
+   */
+  export type NormaGrupoCountOutputTypeCountArticulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticuloWhereInput
   }
 
 
@@ -1992,15 +2461,19 @@ export namespace Prisma {
    */
 
   export type EstadoCountOutputType = {
-    requisitos: number
     bitacorasAnterior: number
     bitacorasNuevo: number
+    EvaluacionArticulo: number
+    requisitos: number
+    evaluaciones: number
   }
 
   export type EstadoCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    requisitos?: boolean | EstadoCountOutputTypeCountRequisitosArgs
     bitacorasAnterior?: boolean | EstadoCountOutputTypeCountBitacorasAnteriorArgs
     bitacorasNuevo?: boolean | EstadoCountOutputTypeCountBitacorasNuevoArgs
+    EvaluacionArticulo?: boolean | EstadoCountOutputTypeCountEvaluacionArticuloArgs
+    requisitos?: boolean | EstadoCountOutputTypeCountRequisitosArgs
+    evaluaciones?: boolean | EstadoCountOutputTypeCountEvaluacionesArgs
   }
 
   // Custom InputTypes
@@ -2017,13 +2490,6 @@ export namespace Prisma {
   /**
    * EstadoCountOutputType without action
    */
-  export type EstadoCountOutputTypeCountRequisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: RequisitoClienteWhereInput
-  }
-
-  /**
-   * EstadoCountOutputType without action
-   */
   export type EstadoCountOutputTypeCountBitacorasAnteriorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BitacoraEstadoWhereInput
   }
@@ -2033,6 +2499,27 @@ export namespace Prisma {
    */
   export type EstadoCountOutputTypeCountBitacorasNuevoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BitacoraEstadoWhereInput
+  }
+
+  /**
+   * EstadoCountOutputType without action
+   */
+  export type EstadoCountOutputTypeCountEvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionArticuloWhereInput
+  }
+
+  /**
+   * EstadoCountOutputType without action
+   */
+  export type EstadoCountOutputTypeCountRequisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RequisitoClienteWhereInput
+  }
+
+  /**
+   * EstadoCountOutputType without action
+   */
+  export type EstadoCountOutputTypeCountEvaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionWhereInput
   }
 
 
@@ -2068,6 +2555,86 @@ export namespace Prisma {
 
 
   /**
+   * Count Type EvaluacionCountOutputType
+   */
+
+  export type EvaluacionCountOutputType = {
+    EvaluacionArticulo: number
+    RequisitoCliente: number
+    Grupos: number
+  }
+
+  export type EvaluacionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    EvaluacionArticulo?: boolean | EvaluacionCountOutputTypeCountEvaluacionArticuloArgs
+    RequisitoCliente?: boolean | EvaluacionCountOutputTypeCountRequisitoClienteArgs
+    Grupos?: boolean | EvaluacionCountOutputTypeCountGruposArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EvaluacionCountOutputType without action
+   */
+  export type EvaluacionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionCountOutputType
+     */
+    select?: EvaluacionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionCountOutputType without action
+   */
+  export type EvaluacionCountOutputTypeCountEvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionArticuloWhereInput
+  }
+
+  /**
+   * EvaluacionCountOutputType without action
+   */
+  export type EvaluacionCountOutputTypeCountRequisitoClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RequisitoClienteWhereInput
+  }
+
+  /**
+   * EvaluacionCountOutputType without action
+   */
+  export type EvaluacionCountOutputTypeCountGruposArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GrupoEvaluacionWhereInput
+  }
+
+
+  /**
+   * Count Type GrupoEvaluacionCountOutputType
+   */
+
+  export type GrupoEvaluacionCountOutputType = {
+    items: number
+  }
+
+  export type GrupoEvaluacionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | GrupoEvaluacionCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * GrupoEvaluacionCountOutputType without action
+   */
+  export type GrupoEvaluacionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacionCountOutputType
+     */
+    select?: GrupoEvaluacionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * GrupoEvaluacionCountOutputType without action
+   */
+  export type GrupoEvaluacionCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionArticuloWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -2094,19 +2661,16 @@ export namespace Prisma {
   export type RolMinAggregateOutputType = {
     id: number | null
     nombre: string | null
-    descripcion: string | null
   }
 
   export type RolMaxAggregateOutputType = {
     id: number | null
     nombre: string | null
-    descripcion: string | null
   }
 
   export type RolCountAggregateOutputType = {
     id: number
     nombre: number
-    descripcion: number
     _all: number
   }
 
@@ -2122,19 +2686,16 @@ export namespace Prisma {
   export type RolMinAggregateInputType = {
     id?: true
     nombre?: true
-    descripcion?: true
   }
 
   export type RolMaxAggregateInputType = {
     id?: true
     nombre?: true
-    descripcion?: true
   }
 
   export type RolCountAggregateInputType = {
     id?: true
     nombre?: true
-    descripcion?: true
     _all?: true
   }
 
@@ -2227,7 +2788,6 @@ export namespace Prisma {
   export type RolGroupByOutputType = {
     id: number
     nombre: string
-    descripcion: string | null
     _count: RolCountAggregateOutputType | null
     _avg: RolAvgAggregateOutputType | null
     _sum: RolSumAggregateOutputType | null
@@ -2252,32 +2812,28 @@ export namespace Prisma {
   export type RolSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     nombre?: boolean
-    descripcion?: boolean
-    usuarios?: boolean | Rol$usuariosArgs<ExtArgs>
+    Usuario?: boolean | Rol$UsuarioArgs<ExtArgs>
     _count?: boolean | RolCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["rol"]>
 
   export type RolSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     nombre?: boolean
-    descripcion?: boolean
   }, ExtArgs["result"]["rol"]>
 
   export type RolSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     nombre?: boolean
-    descripcion?: boolean
   }, ExtArgs["result"]["rol"]>
 
   export type RolSelectScalar = {
     id?: boolean
     nombre?: boolean
-    descripcion?: boolean
   }
 
-  export type RolOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "descripcion", ExtArgs["result"]["rol"]>
+  export type RolOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre", ExtArgs["result"]["rol"]>
   export type RolInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    usuarios?: boolean | Rol$usuariosArgs<ExtArgs>
+    Usuario?: boolean | Rol$UsuarioArgs<ExtArgs>
     _count?: boolean | RolCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RolIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -2286,12 +2842,11 @@ export namespace Prisma {
   export type $RolPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Rol"
     objects: {
-      usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
+      Usuario: Prisma.$UsuarioPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       nombre: string
-      descripcion: string | null
     }, ExtArgs["result"]["rol"]>
     composites: {}
   }
@@ -2686,7 +3241,7 @@ export namespace Prisma {
    */
   export interface Prisma__RolClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    usuarios<T extends Rol$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Rol$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Usuario<T extends Rol$UsuarioArgs<ExtArgs> = {}>(args?: Subset<T, Rol$UsuarioArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2718,7 +3273,6 @@ export namespace Prisma {
   interface RolFieldRefs {
     readonly id: FieldRef<"Rol", 'Int'>
     readonly nombre: FieldRef<"Rol", 'String'>
-    readonly descripcion: FieldRef<"Rol", 'String'>
   }
     
 
@@ -3107,9 +3661,9 @@ export namespace Prisma {
   }
 
   /**
-   * Rol.usuarios
+   * Rol.Usuario
    */
-  export type Rol$usuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Rol$UsuarioArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Usuario
      */
@@ -3146,1201 +3700,6 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: RolInclude<ExtArgs> | null
-  }
-
-
-  /**
-   * Model Usuario
-   */
-
-  export type AggregateUsuario = {
-    _count: UsuarioCountAggregateOutputType | null
-    _avg: UsuarioAvgAggregateOutputType | null
-    _sum: UsuarioSumAggregateOutputType | null
-    _min: UsuarioMinAggregateOutputType | null
-    _max: UsuarioMaxAggregateOutputType | null
-  }
-
-  export type UsuarioAvgAggregateOutputType = {
-    id: number | null
-    rolId: number | null
-  }
-
-  export type UsuarioSumAggregateOutputType = {
-    id: number | null
-    rolId: number | null
-  }
-
-  export type UsuarioMinAggregateOutputType = {
-    id: number | null
-    nombre: string | null
-    email: string | null
-    passwordHash: string | null
-    rolId: number | null
-    creadoEn: Date | null
-  }
-
-  export type UsuarioMaxAggregateOutputType = {
-    id: number | null
-    nombre: string | null
-    email: string | null
-    passwordHash: string | null
-    rolId: number | null
-    creadoEn: Date | null
-  }
-
-  export type UsuarioCountAggregateOutputType = {
-    id: number
-    nombre: number
-    email: number
-    passwordHash: number
-    rolId: number
-    creadoEn: number
-    _all: number
-  }
-
-
-  export type UsuarioAvgAggregateInputType = {
-    id?: true
-    rolId?: true
-  }
-
-  export type UsuarioSumAggregateInputType = {
-    id?: true
-    rolId?: true
-  }
-
-  export type UsuarioMinAggregateInputType = {
-    id?: true
-    nombre?: true
-    email?: true
-    passwordHash?: true
-    rolId?: true
-    creadoEn?: true
-  }
-
-  export type UsuarioMaxAggregateInputType = {
-    id?: true
-    nombre?: true
-    email?: true
-    passwordHash?: true
-    rolId?: true
-    creadoEn?: true
-  }
-
-  export type UsuarioCountAggregateInputType = {
-    id?: true
-    nombre?: true
-    email?: true
-    passwordHash?: true
-    rolId?: true
-    creadoEn?: true
-    _all?: true
-  }
-
-  export type UsuarioAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Usuario to aggregate.
-     */
-    where?: UsuarioWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Usuarios to fetch.
-     */
-    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the start position
-     */
-    cursor?: UsuarioWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Usuarios from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Usuarios.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Count returned Usuarios
-    **/
-    _count?: true | UsuarioCountAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to average
-    **/
-    _avg?: UsuarioAvgAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to sum
-    **/
-    _sum?: UsuarioSumAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the minimum value
-    **/
-    _min?: UsuarioMinAggregateInputType
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-     * 
-     * Select which fields to find the maximum value
-    **/
-    _max?: UsuarioMaxAggregateInputType
-  }
-
-  export type GetUsuarioAggregateType<T extends UsuarioAggregateArgs> = {
-        [P in keyof T & keyof AggregateUsuario]: P extends '_count' | 'count'
-      ? T[P] extends true
-        ? number
-        : GetScalarType<T[P], AggregateUsuario[P]>
-      : GetScalarType<T[P], AggregateUsuario[P]>
-  }
-
-
-
-
-  export type UsuarioGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: UsuarioWhereInput
-    orderBy?: UsuarioOrderByWithAggregationInput | UsuarioOrderByWithAggregationInput[]
-    by: UsuarioScalarFieldEnum[] | UsuarioScalarFieldEnum
-    having?: UsuarioScalarWhereWithAggregatesInput
-    take?: number
-    skip?: number
-    _count?: UsuarioCountAggregateInputType | true
-    _avg?: UsuarioAvgAggregateInputType
-    _sum?: UsuarioSumAggregateInputType
-    _min?: UsuarioMinAggregateInputType
-    _max?: UsuarioMaxAggregateInputType
-  }
-
-  export type UsuarioGroupByOutputType = {
-    id: number
-    nombre: string
-    email: string
-    passwordHash: string
-    rolId: number
-    creadoEn: Date
-    _count: UsuarioCountAggregateOutputType | null
-    _avg: UsuarioAvgAggregateOutputType | null
-    _sum: UsuarioSumAggregateOutputType | null
-    _min: UsuarioMinAggregateOutputType | null
-    _max: UsuarioMaxAggregateOutputType | null
-  }
-
-  type GetUsuarioGroupByPayload<T extends UsuarioGroupByArgs> = Prisma.PrismaPromise<
-    Array<
-      PickEnumerable<UsuarioGroupByOutputType, T['by']> &
-        {
-          [P in ((keyof T) & (keyof UsuarioGroupByOutputType))]: P extends '_count'
-            ? T[P] extends boolean
-              ? number
-              : GetScalarType<T[P], UsuarioGroupByOutputType[P]>
-            : GetScalarType<T[P], UsuarioGroupByOutputType[P]>
-        }
-      >
-    >
-
-
-  export type UsuarioSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nombre?: boolean
-    email?: boolean
-    passwordHash?: boolean
-    rolId?: boolean
-    creadoEn?: boolean
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-    tokens?: boolean | Usuario$tokensArgs<ExtArgs>
-    clientes?: boolean | Usuario$clientesArgs<ExtArgs>
-    bitacoras?: boolean | Usuario$bitacorasArgs<ExtArgs>
-    _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["usuario"]>
-
-  export type UsuarioSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nombre?: boolean
-    email?: boolean
-    passwordHash?: boolean
-    rolId?: boolean
-    creadoEn?: boolean
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["usuario"]>
-
-  export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
-    id?: boolean
-    nombre?: boolean
-    email?: boolean
-    passwordHash?: boolean
-    rolId?: boolean
-    creadoEn?: boolean
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["usuario"]>
-
-  export type UsuarioSelectScalar = {
-    id?: boolean
-    nombre?: boolean
-    email?: boolean
-    passwordHash?: boolean
-    rolId?: boolean
-    creadoEn?: boolean
-  }
-
-  export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "email" | "passwordHash" | "rolId" | "creadoEn", ExtArgs["result"]["usuario"]>
-  export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-    tokens?: boolean | Usuario$tokensArgs<ExtArgs>
-    clientes?: boolean | Usuario$clientesArgs<ExtArgs>
-    bitacoras?: boolean | Usuario$bitacorasArgs<ExtArgs>
-    _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
-  }
-  export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-  }
-  export type UsuarioIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    rol?: boolean | RolDefaultArgs<ExtArgs>
-  }
-
-  export type $UsuarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Usuario"
-    objects: {
-      rol: Prisma.$RolPayload<ExtArgs>
-      tokens: Prisma.$RefreshTokenPayload<ExtArgs>[]
-      clientes: Prisma.$UsuarioClientePayload<ExtArgs>[]
-      bitacoras: Prisma.$BitacoraEstadoPayload<ExtArgs>[]
-    }
-    scalars: $Extensions.GetPayloadResult<{
-      id: number
-      nombre: string
-      email: string
-      passwordHash: string
-      rolId: number
-      creadoEn: Date
-    }, ExtArgs["result"]["usuario"]>
-    composites: {}
-  }
-
-  type UsuarioGetPayload<S extends boolean | null | undefined | UsuarioDefaultArgs> = $Result.GetResult<Prisma.$UsuarioPayload, S>
-
-  type UsuarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<UsuarioFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: UsuarioCountAggregateInputType | true
-    }
-
-  export interface UsuarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Usuario'], meta: { name: 'Usuario' } }
-    /**
-     * Find zero or one Usuario that matches the filter.
-     * @param {UsuarioFindUniqueArgs} args - Arguments to find a Usuario
-     * @example
-     * // Get one Usuario
-     * const usuario = await prisma.usuario.findUnique({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUnique<T extends UsuarioFindUniqueArgs>(args: SelectSubset<T, UsuarioFindUniqueArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find one Usuario that matches the filter or throw an error with `error.code='P2025'`
-     * if no matches were found.
-     * @param {UsuarioFindUniqueOrThrowArgs} args - Arguments to find a Usuario
-     * @example
-     * // Get one Usuario
-     * const usuario = await prisma.usuario.findUniqueOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findUniqueOrThrow<T extends UsuarioFindUniqueOrThrowArgs>(args: SelectSubset<T, UsuarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Usuario that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioFindFirstArgs} args - Arguments to find a Usuario
-     * @example
-     * // Get one Usuario
-     * const usuario = await prisma.usuario.findFirst({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirst<T extends UsuarioFindFirstArgs>(args?: SelectSubset<T, UsuarioFindFirstArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find the first Usuario that matches the filter or
-     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioFindFirstOrThrowArgs} args - Arguments to find a Usuario
-     * @example
-     * // Get one Usuario
-     * const usuario = await prisma.usuario.findFirstOrThrow({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     */
-    findFirstOrThrow<T extends UsuarioFindFirstOrThrowArgs>(args?: SelectSubset<T, UsuarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Find zero or more Usuarios that matches the filter.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioFindManyArgs} args - Arguments to filter and select certain fields only.
-     * @example
-     * // Get all Usuarios
-     * const usuarios = await prisma.usuario.findMany()
-     * 
-     * // Get first 10 Usuarios
-     * const usuarios = await prisma.usuario.findMany({ take: 10 })
-     * 
-     * // Only select the `id`
-     * const usuarioWithIdOnly = await prisma.usuario.findMany({ select: { id: true } })
-     * 
-     */
-    findMany<T extends UsuarioFindManyArgs>(args?: SelectSubset<T, UsuarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
-
-    /**
-     * Create a Usuario.
-     * @param {UsuarioCreateArgs} args - Arguments to create a Usuario.
-     * @example
-     * // Create one Usuario
-     * const Usuario = await prisma.usuario.create({
-     *   data: {
-     *     // ... data to create a Usuario
-     *   }
-     * })
-     * 
-     */
-    create<T extends UsuarioCreateArgs>(args: SelectSubset<T, UsuarioCreateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Create many Usuarios.
-     * @param {UsuarioCreateManyArgs} args - Arguments to create many Usuarios.
-     * @example
-     * // Create many Usuarios
-     * const usuario = await prisma.usuario.createMany({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     *     
-     */
-    createMany<T extends UsuarioCreateManyArgs>(args?: SelectSubset<T, UsuarioCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Create many Usuarios and returns the data saved in the database.
-     * @param {UsuarioCreateManyAndReturnArgs} args - Arguments to create many Usuarios.
-     * @example
-     * // Create many Usuarios
-     * const usuario = await prisma.usuario.createManyAndReturn({
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Create many Usuarios and only return the `id`
-     * const usuarioWithIdOnly = await prisma.usuario.createManyAndReturn({
-     *   select: { id: true },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    createManyAndReturn<T extends UsuarioCreateManyAndReturnArgs>(args?: SelectSubset<T, UsuarioCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Delete a Usuario.
-     * @param {UsuarioDeleteArgs} args - Arguments to delete one Usuario.
-     * @example
-     * // Delete one Usuario
-     * const Usuario = await prisma.usuario.delete({
-     *   where: {
-     *     // ... filter to delete one Usuario
-     *   }
-     * })
-     * 
-     */
-    delete<T extends UsuarioDeleteArgs>(args: SelectSubset<T, UsuarioDeleteArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Update one Usuario.
-     * @param {UsuarioUpdateArgs} args - Arguments to update one Usuario.
-     * @example
-     * // Update one Usuario
-     * const usuario = await prisma.usuario.update({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    update<T extends UsuarioUpdateArgs>(args: SelectSubset<T, UsuarioUpdateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-    /**
-     * Delete zero or more Usuarios.
-     * @param {UsuarioDeleteManyArgs} args - Arguments to filter Usuarios to delete.
-     * @example
-     * // Delete a few Usuarios
-     * const { count } = await prisma.usuario.deleteMany({
-     *   where: {
-     *     // ... provide filter here
-     *   }
-     * })
-     * 
-     */
-    deleteMany<T extends UsuarioDeleteManyArgs>(args?: SelectSubset<T, UsuarioDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Usuarios.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioUpdateManyArgs} args - Arguments to update one or more rows.
-     * @example
-     * // Update many Usuarios
-     * const usuario = await prisma.usuario.updateMany({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: {
-     *     // ... provide data here
-     *   }
-     * })
-     * 
-     */
-    updateMany<T extends UsuarioUpdateManyArgs>(args: SelectSubset<T, UsuarioUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
-
-    /**
-     * Update zero or more Usuarios and returns the data updated in the database.
-     * @param {UsuarioUpdateManyAndReturnArgs} args - Arguments to update many Usuarios.
-     * @example
-     * // Update many Usuarios
-     * const usuario = await prisma.usuario.updateManyAndReturn({
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * 
-     * // Update zero or more Usuarios and only return the `id`
-     * const usuarioWithIdOnly = await prisma.usuario.updateManyAndReturn({
-     *   select: { id: true },
-     *   where: {
-     *     // ... provide filter here
-     *   },
-     *   data: [
-     *     // ... provide data here
-     *   ]
-     * })
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * 
-     */
-    updateManyAndReturn<T extends UsuarioUpdateManyAndReturnArgs>(args: SelectSubset<T, UsuarioUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
-
-    /**
-     * Create or update one Usuario.
-     * @param {UsuarioUpsertArgs} args - Arguments to update or create a Usuario.
-     * @example
-     * // Update or create a Usuario
-     * const usuario = await prisma.usuario.upsert({
-     *   create: {
-     *     // ... data to create a Usuario
-     *   },
-     *   update: {
-     *     // ... in case it already exists, update
-     *   },
-     *   where: {
-     *     // ... the filter for the Usuario we want to update
-     *   }
-     * })
-     */
-    upsert<T extends UsuarioUpsertArgs>(args: SelectSubset<T, UsuarioUpsertArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
-
-
-    /**
-     * Count the number of Usuarios.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioCountArgs} args - Arguments to filter Usuarios to count.
-     * @example
-     * // Count the number of Usuarios
-     * const count = await prisma.usuario.count({
-     *   where: {
-     *     // ... the filter for the Usuarios we want to count
-     *   }
-     * })
-    **/
-    count<T extends UsuarioCountArgs>(
-      args?: Subset<T, UsuarioCountArgs>,
-    ): Prisma.PrismaPromise<
-      T extends $Utils.Record<'select', any>
-        ? T['select'] extends true
-          ? number
-          : GetScalarType<T['select'], UsuarioCountAggregateOutputType>
-        : number
-    >
-
-    /**
-     * Allows you to perform aggregations operations on a Usuario.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
-     * @example
-     * // Ordered by age ascending
-     * // Where email contains prisma.io
-     * // Limited to the 10 users
-     * const aggregations = await prisma.user.aggregate({
-     *   _avg: {
-     *     age: true,
-     *   },
-     *   where: {
-     *     email: {
-     *       contains: "prisma.io",
-     *     },
-     *   },
-     *   orderBy: {
-     *     age: "asc",
-     *   },
-     *   take: 10,
-     * })
-    **/
-    aggregate<T extends UsuarioAggregateArgs>(args: Subset<T, UsuarioAggregateArgs>): Prisma.PrismaPromise<GetUsuarioAggregateType<T>>
-
-    /**
-     * Group by Usuario.
-     * Note, that providing `undefined` is treated as the value not being there.
-     * Read more here: https://pris.ly/d/null-undefined
-     * @param {UsuarioGroupByArgs} args - Group by arguments.
-     * @example
-     * // Group by city, order by createdAt, get count
-     * const result = await prisma.user.groupBy({
-     *   by: ['city', 'createdAt'],
-     *   orderBy: {
-     *     createdAt: true
-     *   },
-     *   _count: {
-     *     _all: true
-     *   },
-     * })
-     * 
-    **/
-    groupBy<
-      T extends UsuarioGroupByArgs,
-      HasSelectOrTake extends Or<
-        Extends<'skip', Keys<T>>,
-        Extends<'take', Keys<T>>
-      >,
-      OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: UsuarioGroupByArgs['orderBy'] }
-        : { orderBy?: UsuarioGroupByArgs['orderBy'] },
-      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
-      ByFields extends MaybeTupleToUnion<T['by']>,
-      ByValid extends Has<ByFields, OrderFields>,
-      HavingFields extends GetHavingFields<T['having']>,
-      HavingValid extends Has<ByFields, HavingFields>,
-      ByEmpty extends T['by'] extends never[] ? True : False,
-      InputErrors extends ByEmpty extends True
-      ? `Error: "by" must not be empty.`
-      : HavingValid extends False
-      ? {
-          [P in HavingFields]: P extends ByFields
-            ? never
-            : P extends string
-            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
-            : [
-                Error,
-                'Field ',
-                P,
-                ` in "having" needs to be provided in "by"`,
-              ]
-        }[HavingFields]
-      : 'take' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "take", you also need to provide "orderBy"'
-      : 'skip' extends Keys<T>
-      ? 'orderBy' extends Keys<T>
-        ? ByValid extends True
-          ? {}
-          : {
-              [P in OrderFields]: P extends ByFields
-                ? never
-                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-            }[OrderFields]
-        : 'Error: If you provide "skip", you also need to provide "orderBy"'
-      : ByValid extends True
-      ? {}
-      : {
-          [P in OrderFields]: P extends ByFields
-            ? never
-            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
-        }[OrderFields]
-    >(args: SubsetIntersection<T, UsuarioGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUsuarioGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
-  /**
-   * Fields of the Usuario model
-   */
-  readonly fields: UsuarioFieldRefs;
-  }
-
-  /**
-   * The delegate class that acts as a "Promise-like" for Usuario.
-   * Why is this prefixed with `Prisma__`?
-   * Because we want to prevent naming conflicts as mentioned in
-   * https://github.com/prisma/prisma-client-js/issues/707
-   */
-  export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
-    readonly [Symbol.toStringTag]: "PrismaPromise"
-    rol<T extends RolDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RolDefaultArgs<ExtArgs>>): Prisma__RolClient<$Result.GetResult<Prisma.$RolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    tokens<T extends Usuario$tokensArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$tokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    clientes<T extends Usuario$clientesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$clientesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    bitacoras<T extends Usuario$bitacorasArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$bitacorasArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BitacoraEstadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    /**
-     * Attaches callbacks for the resolution and/or rejection of the Promise.
-     * @param onfulfilled The callback to execute when the Promise is resolved.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of which ever callback is executed.
-     */
-    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
-    /**
-     * Attaches a callback for only the rejection of the Promise.
-     * @param onrejected The callback to execute when the Promise is rejected.
-     * @returns A Promise for the completion of the callback.
-     */
-    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
-    /**
-     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
-     * resolved value cannot be modified from the callback.
-     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
-     * @returns A Promise for the completion of the callback.
-     */
-    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
-  }
-
-
-
-
-  /**
-   * Fields of the Usuario model
-   */
-  interface UsuarioFieldRefs {
-    readonly id: FieldRef<"Usuario", 'Int'>
-    readonly nombre: FieldRef<"Usuario", 'String'>
-    readonly email: FieldRef<"Usuario", 'String'>
-    readonly passwordHash: FieldRef<"Usuario", 'String'>
-    readonly rolId: FieldRef<"Usuario", 'Int'>
-    readonly creadoEn: FieldRef<"Usuario", 'DateTime'>
-  }
-    
-
-  // Custom InputTypes
-  /**
-   * Usuario findUnique
-   */
-  export type UsuarioFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter, which Usuario to fetch.
-     */
-    where: UsuarioWhereUniqueInput
-  }
-
-  /**
-   * Usuario findUniqueOrThrow
-   */
-  export type UsuarioFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter, which Usuario to fetch.
-     */
-    where: UsuarioWhereUniqueInput
-  }
-
-  /**
-   * Usuario findFirst
-   */
-  export type UsuarioFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter, which Usuario to fetch.
-     */
-    where?: UsuarioWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Usuarios to fetch.
-     */
-    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Usuarios.
-     */
-    cursor?: UsuarioWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Usuarios from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Usuarios.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Usuarios.
-     */
-    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario findFirstOrThrow
-   */
-  export type UsuarioFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter, which Usuario to fetch.
-     */
-    where?: UsuarioWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Usuarios to fetch.
-     */
-    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for searching for Usuarios.
-     */
-    cursor?: UsuarioWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Usuarios from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Usuarios.
-     */
-    skip?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-     * 
-     * Filter by unique combinations of Usuarios.
-     */
-    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario findMany
-   */
-  export type UsuarioFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter, which Usuarios to fetch.
-     */
-    where?: UsuarioWhereInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-     * 
-     * Determine the order of Usuarios to fetch.
-     */
-    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-     * 
-     * Sets the position for listing Usuarios.
-     */
-    cursor?: UsuarioWhereUniqueInput
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Take `±n` Usuarios from the position of the cursor.
-     */
-    take?: number
-    /**
-     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-     * 
-     * Skip the first `n` Usuarios.
-     */
-    skip?: number
-    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario create
-   */
-  export type UsuarioCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * The data needed to create a Usuario.
-     */
-    data: XOR<UsuarioCreateInput, UsuarioUncheckedCreateInput>
-  }
-
-  /**
-   * Usuario createMany
-   */
-  export type UsuarioCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to create many Usuarios.
-     */
-    data: UsuarioCreateManyInput | UsuarioCreateManyInput[]
-    skipDuplicates?: boolean
-  }
-
-  /**
-   * Usuario createManyAndReturn
-   */
-  export type UsuarioCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelectCreateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * The data used to create many Usuarios.
-     */
-    data: UsuarioCreateManyInput | UsuarioCreateManyInput[]
-    skipDuplicates?: boolean
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioIncludeCreateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Usuario update
-   */
-  export type UsuarioUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * The data needed to update a Usuario.
-     */
-    data: XOR<UsuarioUpdateInput, UsuarioUncheckedUpdateInput>
-    /**
-     * Choose, which Usuario to update.
-     */
-    where: UsuarioWhereUniqueInput
-  }
-
-  /**
-   * Usuario updateMany
-   */
-  export type UsuarioUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * The data used to update Usuarios.
-     */
-    data: XOR<UsuarioUpdateManyMutationInput, UsuarioUncheckedUpdateManyInput>
-    /**
-     * Filter which Usuarios to update
-     */
-    where?: UsuarioWhereInput
-    /**
-     * Limit how many Usuarios to update.
-     */
-    limit?: number
-  }
-
-  /**
-   * Usuario updateManyAndReturn
-   */
-  export type UsuarioUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelectUpdateManyAndReturn<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * The data used to update Usuarios.
-     */
-    data: XOR<UsuarioUpdateManyMutationInput, UsuarioUncheckedUpdateManyInput>
-    /**
-     * Filter which Usuarios to update
-     */
-    where?: UsuarioWhereInput
-    /**
-     * Limit how many Usuarios to update.
-     */
-    limit?: number
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioIncludeUpdateManyAndReturn<ExtArgs> | null
-  }
-
-  /**
-   * Usuario upsert
-   */
-  export type UsuarioUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * The filter to search for the Usuario to update in case it exists.
-     */
-    where: UsuarioWhereUniqueInput
-    /**
-     * In case the Usuario found by the `where` argument doesn't exist, create a new Usuario with this data.
-     */
-    create: XOR<UsuarioCreateInput, UsuarioUncheckedCreateInput>
-    /**
-     * In case the Usuario was found with the provided `where` argument, update it with this data.
-     */
-    update: XOR<UsuarioUpdateInput, UsuarioUncheckedUpdateInput>
-  }
-
-  /**
-   * Usuario delete
-   */
-  export type UsuarioDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
-    /**
-     * Filter which Usuario to delete.
-     */
-    where: UsuarioWhereUniqueInput
-  }
-
-  /**
-   * Usuario deleteMany
-   */
-  export type UsuarioDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Filter which Usuarios to delete
-     */
-    where?: UsuarioWhereInput
-    /**
-     * Limit how many Usuarios to delete.
-     */
-    limit?: number
-  }
-
-  /**
-   * Usuario.tokens
-   */
-  export type Usuario$tokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the RefreshToken
-     */
-    select?: RefreshTokenSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the RefreshToken
-     */
-    omit?: RefreshTokenOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: RefreshTokenInclude<ExtArgs> | null
-    where?: RefreshTokenWhereInput
-    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
-    cursor?: RefreshTokenWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario.clientes
-   */
-  export type Usuario$clientesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the UsuarioCliente
-     */
-    select?: UsuarioClienteSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the UsuarioCliente
-     */
-    omit?: UsuarioClienteOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioClienteInclude<ExtArgs> | null
-    where?: UsuarioClienteWhereInput
-    orderBy?: UsuarioClienteOrderByWithRelationInput | UsuarioClienteOrderByWithRelationInput[]
-    cursor?: UsuarioClienteWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: UsuarioClienteScalarFieldEnum | UsuarioClienteScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario.bitacoras
-   */
-  export type Usuario$bitacorasArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the BitacoraEstado
-     */
-    select?: BitacoraEstadoSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the BitacoraEstado
-     */
-    omit?: BitacoraEstadoOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: BitacoraEstadoInclude<ExtArgs> | null
-    where?: BitacoraEstadoWhereInput
-    orderBy?: BitacoraEstadoOrderByWithRelationInput | BitacoraEstadoOrderByWithRelationInput[]
-    cursor?: BitacoraEstadoWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: BitacoraEstadoScalarFieldEnum | BitacoraEstadoScalarFieldEnum[]
-  }
-
-  /**
-   * Usuario without action
-   */
-  export type UsuarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Usuario
-     */
-    select?: UsuarioSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Usuario
-     */
-    omit?: UsuarioOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: UsuarioInclude<ExtArgs> | null
   }
 
 
@@ -5455,7 +4814,6 @@ export namespace Prisma {
     contactoNombre: string | null
     contactoEmail: string | null
     contactoTel: string | null
-    creadoEn: Date | null
   }
 
   export type ClienteMaxAggregateOutputType = {
@@ -5466,7 +4824,6 @@ export namespace Prisma {
     contactoNombre: string | null
     contactoEmail: string | null
     contactoTel: string | null
-    creadoEn: Date | null
   }
 
   export type ClienteCountAggregateOutputType = {
@@ -5477,7 +4834,6 @@ export namespace Prisma {
     contactoNombre: number
     contactoEmail: number
     contactoTel: number
-    creadoEn: number
     _all: number
   }
 
@@ -5498,7 +4854,6 @@ export namespace Prisma {
     contactoNombre?: true
     contactoEmail?: true
     contactoTel?: true
-    creadoEn?: true
   }
 
   export type ClienteMaxAggregateInputType = {
@@ -5509,7 +4864,6 @@ export namespace Prisma {
     contactoNombre?: true
     contactoEmail?: true
     contactoTel?: true
-    creadoEn?: true
   }
 
   export type ClienteCountAggregateInputType = {
@@ -5520,7 +4874,6 @@ export namespace Prisma {
     contactoNombre?: true
     contactoEmail?: true
     contactoTel?: true
-    creadoEn?: true
     _all?: true
   }
 
@@ -5618,7 +4971,6 @@ export namespace Prisma {
     contactoNombre: string | null
     contactoEmail: string | null
     contactoTel: string | null
-    creadoEn: Date
     _count: ClienteCountAggregateOutputType | null
     _avg: ClienteAvgAggregateOutputType | null
     _sum: ClienteSumAggregateOutputType | null
@@ -5648,9 +5000,10 @@ export namespace Prisma {
     contactoNombre?: boolean
     contactoEmail?: boolean
     contactoTel?: boolean
-    creadoEn?: boolean
+    Evaluacion?: boolean | Cliente$EvaluacionArgs<ExtArgs>
+    RequisitoCliente?: boolean | Cliente$RequisitoClienteArgs<ExtArgs>
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
-    requisitos?: boolean | Cliente$requisitosArgs<ExtArgs>
+    UsuarioCliente?: boolean | Cliente$UsuarioClienteArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cliente"]>
 
@@ -5662,7 +5015,6 @@ export namespace Prisma {
     contactoNombre?: boolean
     contactoEmail?: boolean
     contactoTel?: boolean
-    creadoEn?: boolean
   }, ExtArgs["result"]["cliente"]>
 
   export type ClienteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -5673,7 +5025,6 @@ export namespace Prisma {
     contactoNombre?: boolean
     contactoEmail?: boolean
     contactoTel?: boolean
-    creadoEn?: boolean
   }, ExtArgs["result"]["cliente"]>
 
   export type ClienteSelectScalar = {
@@ -5684,13 +5035,14 @@ export namespace Prisma {
     contactoNombre?: boolean
     contactoEmail?: boolean
     contactoTel?: boolean
-    creadoEn?: boolean
   }
 
-  export type ClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "nit" | "direccion" | "contactoNombre" | "contactoEmail" | "contactoTel" | "creadoEn", ExtArgs["result"]["cliente"]>
+  export type ClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "nit" | "direccion" | "contactoNombre" | "contactoEmail" | "contactoTel", ExtArgs["result"]["cliente"]>
   export type ClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Evaluacion?: boolean | Cliente$EvaluacionArgs<ExtArgs>
+    RequisitoCliente?: boolean | Cliente$RequisitoClienteArgs<ExtArgs>
     usuarios?: boolean | Cliente$usuariosArgs<ExtArgs>
-    requisitos?: boolean | Cliente$requisitosArgs<ExtArgs>
+    UsuarioCliente?: boolean | Cliente$UsuarioClienteArgs<ExtArgs>
     _count?: boolean | ClienteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClienteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5699,8 +5051,10 @@ export namespace Prisma {
   export type $ClientePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Cliente"
     objects: {
-      usuarios: Prisma.$UsuarioClientePayload<ExtArgs>[]
-      requisitos: Prisma.$RequisitoClientePayload<ExtArgs>[]
+      Evaluacion: Prisma.$EvaluacionPayload<ExtArgs>[]
+      RequisitoCliente: Prisma.$RequisitoClientePayload<ExtArgs>[]
+      usuarios: Prisma.$UsuarioPayload<ExtArgs>[]
+      UsuarioCliente: Prisma.$UsuarioClientePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -5710,7 +5064,6 @@ export namespace Prisma {
       contactoNombre: string | null
       contactoEmail: string | null
       contactoTel: string | null
-      creadoEn: Date
     }, ExtArgs["result"]["cliente"]>
     composites: {}
   }
@@ -6105,8 +5458,10 @@ export namespace Prisma {
    */
   export interface Prisma__ClienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-    requisitos<T extends Cliente$requisitosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$requisitosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Evaluacion<T extends Cliente$EvaluacionArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$EvaluacionArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    RequisitoCliente<T extends Cliente$RequisitoClienteArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$RequisitoClienteArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    usuarios<T extends Cliente$usuariosArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$usuariosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    UsuarioCliente<T extends Cliente$UsuarioClienteArgs<ExtArgs> = {}>(args?: Subset<T, Cliente$UsuarioClienteArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6143,7 +5498,6 @@ export namespace Prisma {
     readonly contactoNombre: FieldRef<"Cliente", 'String'>
     readonly contactoEmail: FieldRef<"Cliente", 'String'>
     readonly contactoTel: FieldRef<"Cliente", 'String'>
-    readonly creadoEn: FieldRef<"Cliente", 'DateTime'>
   }
     
 
@@ -6532,33 +5886,33 @@ export namespace Prisma {
   }
 
   /**
-   * Cliente.usuarios
+   * Cliente.Evaluacion
    */
-  export type Cliente$usuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Cliente$EvaluacionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the UsuarioCliente
+     * Select specific fields to fetch from the Evaluacion
      */
-    select?: UsuarioClienteSelect<ExtArgs> | null
+    select?: EvaluacionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the UsuarioCliente
+     * Omit specific fields from the Evaluacion
      */
-    omit?: UsuarioClienteOmit<ExtArgs> | null
+    omit?: EvaluacionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: UsuarioClienteInclude<ExtArgs> | null
-    where?: UsuarioClienteWhereInput
-    orderBy?: UsuarioClienteOrderByWithRelationInput | UsuarioClienteOrderByWithRelationInput[]
-    cursor?: UsuarioClienteWhereUniqueInput
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    cursor?: EvaluacionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: UsuarioClienteScalarFieldEnum | UsuarioClienteScalarFieldEnum[]
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
   }
 
   /**
-   * Cliente.requisitos
+   * Cliente.RequisitoCliente
    */
-  export type Cliente$requisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Cliente$RequisitoClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the RequisitoCliente
      */
@@ -6580,6 +5934,54 @@ export namespace Prisma {
   }
 
   /**
+   * Cliente.usuarios
+   */
+  export type Cliente$usuariosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    where?: UsuarioWhereInput
+    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
+    cursor?: UsuarioWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
+  }
+
+  /**
+   * Cliente.UsuarioCliente
+   */
+  export type Cliente$UsuarioClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsuarioCliente
+     */
+    select?: UsuarioClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsuarioCliente
+     */
+    omit?: UsuarioClienteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioClienteInclude<ExtArgs> | null
+    where?: UsuarioClienteWhereInput
+    orderBy?: UsuarioClienteOrderByWithRelationInput | UsuarioClienteOrderByWithRelationInput[]
+    cursor?: UsuarioClienteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsuarioClienteScalarFieldEnum | UsuarioClienteScalarFieldEnum[]
+  }
+
+  /**
    * Cliente without action
    */
   export type ClienteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6595,6 +5997,1260 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ClienteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Usuario
+   */
+
+  export type AggregateUsuario = {
+    _count: UsuarioCountAggregateOutputType | null
+    _avg: UsuarioAvgAggregateOutputType | null
+    _sum: UsuarioSumAggregateOutputType | null
+    _min: UsuarioMinAggregateOutputType | null
+    _max: UsuarioMaxAggregateOutputType | null
+  }
+
+  export type UsuarioAvgAggregateOutputType = {
+    id: number | null
+    rolId: number | null
+    clienteId: number | null
+  }
+
+  export type UsuarioSumAggregateOutputType = {
+    id: number | null
+    rolId: number | null
+    clienteId: number | null
+  }
+
+  export type UsuarioMinAggregateOutputType = {
+    id: number | null
+    nombre: string | null
+    email: string | null
+    passwordHash: string | null
+    rolId: number | null
+    clienteId: number | null
+  }
+
+  export type UsuarioMaxAggregateOutputType = {
+    id: number | null
+    nombre: string | null
+    email: string | null
+    passwordHash: string | null
+    rolId: number | null
+    clienteId: number | null
+  }
+
+  export type UsuarioCountAggregateOutputType = {
+    id: number
+    nombre: number
+    email: number
+    passwordHash: number
+    rolId: number
+    clienteId: number
+    _all: number
+  }
+
+
+  export type UsuarioAvgAggregateInputType = {
+    id?: true
+    rolId?: true
+    clienteId?: true
+  }
+
+  export type UsuarioSumAggregateInputType = {
+    id?: true
+    rolId?: true
+    clienteId?: true
+  }
+
+  export type UsuarioMinAggregateInputType = {
+    id?: true
+    nombre?: true
+    email?: true
+    passwordHash?: true
+    rolId?: true
+    clienteId?: true
+  }
+
+  export type UsuarioMaxAggregateInputType = {
+    id?: true
+    nombre?: true
+    email?: true
+    passwordHash?: true
+    rolId?: true
+    clienteId?: true
+  }
+
+  export type UsuarioCountAggregateInputType = {
+    id?: true
+    nombre?: true
+    email?: true
+    passwordHash?: true
+    rolId?: true
+    clienteId?: true
+    _all?: true
+  }
+
+  export type UsuarioAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Usuario to aggregate.
+     */
+    where?: UsuarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Usuarios to fetch.
+     */
+    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: UsuarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Usuarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Usuarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Usuarios
+    **/
+    _count?: true | UsuarioCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: UsuarioAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: UsuarioSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: UsuarioMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: UsuarioMaxAggregateInputType
+  }
+
+  export type GetUsuarioAggregateType<T extends UsuarioAggregateArgs> = {
+        [P in keyof T & keyof AggregateUsuario]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateUsuario[P]>
+      : GetScalarType<T[P], AggregateUsuario[P]>
+  }
+
+
+
+
+  export type UsuarioGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UsuarioWhereInput
+    orderBy?: UsuarioOrderByWithAggregationInput | UsuarioOrderByWithAggregationInput[]
+    by: UsuarioScalarFieldEnum[] | UsuarioScalarFieldEnum
+    having?: UsuarioScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: UsuarioCountAggregateInputType | true
+    _avg?: UsuarioAvgAggregateInputType
+    _sum?: UsuarioSumAggregateInputType
+    _min?: UsuarioMinAggregateInputType
+    _max?: UsuarioMaxAggregateInputType
+  }
+
+  export type UsuarioGroupByOutputType = {
+    id: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    clienteId: number | null
+    _count: UsuarioCountAggregateOutputType | null
+    _avg: UsuarioAvgAggregateOutputType | null
+    _sum: UsuarioSumAggregateOutputType | null
+    _min: UsuarioMinAggregateOutputType | null
+    _max: UsuarioMaxAggregateOutputType | null
+  }
+
+  type GetUsuarioGroupByPayload<T extends UsuarioGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<UsuarioGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof UsuarioGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], UsuarioGroupByOutputType[P]>
+            : GetScalarType<T[P], UsuarioGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type UsuarioSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nombre?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    rolId?: boolean
+    clienteId?: boolean
+    BitacoraEstado?: boolean | Usuario$BitacoraEstadoArgs<ExtArgs>
+    evaluaciones?: boolean | Usuario$evaluacionesArgs<ExtArgs>
+    RefreshToken?: boolean | Usuario$RefreshTokenArgs<ExtArgs>
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+    UsuarioCliente?: boolean | Usuario$UsuarioClienteArgs<ExtArgs>
+    _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usuario"]>
+
+  export type UsuarioSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nombre?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    rolId?: boolean
+    clienteId?: boolean
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usuario"]>
+
+  export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    nombre?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    rolId?: boolean
+    clienteId?: boolean
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["usuario"]>
+
+  export type UsuarioSelectScalar = {
+    id?: boolean
+    nombre?: boolean
+    email?: boolean
+    passwordHash?: boolean
+    rolId?: boolean
+    clienteId?: boolean
+  }
+
+  export type UsuarioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "email" | "passwordHash" | "rolId" | "clienteId", ExtArgs["result"]["usuario"]>
+  export type UsuarioInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    BitacoraEstado?: boolean | Usuario$BitacoraEstadoArgs<ExtArgs>
+    evaluaciones?: boolean | Usuario$evaluacionesArgs<ExtArgs>
+    RefreshToken?: boolean | Usuario$RefreshTokenArgs<ExtArgs>
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+    UsuarioCliente?: boolean | Usuario$UsuarioClienteArgs<ExtArgs>
+    _count?: boolean | UsuarioCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+  }
+  export type UsuarioIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    Cliente?: boolean | Usuario$ClienteArgs<ExtArgs>
+    rol?: boolean | RolDefaultArgs<ExtArgs>
+  }
+
+  export type $UsuarioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Usuario"
+    objects: {
+      BitacoraEstado: Prisma.$BitacoraEstadoPayload<ExtArgs>[]
+      evaluaciones: Prisma.$EvaluacionPayload<ExtArgs>[]
+      RefreshToken: Prisma.$RefreshTokenPayload<ExtArgs>[]
+      Cliente: Prisma.$ClientePayload<ExtArgs> | null
+      rol: Prisma.$RolPayload<ExtArgs>
+      UsuarioCliente: Prisma.$UsuarioClientePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      nombre: string
+      email: string
+      passwordHash: string
+      rolId: number
+      clienteId: number | null
+    }, ExtArgs["result"]["usuario"]>
+    composites: {}
+  }
+
+  type UsuarioGetPayload<S extends boolean | null | undefined | UsuarioDefaultArgs> = $Result.GetResult<Prisma.$UsuarioPayload, S>
+
+  type UsuarioCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<UsuarioFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: UsuarioCountAggregateInputType | true
+    }
+
+  export interface UsuarioDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Usuario'], meta: { name: 'Usuario' } }
+    /**
+     * Find zero or one Usuario that matches the filter.
+     * @param {UsuarioFindUniqueArgs} args - Arguments to find a Usuario
+     * @example
+     * // Get one Usuario
+     * const usuario = await prisma.usuario.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends UsuarioFindUniqueArgs>(args: SelectSubset<T, UsuarioFindUniqueArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Usuario that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {UsuarioFindUniqueOrThrowArgs} args - Arguments to find a Usuario
+     * @example
+     * // Get one Usuario
+     * const usuario = await prisma.usuario.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends UsuarioFindUniqueOrThrowArgs>(args: SelectSubset<T, UsuarioFindUniqueOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Usuario that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioFindFirstArgs} args - Arguments to find a Usuario
+     * @example
+     * // Get one Usuario
+     * const usuario = await prisma.usuario.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends UsuarioFindFirstArgs>(args?: SelectSubset<T, UsuarioFindFirstArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Usuario that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioFindFirstOrThrowArgs} args - Arguments to find a Usuario
+     * @example
+     * // Get one Usuario
+     * const usuario = await prisma.usuario.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends UsuarioFindFirstOrThrowArgs>(args?: SelectSubset<T, UsuarioFindFirstOrThrowArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Usuarios that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Usuarios
+     * const usuarios = await prisma.usuario.findMany()
+     * 
+     * // Get first 10 Usuarios
+     * const usuarios = await prisma.usuario.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const usuarioWithIdOnly = await prisma.usuario.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends UsuarioFindManyArgs>(args?: SelectSubset<T, UsuarioFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Usuario.
+     * @param {UsuarioCreateArgs} args - Arguments to create a Usuario.
+     * @example
+     * // Create one Usuario
+     * const Usuario = await prisma.usuario.create({
+     *   data: {
+     *     // ... data to create a Usuario
+     *   }
+     * })
+     * 
+     */
+    create<T extends UsuarioCreateArgs>(args: SelectSubset<T, UsuarioCreateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Usuarios.
+     * @param {UsuarioCreateManyArgs} args - Arguments to create many Usuarios.
+     * @example
+     * // Create many Usuarios
+     * const usuario = await prisma.usuario.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends UsuarioCreateManyArgs>(args?: SelectSubset<T, UsuarioCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Usuarios and returns the data saved in the database.
+     * @param {UsuarioCreateManyAndReturnArgs} args - Arguments to create many Usuarios.
+     * @example
+     * // Create many Usuarios
+     * const usuario = await prisma.usuario.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Usuarios and only return the `id`
+     * const usuarioWithIdOnly = await prisma.usuario.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends UsuarioCreateManyAndReturnArgs>(args?: SelectSubset<T, UsuarioCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Usuario.
+     * @param {UsuarioDeleteArgs} args - Arguments to delete one Usuario.
+     * @example
+     * // Delete one Usuario
+     * const Usuario = await prisma.usuario.delete({
+     *   where: {
+     *     // ... filter to delete one Usuario
+     *   }
+     * })
+     * 
+     */
+    delete<T extends UsuarioDeleteArgs>(args: SelectSubset<T, UsuarioDeleteArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Usuario.
+     * @param {UsuarioUpdateArgs} args - Arguments to update one Usuario.
+     * @example
+     * // Update one Usuario
+     * const usuario = await prisma.usuario.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends UsuarioUpdateArgs>(args: SelectSubset<T, UsuarioUpdateArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Usuarios.
+     * @param {UsuarioDeleteManyArgs} args - Arguments to filter Usuarios to delete.
+     * @example
+     * // Delete a few Usuarios
+     * const { count } = await prisma.usuario.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends UsuarioDeleteManyArgs>(args?: SelectSubset<T, UsuarioDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Usuarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Usuarios
+     * const usuario = await prisma.usuario.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends UsuarioUpdateManyArgs>(args: SelectSubset<T, UsuarioUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Usuarios and returns the data updated in the database.
+     * @param {UsuarioUpdateManyAndReturnArgs} args - Arguments to update many Usuarios.
+     * @example
+     * // Update many Usuarios
+     * const usuario = await prisma.usuario.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Usuarios and only return the `id`
+     * const usuarioWithIdOnly = await prisma.usuario.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends UsuarioUpdateManyAndReturnArgs>(args: SelectSubset<T, UsuarioUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Usuario.
+     * @param {UsuarioUpsertArgs} args - Arguments to update or create a Usuario.
+     * @example
+     * // Update or create a Usuario
+     * const usuario = await prisma.usuario.upsert({
+     *   create: {
+     *     // ... data to create a Usuario
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Usuario we want to update
+     *   }
+     * })
+     */
+    upsert<T extends UsuarioUpsertArgs>(args: SelectSubset<T, UsuarioUpsertArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Usuarios.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioCountArgs} args - Arguments to filter Usuarios to count.
+     * @example
+     * // Count the number of Usuarios
+     * const count = await prisma.usuario.count({
+     *   where: {
+     *     // ... the filter for the Usuarios we want to count
+     *   }
+     * })
+    **/
+    count<T extends UsuarioCountArgs>(
+      args?: Subset<T, UsuarioCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], UsuarioCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Usuario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends UsuarioAggregateArgs>(args: Subset<T, UsuarioAggregateArgs>): Prisma.PrismaPromise<GetUsuarioAggregateType<T>>
+
+    /**
+     * Group by Usuario.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {UsuarioGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends UsuarioGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: UsuarioGroupByArgs['orderBy'] }
+        : { orderBy?: UsuarioGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, UsuarioGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetUsuarioGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Usuario model
+   */
+  readonly fields: UsuarioFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Usuario.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    BitacoraEstado<T extends Usuario$BitacoraEstadoArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$BitacoraEstadoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BitacoraEstadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    evaluaciones<T extends Usuario$evaluacionesArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$evaluacionesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    RefreshToken<T extends Usuario$RefreshTokenArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$RefreshTokenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Cliente<T extends Usuario$ClienteArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$ClienteArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    rol<T extends RolDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RolDefaultArgs<ExtArgs>>): Prisma__RolClient<$Result.GetResult<Prisma.$RolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    UsuarioCliente<T extends Usuario$UsuarioClienteArgs<ExtArgs> = {}>(args?: Subset<T, Usuario$UsuarioClienteArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsuarioClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Usuario model
+   */
+  interface UsuarioFieldRefs {
+    readonly id: FieldRef<"Usuario", 'Int'>
+    readonly nombre: FieldRef<"Usuario", 'String'>
+    readonly email: FieldRef<"Usuario", 'String'>
+    readonly passwordHash: FieldRef<"Usuario", 'String'>
+    readonly rolId: FieldRef<"Usuario", 'Int'>
+    readonly clienteId: FieldRef<"Usuario", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Usuario findUnique
+   */
+  export type UsuarioFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter, which Usuario to fetch.
+     */
+    where: UsuarioWhereUniqueInput
+  }
+
+  /**
+   * Usuario findUniqueOrThrow
+   */
+  export type UsuarioFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter, which Usuario to fetch.
+     */
+    where: UsuarioWhereUniqueInput
+  }
+
+  /**
+   * Usuario findFirst
+   */
+  export type UsuarioFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter, which Usuario to fetch.
+     */
+    where?: UsuarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Usuarios to fetch.
+     */
+    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Usuarios.
+     */
+    cursor?: UsuarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Usuarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Usuarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Usuarios.
+     */
+    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario findFirstOrThrow
+   */
+  export type UsuarioFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter, which Usuario to fetch.
+     */
+    where?: UsuarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Usuarios to fetch.
+     */
+    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Usuarios.
+     */
+    cursor?: UsuarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Usuarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Usuarios.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Usuarios.
+     */
+    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario findMany
+   */
+  export type UsuarioFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter, which Usuarios to fetch.
+     */
+    where?: UsuarioWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Usuarios to fetch.
+     */
+    orderBy?: UsuarioOrderByWithRelationInput | UsuarioOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Usuarios.
+     */
+    cursor?: UsuarioWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Usuarios from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Usuarios.
+     */
+    skip?: number
+    distinct?: UsuarioScalarFieldEnum | UsuarioScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario create
+   */
+  export type UsuarioCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Usuario.
+     */
+    data: XOR<UsuarioCreateInput, UsuarioUncheckedCreateInput>
+  }
+
+  /**
+   * Usuario createMany
+   */
+  export type UsuarioCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Usuarios.
+     */
+    data: UsuarioCreateManyInput | UsuarioCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Usuario createManyAndReturn
+   */
+  export type UsuarioCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * The data used to create many Usuarios.
+     */
+    data: UsuarioCreateManyInput | UsuarioCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Usuario update
+   */
+  export type UsuarioUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Usuario.
+     */
+    data: XOR<UsuarioUpdateInput, UsuarioUncheckedUpdateInput>
+    /**
+     * Choose, which Usuario to update.
+     */
+    where: UsuarioWhereUniqueInput
+  }
+
+  /**
+   * Usuario updateMany
+   */
+  export type UsuarioUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Usuarios.
+     */
+    data: XOR<UsuarioUpdateManyMutationInput, UsuarioUncheckedUpdateManyInput>
+    /**
+     * Filter which Usuarios to update
+     */
+    where?: UsuarioWhereInput
+    /**
+     * Limit how many Usuarios to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Usuario updateManyAndReturn
+   */
+  export type UsuarioUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * The data used to update Usuarios.
+     */
+    data: XOR<UsuarioUpdateManyMutationInput, UsuarioUncheckedUpdateManyInput>
+    /**
+     * Filter which Usuarios to update
+     */
+    where?: UsuarioWhereInput
+    /**
+     * Limit how many Usuarios to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Usuario upsert
+   */
+  export type UsuarioUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Usuario to update in case it exists.
+     */
+    where: UsuarioWhereUniqueInput
+    /**
+     * In case the Usuario found by the `where` argument doesn't exist, create a new Usuario with this data.
+     */
+    create: XOR<UsuarioCreateInput, UsuarioUncheckedCreateInput>
+    /**
+     * In case the Usuario was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<UsuarioUpdateInput, UsuarioUncheckedUpdateInput>
+  }
+
+  /**
+   * Usuario delete
+   */
+  export type UsuarioDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
+    /**
+     * Filter which Usuario to delete.
+     */
+    where: UsuarioWhereUniqueInput
+  }
+
+  /**
+   * Usuario deleteMany
+   */
+  export type UsuarioDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Usuarios to delete
+     */
+    where?: UsuarioWhereInput
+    /**
+     * Limit how many Usuarios to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Usuario.BitacoraEstado
+   */
+  export type Usuario$BitacoraEstadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BitacoraEstado
+     */
+    select?: BitacoraEstadoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BitacoraEstado
+     */
+    omit?: BitacoraEstadoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BitacoraEstadoInclude<ExtArgs> | null
+    where?: BitacoraEstadoWhereInput
+    orderBy?: BitacoraEstadoOrderByWithRelationInput | BitacoraEstadoOrderByWithRelationInput[]
+    cursor?: BitacoraEstadoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BitacoraEstadoScalarFieldEnum | BitacoraEstadoScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.evaluaciones
+   */
+  export type Usuario$evaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    cursor?: EvaluacionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.RefreshToken
+   */
+  export type Usuario$RefreshTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RefreshToken
+     */
+    omit?: RefreshTokenOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    where?: RefreshTokenWhereInput
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    cursor?: RefreshTokenWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario.Cliente
+   */
+  export type Usuario$ClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Cliente
+     */
+    select?: ClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Cliente
+     */
+    omit?: ClienteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClienteInclude<ExtArgs> | null
+    where?: ClienteWhereInput
+  }
+
+  /**
+   * Usuario.UsuarioCliente
+   */
+  export type Usuario$UsuarioClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UsuarioCliente
+     */
+    select?: UsuarioClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the UsuarioCliente
+     */
+    omit?: UsuarioClienteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioClienteInclude<ExtArgs> | null
+    where?: UsuarioClienteWhereInput
+    orderBy?: UsuarioClienteOrderByWithRelationInput | UsuarioClienteOrderByWithRelationInput[]
+    cursor?: UsuarioClienteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UsuarioClienteScalarFieldEnum | UsuarioClienteScalarFieldEnum[]
+  }
+
+  /**
+   * Usuario without action
+   */
+  export type UsuarioDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Usuario
+     */
+    select?: UsuarioSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Usuario
+     */
+    omit?: UsuarioOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UsuarioInclude<ExtArgs> | null
   }
 
 
@@ -6776,22 +7432,22 @@ export namespace Prisma {
   export type UsuarioClienteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     usuarioId?: boolean
     clienteId?: boolean
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuarioCliente"]>
 
   export type UsuarioClienteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     usuarioId?: boolean
     clienteId?: boolean
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuarioCliente"]>
 
   export type UsuarioClienteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     usuarioId?: boolean
     clienteId?: boolean
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["usuarioCliente"]>
 
   export type UsuarioClienteSelectScalar = {
@@ -6801,23 +7457,23 @@ export namespace Prisma {
 
   export type UsuarioClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"usuarioId" | "clienteId", ExtArgs["result"]["usuarioCliente"]>
   export type UsuarioClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
   export type UsuarioClienteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
   export type UsuarioClienteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
 
   export type $UsuarioClientePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UsuarioCliente"
     objects: {
-      usuario: Prisma.$UsuarioPayload<ExtArgs>
       cliente: Prisma.$ClientePayload<ExtArgs>
+      usuario: Prisma.$UsuarioPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       usuarioId: number
@@ -7216,8 +7872,8 @@ export namespace Prisma {
    */
   export interface Prisma__UsuarioClienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8959,8 +9615,10 @@ export namespace Prisma {
     descripcion?: boolean
     fechaPublicacion?: boolean
     urlOficial?: boolean
-    tipo?: boolean | TipoRequisitoDefaultArgs<ExtArgs>
     articulos?: boolean | Norma$articulosArgs<ExtArgs>
+    evaluaciones?: boolean | Norma$evaluacionesArgs<ExtArgs>
+    grupos?: boolean | Norma$gruposArgs<ExtArgs>
+    tipo?: boolean | TipoRequisitoDefaultArgs<ExtArgs>
     _count?: boolean | NormaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["norma"]>
 
@@ -8998,8 +9656,10 @@ export namespace Prisma {
 
   export type NormaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "codigo" | "titulo" | "tipoId" | "descripcion" | "fechaPublicacion" | "urlOficial", ExtArgs["result"]["norma"]>
   export type NormaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    tipo?: boolean | TipoRequisitoDefaultArgs<ExtArgs>
     articulos?: boolean | Norma$articulosArgs<ExtArgs>
+    evaluaciones?: boolean | Norma$evaluacionesArgs<ExtArgs>
+    grupos?: boolean | Norma$gruposArgs<ExtArgs>
+    tipo?: boolean | TipoRequisitoDefaultArgs<ExtArgs>
     _count?: boolean | NormaCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type NormaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9012,8 +9672,10 @@ export namespace Prisma {
   export type $NormaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Norma"
     objects: {
-      tipo: Prisma.$TipoRequisitoPayload<ExtArgs>
       articulos: Prisma.$ArticuloPayload<ExtArgs>[]
+      evaluaciones: Prisma.$EvaluacionPayload<ExtArgs>[]
+      grupos: Prisma.$NormaGrupoPayload<ExtArgs>[]
+      tipo: Prisma.$TipoRequisitoPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -9417,8 +10079,10 @@ export namespace Prisma {
    */
   export interface Prisma__NormaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    tipo<T extends TipoRequisitoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TipoRequisitoDefaultArgs<ExtArgs>>): Prisma__TipoRequisitoClient<$Result.GetResult<Prisma.$TipoRequisitoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     articulos<T extends Norma$articulosArgs<ExtArgs> = {}>(args?: Subset<T, Norma$articulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    evaluaciones<T extends Norma$evaluacionesArgs<ExtArgs> = {}>(args?: Subset<T, Norma$evaluacionesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    grupos<T extends Norma$gruposArgs<ExtArgs> = {}>(args?: Subset<T, Norma$gruposArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    tipo<T extends TipoRequisitoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TipoRequisitoDefaultArgs<ExtArgs>>): Prisma__TipoRequisitoClient<$Result.GetResult<Prisma.$TipoRequisitoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9875,6 +10539,54 @@ export namespace Prisma {
   }
 
   /**
+   * Norma.evaluaciones
+   */
+  export type Norma$evaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    cursor?: EvaluacionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Norma.grupos
+   */
+  export type Norma$gruposArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    where?: NormaGrupoWhereInput
+    orderBy?: NormaGrupoOrderByWithRelationInput | NormaGrupoOrderByWithRelationInput[]
+    cursor?: NormaGrupoWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NormaGrupoScalarFieldEnum | NormaGrupoScalarFieldEnum[]
+  }
+
+  /**
    * Norma without action
    */
   export type NormaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9908,11 +10620,13 @@ export namespace Prisma {
   export type ArticuloAvgAggregateOutputType = {
     id: number | null
     normaId: number | null
+    grupoNormaId: number | null
   }
 
   export type ArticuloSumAggregateOutputType = {
     id: number | null
     normaId: number | null
+    grupoNormaId: number | null
   }
 
   export type ArticuloMinAggregateOutputType = {
@@ -9921,6 +10635,9 @@ export namespace Prisma {
     numero: string | null
     titulo: string | null
     texto: string | null
+    modo_verificacion: string | null
+    contenido_entregable: string | null
+    grupoNormaId: number | null
   }
 
   export type ArticuloMaxAggregateOutputType = {
@@ -9929,6 +10646,9 @@ export namespace Prisma {
     numero: string | null
     titulo: string | null
     texto: string | null
+    modo_verificacion: string | null
+    contenido_entregable: string | null
+    grupoNormaId: number | null
   }
 
   export type ArticuloCountAggregateOutputType = {
@@ -9937,6 +10657,9 @@ export namespace Prisma {
     numero: number
     titulo: number
     texto: number
+    modo_verificacion: number
+    contenido_entregable: number
+    grupoNormaId: number
     _all: number
   }
 
@@ -9944,11 +10667,13 @@ export namespace Prisma {
   export type ArticuloAvgAggregateInputType = {
     id?: true
     normaId?: true
+    grupoNormaId?: true
   }
 
   export type ArticuloSumAggregateInputType = {
     id?: true
     normaId?: true
+    grupoNormaId?: true
   }
 
   export type ArticuloMinAggregateInputType = {
@@ -9957,6 +10682,9 @@ export namespace Prisma {
     numero?: true
     titulo?: true
     texto?: true
+    modo_verificacion?: true
+    contenido_entregable?: true
+    grupoNormaId?: true
   }
 
   export type ArticuloMaxAggregateInputType = {
@@ -9965,6 +10693,9 @@ export namespace Prisma {
     numero?: true
     titulo?: true
     texto?: true
+    modo_verificacion?: true
+    contenido_entregable?: true
+    grupoNormaId?: true
   }
 
   export type ArticuloCountAggregateInputType = {
@@ -9973,6 +10704,9 @@ export namespace Prisma {
     numero?: true
     titulo?: true
     texto?: true
+    modo_verificacion?: true
+    contenido_entregable?: true
+    grupoNormaId?: true
     _all?: true
   }
 
@@ -10068,6 +10802,9 @@ export namespace Prisma {
     numero: string | null
     titulo: string | null
     texto: string | null
+    modo_verificacion: string | null
+    contenido_entregable: string | null
+    grupoNormaId: number | null
     _count: ArticuloCountAggregateOutputType | null
     _avg: ArticuloAvgAggregateOutputType | null
     _sum: ArticuloSumAggregateOutputType | null
@@ -10095,7 +10832,12 @@ export namespace Prisma {
     numero?: boolean
     titulo?: boolean
     texto?: boolean
+    modo_verificacion?: boolean
+    contenido_entregable?: boolean
+    grupoNormaId?: boolean
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Articulo$EvaluacionArticuloArgs<ExtArgs>
     requisitosCliente?: boolean | Articulo$requisitosClienteArgs<ExtArgs>
     _count?: boolean | ArticuloCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articulo"]>
@@ -10106,6 +10848,10 @@ export namespace Prisma {
     numero?: boolean
     titulo?: boolean
     texto?: boolean
+    modo_verificacion?: boolean
+    contenido_entregable?: boolean
+    grupoNormaId?: boolean
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articulo"]>
 
@@ -10115,6 +10861,10 @@ export namespace Prisma {
     numero?: boolean
     titulo?: boolean
     texto?: boolean
+    modo_verificacion?: boolean
+    contenido_entregable?: boolean
+    grupoNormaId?: boolean
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articulo"]>
 
@@ -10124,25 +10874,34 @@ export namespace Prisma {
     numero?: boolean
     titulo?: boolean
     texto?: boolean
+    modo_verificacion?: boolean
+    contenido_entregable?: boolean
+    grupoNormaId?: boolean
   }
 
-  export type ArticuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "normaId" | "numero" | "titulo" | "texto", ExtArgs["result"]["articulo"]>
+  export type ArticuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "normaId" | "numero" | "titulo" | "texto" | "modo_verificacion" | "contenido_entregable" | "grupoNormaId", ExtArgs["result"]["articulo"]>
   export type ArticuloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Articulo$EvaluacionArticuloArgs<ExtArgs>
     requisitosCliente?: boolean | Articulo$requisitosClienteArgs<ExtArgs>
     _count?: boolean | ArticuloCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticuloIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
   }
   export type ArticuloIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
   }
 
   export type $ArticuloPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Articulo"
     objects: {
+      grupo: Prisma.$NormaGrupoPayload<ExtArgs> | null
       norma: Prisma.$NormaPayload<ExtArgs>
+      EvaluacionArticulo: Prisma.$EvaluacionArticuloPayload<ExtArgs>[]
       requisitosCliente: Prisma.$RequisitoClientePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -10151,6 +10910,9 @@ export namespace Prisma {
       numero: string | null
       titulo: string | null
       texto: string | null
+      modo_verificacion: string | null
+      contenido_entregable: string | null
+      grupoNormaId: number | null
     }, ExtArgs["result"]["articulo"]>
     composites: {}
   }
@@ -10545,7 +11307,9 @@ export namespace Prisma {
    */
   export interface Prisma__ArticuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    grupo<T extends Articulo$grupoArgs<ExtArgs> = {}>(args?: Subset<T, Articulo$grupoArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     norma<T extends NormaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NormaDefaultArgs<ExtArgs>>): Prisma__NormaClient<$Result.GetResult<Prisma.$NormaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    EvaluacionArticulo<T extends Articulo$EvaluacionArticuloArgs<ExtArgs> = {}>(args?: Subset<T, Articulo$EvaluacionArticuloArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     requisitosCliente<T extends Articulo$requisitosClienteArgs<ExtArgs> = {}>(args?: Subset<T, Articulo$requisitosClienteArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -10581,6 +11345,9 @@ export namespace Prisma {
     readonly numero: FieldRef<"Articulo", 'String'>
     readonly titulo: FieldRef<"Articulo", 'String'>
     readonly texto: FieldRef<"Articulo", 'String'>
+    readonly modo_verificacion: FieldRef<"Articulo", 'String'>
+    readonly contenido_entregable: FieldRef<"Articulo", 'String'>
+    readonly grupoNormaId: FieldRef<"Articulo", 'Int'>
   }
     
 
@@ -10977,6 +11744,49 @@ export namespace Prisma {
   }
 
   /**
+   * Articulo.grupo
+   */
+  export type Articulo$grupoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    where?: NormaGrupoWhereInput
+  }
+
+  /**
+   * Articulo.EvaluacionArticulo
+   */
+  export type Articulo$EvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    where?: EvaluacionArticuloWhereInput
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
    * Articulo.requisitosCliente
    */
   export type Articulo$requisitosClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -11016,6 +11826,1136 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ArticuloInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NormaGrupo
+   */
+
+  export type AggregateNormaGrupo = {
+    _count: NormaGrupoCountAggregateOutputType | null
+    _avg: NormaGrupoAvgAggregateOutputType | null
+    _sum: NormaGrupoSumAggregateOutputType | null
+    _min: NormaGrupoMinAggregateOutputType | null
+    _max: NormaGrupoMaxAggregateOutputType | null
+  }
+
+  export type NormaGrupoAvgAggregateOutputType = {
+    id: number | null
+    normaId: number | null
+    orden: number | null
+  }
+
+  export type NormaGrupoSumAggregateOutputType = {
+    id: number | null
+    normaId: number | null
+    orden: number | null
+  }
+
+  export type NormaGrupoMinAggregateOutputType = {
+    id: number | null
+    normaId: number | null
+    nombre: string | null
+    orden: number | null
+    descripcion: string | null
+  }
+
+  export type NormaGrupoMaxAggregateOutputType = {
+    id: number | null
+    normaId: number | null
+    nombre: string | null
+    orden: number | null
+    descripcion: string | null
+  }
+
+  export type NormaGrupoCountAggregateOutputType = {
+    id: number
+    normaId: number
+    nombre: number
+    orden: number
+    descripcion: number
+    _all: number
+  }
+
+
+  export type NormaGrupoAvgAggregateInputType = {
+    id?: true
+    normaId?: true
+    orden?: true
+  }
+
+  export type NormaGrupoSumAggregateInputType = {
+    id?: true
+    normaId?: true
+    orden?: true
+  }
+
+  export type NormaGrupoMinAggregateInputType = {
+    id?: true
+    normaId?: true
+    nombre?: true
+    orden?: true
+    descripcion?: true
+  }
+
+  export type NormaGrupoMaxAggregateInputType = {
+    id?: true
+    normaId?: true
+    nombre?: true
+    orden?: true
+    descripcion?: true
+  }
+
+  export type NormaGrupoCountAggregateInputType = {
+    id?: true
+    normaId?: true
+    nombre?: true
+    orden?: true
+    descripcion?: true
+    _all?: true
+  }
+
+  export type NormaGrupoAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NormaGrupo to aggregate.
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NormaGrupos to fetch.
+     */
+    orderBy?: NormaGrupoOrderByWithRelationInput | NormaGrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NormaGrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NormaGrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NormaGrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NormaGrupos
+    **/
+    _count?: true | NormaGrupoCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NormaGrupoAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NormaGrupoSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NormaGrupoMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NormaGrupoMaxAggregateInputType
+  }
+
+  export type GetNormaGrupoAggregateType<T extends NormaGrupoAggregateArgs> = {
+        [P in keyof T & keyof AggregateNormaGrupo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNormaGrupo[P]>
+      : GetScalarType<T[P], AggregateNormaGrupo[P]>
+  }
+
+
+
+
+  export type NormaGrupoGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NormaGrupoWhereInput
+    orderBy?: NormaGrupoOrderByWithAggregationInput | NormaGrupoOrderByWithAggregationInput[]
+    by: NormaGrupoScalarFieldEnum[] | NormaGrupoScalarFieldEnum
+    having?: NormaGrupoScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NormaGrupoCountAggregateInputType | true
+    _avg?: NormaGrupoAvgAggregateInputType
+    _sum?: NormaGrupoSumAggregateInputType
+    _min?: NormaGrupoMinAggregateInputType
+    _max?: NormaGrupoMaxAggregateInputType
+  }
+
+  export type NormaGrupoGroupByOutputType = {
+    id: number
+    normaId: number
+    nombre: string
+    orden: number | null
+    descripcion: string | null
+    _count: NormaGrupoCountAggregateOutputType | null
+    _avg: NormaGrupoAvgAggregateOutputType | null
+    _sum: NormaGrupoSumAggregateOutputType | null
+    _min: NormaGrupoMinAggregateOutputType | null
+    _max: NormaGrupoMaxAggregateOutputType | null
+  }
+
+  type GetNormaGrupoGroupByPayload<T extends NormaGrupoGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NormaGrupoGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NormaGrupoGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NormaGrupoGroupByOutputType[P]>
+            : GetScalarType<T[P], NormaGrupoGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NormaGrupoSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    normaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    descripcion?: boolean
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    articulos?: boolean | NormaGrupo$articulosArgs<ExtArgs>
+    _count?: boolean | NormaGrupoCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["normaGrupo"]>
+
+  export type NormaGrupoSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    normaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    descripcion?: boolean
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["normaGrupo"]>
+
+  export type NormaGrupoSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    normaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    descripcion?: boolean
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["normaGrupo"]>
+
+  export type NormaGrupoSelectScalar = {
+    id?: boolean
+    normaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    descripcion?: boolean
+  }
+
+  export type NormaGrupoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "normaId" | "nombre" | "orden" | "descripcion", ExtArgs["result"]["normaGrupo"]>
+  export type NormaGrupoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    articulos?: boolean | NormaGrupo$articulosArgs<ExtArgs>
+    _count?: boolean | NormaGrupoCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type NormaGrupoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+  }
+  export type NormaGrupoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+  }
+
+  export type $NormaGrupoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NormaGrupo"
+    objects: {
+      norma: Prisma.$NormaPayload<ExtArgs>
+      articulos: Prisma.$ArticuloPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      normaId: number
+      nombre: string
+      orden: number | null
+      descripcion: string | null
+    }, ExtArgs["result"]["normaGrupo"]>
+    composites: {}
+  }
+
+  type NormaGrupoGetPayload<S extends boolean | null | undefined | NormaGrupoDefaultArgs> = $Result.GetResult<Prisma.$NormaGrupoPayload, S>
+
+  type NormaGrupoCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NormaGrupoFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NormaGrupoCountAggregateInputType | true
+    }
+
+  export interface NormaGrupoDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NormaGrupo'], meta: { name: 'NormaGrupo' } }
+    /**
+     * Find zero or one NormaGrupo that matches the filter.
+     * @param {NormaGrupoFindUniqueArgs} args - Arguments to find a NormaGrupo
+     * @example
+     * // Get one NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NormaGrupoFindUniqueArgs>(args: SelectSubset<T, NormaGrupoFindUniqueArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NormaGrupo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NormaGrupoFindUniqueOrThrowArgs} args - Arguments to find a NormaGrupo
+     * @example
+     * // Get one NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NormaGrupoFindUniqueOrThrowArgs>(args: SelectSubset<T, NormaGrupoFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NormaGrupo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoFindFirstArgs} args - Arguments to find a NormaGrupo
+     * @example
+     * // Get one NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NormaGrupoFindFirstArgs>(args?: SelectSubset<T, NormaGrupoFindFirstArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NormaGrupo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoFindFirstOrThrowArgs} args - Arguments to find a NormaGrupo
+     * @example
+     * // Get one NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NormaGrupoFindFirstOrThrowArgs>(args?: SelectSubset<T, NormaGrupoFindFirstOrThrowArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NormaGrupos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NormaGrupos
+     * const normaGrupos = await prisma.normaGrupo.findMany()
+     * 
+     * // Get first 10 NormaGrupos
+     * const normaGrupos = await prisma.normaGrupo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const normaGrupoWithIdOnly = await prisma.normaGrupo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NormaGrupoFindManyArgs>(args?: SelectSubset<T, NormaGrupoFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NormaGrupo.
+     * @param {NormaGrupoCreateArgs} args - Arguments to create a NormaGrupo.
+     * @example
+     * // Create one NormaGrupo
+     * const NormaGrupo = await prisma.normaGrupo.create({
+     *   data: {
+     *     // ... data to create a NormaGrupo
+     *   }
+     * })
+     * 
+     */
+    create<T extends NormaGrupoCreateArgs>(args: SelectSubset<T, NormaGrupoCreateArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NormaGrupos.
+     * @param {NormaGrupoCreateManyArgs} args - Arguments to create many NormaGrupos.
+     * @example
+     * // Create many NormaGrupos
+     * const normaGrupo = await prisma.normaGrupo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NormaGrupoCreateManyArgs>(args?: SelectSubset<T, NormaGrupoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NormaGrupos and returns the data saved in the database.
+     * @param {NormaGrupoCreateManyAndReturnArgs} args - Arguments to create many NormaGrupos.
+     * @example
+     * // Create many NormaGrupos
+     * const normaGrupo = await prisma.normaGrupo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NormaGrupos and only return the `id`
+     * const normaGrupoWithIdOnly = await prisma.normaGrupo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NormaGrupoCreateManyAndReturnArgs>(args?: SelectSubset<T, NormaGrupoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NormaGrupo.
+     * @param {NormaGrupoDeleteArgs} args - Arguments to delete one NormaGrupo.
+     * @example
+     * // Delete one NormaGrupo
+     * const NormaGrupo = await prisma.normaGrupo.delete({
+     *   where: {
+     *     // ... filter to delete one NormaGrupo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NormaGrupoDeleteArgs>(args: SelectSubset<T, NormaGrupoDeleteArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NormaGrupo.
+     * @param {NormaGrupoUpdateArgs} args - Arguments to update one NormaGrupo.
+     * @example
+     * // Update one NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NormaGrupoUpdateArgs>(args: SelectSubset<T, NormaGrupoUpdateArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NormaGrupos.
+     * @param {NormaGrupoDeleteManyArgs} args - Arguments to filter NormaGrupos to delete.
+     * @example
+     * // Delete a few NormaGrupos
+     * const { count } = await prisma.normaGrupo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NormaGrupoDeleteManyArgs>(args?: SelectSubset<T, NormaGrupoDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NormaGrupos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NormaGrupos
+     * const normaGrupo = await prisma.normaGrupo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NormaGrupoUpdateManyArgs>(args: SelectSubset<T, NormaGrupoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NormaGrupos and returns the data updated in the database.
+     * @param {NormaGrupoUpdateManyAndReturnArgs} args - Arguments to update many NormaGrupos.
+     * @example
+     * // Update many NormaGrupos
+     * const normaGrupo = await prisma.normaGrupo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NormaGrupos and only return the `id`
+     * const normaGrupoWithIdOnly = await prisma.normaGrupo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NormaGrupoUpdateManyAndReturnArgs>(args: SelectSubset<T, NormaGrupoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NormaGrupo.
+     * @param {NormaGrupoUpsertArgs} args - Arguments to update or create a NormaGrupo.
+     * @example
+     * // Update or create a NormaGrupo
+     * const normaGrupo = await prisma.normaGrupo.upsert({
+     *   create: {
+     *     // ... data to create a NormaGrupo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NormaGrupo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NormaGrupoUpsertArgs>(args: SelectSubset<T, NormaGrupoUpsertArgs<ExtArgs>>): Prisma__NormaGrupoClient<$Result.GetResult<Prisma.$NormaGrupoPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NormaGrupos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoCountArgs} args - Arguments to filter NormaGrupos to count.
+     * @example
+     * // Count the number of NormaGrupos
+     * const count = await prisma.normaGrupo.count({
+     *   where: {
+     *     // ... the filter for the NormaGrupos we want to count
+     *   }
+     * })
+    **/
+    count<T extends NormaGrupoCountArgs>(
+      args?: Subset<T, NormaGrupoCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NormaGrupoCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NormaGrupo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NormaGrupoAggregateArgs>(args: Subset<T, NormaGrupoAggregateArgs>): Prisma.PrismaPromise<GetNormaGrupoAggregateType<T>>
+
+    /**
+     * Group by NormaGrupo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NormaGrupoGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NormaGrupoGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NormaGrupoGroupByArgs['orderBy'] }
+        : { orderBy?: NormaGrupoGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NormaGrupoGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNormaGrupoGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NormaGrupo model
+   */
+  readonly fields: NormaGrupoFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NormaGrupo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NormaGrupoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    norma<T extends NormaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NormaDefaultArgs<ExtArgs>>): Prisma__NormaClient<$Result.GetResult<Prisma.$NormaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    articulos<T extends NormaGrupo$articulosArgs<ExtArgs> = {}>(args?: Subset<T, NormaGrupo$articulosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NormaGrupo model
+   */
+  interface NormaGrupoFieldRefs {
+    readonly id: FieldRef<"NormaGrupo", 'Int'>
+    readonly normaId: FieldRef<"NormaGrupo", 'Int'>
+    readonly nombre: FieldRef<"NormaGrupo", 'String'>
+    readonly orden: FieldRef<"NormaGrupo", 'Int'>
+    readonly descripcion: FieldRef<"NormaGrupo", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NormaGrupo findUnique
+   */
+  export type NormaGrupoFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which NormaGrupo to fetch.
+     */
+    where: NormaGrupoWhereUniqueInput
+  }
+
+  /**
+   * NormaGrupo findUniqueOrThrow
+   */
+  export type NormaGrupoFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which NormaGrupo to fetch.
+     */
+    where: NormaGrupoWhereUniqueInput
+  }
+
+  /**
+   * NormaGrupo findFirst
+   */
+  export type NormaGrupoFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which NormaGrupo to fetch.
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NormaGrupos to fetch.
+     */
+    orderBy?: NormaGrupoOrderByWithRelationInput | NormaGrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NormaGrupos.
+     */
+    cursor?: NormaGrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NormaGrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NormaGrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NormaGrupos.
+     */
+    distinct?: NormaGrupoScalarFieldEnum | NormaGrupoScalarFieldEnum[]
+  }
+
+  /**
+   * NormaGrupo findFirstOrThrow
+   */
+  export type NormaGrupoFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which NormaGrupo to fetch.
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NormaGrupos to fetch.
+     */
+    orderBy?: NormaGrupoOrderByWithRelationInput | NormaGrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NormaGrupos.
+     */
+    cursor?: NormaGrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NormaGrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NormaGrupos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NormaGrupos.
+     */
+    distinct?: NormaGrupoScalarFieldEnum | NormaGrupoScalarFieldEnum[]
+  }
+
+  /**
+   * NormaGrupo findMany
+   */
+  export type NormaGrupoFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter, which NormaGrupos to fetch.
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NormaGrupos to fetch.
+     */
+    orderBy?: NormaGrupoOrderByWithRelationInput | NormaGrupoOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NormaGrupos.
+     */
+    cursor?: NormaGrupoWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NormaGrupos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NormaGrupos.
+     */
+    skip?: number
+    distinct?: NormaGrupoScalarFieldEnum | NormaGrupoScalarFieldEnum[]
+  }
+
+  /**
+   * NormaGrupo create
+   */
+  export type NormaGrupoCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NormaGrupo.
+     */
+    data: XOR<NormaGrupoCreateInput, NormaGrupoUncheckedCreateInput>
+  }
+
+  /**
+   * NormaGrupo createMany
+   */
+  export type NormaGrupoCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NormaGrupos.
+     */
+    data: NormaGrupoCreateManyInput | NormaGrupoCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NormaGrupo createManyAndReturn
+   */
+  export type NormaGrupoCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * The data used to create many NormaGrupos.
+     */
+    data: NormaGrupoCreateManyInput | NormaGrupoCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NormaGrupo update
+   */
+  export type NormaGrupoUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NormaGrupo.
+     */
+    data: XOR<NormaGrupoUpdateInput, NormaGrupoUncheckedUpdateInput>
+    /**
+     * Choose, which NormaGrupo to update.
+     */
+    where: NormaGrupoWhereUniqueInput
+  }
+
+  /**
+   * NormaGrupo updateMany
+   */
+  export type NormaGrupoUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NormaGrupos.
+     */
+    data: XOR<NormaGrupoUpdateManyMutationInput, NormaGrupoUncheckedUpdateManyInput>
+    /**
+     * Filter which NormaGrupos to update
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * Limit how many NormaGrupos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NormaGrupo updateManyAndReturn
+   */
+  export type NormaGrupoUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * The data used to update NormaGrupos.
+     */
+    data: XOR<NormaGrupoUpdateManyMutationInput, NormaGrupoUncheckedUpdateManyInput>
+    /**
+     * Filter which NormaGrupos to update
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * Limit how many NormaGrupos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NormaGrupo upsert
+   */
+  export type NormaGrupoUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NormaGrupo to update in case it exists.
+     */
+    where: NormaGrupoWhereUniqueInput
+    /**
+     * In case the NormaGrupo found by the `where` argument doesn't exist, create a new NormaGrupo with this data.
+     */
+    create: XOR<NormaGrupoCreateInput, NormaGrupoUncheckedCreateInput>
+    /**
+     * In case the NormaGrupo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NormaGrupoUpdateInput, NormaGrupoUncheckedUpdateInput>
+  }
+
+  /**
+   * NormaGrupo delete
+   */
+  export type NormaGrupoDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
+    /**
+     * Filter which NormaGrupo to delete.
+     */
+    where: NormaGrupoWhereUniqueInput
+  }
+
+  /**
+   * NormaGrupo deleteMany
+   */
+  export type NormaGrupoDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NormaGrupos to delete
+     */
+    where?: NormaGrupoWhereInput
+    /**
+     * Limit how many NormaGrupos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NormaGrupo.articulos
+   */
+  export type NormaGrupo$articulosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Articulo
+     */
+    select?: ArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Articulo
+     */
+    omit?: ArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticuloInclude<ExtArgs> | null
+    where?: ArticuloWhereInput
+    orderBy?: ArticuloOrderByWithRelationInput | ArticuloOrderByWithRelationInput[]
+    cursor?: ArticuloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticuloScalarFieldEnum | ArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * NormaGrupo without action
+   */
+  export type NormaGrupoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NormaGrupo
+     */
+    select?: NormaGrupoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NormaGrupo
+     */
+    omit?: NormaGrupoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NormaGrupoInclude<ExtArgs> | null
   }
 
 
@@ -11213,9 +13153,11 @@ export namespace Prisma {
     nombre?: boolean
     colorHex?: boolean
     orden?: boolean
-    requisitos?: boolean | Estado$requisitosArgs<ExtArgs>
     bitacorasAnterior?: boolean | Estado$bitacorasAnteriorArgs<ExtArgs>
     bitacorasNuevo?: boolean | Estado$bitacorasNuevoArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Estado$EvaluacionArticuloArgs<ExtArgs>
+    requisitos?: boolean | Estado$requisitosArgs<ExtArgs>
+    evaluaciones?: boolean | Estado$evaluacionesArgs<ExtArgs>
     _count?: boolean | EstadoCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["estado"]>
 
@@ -11242,9 +13184,11 @@ export namespace Prisma {
 
   export type EstadoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "nombre" | "colorHex" | "orden", ExtArgs["result"]["estado"]>
   export type EstadoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    requisitos?: boolean | Estado$requisitosArgs<ExtArgs>
     bitacorasAnterior?: boolean | Estado$bitacorasAnteriorArgs<ExtArgs>
     bitacorasNuevo?: boolean | Estado$bitacorasNuevoArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Estado$EvaluacionArticuloArgs<ExtArgs>
+    requisitos?: boolean | Estado$requisitosArgs<ExtArgs>
+    evaluaciones?: boolean | Estado$evaluacionesArgs<ExtArgs>
     _count?: boolean | EstadoCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type EstadoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -11253,9 +13197,11 @@ export namespace Prisma {
   export type $EstadoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Estado"
     objects: {
-      requisitos: Prisma.$RequisitoClientePayload<ExtArgs>[]
       bitacorasAnterior: Prisma.$BitacoraEstadoPayload<ExtArgs>[]
       bitacorasNuevo: Prisma.$BitacoraEstadoPayload<ExtArgs>[]
+      EvaluacionArticulo: Prisma.$EvaluacionArticuloPayload<ExtArgs>[]
+      requisitos: Prisma.$RequisitoClientePayload<ExtArgs>[]
+      evaluaciones: Prisma.$EvaluacionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -11656,9 +13602,11 @@ export namespace Prisma {
    */
   export interface Prisma__EstadoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    requisitos<T extends Estado$requisitosArgs<ExtArgs> = {}>(args?: Subset<T, Estado$requisitosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bitacorasAnterior<T extends Estado$bitacorasAnteriorArgs<ExtArgs> = {}>(args?: Subset<T, Estado$bitacorasAnteriorArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BitacoraEstadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     bitacorasNuevo<T extends Estado$bitacorasNuevoArgs<ExtArgs> = {}>(args?: Subset<T, Estado$bitacorasNuevoArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BitacoraEstadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    EvaluacionArticulo<T extends Estado$EvaluacionArticuloArgs<ExtArgs> = {}>(args?: Subset<T, Estado$EvaluacionArticuloArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    requisitos<T extends Estado$requisitosArgs<ExtArgs> = {}>(args?: Subset<T, Estado$requisitosArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    evaluaciones<T extends Estado$evaluacionesArgs<ExtArgs> = {}>(args?: Subset<T, Estado$evaluacionesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12080,30 +14028,6 @@ export namespace Prisma {
   }
 
   /**
-   * Estado.requisitos
-   */
-  export type Estado$requisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the RequisitoCliente
-     */
-    select?: RequisitoClienteSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the RequisitoCliente
-     */
-    omit?: RequisitoClienteOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: RequisitoClienteInclude<ExtArgs> | null
-    where?: RequisitoClienteWhereInput
-    orderBy?: RequisitoClienteOrderByWithRelationInput | RequisitoClienteOrderByWithRelationInput[]
-    cursor?: RequisitoClienteWhereUniqueInput
-    take?: number
-    skip?: number
-    distinct?: RequisitoClienteScalarFieldEnum | RequisitoClienteScalarFieldEnum[]
-  }
-
-  /**
    * Estado.bitacorasAnterior
    */
   export type Estado$bitacorasAnteriorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12152,6 +14076,78 @@ export namespace Prisma {
   }
 
   /**
+   * Estado.EvaluacionArticulo
+   */
+  export type Estado$EvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    where?: EvaluacionArticuloWhereInput
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * Estado.requisitos
+   */
+  export type Estado$requisitosArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequisitoCliente
+     */
+    select?: RequisitoClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequisitoCliente
+     */
+    omit?: RequisitoClienteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequisitoClienteInclude<ExtArgs> | null
+    where?: RequisitoClienteWhereInput
+    orderBy?: RequisitoClienteOrderByWithRelationInput | RequisitoClienteOrderByWithRelationInput[]
+    cursor?: RequisitoClienteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RequisitoClienteScalarFieldEnum | RequisitoClienteScalarFieldEnum[]
+  }
+
+  /**
+   * Estado.evaluaciones
+   */
+  export type Estado$evaluacionesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    cursor?: EvaluacionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
    * Estado without action
    */
   export type EstadoDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12187,6 +14183,7 @@ export namespace Prisma {
     clienteId: number | null
     articuloId: number | null
     estadoId: number | null
+    evaluacionId: number | null
   }
 
   export type RequisitoClienteSumAggregateOutputType = {
@@ -12194,6 +14191,7 @@ export namespace Prisma {
     clienteId: number | null
     articuloId: number | null
     estadoId: number | null
+    evaluacionId: number | null
   }
 
   export type RequisitoClienteMinAggregateOutputType = {
@@ -12206,6 +14204,8 @@ export namespace Prisma {
     evidenciaUrl: string | null
     observaciones: string | null
     actualizadoEn: Date | null
+    cumplimiento: boolean | null
+    evaluacionId: number | null
   }
 
   export type RequisitoClienteMaxAggregateOutputType = {
@@ -12218,6 +14218,8 @@ export namespace Prisma {
     evidenciaUrl: string | null
     observaciones: string | null
     actualizadoEn: Date | null
+    cumplimiento: boolean | null
+    evaluacionId: number | null
   }
 
   export type RequisitoClienteCountAggregateOutputType = {
@@ -12230,6 +14232,8 @@ export namespace Prisma {
     evidenciaUrl: number
     observaciones: number
     actualizadoEn: number
+    cumplimiento: number
+    evaluacionId: number
     _all: number
   }
 
@@ -12239,6 +14243,7 @@ export namespace Prisma {
     clienteId?: true
     articuloId?: true
     estadoId?: true
+    evaluacionId?: true
   }
 
   export type RequisitoClienteSumAggregateInputType = {
@@ -12246,6 +14251,7 @@ export namespace Prisma {
     clienteId?: true
     articuloId?: true
     estadoId?: true
+    evaluacionId?: true
   }
 
   export type RequisitoClienteMinAggregateInputType = {
@@ -12258,6 +14264,8 @@ export namespace Prisma {
     evidenciaUrl?: true
     observaciones?: true
     actualizadoEn?: true
+    cumplimiento?: true
+    evaluacionId?: true
   }
 
   export type RequisitoClienteMaxAggregateInputType = {
@@ -12270,6 +14278,8 @@ export namespace Prisma {
     evidenciaUrl?: true
     observaciones?: true
     actualizadoEn?: true
+    cumplimiento?: true
+    evaluacionId?: true
   }
 
   export type RequisitoClienteCountAggregateInputType = {
@@ -12282,6 +14292,8 @@ export namespace Prisma {
     evidenciaUrl?: true
     observaciones?: true
     actualizadoEn?: true
+    cumplimiento?: true
+    evaluacionId?: true
     _all?: true
   }
 
@@ -12381,6 +14393,8 @@ export namespace Prisma {
     evidenciaUrl: string | null
     observaciones: string | null
     actualizadoEn: Date
+    cumplimiento: boolean | null
+    evaluacionId: number | null
     _count: RequisitoClienteCountAggregateOutputType | null
     _avg: RequisitoClienteAvgAggregateOutputType | null
     _sum: RequisitoClienteSumAggregateOutputType | null
@@ -12412,10 +14426,13 @@ export namespace Prisma {
     evidenciaUrl?: boolean
     observaciones?: boolean
     actualizadoEn?: boolean
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
-    articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
-    estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    cumplimiento?: boolean
+    evaluacionId?: boolean
     bitacora?: boolean | RequisitoCliente$bitacoraArgs<ExtArgs>
+    articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
     _count?: boolean | RequisitoClienteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["requisitoCliente"]>
 
@@ -12429,9 +14446,12 @@ export namespace Prisma {
     evidenciaUrl?: boolean
     observaciones?: boolean
     actualizadoEn?: boolean
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    cumplimiento?: boolean
+    evaluacionId?: boolean
     articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
   }, ExtArgs["result"]["requisitoCliente"]>
 
   export type RequisitoClienteSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -12444,9 +14464,12 @@ export namespace Prisma {
     evidenciaUrl?: boolean
     observaciones?: boolean
     actualizadoEn?: boolean
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    cumplimiento?: boolean
+    evaluacionId?: boolean
     articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
   }, ExtArgs["result"]["requisitoCliente"]>
 
   export type RequisitoClienteSelectScalar = {
@@ -12459,34 +14482,40 @@ export namespace Prisma {
     evidenciaUrl?: boolean
     observaciones?: boolean
     actualizadoEn?: boolean
+    cumplimiento?: boolean
+    evaluacionId?: boolean
   }
 
-  export type RequisitoClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "articuloId" | "estadoId" | "nombreDocEntregado" | "fechaEntrega" | "evidenciaUrl" | "observaciones" | "actualizadoEn", ExtArgs["result"]["requisitoCliente"]>
+  export type RequisitoClienteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "articuloId" | "estadoId" | "nombreDocEntregado" | "fechaEntrega" | "evidenciaUrl" | "observaciones" | "actualizadoEn" | "cumplimiento" | "evaluacionId", ExtArgs["result"]["requisitoCliente"]>
   export type RequisitoClienteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
-    articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
-    estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
     bitacora?: boolean | RequisitoCliente$bitacoraArgs<ExtArgs>
+    articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
     _count?: boolean | RequisitoClienteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RequisitoClienteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
   }
   export type RequisitoClienteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     articulo?: boolean | ArticuloDefaultArgs<ExtArgs>
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     estado?: boolean | RequisitoCliente$estadoArgs<ExtArgs>
+    evaluacion?: boolean | RequisitoCliente$evaluacionArgs<ExtArgs>
   }
 
   export type $RequisitoClientePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "RequisitoCliente"
     objects: {
-      cliente: Prisma.$ClientePayload<ExtArgs>
-      articulo: Prisma.$ArticuloPayload<ExtArgs>
-      estado: Prisma.$EstadoPayload<ExtArgs> | null
       bitacora: Prisma.$BitacoraEstadoPayload<ExtArgs>[]
+      articulo: Prisma.$ArticuloPayload<ExtArgs>
+      cliente: Prisma.$ClientePayload<ExtArgs>
+      estado: Prisma.$EstadoPayload<ExtArgs> | null
+      evaluacion: Prisma.$EvaluacionPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -12498,6 +14527,8 @@ export namespace Prisma {
       evidenciaUrl: string | null
       observaciones: string | null
       actualizadoEn: Date
+      cumplimiento: boolean | null
+      evaluacionId: number | null
     }, ExtArgs["result"]["requisitoCliente"]>
     composites: {}
   }
@@ -12892,10 +14923,11 @@ export namespace Prisma {
    */
   export interface Prisma__RequisitoClienteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    articulo<T extends ArticuloDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticuloDefaultArgs<ExtArgs>>): Prisma__ArticuloClient<$Result.GetResult<Prisma.$ArticuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-    estado<T extends RequisitoCliente$estadoArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoCliente$estadoArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     bitacora<T extends RequisitoCliente$bitacoraArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoCliente$bitacoraArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BitacoraEstadoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    articulo<T extends ArticuloDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticuloDefaultArgs<ExtArgs>>): Prisma__ArticuloClient<$Result.GetResult<Prisma.$ArticuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    estado<T extends RequisitoCliente$estadoArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoCliente$estadoArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    evaluacion<T extends RequisitoCliente$evaluacionArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoCliente$evaluacionArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -12934,6 +14966,8 @@ export namespace Prisma {
     readonly evidenciaUrl: FieldRef<"RequisitoCliente", 'String'>
     readonly observaciones: FieldRef<"RequisitoCliente", 'String'>
     readonly actualizadoEn: FieldRef<"RequisitoCliente", 'DateTime'>
+    readonly cumplimiento: FieldRef<"RequisitoCliente", 'Boolean'>
+    readonly evaluacionId: FieldRef<"RequisitoCliente", 'Int'>
   }
     
 
@@ -13330,25 +15364,6 @@ export namespace Prisma {
   }
 
   /**
-   * RequisitoCliente.estado
-   */
-  export type RequisitoCliente$estadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    /**
-     * Select specific fields to fetch from the Estado
-     */
-    select?: EstadoSelect<ExtArgs> | null
-    /**
-     * Omit specific fields from the Estado
-     */
-    omit?: EstadoOmit<ExtArgs> | null
-    /**
-     * Choose, which related nodes to fetch as well
-     */
-    include?: EstadoInclude<ExtArgs> | null
-    where?: EstadoWhereInput
-  }
-
-  /**
    * RequisitoCliente.bitacora
    */
   export type RequisitoCliente$bitacoraArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13370,6 +15385,44 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: BitacoraEstadoScalarFieldEnum | BitacoraEstadoScalarFieldEnum[]
+  }
+
+  /**
+   * RequisitoCliente.estado
+   */
+  export type RequisitoCliente$estadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Estado
+     */
+    select?: EstadoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Estado
+     */
+    omit?: EstadoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EstadoInclude<ExtArgs> | null
+    where?: EstadoWhereInput
+  }
+
+  /**
+   * RequisitoCliente.evaluacion
+   */
+  export type RequisitoCliente$evaluacionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
   }
 
   /**
@@ -13613,9 +15666,9 @@ export namespace Prisma {
     estadoNuevo?: boolean
     usuarioId?: boolean
     creadoEn?: boolean
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["bitacoraEstado"]>
 
@@ -13626,9 +15679,9 @@ export namespace Prisma {
     estadoNuevo?: boolean
     usuarioId?: boolean
     creadoEn?: boolean
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["bitacoraEstado"]>
 
@@ -13639,9 +15692,9 @@ export namespace Prisma {
     estadoNuevo?: boolean
     usuarioId?: boolean
     creadoEn?: boolean
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["bitacoraEstado"]>
 
@@ -13656,30 +15709,30 @@ export namespace Prisma {
 
   export type BitacoraEstadoOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "reqClienteId" | "estadoAnterior" | "estadoNuevo" | "usuarioId" | "creadoEn", ExtArgs["result"]["bitacoraEstado"]>
   export type BitacoraEstadoInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
   export type BitacoraEstadoIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
   export type BitacoraEstadoIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     anterior?: boolean | BitacoraEstado$anteriorArgs<ExtArgs>
     nuevo?: boolean | EstadoDefaultArgs<ExtArgs>
+    requisito?: boolean | RequisitoClienteDefaultArgs<ExtArgs>
     usuario?: boolean | UsuarioDefaultArgs<ExtArgs>
   }
 
   export type $BitacoraEstadoPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "BitacoraEstado"
     objects: {
-      requisito: Prisma.$RequisitoClientePayload<ExtArgs>
       anterior: Prisma.$EstadoPayload<ExtArgs> | null
       nuevo: Prisma.$EstadoPayload<ExtArgs>
+      requisito: Prisma.$RequisitoClientePayload<ExtArgs>
       usuario: Prisma.$UsuarioPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -14083,9 +16136,9 @@ export namespace Prisma {
    */
   export interface Prisma__BitacoraEstadoClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    requisito<T extends RequisitoClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoClienteDefaultArgs<ExtArgs>>): Prisma__RequisitoClienteClient<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     anterior<T extends BitacoraEstado$anteriorArgs<ExtArgs> = {}>(args?: Subset<T, BitacoraEstado$anteriorArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     nuevo<T extends EstadoDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EstadoDefaultArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    requisito<T extends RequisitoClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RequisitoClienteDefaultArgs<ExtArgs>>): Prisma__RequisitoClienteClient<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     usuario<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -14556,6 +16609,3702 @@ export namespace Prisma {
 
 
   /**
+   * Model Evaluacion
+   */
+
+  export type AggregateEvaluacion = {
+    _count: EvaluacionCountAggregateOutputType | null
+    _avg: EvaluacionAvgAggregateOutputType | null
+    _sum: EvaluacionSumAggregateOutputType | null
+    _min: EvaluacionMinAggregateOutputType | null
+    _max: EvaluacionMaxAggregateOutputType | null
+  }
+
+  export type EvaluacionAvgAggregateOutputType = {
+    id: number | null
+    clienteId: number | null
+    normaId: number | null
+    evaluadorId: number | null
+    estadoId: number | null
+  }
+
+  export type EvaluacionSumAggregateOutputType = {
+    id: number | null
+    clienteId: number | null
+    normaId: number | null
+    evaluadorId: number | null
+    estadoId: number | null
+  }
+
+  export type EvaluacionMinAggregateOutputType = {
+    id: number | null
+    clienteId: number | null
+    normaId: number | null
+    evaluadorId: number | null
+    lugar: string | null
+    creadoEn: Date | null
+    estadoId: number | null
+  }
+
+  export type EvaluacionMaxAggregateOutputType = {
+    id: number | null
+    clienteId: number | null
+    normaId: number | null
+    evaluadorId: number | null
+    lugar: string | null
+    creadoEn: Date | null
+    estadoId: number | null
+  }
+
+  export type EvaluacionCountAggregateOutputType = {
+    id: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: number
+    creadoEn: number
+    estadoId: number
+    _all: number
+  }
+
+
+  export type EvaluacionAvgAggregateInputType = {
+    id?: true
+    clienteId?: true
+    normaId?: true
+    evaluadorId?: true
+    estadoId?: true
+  }
+
+  export type EvaluacionSumAggregateInputType = {
+    id?: true
+    clienteId?: true
+    normaId?: true
+    evaluadorId?: true
+    estadoId?: true
+  }
+
+  export type EvaluacionMinAggregateInputType = {
+    id?: true
+    clienteId?: true
+    normaId?: true
+    evaluadorId?: true
+    lugar?: true
+    creadoEn?: true
+    estadoId?: true
+  }
+
+  export type EvaluacionMaxAggregateInputType = {
+    id?: true
+    clienteId?: true
+    normaId?: true
+    evaluadorId?: true
+    lugar?: true
+    creadoEn?: true
+    estadoId?: true
+  }
+
+  export type EvaluacionCountAggregateInputType = {
+    id?: true
+    clienteId?: true
+    normaId?: true
+    evaluadorId?: true
+    lugar?: true
+    creadoEn?: true
+    estadoId?: true
+    _all?: true
+  }
+
+  export type EvaluacionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Evaluacion to aggregate.
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Evaluacions to fetch.
+     */
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Evaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Evaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Evaluacions
+    **/
+    _count?: true | EvaluacionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EvaluacionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EvaluacionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EvaluacionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EvaluacionMaxAggregateInputType
+  }
+
+  export type GetEvaluacionAggregateType<T extends EvaluacionAggregateArgs> = {
+        [P in keyof T & keyof AggregateEvaluacion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEvaluacion[P]>
+      : GetScalarType<T[P], AggregateEvaluacion[P]>
+  }
+
+
+
+
+  export type EvaluacionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionWhereInput
+    orderBy?: EvaluacionOrderByWithAggregationInput | EvaluacionOrderByWithAggregationInput[]
+    by: EvaluacionScalarFieldEnum[] | EvaluacionScalarFieldEnum
+    having?: EvaluacionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EvaluacionCountAggregateInputType | true
+    _avg?: EvaluacionAvgAggregateInputType
+    _sum?: EvaluacionSumAggregateInputType
+    _min?: EvaluacionMinAggregateInputType
+    _max?: EvaluacionMaxAggregateInputType
+  }
+
+  export type EvaluacionGroupByOutputType = {
+    id: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn: Date
+    estadoId: number | null
+    _count: EvaluacionCountAggregateOutputType | null
+    _avg: EvaluacionAvgAggregateOutputType | null
+    _sum: EvaluacionSumAggregateOutputType | null
+    _min: EvaluacionMinAggregateOutputType | null
+    _max: EvaluacionMaxAggregateOutputType | null
+  }
+
+  type GetEvaluacionGroupByPayload<T extends EvaluacionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EvaluacionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EvaluacionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EvaluacionGroupByOutputType[P]>
+            : GetScalarType<T[P], EvaluacionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EvaluacionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    normaId?: boolean
+    evaluadorId?: boolean
+    lugar?: boolean
+    creadoEn?: boolean
+    estadoId?: boolean
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Evaluacion$EvaluacionArticuloArgs<ExtArgs>
+    RequisitoCliente?: boolean | Evaluacion$RequisitoClienteArgs<ExtArgs>
+    Grupos?: boolean | Evaluacion$GruposArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+    _count?: boolean | EvaluacionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacion"]>
+
+  export type EvaluacionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    normaId?: boolean
+    evaluadorId?: boolean
+    lugar?: boolean
+    creadoEn?: boolean
+    estadoId?: boolean
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacion"]>
+
+  export type EvaluacionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clienteId?: boolean
+    normaId?: boolean
+    evaluadorId?: boolean
+    lugar?: boolean
+    creadoEn?: boolean
+    estadoId?: boolean
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacion"]>
+
+  export type EvaluacionSelectScalar = {
+    id?: boolean
+    clienteId?: boolean
+    normaId?: boolean
+    evaluadorId?: boolean
+    lugar?: boolean
+    creadoEn?: boolean
+    estadoId?: boolean
+  }
+
+  export type EvaluacionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "normaId" | "evaluadorId" | "lugar" | "creadoEn" | "estadoId", ExtArgs["result"]["evaluacion"]>
+  export type EvaluacionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    EvaluacionArticulo?: boolean | Evaluacion$EvaluacionArticuloArgs<ExtArgs>
+    RequisitoCliente?: boolean | Evaluacion$RequisitoClienteArgs<ExtArgs>
+    Grupos?: boolean | Evaluacion$GruposArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+    _count?: boolean | EvaluacionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EvaluacionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+  }
+  export type EvaluacionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cliente?: boolean | ClienteDefaultArgs<ExtArgs>
+    evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
+    norma?: boolean | NormaDefaultArgs<ExtArgs>
+    estado?: boolean | Evaluacion$estadoArgs<ExtArgs>
+  }
+
+  export type $EvaluacionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Evaluacion"
+    objects: {
+      cliente: Prisma.$ClientePayload<ExtArgs>
+      evaluador: Prisma.$UsuarioPayload<ExtArgs>
+      norma: Prisma.$NormaPayload<ExtArgs>
+      EvaluacionArticulo: Prisma.$EvaluacionArticuloPayload<ExtArgs>[]
+      RequisitoCliente: Prisma.$RequisitoClientePayload<ExtArgs>[]
+      Grupos: Prisma.$GrupoEvaluacionPayload<ExtArgs>[]
+      estado: Prisma.$EstadoPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      clienteId: number
+      normaId: number
+      evaluadorId: number
+      lugar: string
+      creadoEn: Date
+      estadoId: number | null
+    }, ExtArgs["result"]["evaluacion"]>
+    composites: {}
+  }
+
+  type EvaluacionGetPayload<S extends boolean | null | undefined | EvaluacionDefaultArgs> = $Result.GetResult<Prisma.$EvaluacionPayload, S>
+
+  type EvaluacionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EvaluacionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EvaluacionCountAggregateInputType | true
+    }
+
+  export interface EvaluacionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Evaluacion'], meta: { name: 'Evaluacion' } }
+    /**
+     * Find zero or one Evaluacion that matches the filter.
+     * @param {EvaluacionFindUniqueArgs} args - Arguments to find a Evaluacion
+     * @example
+     * // Get one Evaluacion
+     * const evaluacion = await prisma.evaluacion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EvaluacionFindUniqueArgs>(args: SelectSubset<T, EvaluacionFindUniqueArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Evaluacion that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EvaluacionFindUniqueOrThrowArgs} args - Arguments to find a Evaluacion
+     * @example
+     * // Get one Evaluacion
+     * const evaluacion = await prisma.evaluacion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EvaluacionFindUniqueOrThrowArgs>(args: SelectSubset<T, EvaluacionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Evaluacion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionFindFirstArgs} args - Arguments to find a Evaluacion
+     * @example
+     * // Get one Evaluacion
+     * const evaluacion = await prisma.evaluacion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EvaluacionFindFirstArgs>(args?: SelectSubset<T, EvaluacionFindFirstArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Evaluacion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionFindFirstOrThrowArgs} args - Arguments to find a Evaluacion
+     * @example
+     * // Get one Evaluacion
+     * const evaluacion = await prisma.evaluacion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EvaluacionFindFirstOrThrowArgs>(args?: SelectSubset<T, EvaluacionFindFirstOrThrowArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Evaluacions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Evaluacions
+     * const evaluacions = await prisma.evaluacion.findMany()
+     * 
+     * // Get first 10 Evaluacions
+     * const evaluacions = await prisma.evaluacion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const evaluacionWithIdOnly = await prisma.evaluacion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EvaluacionFindManyArgs>(args?: SelectSubset<T, EvaluacionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Evaluacion.
+     * @param {EvaluacionCreateArgs} args - Arguments to create a Evaluacion.
+     * @example
+     * // Create one Evaluacion
+     * const Evaluacion = await prisma.evaluacion.create({
+     *   data: {
+     *     // ... data to create a Evaluacion
+     *   }
+     * })
+     * 
+     */
+    create<T extends EvaluacionCreateArgs>(args: SelectSubset<T, EvaluacionCreateArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Evaluacions.
+     * @param {EvaluacionCreateManyArgs} args - Arguments to create many Evaluacions.
+     * @example
+     * // Create many Evaluacions
+     * const evaluacion = await prisma.evaluacion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EvaluacionCreateManyArgs>(args?: SelectSubset<T, EvaluacionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Evaluacions and returns the data saved in the database.
+     * @param {EvaluacionCreateManyAndReturnArgs} args - Arguments to create many Evaluacions.
+     * @example
+     * // Create many Evaluacions
+     * const evaluacion = await prisma.evaluacion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Evaluacions and only return the `id`
+     * const evaluacionWithIdOnly = await prisma.evaluacion.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EvaluacionCreateManyAndReturnArgs>(args?: SelectSubset<T, EvaluacionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Evaluacion.
+     * @param {EvaluacionDeleteArgs} args - Arguments to delete one Evaluacion.
+     * @example
+     * // Delete one Evaluacion
+     * const Evaluacion = await prisma.evaluacion.delete({
+     *   where: {
+     *     // ... filter to delete one Evaluacion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EvaluacionDeleteArgs>(args: SelectSubset<T, EvaluacionDeleteArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Evaluacion.
+     * @param {EvaluacionUpdateArgs} args - Arguments to update one Evaluacion.
+     * @example
+     * // Update one Evaluacion
+     * const evaluacion = await prisma.evaluacion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EvaluacionUpdateArgs>(args: SelectSubset<T, EvaluacionUpdateArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Evaluacions.
+     * @param {EvaluacionDeleteManyArgs} args - Arguments to filter Evaluacions to delete.
+     * @example
+     * // Delete a few Evaluacions
+     * const { count } = await prisma.evaluacion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EvaluacionDeleteManyArgs>(args?: SelectSubset<T, EvaluacionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Evaluacions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Evaluacions
+     * const evaluacion = await prisma.evaluacion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EvaluacionUpdateManyArgs>(args: SelectSubset<T, EvaluacionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Evaluacions and returns the data updated in the database.
+     * @param {EvaluacionUpdateManyAndReturnArgs} args - Arguments to update many Evaluacions.
+     * @example
+     * // Update many Evaluacions
+     * const evaluacion = await prisma.evaluacion.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Evaluacions and only return the `id`
+     * const evaluacionWithIdOnly = await prisma.evaluacion.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EvaluacionUpdateManyAndReturnArgs>(args: SelectSubset<T, EvaluacionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Evaluacion.
+     * @param {EvaluacionUpsertArgs} args - Arguments to update or create a Evaluacion.
+     * @example
+     * // Update or create a Evaluacion
+     * const evaluacion = await prisma.evaluacion.upsert({
+     *   create: {
+     *     // ... data to create a Evaluacion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Evaluacion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EvaluacionUpsertArgs>(args: SelectSubset<T, EvaluacionUpsertArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Evaluacions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionCountArgs} args - Arguments to filter Evaluacions to count.
+     * @example
+     * // Count the number of Evaluacions
+     * const count = await prisma.evaluacion.count({
+     *   where: {
+     *     // ... the filter for the Evaluacions we want to count
+     *   }
+     * })
+    **/
+    count<T extends EvaluacionCountArgs>(
+      args?: Subset<T, EvaluacionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EvaluacionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Evaluacion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EvaluacionAggregateArgs>(args: Subset<T, EvaluacionAggregateArgs>): Prisma.PrismaPromise<GetEvaluacionAggregateType<T>>
+
+    /**
+     * Group by Evaluacion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EvaluacionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EvaluacionGroupByArgs['orderBy'] }
+        : { orderBy?: EvaluacionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EvaluacionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEvaluacionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Evaluacion model
+   */
+  readonly fields: EvaluacionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Evaluacion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EvaluacionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cliente<T extends ClienteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClienteDefaultArgs<ExtArgs>>): Prisma__ClienteClient<$Result.GetResult<Prisma.$ClientePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    evaluador<T extends UsuarioDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsuarioDefaultArgs<ExtArgs>>): Prisma__UsuarioClient<$Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    norma<T extends NormaDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NormaDefaultArgs<ExtArgs>>): Prisma__NormaClient<$Result.GetResult<Prisma.$NormaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    EvaluacionArticulo<T extends Evaluacion$EvaluacionArticuloArgs<ExtArgs> = {}>(args?: Subset<T, Evaluacion$EvaluacionArticuloArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    RequisitoCliente<T extends Evaluacion$RequisitoClienteArgs<ExtArgs> = {}>(args?: Subset<T, Evaluacion$RequisitoClienteArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RequisitoClientePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    Grupos<T extends Evaluacion$GruposArgs<ExtArgs> = {}>(args?: Subset<T, Evaluacion$GruposArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    estado<T extends Evaluacion$estadoArgs<ExtArgs> = {}>(args?: Subset<T, Evaluacion$estadoArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Evaluacion model
+   */
+  interface EvaluacionFieldRefs {
+    readonly id: FieldRef<"Evaluacion", 'Int'>
+    readonly clienteId: FieldRef<"Evaluacion", 'Int'>
+    readonly normaId: FieldRef<"Evaluacion", 'Int'>
+    readonly evaluadorId: FieldRef<"Evaluacion", 'Int'>
+    readonly lugar: FieldRef<"Evaluacion", 'String'>
+    readonly creadoEn: FieldRef<"Evaluacion", 'DateTime'>
+    readonly estadoId: FieldRef<"Evaluacion", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Evaluacion findUnique
+   */
+  export type EvaluacionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which Evaluacion to fetch.
+     */
+    where: EvaluacionWhereUniqueInput
+  }
+
+  /**
+   * Evaluacion findUniqueOrThrow
+   */
+  export type EvaluacionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which Evaluacion to fetch.
+     */
+    where: EvaluacionWhereUniqueInput
+  }
+
+  /**
+   * Evaluacion findFirst
+   */
+  export type EvaluacionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which Evaluacion to fetch.
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Evaluacions to fetch.
+     */
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Evaluacions.
+     */
+    cursor?: EvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Evaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Evaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Evaluacions.
+     */
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion findFirstOrThrow
+   */
+  export type EvaluacionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which Evaluacion to fetch.
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Evaluacions to fetch.
+     */
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Evaluacions.
+     */
+    cursor?: EvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Evaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Evaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Evaluacions.
+     */
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion findMany
+   */
+  export type EvaluacionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which Evaluacions to fetch.
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Evaluacions to fetch.
+     */
+    orderBy?: EvaluacionOrderByWithRelationInput | EvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Evaluacions.
+     */
+    cursor?: EvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Evaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Evaluacions.
+     */
+    skip?: number
+    distinct?: EvaluacionScalarFieldEnum | EvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion create
+   */
+  export type EvaluacionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Evaluacion.
+     */
+    data: XOR<EvaluacionCreateInput, EvaluacionUncheckedCreateInput>
+  }
+
+  /**
+   * Evaluacion createMany
+   */
+  export type EvaluacionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Evaluacions.
+     */
+    data: EvaluacionCreateManyInput | EvaluacionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Evaluacion createManyAndReturn
+   */
+  export type EvaluacionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * The data used to create many Evaluacions.
+     */
+    data: EvaluacionCreateManyInput | EvaluacionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Evaluacion update
+   */
+  export type EvaluacionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Evaluacion.
+     */
+    data: XOR<EvaluacionUpdateInput, EvaluacionUncheckedUpdateInput>
+    /**
+     * Choose, which Evaluacion to update.
+     */
+    where: EvaluacionWhereUniqueInput
+  }
+
+  /**
+   * Evaluacion updateMany
+   */
+  export type EvaluacionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Evaluacions.
+     */
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyInput>
+    /**
+     * Filter which Evaluacions to update
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * Limit how many Evaluacions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Evaluacion updateManyAndReturn
+   */
+  export type EvaluacionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * The data used to update Evaluacions.
+     */
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyInput>
+    /**
+     * Filter which Evaluacions to update
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * Limit how many Evaluacions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Evaluacion upsert
+   */
+  export type EvaluacionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Evaluacion to update in case it exists.
+     */
+    where: EvaluacionWhereUniqueInput
+    /**
+     * In case the Evaluacion found by the `where` argument doesn't exist, create a new Evaluacion with this data.
+     */
+    create: XOR<EvaluacionCreateInput, EvaluacionUncheckedCreateInput>
+    /**
+     * In case the Evaluacion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EvaluacionUpdateInput, EvaluacionUncheckedUpdateInput>
+  }
+
+  /**
+   * Evaluacion delete
+   */
+  export type EvaluacionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter which Evaluacion to delete.
+     */
+    where: EvaluacionWhereUniqueInput
+  }
+
+  /**
+   * Evaluacion deleteMany
+   */
+  export type EvaluacionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Evaluacions to delete
+     */
+    where?: EvaluacionWhereInput
+    /**
+     * Limit how many Evaluacions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Evaluacion.EvaluacionArticulo
+   */
+  export type Evaluacion$EvaluacionArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    where?: EvaluacionArticuloWhereInput
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion.RequisitoCliente
+   */
+  export type Evaluacion$RequisitoClienteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RequisitoCliente
+     */
+    select?: RequisitoClienteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RequisitoCliente
+     */
+    omit?: RequisitoClienteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RequisitoClienteInclude<ExtArgs> | null
+    where?: RequisitoClienteWhereInput
+    orderBy?: RequisitoClienteOrderByWithRelationInput | RequisitoClienteOrderByWithRelationInput[]
+    cursor?: RequisitoClienteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RequisitoClienteScalarFieldEnum | RequisitoClienteScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion.Grupos
+   */
+  export type Evaluacion$GruposArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    where?: GrupoEvaluacionWhereInput
+    orderBy?: GrupoEvaluacionOrderByWithRelationInput | GrupoEvaluacionOrderByWithRelationInput[]
+    cursor?: GrupoEvaluacionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GrupoEvaluacionScalarFieldEnum | GrupoEvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * Evaluacion.estado
+   */
+  export type Evaluacion$estadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Estado
+     */
+    select?: EstadoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Estado
+     */
+    omit?: EstadoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EstadoInclude<ExtArgs> | null
+    where?: EstadoWhereInput
+  }
+
+  /**
+   * Evaluacion without action
+   */
+  export type EvaluacionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model GrupoEvaluacion
+   */
+
+  export type AggregateGrupoEvaluacion = {
+    _count: GrupoEvaluacionCountAggregateOutputType | null
+    _avg: GrupoEvaluacionAvgAggregateOutputType | null
+    _sum: GrupoEvaluacionSumAggregateOutputType | null
+    _min: GrupoEvaluacionMinAggregateOutputType | null
+    _max: GrupoEvaluacionMaxAggregateOutputType | null
+  }
+
+  export type GrupoEvaluacionAvgAggregateOutputType = {
+    id: number | null
+    auditoriaId: number | null
+    orden: number | null
+    peso: number | null
+  }
+
+  export type GrupoEvaluacionSumAggregateOutputType = {
+    id: number | null
+    auditoriaId: number | null
+    orden: number | null
+    peso: number | null
+  }
+
+  export type GrupoEvaluacionMinAggregateOutputType = {
+    id: number | null
+    auditoriaId: number | null
+    nombre: string | null
+    orden: number | null
+    peso: number | null
+  }
+
+  export type GrupoEvaluacionMaxAggregateOutputType = {
+    id: number | null
+    auditoriaId: number | null
+    nombre: string | null
+    orden: number | null
+    peso: number | null
+  }
+
+  export type GrupoEvaluacionCountAggregateOutputType = {
+    id: number
+    auditoriaId: number
+    nombre: number
+    orden: number
+    peso: number
+    _all: number
+  }
+
+
+  export type GrupoEvaluacionAvgAggregateInputType = {
+    id?: true
+    auditoriaId?: true
+    orden?: true
+    peso?: true
+  }
+
+  export type GrupoEvaluacionSumAggregateInputType = {
+    id?: true
+    auditoriaId?: true
+    orden?: true
+    peso?: true
+  }
+
+  export type GrupoEvaluacionMinAggregateInputType = {
+    id?: true
+    auditoriaId?: true
+    nombre?: true
+    orden?: true
+    peso?: true
+  }
+
+  export type GrupoEvaluacionMaxAggregateInputType = {
+    id?: true
+    auditoriaId?: true
+    nombre?: true
+    orden?: true
+    peso?: true
+  }
+
+  export type GrupoEvaluacionCountAggregateInputType = {
+    id?: true
+    auditoriaId?: true
+    nombre?: true
+    orden?: true
+    peso?: true
+    _all?: true
+  }
+
+  export type GrupoEvaluacionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GrupoEvaluacion to aggregate.
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrupoEvaluacions to fetch.
+     */
+    orderBy?: GrupoEvaluacionOrderByWithRelationInput | GrupoEvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GrupoEvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrupoEvaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrupoEvaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GrupoEvaluacions
+    **/
+    _count?: true | GrupoEvaluacionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GrupoEvaluacionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GrupoEvaluacionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GrupoEvaluacionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GrupoEvaluacionMaxAggregateInputType
+  }
+
+  export type GetGrupoEvaluacionAggregateType<T extends GrupoEvaluacionAggregateArgs> = {
+        [P in keyof T & keyof AggregateGrupoEvaluacion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGrupoEvaluacion[P]>
+      : GetScalarType<T[P], AggregateGrupoEvaluacion[P]>
+  }
+
+
+
+
+  export type GrupoEvaluacionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GrupoEvaluacionWhereInput
+    orderBy?: GrupoEvaluacionOrderByWithAggregationInput | GrupoEvaluacionOrderByWithAggregationInput[]
+    by: GrupoEvaluacionScalarFieldEnum[] | GrupoEvaluacionScalarFieldEnum
+    having?: GrupoEvaluacionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GrupoEvaluacionCountAggregateInputType | true
+    _avg?: GrupoEvaluacionAvgAggregateInputType
+    _sum?: GrupoEvaluacionSumAggregateInputType
+    _min?: GrupoEvaluacionMinAggregateInputType
+    _max?: GrupoEvaluacionMaxAggregateInputType
+  }
+
+  export type GrupoEvaluacionGroupByOutputType = {
+    id: number
+    auditoriaId: number
+    nombre: string
+    orden: number | null
+    peso: number | null
+    _count: GrupoEvaluacionCountAggregateOutputType | null
+    _avg: GrupoEvaluacionAvgAggregateOutputType | null
+    _sum: GrupoEvaluacionSumAggregateOutputType | null
+    _min: GrupoEvaluacionMinAggregateOutputType | null
+    _max: GrupoEvaluacionMaxAggregateOutputType | null
+  }
+
+  type GetGrupoEvaluacionGroupByPayload<T extends GrupoEvaluacionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GrupoEvaluacionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GrupoEvaluacionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GrupoEvaluacionGroupByOutputType[P]>
+            : GetScalarType<T[P], GrupoEvaluacionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GrupoEvaluacionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    auditoriaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    peso?: boolean
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+    items?: boolean | GrupoEvaluacion$itemsArgs<ExtArgs>
+    _count?: boolean | GrupoEvaluacionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["grupoEvaluacion"]>
+
+  export type GrupoEvaluacionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    auditoriaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    peso?: boolean
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["grupoEvaluacion"]>
+
+  export type GrupoEvaluacionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    auditoriaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    peso?: boolean
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["grupoEvaluacion"]>
+
+  export type GrupoEvaluacionSelectScalar = {
+    id?: boolean
+    auditoriaId?: boolean
+    nombre?: boolean
+    orden?: boolean
+    peso?: boolean
+  }
+
+  export type GrupoEvaluacionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "auditoriaId" | "nombre" | "orden" | "peso", ExtArgs["result"]["grupoEvaluacion"]>
+  export type GrupoEvaluacionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+    items?: boolean | GrupoEvaluacion$itemsArgs<ExtArgs>
+    _count?: boolean | GrupoEvaluacionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type GrupoEvaluacionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+  }
+  export type GrupoEvaluacionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evaluacion?: boolean | EvaluacionDefaultArgs<ExtArgs>
+  }
+
+  export type $GrupoEvaluacionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GrupoEvaluacion"
+    objects: {
+      evaluacion: Prisma.$EvaluacionPayload<ExtArgs>
+      items: Prisma.$EvaluacionArticuloPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      auditoriaId: number
+      nombre: string
+      orden: number | null
+      peso: number | null
+    }, ExtArgs["result"]["grupoEvaluacion"]>
+    composites: {}
+  }
+
+  type GrupoEvaluacionGetPayload<S extends boolean | null | undefined | GrupoEvaluacionDefaultArgs> = $Result.GetResult<Prisma.$GrupoEvaluacionPayload, S>
+
+  type GrupoEvaluacionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<GrupoEvaluacionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: GrupoEvaluacionCountAggregateInputType | true
+    }
+
+  export interface GrupoEvaluacionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GrupoEvaluacion'], meta: { name: 'GrupoEvaluacion' } }
+    /**
+     * Find zero or one GrupoEvaluacion that matches the filter.
+     * @param {GrupoEvaluacionFindUniqueArgs} args - Arguments to find a GrupoEvaluacion
+     * @example
+     * // Get one GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GrupoEvaluacionFindUniqueArgs>(args: SelectSubset<T, GrupoEvaluacionFindUniqueArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one GrupoEvaluacion that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {GrupoEvaluacionFindUniqueOrThrowArgs} args - Arguments to find a GrupoEvaluacion
+     * @example
+     * // Get one GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GrupoEvaluacionFindUniqueOrThrowArgs>(args: SelectSubset<T, GrupoEvaluacionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GrupoEvaluacion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionFindFirstArgs} args - Arguments to find a GrupoEvaluacion
+     * @example
+     * // Get one GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GrupoEvaluacionFindFirstArgs>(args?: SelectSubset<T, GrupoEvaluacionFindFirstArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first GrupoEvaluacion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionFindFirstOrThrowArgs} args - Arguments to find a GrupoEvaluacion
+     * @example
+     * // Get one GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GrupoEvaluacionFindFirstOrThrowArgs>(args?: SelectSubset<T, GrupoEvaluacionFindFirstOrThrowArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more GrupoEvaluacions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GrupoEvaluacions
+     * const grupoEvaluacions = await prisma.grupoEvaluacion.findMany()
+     * 
+     * // Get first 10 GrupoEvaluacions
+     * const grupoEvaluacions = await prisma.grupoEvaluacion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const grupoEvaluacionWithIdOnly = await prisma.grupoEvaluacion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GrupoEvaluacionFindManyArgs>(args?: SelectSubset<T, GrupoEvaluacionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a GrupoEvaluacion.
+     * @param {GrupoEvaluacionCreateArgs} args - Arguments to create a GrupoEvaluacion.
+     * @example
+     * // Create one GrupoEvaluacion
+     * const GrupoEvaluacion = await prisma.grupoEvaluacion.create({
+     *   data: {
+     *     // ... data to create a GrupoEvaluacion
+     *   }
+     * })
+     * 
+     */
+    create<T extends GrupoEvaluacionCreateArgs>(args: SelectSubset<T, GrupoEvaluacionCreateArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many GrupoEvaluacions.
+     * @param {GrupoEvaluacionCreateManyArgs} args - Arguments to create many GrupoEvaluacions.
+     * @example
+     * // Create many GrupoEvaluacions
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GrupoEvaluacionCreateManyArgs>(args?: SelectSubset<T, GrupoEvaluacionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GrupoEvaluacions and returns the data saved in the database.
+     * @param {GrupoEvaluacionCreateManyAndReturnArgs} args - Arguments to create many GrupoEvaluacions.
+     * @example
+     * // Create many GrupoEvaluacions
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GrupoEvaluacions and only return the `id`
+     * const grupoEvaluacionWithIdOnly = await prisma.grupoEvaluacion.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GrupoEvaluacionCreateManyAndReturnArgs>(args?: SelectSubset<T, GrupoEvaluacionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a GrupoEvaluacion.
+     * @param {GrupoEvaluacionDeleteArgs} args - Arguments to delete one GrupoEvaluacion.
+     * @example
+     * // Delete one GrupoEvaluacion
+     * const GrupoEvaluacion = await prisma.grupoEvaluacion.delete({
+     *   where: {
+     *     // ... filter to delete one GrupoEvaluacion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GrupoEvaluacionDeleteArgs>(args: SelectSubset<T, GrupoEvaluacionDeleteArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one GrupoEvaluacion.
+     * @param {GrupoEvaluacionUpdateArgs} args - Arguments to update one GrupoEvaluacion.
+     * @example
+     * // Update one GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GrupoEvaluacionUpdateArgs>(args: SelectSubset<T, GrupoEvaluacionUpdateArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more GrupoEvaluacions.
+     * @param {GrupoEvaluacionDeleteManyArgs} args - Arguments to filter GrupoEvaluacions to delete.
+     * @example
+     * // Delete a few GrupoEvaluacions
+     * const { count } = await prisma.grupoEvaluacion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GrupoEvaluacionDeleteManyArgs>(args?: SelectSubset<T, GrupoEvaluacionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GrupoEvaluacions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GrupoEvaluacions
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GrupoEvaluacionUpdateManyArgs>(args: SelectSubset<T, GrupoEvaluacionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GrupoEvaluacions and returns the data updated in the database.
+     * @param {GrupoEvaluacionUpdateManyAndReturnArgs} args - Arguments to update many GrupoEvaluacions.
+     * @example
+     * // Update many GrupoEvaluacions
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more GrupoEvaluacions and only return the `id`
+     * const grupoEvaluacionWithIdOnly = await prisma.grupoEvaluacion.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends GrupoEvaluacionUpdateManyAndReturnArgs>(args: SelectSubset<T, GrupoEvaluacionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one GrupoEvaluacion.
+     * @param {GrupoEvaluacionUpsertArgs} args - Arguments to update or create a GrupoEvaluacion.
+     * @example
+     * // Update or create a GrupoEvaluacion
+     * const grupoEvaluacion = await prisma.grupoEvaluacion.upsert({
+     *   create: {
+     *     // ... data to create a GrupoEvaluacion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GrupoEvaluacion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GrupoEvaluacionUpsertArgs>(args: SelectSubset<T, GrupoEvaluacionUpsertArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of GrupoEvaluacions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionCountArgs} args - Arguments to filter GrupoEvaluacions to count.
+     * @example
+     * // Count the number of GrupoEvaluacions
+     * const count = await prisma.grupoEvaluacion.count({
+     *   where: {
+     *     // ... the filter for the GrupoEvaluacions we want to count
+     *   }
+     * })
+    **/
+    count<T extends GrupoEvaluacionCountArgs>(
+      args?: Subset<T, GrupoEvaluacionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GrupoEvaluacionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GrupoEvaluacion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GrupoEvaluacionAggregateArgs>(args: Subset<T, GrupoEvaluacionAggregateArgs>): Prisma.PrismaPromise<GetGrupoEvaluacionAggregateType<T>>
+
+    /**
+     * Group by GrupoEvaluacion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrupoEvaluacionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GrupoEvaluacionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GrupoEvaluacionGroupByArgs['orderBy'] }
+        : { orderBy?: GrupoEvaluacionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GrupoEvaluacionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGrupoEvaluacionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GrupoEvaluacion model
+   */
+  readonly fields: GrupoEvaluacionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GrupoEvaluacion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GrupoEvaluacionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    evaluacion<T extends EvaluacionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionDefaultArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    items<T extends GrupoEvaluacion$itemsArgs<ExtArgs> = {}>(args?: Subset<T, GrupoEvaluacion$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GrupoEvaluacion model
+   */
+  interface GrupoEvaluacionFieldRefs {
+    readonly id: FieldRef<"GrupoEvaluacion", 'Int'>
+    readonly auditoriaId: FieldRef<"GrupoEvaluacion", 'Int'>
+    readonly nombre: FieldRef<"GrupoEvaluacion", 'String'>
+    readonly orden: FieldRef<"GrupoEvaluacion", 'Int'>
+    readonly peso: FieldRef<"GrupoEvaluacion", 'Float'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GrupoEvaluacion findUnique
+   */
+  export type GrupoEvaluacionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which GrupoEvaluacion to fetch.
+     */
+    where: GrupoEvaluacionWhereUniqueInput
+  }
+
+  /**
+   * GrupoEvaluacion findUniqueOrThrow
+   */
+  export type GrupoEvaluacionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which GrupoEvaluacion to fetch.
+     */
+    where: GrupoEvaluacionWhereUniqueInput
+  }
+
+  /**
+   * GrupoEvaluacion findFirst
+   */
+  export type GrupoEvaluacionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which GrupoEvaluacion to fetch.
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrupoEvaluacions to fetch.
+     */
+    orderBy?: GrupoEvaluacionOrderByWithRelationInput | GrupoEvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GrupoEvaluacions.
+     */
+    cursor?: GrupoEvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrupoEvaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrupoEvaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GrupoEvaluacions.
+     */
+    distinct?: GrupoEvaluacionScalarFieldEnum | GrupoEvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * GrupoEvaluacion findFirstOrThrow
+   */
+  export type GrupoEvaluacionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which GrupoEvaluacion to fetch.
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrupoEvaluacions to fetch.
+     */
+    orderBy?: GrupoEvaluacionOrderByWithRelationInput | GrupoEvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GrupoEvaluacions.
+     */
+    cursor?: GrupoEvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrupoEvaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrupoEvaluacions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GrupoEvaluacions.
+     */
+    distinct?: GrupoEvaluacionScalarFieldEnum | GrupoEvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * GrupoEvaluacion findMany
+   */
+  export type GrupoEvaluacionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter, which GrupoEvaluacions to fetch.
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrupoEvaluacions to fetch.
+     */
+    orderBy?: GrupoEvaluacionOrderByWithRelationInput | GrupoEvaluacionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GrupoEvaluacions.
+     */
+    cursor?: GrupoEvaluacionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrupoEvaluacions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrupoEvaluacions.
+     */
+    skip?: number
+    distinct?: GrupoEvaluacionScalarFieldEnum | GrupoEvaluacionScalarFieldEnum[]
+  }
+
+  /**
+   * GrupoEvaluacion create
+   */
+  export type GrupoEvaluacionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GrupoEvaluacion.
+     */
+    data: XOR<GrupoEvaluacionCreateInput, GrupoEvaluacionUncheckedCreateInput>
+  }
+
+  /**
+   * GrupoEvaluacion createMany
+   */
+  export type GrupoEvaluacionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GrupoEvaluacions.
+     */
+    data: GrupoEvaluacionCreateManyInput | GrupoEvaluacionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GrupoEvaluacion createManyAndReturn
+   */
+  export type GrupoEvaluacionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * The data used to create many GrupoEvaluacions.
+     */
+    data: GrupoEvaluacionCreateManyInput | GrupoEvaluacionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GrupoEvaluacion update
+   */
+  export type GrupoEvaluacionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GrupoEvaluacion.
+     */
+    data: XOR<GrupoEvaluacionUpdateInput, GrupoEvaluacionUncheckedUpdateInput>
+    /**
+     * Choose, which GrupoEvaluacion to update.
+     */
+    where: GrupoEvaluacionWhereUniqueInput
+  }
+
+  /**
+   * GrupoEvaluacion updateMany
+   */
+  export type GrupoEvaluacionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GrupoEvaluacions.
+     */
+    data: XOR<GrupoEvaluacionUpdateManyMutationInput, GrupoEvaluacionUncheckedUpdateManyInput>
+    /**
+     * Filter which GrupoEvaluacions to update
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * Limit how many GrupoEvaluacions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * GrupoEvaluacion updateManyAndReturn
+   */
+  export type GrupoEvaluacionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * The data used to update GrupoEvaluacions.
+     */
+    data: XOR<GrupoEvaluacionUpdateManyMutationInput, GrupoEvaluacionUncheckedUpdateManyInput>
+    /**
+     * Filter which GrupoEvaluacions to update
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * Limit how many GrupoEvaluacions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GrupoEvaluacion upsert
+   */
+  export type GrupoEvaluacionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GrupoEvaluacion to update in case it exists.
+     */
+    where: GrupoEvaluacionWhereUniqueInput
+    /**
+     * In case the GrupoEvaluacion found by the `where` argument doesn't exist, create a new GrupoEvaluacion with this data.
+     */
+    create: XOR<GrupoEvaluacionCreateInput, GrupoEvaluacionUncheckedCreateInput>
+    /**
+     * In case the GrupoEvaluacion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GrupoEvaluacionUpdateInput, GrupoEvaluacionUncheckedUpdateInput>
+  }
+
+  /**
+   * GrupoEvaluacion delete
+   */
+  export type GrupoEvaluacionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    /**
+     * Filter which GrupoEvaluacion to delete.
+     */
+    where: GrupoEvaluacionWhereUniqueInput
+  }
+
+  /**
+   * GrupoEvaluacion deleteMany
+   */
+  export type GrupoEvaluacionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GrupoEvaluacions to delete
+     */
+    where?: GrupoEvaluacionWhereInput
+    /**
+     * Limit how many GrupoEvaluacions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * GrupoEvaluacion.items
+   */
+  export type GrupoEvaluacion$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    where?: EvaluacionArticuloWhereInput
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * GrupoEvaluacion without action
+   */
+  export type GrupoEvaluacionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EvaluacionArticulo
+   */
+
+  export type AggregateEvaluacionArticulo = {
+    _count: EvaluacionArticuloCountAggregateOutputType | null
+    _avg: EvaluacionArticuloAvgAggregateOutputType | null
+    _sum: EvaluacionArticuloSumAggregateOutputType | null
+    _min: EvaluacionArticuloMinAggregateOutputType | null
+    _max: EvaluacionArticuloMaxAggregateOutputType | null
+  }
+
+  export type EvaluacionArticuloAvgAggregateOutputType = {
+    id: number | null
+    evaluacionid: number | null
+    articuloid: number | null
+    estadoid: number | null
+    grupoId: number | null
+  }
+
+  export type EvaluacionArticuloSumAggregateOutputType = {
+    id: number | null
+    evaluacionid: number | null
+    articuloid: number | null
+    estadoid: number | null
+    grupoId: number | null
+  }
+
+  export type EvaluacionArticuloMinAggregateOutputType = {
+    id: number | null
+    evaluacionid: number | null
+    articuloid: number | null
+    estadoid: number | null
+    cumple: boolean | null
+    resultado3: $Enums.Resultado3 | null
+    observaciones: string | null
+    fecharevision: Date | null
+    evidencia: string | null
+    imagenUrl: string | null
+    imagen: Uint8Array | null
+    grupoId: number | null
+  }
+
+  export type EvaluacionArticuloMaxAggregateOutputType = {
+    id: number | null
+    evaluacionid: number | null
+    articuloid: number | null
+    estadoid: number | null
+    cumple: boolean | null
+    resultado3: $Enums.Resultado3 | null
+    observaciones: string | null
+    fecharevision: Date | null
+    evidencia: string | null
+    imagenUrl: string | null
+    imagen: Uint8Array | null
+    grupoId: number | null
+  }
+
+  export type EvaluacionArticuloCountAggregateOutputType = {
+    id: number
+    evaluacionid: number
+    articuloid: number
+    estadoid: number
+    cumple: number
+    resultado3: number
+    observaciones: number
+    fecharevision: number
+    evidencia: number
+    imagenUrl: number
+    imagen: number
+    grupoId: number
+    _all: number
+  }
+
+
+  export type EvaluacionArticuloAvgAggregateInputType = {
+    id?: true
+    evaluacionid?: true
+    articuloid?: true
+    estadoid?: true
+    grupoId?: true
+  }
+
+  export type EvaluacionArticuloSumAggregateInputType = {
+    id?: true
+    evaluacionid?: true
+    articuloid?: true
+    estadoid?: true
+    grupoId?: true
+  }
+
+  export type EvaluacionArticuloMinAggregateInputType = {
+    id?: true
+    evaluacionid?: true
+    articuloid?: true
+    estadoid?: true
+    cumple?: true
+    resultado3?: true
+    observaciones?: true
+    fecharevision?: true
+    evidencia?: true
+    imagenUrl?: true
+    imagen?: true
+    grupoId?: true
+  }
+
+  export type EvaluacionArticuloMaxAggregateInputType = {
+    id?: true
+    evaluacionid?: true
+    articuloid?: true
+    estadoid?: true
+    cumple?: true
+    resultado3?: true
+    observaciones?: true
+    fecharevision?: true
+    evidencia?: true
+    imagenUrl?: true
+    imagen?: true
+    grupoId?: true
+  }
+
+  export type EvaluacionArticuloCountAggregateInputType = {
+    id?: true
+    evaluacionid?: true
+    articuloid?: true
+    estadoid?: true
+    cumple?: true
+    resultado3?: true
+    observaciones?: true
+    fecharevision?: true
+    evidencia?: true
+    imagenUrl?: true
+    imagen?: true
+    grupoId?: true
+    _all?: true
+  }
+
+  export type EvaluacionArticuloAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EvaluacionArticulo to aggregate.
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionArticulos to fetch.
+     */
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionArticulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionArticulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EvaluacionArticulos
+    **/
+    _count?: true | EvaluacionArticuloCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EvaluacionArticuloAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EvaluacionArticuloSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EvaluacionArticuloMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EvaluacionArticuloMaxAggregateInputType
+  }
+
+  export type GetEvaluacionArticuloAggregateType<T extends EvaluacionArticuloAggregateArgs> = {
+        [P in keyof T & keyof AggregateEvaluacionArticulo]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEvaluacionArticulo[P]>
+      : GetScalarType<T[P], AggregateEvaluacionArticulo[P]>
+  }
+
+
+
+
+  export type EvaluacionArticuloGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EvaluacionArticuloWhereInput
+    orderBy?: EvaluacionArticuloOrderByWithAggregationInput | EvaluacionArticuloOrderByWithAggregationInput[]
+    by: EvaluacionArticuloScalarFieldEnum[] | EvaluacionArticuloScalarFieldEnum
+    having?: EvaluacionArticuloScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EvaluacionArticuloCountAggregateInputType | true
+    _avg?: EvaluacionArticuloAvgAggregateInputType
+    _sum?: EvaluacionArticuloSumAggregateInputType
+    _min?: EvaluacionArticuloMinAggregateInputType
+    _max?: EvaluacionArticuloMaxAggregateInputType
+  }
+
+  export type EvaluacionArticuloGroupByOutputType = {
+    id: number
+    evaluacionid: number | null
+    articuloid: number | null
+    estadoid: number | null
+    cumple: boolean | null
+    resultado3: $Enums.Resultado3 | null
+    observaciones: string | null
+    fecharevision: Date | null
+    evidencia: string | null
+    imagenUrl: string | null
+    imagen: Uint8Array | null
+    grupoId: number | null
+    _count: EvaluacionArticuloCountAggregateOutputType | null
+    _avg: EvaluacionArticuloAvgAggregateOutputType | null
+    _sum: EvaluacionArticuloSumAggregateOutputType | null
+    _min: EvaluacionArticuloMinAggregateOutputType | null
+    _max: EvaluacionArticuloMaxAggregateOutputType | null
+  }
+
+  type GetEvaluacionArticuloGroupByPayload<T extends EvaluacionArticuloGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EvaluacionArticuloGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EvaluacionArticuloGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EvaluacionArticuloGroupByOutputType[P]>
+            : GetScalarType<T[P], EvaluacionArticuloGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EvaluacionArticuloSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    evaluacionid?: boolean
+    articuloid?: boolean
+    estadoid?: boolean
+    cumple?: boolean
+    resultado3?: boolean
+    observaciones?: boolean
+    fecharevision?: boolean
+    evidencia?: boolean
+    imagenUrl?: boolean
+    imagen?: boolean
+    grupoId?: boolean
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionArticulo"]>
+
+  export type EvaluacionArticuloSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    evaluacionid?: boolean
+    articuloid?: boolean
+    estadoid?: boolean
+    cumple?: boolean
+    resultado3?: boolean
+    observaciones?: boolean
+    fecharevision?: boolean
+    evidencia?: boolean
+    imagenUrl?: boolean
+    imagen?: boolean
+    grupoId?: boolean
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionArticulo"]>
+
+  export type EvaluacionArticuloSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    evaluacionid?: boolean
+    articuloid?: boolean
+    estadoid?: boolean
+    cumple?: boolean
+    resultado3?: boolean
+    observaciones?: boolean
+    fecharevision?: boolean
+    evidencia?: boolean
+    imagenUrl?: boolean
+    imagen?: boolean
+    grupoId?: boolean
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }, ExtArgs["result"]["evaluacionArticulo"]>
+
+  export type EvaluacionArticuloSelectScalar = {
+    id?: boolean
+    evaluacionid?: boolean
+    articuloid?: boolean
+    estadoid?: boolean
+    cumple?: boolean
+    resultado3?: boolean
+    observaciones?: boolean
+    fecharevision?: boolean
+    evidencia?: boolean
+    imagenUrl?: boolean
+    imagen?: boolean
+    grupoId?: boolean
+  }
+
+  export type EvaluacionArticuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "evaluacionid" | "articuloid" | "estadoid" | "cumple" | "resultado3" | "observaciones" | "fecharevision" | "evidencia" | "imagenUrl" | "imagen" | "grupoId", ExtArgs["result"]["evaluacionArticulo"]>
+  export type EvaluacionArticuloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }
+  export type EvaluacionArticuloIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }
+  export type EvaluacionArticuloIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    grupo?: boolean | EvaluacionArticulo$grupoArgs<ExtArgs>
+    Articulo?: boolean | EvaluacionArticulo$ArticuloArgs<ExtArgs>
+    Estado?: boolean | EvaluacionArticulo$EstadoArgs<ExtArgs>
+    Evaluacion?: boolean | EvaluacionArticulo$EvaluacionArgs<ExtArgs>
+  }
+
+  export type $EvaluacionArticuloPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EvaluacionArticulo"
+    objects: {
+      grupo: Prisma.$GrupoEvaluacionPayload<ExtArgs> | null
+      Articulo: Prisma.$ArticuloPayload<ExtArgs> | null
+      Estado: Prisma.$EstadoPayload<ExtArgs> | null
+      Evaluacion: Prisma.$EvaluacionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      evaluacionid: number | null
+      articuloid: number | null
+      estadoid: number | null
+      cumple: boolean | null
+      resultado3: $Enums.Resultado3 | null
+      observaciones: string | null
+      fecharevision: Date | null
+      evidencia: string | null
+      imagenUrl: string | null
+      imagen: Uint8Array | null
+      grupoId: number | null
+    }, ExtArgs["result"]["evaluacionArticulo"]>
+    composites: {}
+  }
+
+  type EvaluacionArticuloGetPayload<S extends boolean | null | undefined | EvaluacionArticuloDefaultArgs> = $Result.GetResult<Prisma.$EvaluacionArticuloPayload, S>
+
+  type EvaluacionArticuloCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EvaluacionArticuloFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EvaluacionArticuloCountAggregateInputType | true
+    }
+
+  export interface EvaluacionArticuloDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EvaluacionArticulo'], meta: { name: 'EvaluacionArticulo' } }
+    /**
+     * Find zero or one EvaluacionArticulo that matches the filter.
+     * @param {EvaluacionArticuloFindUniqueArgs} args - Arguments to find a EvaluacionArticulo
+     * @example
+     * // Get one EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EvaluacionArticuloFindUniqueArgs>(args: SelectSubset<T, EvaluacionArticuloFindUniqueArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EvaluacionArticulo that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EvaluacionArticuloFindUniqueOrThrowArgs} args - Arguments to find a EvaluacionArticulo
+     * @example
+     * // Get one EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EvaluacionArticuloFindUniqueOrThrowArgs>(args: SelectSubset<T, EvaluacionArticuloFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EvaluacionArticulo that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloFindFirstArgs} args - Arguments to find a EvaluacionArticulo
+     * @example
+     * // Get one EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EvaluacionArticuloFindFirstArgs>(args?: SelectSubset<T, EvaluacionArticuloFindFirstArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EvaluacionArticulo that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloFindFirstOrThrowArgs} args - Arguments to find a EvaluacionArticulo
+     * @example
+     * // Get one EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EvaluacionArticuloFindFirstOrThrowArgs>(args?: SelectSubset<T, EvaluacionArticuloFindFirstOrThrowArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EvaluacionArticulos that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EvaluacionArticulos
+     * const evaluacionArticulos = await prisma.evaluacionArticulo.findMany()
+     * 
+     * // Get first 10 EvaluacionArticulos
+     * const evaluacionArticulos = await prisma.evaluacionArticulo.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const evaluacionArticuloWithIdOnly = await prisma.evaluacionArticulo.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EvaluacionArticuloFindManyArgs>(args?: SelectSubset<T, EvaluacionArticuloFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EvaluacionArticulo.
+     * @param {EvaluacionArticuloCreateArgs} args - Arguments to create a EvaluacionArticulo.
+     * @example
+     * // Create one EvaluacionArticulo
+     * const EvaluacionArticulo = await prisma.evaluacionArticulo.create({
+     *   data: {
+     *     // ... data to create a EvaluacionArticulo
+     *   }
+     * })
+     * 
+     */
+    create<T extends EvaluacionArticuloCreateArgs>(args: SelectSubset<T, EvaluacionArticuloCreateArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EvaluacionArticulos.
+     * @param {EvaluacionArticuloCreateManyArgs} args - Arguments to create many EvaluacionArticulos.
+     * @example
+     * // Create many EvaluacionArticulos
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EvaluacionArticuloCreateManyArgs>(args?: SelectSubset<T, EvaluacionArticuloCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EvaluacionArticulos and returns the data saved in the database.
+     * @param {EvaluacionArticuloCreateManyAndReturnArgs} args - Arguments to create many EvaluacionArticulos.
+     * @example
+     * // Create many EvaluacionArticulos
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EvaluacionArticulos and only return the `id`
+     * const evaluacionArticuloWithIdOnly = await prisma.evaluacionArticulo.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EvaluacionArticuloCreateManyAndReturnArgs>(args?: SelectSubset<T, EvaluacionArticuloCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EvaluacionArticulo.
+     * @param {EvaluacionArticuloDeleteArgs} args - Arguments to delete one EvaluacionArticulo.
+     * @example
+     * // Delete one EvaluacionArticulo
+     * const EvaluacionArticulo = await prisma.evaluacionArticulo.delete({
+     *   where: {
+     *     // ... filter to delete one EvaluacionArticulo
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EvaluacionArticuloDeleteArgs>(args: SelectSubset<T, EvaluacionArticuloDeleteArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EvaluacionArticulo.
+     * @param {EvaluacionArticuloUpdateArgs} args - Arguments to update one EvaluacionArticulo.
+     * @example
+     * // Update one EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EvaluacionArticuloUpdateArgs>(args: SelectSubset<T, EvaluacionArticuloUpdateArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EvaluacionArticulos.
+     * @param {EvaluacionArticuloDeleteManyArgs} args - Arguments to filter EvaluacionArticulos to delete.
+     * @example
+     * // Delete a few EvaluacionArticulos
+     * const { count } = await prisma.evaluacionArticulo.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EvaluacionArticuloDeleteManyArgs>(args?: SelectSubset<T, EvaluacionArticuloDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EvaluacionArticulos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EvaluacionArticulos
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EvaluacionArticuloUpdateManyArgs>(args: SelectSubset<T, EvaluacionArticuloUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EvaluacionArticulos and returns the data updated in the database.
+     * @param {EvaluacionArticuloUpdateManyAndReturnArgs} args - Arguments to update many EvaluacionArticulos.
+     * @example
+     * // Update many EvaluacionArticulos
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EvaluacionArticulos and only return the `id`
+     * const evaluacionArticuloWithIdOnly = await prisma.evaluacionArticulo.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EvaluacionArticuloUpdateManyAndReturnArgs>(args: SelectSubset<T, EvaluacionArticuloUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EvaluacionArticulo.
+     * @param {EvaluacionArticuloUpsertArgs} args - Arguments to update or create a EvaluacionArticulo.
+     * @example
+     * // Update or create a EvaluacionArticulo
+     * const evaluacionArticulo = await prisma.evaluacionArticulo.upsert({
+     *   create: {
+     *     // ... data to create a EvaluacionArticulo
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EvaluacionArticulo we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EvaluacionArticuloUpsertArgs>(args: SelectSubset<T, EvaluacionArticuloUpsertArgs<ExtArgs>>): Prisma__EvaluacionArticuloClient<$Result.GetResult<Prisma.$EvaluacionArticuloPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EvaluacionArticulos.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloCountArgs} args - Arguments to filter EvaluacionArticulos to count.
+     * @example
+     * // Count the number of EvaluacionArticulos
+     * const count = await prisma.evaluacionArticulo.count({
+     *   where: {
+     *     // ... the filter for the EvaluacionArticulos we want to count
+     *   }
+     * })
+    **/
+    count<T extends EvaluacionArticuloCountArgs>(
+      args?: Subset<T, EvaluacionArticuloCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EvaluacionArticuloCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EvaluacionArticulo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EvaluacionArticuloAggregateArgs>(args: Subset<T, EvaluacionArticuloAggregateArgs>): Prisma.PrismaPromise<GetEvaluacionArticuloAggregateType<T>>
+
+    /**
+     * Group by EvaluacionArticulo.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EvaluacionArticuloGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EvaluacionArticuloGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EvaluacionArticuloGroupByArgs['orderBy'] }
+        : { orderBy?: EvaluacionArticuloGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EvaluacionArticuloGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEvaluacionArticuloGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EvaluacionArticulo model
+   */
+  readonly fields: EvaluacionArticuloFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EvaluacionArticulo.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EvaluacionArticuloClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    grupo<T extends EvaluacionArticulo$grupoArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionArticulo$grupoArgs<ExtArgs>>): Prisma__GrupoEvaluacionClient<$Result.GetResult<Prisma.$GrupoEvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    Articulo<T extends EvaluacionArticulo$ArticuloArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionArticulo$ArticuloArgs<ExtArgs>>): Prisma__ArticuloClient<$Result.GetResult<Prisma.$ArticuloPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    Estado<T extends EvaluacionArticulo$EstadoArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionArticulo$EstadoArgs<ExtArgs>>): Prisma__EstadoClient<$Result.GetResult<Prisma.$EstadoPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    Evaluacion<T extends EvaluacionArticulo$EvaluacionArgs<ExtArgs> = {}>(args?: Subset<T, EvaluacionArticulo$EvaluacionArgs<ExtArgs>>): Prisma__EvaluacionClient<$Result.GetResult<Prisma.$EvaluacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EvaluacionArticulo model
+   */
+  interface EvaluacionArticuloFieldRefs {
+    readonly id: FieldRef<"EvaluacionArticulo", 'Int'>
+    readonly evaluacionid: FieldRef<"EvaluacionArticulo", 'Int'>
+    readonly articuloid: FieldRef<"EvaluacionArticulo", 'Int'>
+    readonly estadoid: FieldRef<"EvaluacionArticulo", 'Int'>
+    readonly cumple: FieldRef<"EvaluacionArticulo", 'Boolean'>
+    readonly resultado3: FieldRef<"EvaluacionArticulo", 'Resultado3'>
+    readonly observaciones: FieldRef<"EvaluacionArticulo", 'String'>
+    readonly fecharevision: FieldRef<"EvaluacionArticulo", 'DateTime'>
+    readonly evidencia: FieldRef<"EvaluacionArticulo", 'String'>
+    readonly imagenUrl: FieldRef<"EvaluacionArticulo", 'String'>
+    readonly imagen: FieldRef<"EvaluacionArticulo", 'Bytes'>
+    readonly grupoId: FieldRef<"EvaluacionArticulo", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EvaluacionArticulo findUnique
+   */
+  export type EvaluacionArticuloFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionArticulo to fetch.
+     */
+    where: EvaluacionArticuloWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionArticulo findUniqueOrThrow
+   */
+  export type EvaluacionArticuloFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionArticulo to fetch.
+     */
+    where: EvaluacionArticuloWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionArticulo findFirst
+   */
+  export type EvaluacionArticuloFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionArticulo to fetch.
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionArticulos to fetch.
+     */
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EvaluacionArticulos.
+     */
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionArticulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionArticulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EvaluacionArticulos.
+     */
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionArticulo findFirstOrThrow
+   */
+  export type EvaluacionArticuloFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionArticulo to fetch.
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionArticulos to fetch.
+     */
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EvaluacionArticulos.
+     */
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionArticulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionArticulos.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EvaluacionArticulos.
+     */
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionArticulo findMany
+   */
+  export type EvaluacionArticuloFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter, which EvaluacionArticulos to fetch.
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EvaluacionArticulos to fetch.
+     */
+    orderBy?: EvaluacionArticuloOrderByWithRelationInput | EvaluacionArticuloOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EvaluacionArticulos.
+     */
+    cursor?: EvaluacionArticuloWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EvaluacionArticulos from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EvaluacionArticulos.
+     */
+    skip?: number
+    distinct?: EvaluacionArticuloScalarFieldEnum | EvaluacionArticuloScalarFieldEnum[]
+  }
+
+  /**
+   * EvaluacionArticulo create
+   */
+  export type EvaluacionArticuloCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EvaluacionArticulo.
+     */
+    data?: XOR<EvaluacionArticuloCreateInput, EvaluacionArticuloUncheckedCreateInput>
+  }
+
+  /**
+   * EvaluacionArticulo createMany
+   */
+  export type EvaluacionArticuloCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EvaluacionArticulos.
+     */
+    data: EvaluacionArticuloCreateManyInput | EvaluacionArticuloCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EvaluacionArticulo createManyAndReturn
+   */
+  export type EvaluacionArticuloCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * The data used to create many EvaluacionArticulos.
+     */
+    data: EvaluacionArticuloCreateManyInput | EvaluacionArticuloCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionArticulo update
+   */
+  export type EvaluacionArticuloUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EvaluacionArticulo.
+     */
+    data: XOR<EvaluacionArticuloUpdateInput, EvaluacionArticuloUncheckedUpdateInput>
+    /**
+     * Choose, which EvaluacionArticulo to update.
+     */
+    where: EvaluacionArticuloWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionArticulo updateMany
+   */
+  export type EvaluacionArticuloUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EvaluacionArticulos.
+     */
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyInput>
+    /**
+     * Filter which EvaluacionArticulos to update
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * Limit how many EvaluacionArticulos to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EvaluacionArticulo updateManyAndReturn
+   */
+  export type EvaluacionArticuloUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * The data used to update EvaluacionArticulos.
+     */
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyInput>
+    /**
+     * Filter which EvaluacionArticulos to update
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * Limit how many EvaluacionArticulos to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EvaluacionArticulo upsert
+   */
+  export type EvaluacionArticuloUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EvaluacionArticulo to update in case it exists.
+     */
+    where: EvaluacionArticuloWhereUniqueInput
+    /**
+     * In case the EvaluacionArticulo found by the `where` argument doesn't exist, create a new EvaluacionArticulo with this data.
+     */
+    create: XOR<EvaluacionArticuloCreateInput, EvaluacionArticuloUncheckedCreateInput>
+    /**
+     * In case the EvaluacionArticulo was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EvaluacionArticuloUpdateInput, EvaluacionArticuloUncheckedUpdateInput>
+  }
+
+  /**
+   * EvaluacionArticulo delete
+   */
+  export type EvaluacionArticuloDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+    /**
+     * Filter which EvaluacionArticulo to delete.
+     */
+    where: EvaluacionArticuloWhereUniqueInput
+  }
+
+  /**
+   * EvaluacionArticulo deleteMany
+   */
+  export type EvaluacionArticuloDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EvaluacionArticulos to delete
+     */
+    where?: EvaluacionArticuloWhereInput
+    /**
+     * Limit how many EvaluacionArticulos to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EvaluacionArticulo.grupo
+   */
+  export type EvaluacionArticulo$grupoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrupoEvaluacion
+     */
+    select?: GrupoEvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the GrupoEvaluacion
+     */
+    omit?: GrupoEvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrupoEvaluacionInclude<ExtArgs> | null
+    where?: GrupoEvaluacionWhereInput
+  }
+
+  /**
+   * EvaluacionArticulo.Articulo
+   */
+  export type EvaluacionArticulo$ArticuloArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Articulo
+     */
+    select?: ArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Articulo
+     */
+    omit?: ArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticuloInclude<ExtArgs> | null
+    where?: ArticuloWhereInput
+  }
+
+  /**
+   * EvaluacionArticulo.Estado
+   */
+  export type EvaluacionArticulo$EstadoArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Estado
+     */
+    select?: EstadoSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Estado
+     */
+    omit?: EstadoOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EstadoInclude<ExtArgs> | null
+    where?: EstadoWhereInput
+  }
+
+  /**
+   * EvaluacionArticulo.Evaluacion
+   */
+  export type EvaluacionArticulo$EvaluacionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Evaluacion
+     */
+    select?: EvaluacionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Evaluacion
+     */
+    omit?: EvaluacionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionInclude<ExtArgs> | null
+    where?: EvaluacionWhereInput
+  }
+
+  /**
+   * EvaluacionArticulo without action
+   */
+  export type EvaluacionArticuloDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EvaluacionArticulo
+     */
+    select?: EvaluacionArticuloSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EvaluacionArticulo
+     */
+    omit?: EvaluacionArticuloOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EvaluacionArticuloInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -14571,23 +20320,10 @@ export namespace Prisma {
 
   export const RolScalarFieldEnum: {
     id: 'id',
-    nombre: 'nombre',
-    descripcion: 'descripcion'
+    nombre: 'nombre'
   };
 
   export type RolScalarFieldEnum = (typeof RolScalarFieldEnum)[keyof typeof RolScalarFieldEnum]
-
-
-  export const UsuarioScalarFieldEnum: {
-    id: 'id',
-    nombre: 'nombre',
-    email: 'email',
-    passwordHash: 'passwordHash',
-    rolId: 'rolId',
-    creadoEn: 'creadoEn'
-  };
-
-  export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
 
 
   export const RefreshTokenScalarFieldEnum: {
@@ -14607,11 +20343,22 @@ export namespace Prisma {
     direccion: 'direccion',
     contactoNombre: 'contactoNombre',
     contactoEmail: 'contactoEmail',
-    contactoTel: 'contactoTel',
-    creadoEn: 'creadoEn'
+    contactoTel: 'contactoTel'
   };
 
   export type ClienteScalarFieldEnum = (typeof ClienteScalarFieldEnum)[keyof typeof ClienteScalarFieldEnum]
+
+
+  export const UsuarioScalarFieldEnum: {
+    id: 'id',
+    nombre: 'nombre',
+    email: 'email',
+    passwordHash: 'passwordHash',
+    rolId: 'rolId',
+    clienteId: 'clienteId'
+  };
+
+  export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
 
 
   export const UsuarioClienteScalarFieldEnum: {
@@ -14649,10 +20396,24 @@ export namespace Prisma {
     normaId: 'normaId',
     numero: 'numero',
     titulo: 'titulo',
-    texto: 'texto'
+    texto: 'texto',
+    modo_verificacion: 'modo_verificacion',
+    contenido_entregable: 'contenido_entregable',
+    grupoNormaId: 'grupoNormaId'
   };
 
   export type ArticuloScalarFieldEnum = (typeof ArticuloScalarFieldEnum)[keyof typeof ArticuloScalarFieldEnum]
+
+
+  export const NormaGrupoScalarFieldEnum: {
+    id: 'id',
+    normaId: 'normaId',
+    nombre: 'nombre',
+    orden: 'orden',
+    descripcion: 'descripcion'
+  };
+
+  export type NormaGrupoScalarFieldEnum = (typeof NormaGrupoScalarFieldEnum)[keyof typeof NormaGrupoScalarFieldEnum]
 
 
   export const EstadoScalarFieldEnum: {
@@ -14674,7 +20435,9 @@ export namespace Prisma {
     fechaEntrega: 'fechaEntrega',
     evidenciaUrl: 'evidenciaUrl',
     observaciones: 'observaciones',
-    actualizadoEn: 'actualizadoEn'
+    actualizadoEn: 'actualizadoEn',
+    cumplimiento: 'cumplimiento',
+    evaluacionId: 'evaluacionId'
   };
 
   export type RequisitoClienteScalarFieldEnum = (typeof RequisitoClienteScalarFieldEnum)[keyof typeof RequisitoClienteScalarFieldEnum]
@@ -14690,6 +20453,48 @@ export namespace Prisma {
   };
 
   export type BitacoraEstadoScalarFieldEnum = (typeof BitacoraEstadoScalarFieldEnum)[keyof typeof BitacoraEstadoScalarFieldEnum]
+
+
+  export const EvaluacionScalarFieldEnum: {
+    id: 'id',
+    clienteId: 'clienteId',
+    normaId: 'normaId',
+    evaluadorId: 'evaluadorId',
+    lugar: 'lugar',
+    creadoEn: 'creadoEn',
+    estadoId: 'estadoId'
+  };
+
+  export type EvaluacionScalarFieldEnum = (typeof EvaluacionScalarFieldEnum)[keyof typeof EvaluacionScalarFieldEnum]
+
+
+  export const GrupoEvaluacionScalarFieldEnum: {
+    id: 'id',
+    auditoriaId: 'auditoriaId',
+    nombre: 'nombre',
+    orden: 'orden',
+    peso: 'peso'
+  };
+
+  export type GrupoEvaluacionScalarFieldEnum = (typeof GrupoEvaluacionScalarFieldEnum)[keyof typeof GrupoEvaluacionScalarFieldEnum]
+
+
+  export const EvaluacionArticuloScalarFieldEnum: {
+    id: 'id',
+    evaluacionid: 'evaluacionid',
+    articuloid: 'articuloid',
+    estadoid: 'estadoid',
+    cumple: 'cumple',
+    resultado3: 'resultado3',
+    observaciones: 'observaciones',
+    fecharevision: 'fecharevision',
+    evidencia: 'evidencia',
+    imagenUrl: 'imagenUrl',
+    imagen: 'imagen',
+    grupoId: 'grupoId'
+  };
+
+  export type EvaluacionArticuloScalarFieldEnum = (typeof EvaluacionArticuloScalarFieldEnum)[keyof typeof EvaluacionArticuloScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -14764,6 +20569,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -14774,6 +20586,34 @@ export namespace Prisma {
    * Reference to a field of type 'Float[]'
    */
   export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Resultado3'
+   */
+  export type EnumResultado3FieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Resultado3'>
+    
+
+
+  /**
+   * Reference to a field of type 'Resultado3[]'
+   */
+  export type ListEnumResultado3FieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Resultado3[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
   /**
    * Deep Input Types
@@ -14786,15 +20626,13 @@ export namespace Prisma {
     NOT?: RolWhereInput | RolWhereInput[]
     id?: IntFilter<"Rol"> | number
     nombre?: StringFilter<"Rol"> | string
-    descripcion?: StringNullableFilter<"Rol"> | string | null
-    usuarios?: UsuarioListRelationFilter
+    Usuario?: UsuarioListRelationFilter
   }
 
   export type RolOrderByWithRelationInput = {
     id?: SortOrder
     nombre?: SortOrder
-    descripcion?: SortOrderInput | SortOrder
-    usuarios?: UsuarioOrderByRelationAggregateInput
+    Usuario?: UsuarioOrderByRelationAggregateInput
   }
 
   export type RolWhereUniqueInput = Prisma.AtLeast<{
@@ -14803,14 +20641,12 @@ export namespace Prisma {
     AND?: RolWhereInput | RolWhereInput[]
     OR?: RolWhereInput[]
     NOT?: RolWhereInput | RolWhereInput[]
-    descripcion?: StringNullableFilter<"Rol"> | string | null
-    usuarios?: UsuarioListRelationFilter
+    Usuario?: UsuarioListRelationFilter
   }, "id" | "nombre">
 
   export type RolOrderByWithAggregationInput = {
     id?: SortOrder
     nombre?: SortOrder
-    descripcion?: SortOrderInput | SortOrder
     _count?: RolCountOrderByAggregateInput
     _avg?: RolAvgOrderByAggregateInput
     _max?: RolMaxOrderByAggregateInput
@@ -14824,78 +20660,6 @@ export namespace Prisma {
     NOT?: RolScalarWhereWithAggregatesInput | RolScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Rol"> | number
     nombre?: StringWithAggregatesFilter<"Rol"> | string
-    descripcion?: StringNullableWithAggregatesFilter<"Rol"> | string | null
-  }
-
-  export type UsuarioWhereInput = {
-    AND?: UsuarioWhereInput | UsuarioWhereInput[]
-    OR?: UsuarioWhereInput[]
-    NOT?: UsuarioWhereInput | UsuarioWhereInput[]
-    id?: IntFilter<"Usuario"> | number
-    nombre?: StringFilter<"Usuario"> | string
-    email?: StringFilter<"Usuario"> | string
-    passwordHash?: StringFilter<"Usuario"> | string
-    rolId?: IntFilter<"Usuario"> | number
-    creadoEn?: DateTimeFilter<"Usuario"> | Date | string
-    rol?: XOR<RolScalarRelationFilter, RolWhereInput>
-    tokens?: RefreshTokenListRelationFilter
-    clientes?: UsuarioClienteListRelationFilter
-    bitacoras?: BitacoraEstadoListRelationFilter
-  }
-
-  export type UsuarioOrderByWithRelationInput = {
-    id?: SortOrder
-    nombre?: SortOrder
-    email?: SortOrder
-    passwordHash?: SortOrder
-    rolId?: SortOrder
-    creadoEn?: SortOrder
-    rol?: RolOrderByWithRelationInput
-    tokens?: RefreshTokenOrderByRelationAggregateInput
-    clientes?: UsuarioClienteOrderByRelationAggregateInput
-    bitacoras?: BitacoraEstadoOrderByRelationAggregateInput
-  }
-
-  export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
-    id?: number
-    email?: string
-    AND?: UsuarioWhereInput | UsuarioWhereInput[]
-    OR?: UsuarioWhereInput[]
-    NOT?: UsuarioWhereInput | UsuarioWhereInput[]
-    nombre?: StringFilter<"Usuario"> | string
-    passwordHash?: StringFilter<"Usuario"> | string
-    rolId?: IntFilter<"Usuario"> | number
-    creadoEn?: DateTimeFilter<"Usuario"> | Date | string
-    rol?: XOR<RolScalarRelationFilter, RolWhereInput>
-    tokens?: RefreshTokenListRelationFilter
-    clientes?: UsuarioClienteListRelationFilter
-    bitacoras?: BitacoraEstadoListRelationFilter
-  }, "id" | "email">
-
-  export type UsuarioOrderByWithAggregationInput = {
-    id?: SortOrder
-    nombre?: SortOrder
-    email?: SortOrder
-    passwordHash?: SortOrder
-    rolId?: SortOrder
-    creadoEn?: SortOrder
-    _count?: UsuarioCountOrderByAggregateInput
-    _avg?: UsuarioAvgOrderByAggregateInput
-    _max?: UsuarioMaxOrderByAggregateInput
-    _min?: UsuarioMinOrderByAggregateInput
-    _sum?: UsuarioSumOrderByAggregateInput
-  }
-
-  export type UsuarioScalarWhereWithAggregatesInput = {
-    AND?: UsuarioScalarWhereWithAggregatesInput | UsuarioScalarWhereWithAggregatesInput[]
-    OR?: UsuarioScalarWhereWithAggregatesInput[]
-    NOT?: UsuarioScalarWhereWithAggregatesInput | UsuarioScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"Usuario"> | number
-    nombre?: StringWithAggregatesFilter<"Usuario"> | string
-    email?: StringWithAggregatesFilter<"Usuario"> | string
-    passwordHash?: StringWithAggregatesFilter<"Usuario"> | string
-    rolId?: IntWithAggregatesFilter<"Usuario"> | number
-    creadoEn?: DateTimeWithAggregatesFilter<"Usuario"> | Date | string
   }
 
   export type RefreshTokenWhereInput = {
@@ -14919,6 +20683,7 @@ export namespace Prisma {
 
   export type RefreshTokenWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    usuarioId_tokenHash?: RefreshTokenUsuarioIdTokenHashCompoundUniqueInput
     AND?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
     OR?: RefreshTokenWhereInput[]
     NOT?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
@@ -14926,7 +20691,7 @@ export namespace Prisma {
     tokenHash?: StringFilter<"RefreshToken"> | string
     caducaEn?: DateTimeFilter<"RefreshToken"> | Date | string
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
-  }, "id">
+  }, "id" | "usuarioId_tokenHash">
 
   export type RefreshTokenOrderByWithAggregationInput = {
     id?: SortOrder
@@ -14961,9 +20726,10 @@ export namespace Prisma {
     contactoNombre?: StringNullableFilter<"Cliente"> | string | null
     contactoEmail?: StringNullableFilter<"Cliente"> | string | null
     contactoTel?: StringNullableFilter<"Cliente"> | string | null
-    creadoEn?: DateTimeFilter<"Cliente"> | Date | string
-    usuarios?: UsuarioClienteListRelationFilter
-    requisitos?: RequisitoClienteListRelationFilter
+    Evaluacion?: EvaluacionListRelationFilter
+    RequisitoCliente?: RequisitoClienteListRelationFilter
+    usuarios?: UsuarioListRelationFilter
+    UsuarioCliente?: UsuarioClienteListRelationFilter
   }
 
   export type ClienteOrderByWithRelationInput = {
@@ -14974,9 +20740,10 @@ export namespace Prisma {
     contactoNombre?: SortOrderInput | SortOrder
     contactoEmail?: SortOrderInput | SortOrder
     contactoTel?: SortOrderInput | SortOrder
-    creadoEn?: SortOrder
-    usuarios?: UsuarioClienteOrderByRelationAggregateInput
-    requisitos?: RequisitoClienteOrderByRelationAggregateInput
+    Evaluacion?: EvaluacionOrderByRelationAggregateInput
+    RequisitoCliente?: RequisitoClienteOrderByRelationAggregateInput
+    usuarios?: UsuarioOrderByRelationAggregateInput
+    UsuarioCliente?: UsuarioClienteOrderByRelationAggregateInput
   }
 
   export type ClienteWhereUniqueInput = Prisma.AtLeast<{
@@ -14990,9 +20757,10 @@ export namespace Prisma {
     contactoNombre?: StringNullableFilter<"Cliente"> | string | null
     contactoEmail?: StringNullableFilter<"Cliente"> | string | null
     contactoTel?: StringNullableFilter<"Cliente"> | string | null
-    creadoEn?: DateTimeFilter<"Cliente"> | Date | string
-    usuarios?: UsuarioClienteListRelationFilter
-    requisitos?: RequisitoClienteListRelationFilter
+    Evaluacion?: EvaluacionListRelationFilter
+    RequisitoCliente?: RequisitoClienteListRelationFilter
+    usuarios?: UsuarioListRelationFilter
+    UsuarioCliente?: UsuarioClienteListRelationFilter
   }, "id">
 
   export type ClienteOrderByWithAggregationInput = {
@@ -15003,7 +20771,6 @@ export namespace Prisma {
     contactoNombre?: SortOrderInput | SortOrder
     contactoEmail?: SortOrderInput | SortOrder
     contactoTel?: SortOrderInput | SortOrder
-    creadoEn?: SortOrder
     _count?: ClienteCountOrderByAggregateInput
     _avg?: ClienteAvgOrderByAggregateInput
     _max?: ClienteMaxOrderByAggregateInput
@@ -15022,7 +20789,83 @@ export namespace Prisma {
     contactoNombre?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     contactoEmail?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
     contactoTel?: StringNullableWithAggregatesFilter<"Cliente"> | string | null
-    creadoEn?: DateTimeWithAggregatesFilter<"Cliente"> | Date | string
+  }
+
+  export type UsuarioWhereInput = {
+    AND?: UsuarioWhereInput | UsuarioWhereInput[]
+    OR?: UsuarioWhereInput[]
+    NOT?: UsuarioWhereInput | UsuarioWhereInput[]
+    id?: IntFilter<"Usuario"> | number
+    nombre?: StringFilter<"Usuario"> | string
+    email?: StringFilter<"Usuario"> | string
+    passwordHash?: StringFilter<"Usuario"> | string
+    rolId?: IntFilter<"Usuario"> | number
+    clienteId?: IntNullableFilter<"Usuario"> | number | null
+    BitacoraEstado?: BitacoraEstadoListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
+    RefreshToken?: RefreshTokenListRelationFilter
+    Cliente?: XOR<ClienteNullableScalarRelationFilter, ClienteWhereInput> | null
+    rol?: XOR<RolScalarRelationFilter, RolWhereInput>
+    UsuarioCliente?: UsuarioClienteListRelationFilter
+  }
+
+  export type UsuarioOrderByWithRelationInput = {
+    id?: SortOrder
+    nombre?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrderInput | SortOrder
+    BitacoraEstado?: BitacoraEstadoOrderByRelationAggregateInput
+    evaluaciones?: EvaluacionOrderByRelationAggregateInput
+    RefreshToken?: RefreshTokenOrderByRelationAggregateInput
+    Cliente?: ClienteOrderByWithRelationInput
+    rol?: RolOrderByWithRelationInput
+    UsuarioCliente?: UsuarioClienteOrderByRelationAggregateInput
+  }
+
+  export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    email?: string
+    AND?: UsuarioWhereInput | UsuarioWhereInput[]
+    OR?: UsuarioWhereInput[]
+    NOT?: UsuarioWhereInput | UsuarioWhereInput[]
+    nombre?: StringFilter<"Usuario"> | string
+    passwordHash?: StringFilter<"Usuario"> | string
+    rolId?: IntFilter<"Usuario"> | number
+    clienteId?: IntNullableFilter<"Usuario"> | number | null
+    BitacoraEstado?: BitacoraEstadoListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
+    RefreshToken?: RefreshTokenListRelationFilter
+    Cliente?: XOR<ClienteNullableScalarRelationFilter, ClienteWhereInput> | null
+    rol?: XOR<RolScalarRelationFilter, RolWhereInput>
+    UsuarioCliente?: UsuarioClienteListRelationFilter
+  }, "id" | "email">
+
+  export type UsuarioOrderByWithAggregationInput = {
+    id?: SortOrder
+    nombre?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrderInput | SortOrder
+    _count?: UsuarioCountOrderByAggregateInput
+    _avg?: UsuarioAvgOrderByAggregateInput
+    _max?: UsuarioMaxOrderByAggregateInput
+    _min?: UsuarioMinOrderByAggregateInput
+    _sum?: UsuarioSumOrderByAggregateInput
+  }
+
+  export type UsuarioScalarWhereWithAggregatesInput = {
+    AND?: UsuarioScalarWhereWithAggregatesInput | UsuarioScalarWhereWithAggregatesInput[]
+    OR?: UsuarioScalarWhereWithAggregatesInput[]
+    NOT?: UsuarioScalarWhereWithAggregatesInput | UsuarioScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Usuario"> | number
+    nombre?: StringWithAggregatesFilter<"Usuario"> | string
+    email?: StringWithAggregatesFilter<"Usuario"> | string
+    passwordHash?: StringWithAggregatesFilter<"Usuario"> | string
+    rolId?: IntWithAggregatesFilter<"Usuario"> | number
+    clienteId?: IntNullableWithAggregatesFilter<"Usuario"> | number | null
   }
 
   export type UsuarioClienteWhereInput = {
@@ -15031,15 +20874,15 @@ export namespace Prisma {
     NOT?: UsuarioClienteWhereInput | UsuarioClienteWhereInput[]
     usuarioId?: IntFilter<"UsuarioCliente"> | number
     clienteId?: IntFilter<"UsuarioCliente"> | number
-    usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }
 
   export type UsuarioClienteOrderByWithRelationInput = {
     usuarioId?: SortOrder
     clienteId?: SortOrder
-    usuario?: UsuarioOrderByWithRelationInput
     cliente?: ClienteOrderByWithRelationInput
+    usuario?: UsuarioOrderByWithRelationInput
   }
 
   export type UsuarioClienteWhereUniqueInput = Prisma.AtLeast<{
@@ -15049,8 +20892,8 @@ export namespace Prisma {
     NOT?: UsuarioClienteWhereInput | UsuarioClienteWhereInput[]
     usuarioId?: IntFilter<"UsuarioCliente"> | number
     clienteId?: IntFilter<"UsuarioCliente"> | number
-    usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }, "usuarioId_clienteId">
 
   export type UsuarioClienteOrderByWithAggregationInput = {
@@ -15129,8 +20972,10 @@ export namespace Prisma {
     descripcion?: StringNullableFilter<"Norma"> | string | null
     fechaPublicacion?: DateTimeNullableFilter<"Norma"> | Date | string | null
     urlOficial?: StringNullableFilter<"Norma"> | string | null
-    tipo?: XOR<TipoRequisitoScalarRelationFilter, TipoRequisitoWhereInput>
     articulos?: ArticuloListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
+    grupos?: NormaGrupoListRelationFilter
+    tipo?: XOR<TipoRequisitoScalarRelationFilter, TipoRequisitoWhereInput>
   }
 
   export type NormaOrderByWithRelationInput = {
@@ -15141,8 +20986,10 @@ export namespace Prisma {
     descripcion?: SortOrderInput | SortOrder
     fechaPublicacion?: SortOrderInput | SortOrder
     urlOficial?: SortOrderInput | SortOrder
-    tipo?: TipoRequisitoOrderByWithRelationInput
     articulos?: ArticuloOrderByRelationAggregateInput
+    evaluaciones?: EvaluacionOrderByRelationAggregateInput
+    grupos?: NormaGrupoOrderByRelationAggregateInput
+    tipo?: TipoRequisitoOrderByWithRelationInput
   }
 
   export type NormaWhereUniqueInput = Prisma.AtLeast<{
@@ -15156,8 +21003,10 @@ export namespace Prisma {
     descripcion?: StringNullableFilter<"Norma"> | string | null
     fechaPublicacion?: DateTimeNullableFilter<"Norma"> | Date | string | null
     urlOficial?: StringNullableFilter<"Norma"> | string | null
-    tipo?: XOR<TipoRequisitoScalarRelationFilter, TipoRequisitoWhereInput>
     articulos?: ArticuloListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
+    grupos?: NormaGrupoListRelationFilter
+    tipo?: XOR<TipoRequisitoScalarRelationFilter, TipoRequisitoWhereInput>
   }, "id">
 
   export type NormaOrderByWithAggregationInput = {
@@ -15197,7 +21046,12 @@ export namespace Prisma {
     numero?: StringNullableFilter<"Articulo"> | string | null
     titulo?: StringNullableFilter<"Articulo"> | string | null
     texto?: StringNullableFilter<"Articulo"> | string | null
+    modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
+    contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
+    grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
+    grupo?: XOR<NormaGrupoNullableScalarRelationFilter, NormaGrupoWhereInput> | null
     norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
     requisitosCliente?: RequisitoClienteListRelationFilter
   }
 
@@ -15207,7 +21061,12 @@ export namespace Prisma {
     numero?: SortOrderInput | SortOrder
     titulo?: SortOrderInput | SortOrder
     texto?: SortOrderInput | SortOrder
+    modo_verificacion?: SortOrderInput | SortOrder
+    contenido_entregable?: SortOrderInput | SortOrder
+    grupoNormaId?: SortOrderInput | SortOrder
+    grupo?: NormaGrupoOrderByWithRelationInput
     norma?: NormaOrderByWithRelationInput
+    EvaluacionArticulo?: EvaluacionArticuloOrderByRelationAggregateInput
     requisitosCliente?: RequisitoClienteOrderByRelationAggregateInput
   }
 
@@ -15220,7 +21079,12 @@ export namespace Prisma {
     numero?: StringNullableFilter<"Articulo"> | string | null
     titulo?: StringNullableFilter<"Articulo"> | string | null
     texto?: StringNullableFilter<"Articulo"> | string | null
+    modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
+    contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
+    grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
+    grupo?: XOR<NormaGrupoNullableScalarRelationFilter, NormaGrupoWhereInput> | null
     norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
     requisitosCliente?: RequisitoClienteListRelationFilter
   }, "id">
 
@@ -15230,6 +21094,9 @@ export namespace Prisma {
     numero?: SortOrderInput | SortOrder
     titulo?: SortOrderInput | SortOrder
     texto?: SortOrderInput | SortOrder
+    modo_verificacion?: SortOrderInput | SortOrder
+    contenido_entregable?: SortOrderInput | SortOrder
+    grupoNormaId?: SortOrderInput | SortOrder
     _count?: ArticuloCountOrderByAggregateInput
     _avg?: ArticuloAvgOrderByAggregateInput
     _max?: ArticuloMaxOrderByAggregateInput
@@ -15246,6 +21113,69 @@ export namespace Prisma {
     numero?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
     titulo?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
     texto?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
+    modo_verificacion?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
+    contenido_entregable?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
+    grupoNormaId?: IntNullableWithAggregatesFilter<"Articulo"> | number | null
+  }
+
+  export type NormaGrupoWhereInput = {
+    AND?: NormaGrupoWhereInput | NormaGrupoWhereInput[]
+    OR?: NormaGrupoWhereInput[]
+    NOT?: NormaGrupoWhereInput | NormaGrupoWhereInput[]
+    id?: IntFilter<"NormaGrupo"> | number
+    normaId?: IntFilter<"NormaGrupo"> | number
+    nombre?: StringFilter<"NormaGrupo"> | string
+    orden?: IntNullableFilter<"NormaGrupo"> | number | null
+    descripcion?: StringNullableFilter<"NormaGrupo"> | string | null
+    norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    articulos?: ArticuloListRelationFilter
+  }
+
+  export type NormaGrupoOrderByWithRelationInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrderInput | SortOrder
+    descripcion?: SortOrderInput | SortOrder
+    norma?: NormaOrderByWithRelationInput
+    articulos?: ArticuloOrderByRelationAggregateInput
+  }
+
+  export type NormaGrupoWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: NormaGrupoWhereInput | NormaGrupoWhereInput[]
+    OR?: NormaGrupoWhereInput[]
+    NOT?: NormaGrupoWhereInput | NormaGrupoWhereInput[]
+    normaId?: IntFilter<"NormaGrupo"> | number
+    nombre?: StringFilter<"NormaGrupo"> | string
+    orden?: IntNullableFilter<"NormaGrupo"> | number | null
+    descripcion?: StringNullableFilter<"NormaGrupo"> | string | null
+    norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    articulos?: ArticuloListRelationFilter
+  }, "id">
+
+  export type NormaGrupoOrderByWithAggregationInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrderInput | SortOrder
+    descripcion?: SortOrderInput | SortOrder
+    _count?: NormaGrupoCountOrderByAggregateInput
+    _avg?: NormaGrupoAvgOrderByAggregateInput
+    _max?: NormaGrupoMaxOrderByAggregateInput
+    _min?: NormaGrupoMinOrderByAggregateInput
+    _sum?: NormaGrupoSumOrderByAggregateInput
+  }
+
+  export type NormaGrupoScalarWhereWithAggregatesInput = {
+    AND?: NormaGrupoScalarWhereWithAggregatesInput | NormaGrupoScalarWhereWithAggregatesInput[]
+    OR?: NormaGrupoScalarWhereWithAggregatesInput[]
+    NOT?: NormaGrupoScalarWhereWithAggregatesInput | NormaGrupoScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"NormaGrupo"> | number
+    normaId?: IntWithAggregatesFilter<"NormaGrupo"> | number
+    nombre?: StringWithAggregatesFilter<"NormaGrupo"> | string
+    orden?: IntNullableWithAggregatesFilter<"NormaGrupo"> | number | null
+    descripcion?: StringNullableWithAggregatesFilter<"NormaGrupo"> | string | null
   }
 
   export type EstadoWhereInput = {
@@ -15256,9 +21186,11 @@ export namespace Prisma {
     nombre?: StringFilter<"Estado"> | string
     colorHex?: StringNullableFilter<"Estado"> | string | null
     orden?: IntNullableFilter<"Estado"> | number | null
-    requisitos?: RequisitoClienteListRelationFilter
     bitacorasAnterior?: BitacoraEstadoListRelationFilter
     bitacorasNuevo?: BitacoraEstadoListRelationFilter
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
+    requisitos?: RequisitoClienteListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
   }
 
   export type EstadoOrderByWithRelationInput = {
@@ -15266,9 +21198,11 @@ export namespace Prisma {
     nombre?: SortOrder
     colorHex?: SortOrderInput | SortOrder
     orden?: SortOrderInput | SortOrder
-    requisitos?: RequisitoClienteOrderByRelationAggregateInput
     bitacorasAnterior?: BitacoraEstadoOrderByRelationAggregateInput
     bitacorasNuevo?: BitacoraEstadoOrderByRelationAggregateInput
+    EvaluacionArticulo?: EvaluacionArticuloOrderByRelationAggregateInput
+    requisitos?: RequisitoClienteOrderByRelationAggregateInput
+    evaluaciones?: EvaluacionOrderByRelationAggregateInput
   }
 
   export type EstadoWhereUniqueInput = Prisma.AtLeast<{
@@ -15279,9 +21213,11 @@ export namespace Prisma {
     NOT?: EstadoWhereInput | EstadoWhereInput[]
     colorHex?: StringNullableFilter<"Estado"> | string | null
     orden?: IntNullableFilter<"Estado"> | number | null
-    requisitos?: RequisitoClienteListRelationFilter
     bitacorasAnterior?: BitacoraEstadoListRelationFilter
     bitacorasNuevo?: BitacoraEstadoListRelationFilter
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
+    requisitos?: RequisitoClienteListRelationFilter
+    evaluaciones?: EvaluacionListRelationFilter
   }, "id" | "nombre">
 
   export type EstadoOrderByWithAggregationInput = {
@@ -15319,10 +21255,13 @@ export namespace Prisma {
     evidenciaUrl?: StringNullableFilter<"RequisitoCliente"> | string | null
     observaciones?: StringNullableFilter<"RequisitoCliente"> | string | null
     actualizadoEn?: DateTimeFilter<"RequisitoCliente"> | Date | string
-    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
-    articulo?: XOR<ArticuloScalarRelationFilter, ArticuloWhereInput>
-    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    cumplimiento?: BoolNullableFilter<"RequisitoCliente"> | boolean | null
+    evaluacionId?: IntNullableFilter<"RequisitoCliente"> | number | null
     bitacora?: BitacoraEstadoListRelationFilter
+    articulo?: XOR<ArticuloScalarRelationFilter, ArticuloWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    evaluacion?: XOR<EvaluacionNullableScalarRelationFilter, EvaluacionWhereInput> | null
   }
 
   export type RequisitoClienteOrderByWithRelationInput = {
@@ -15335,14 +21274,18 @@ export namespace Prisma {
     evidenciaUrl?: SortOrderInput | SortOrder
     observaciones?: SortOrderInput | SortOrder
     actualizadoEn?: SortOrder
-    cliente?: ClienteOrderByWithRelationInput
-    articulo?: ArticuloOrderByWithRelationInput
-    estado?: EstadoOrderByWithRelationInput
+    cumplimiento?: SortOrderInput | SortOrder
+    evaluacionId?: SortOrderInput | SortOrder
     bitacora?: BitacoraEstadoOrderByRelationAggregateInput
+    articulo?: ArticuloOrderByWithRelationInput
+    cliente?: ClienteOrderByWithRelationInput
+    estado?: EstadoOrderByWithRelationInput
+    evaluacion?: EvaluacionOrderByWithRelationInput
   }
 
   export type RequisitoClienteWhereUniqueInput = Prisma.AtLeast<{
     id?: number
+    clienteId_articuloId?: RequisitoClienteClienteIdArticuloIdCompoundUniqueInput
     AND?: RequisitoClienteWhereInput | RequisitoClienteWhereInput[]
     OR?: RequisitoClienteWhereInput[]
     NOT?: RequisitoClienteWhereInput | RequisitoClienteWhereInput[]
@@ -15354,11 +21297,14 @@ export namespace Prisma {
     evidenciaUrl?: StringNullableFilter<"RequisitoCliente"> | string | null
     observaciones?: StringNullableFilter<"RequisitoCliente"> | string | null
     actualizadoEn?: DateTimeFilter<"RequisitoCliente"> | Date | string
-    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
-    articulo?: XOR<ArticuloScalarRelationFilter, ArticuloWhereInput>
-    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    cumplimiento?: BoolNullableFilter<"RequisitoCliente"> | boolean | null
+    evaluacionId?: IntNullableFilter<"RequisitoCliente"> | number | null
     bitacora?: BitacoraEstadoListRelationFilter
-  }, "id">
+    articulo?: XOR<ArticuloScalarRelationFilter, ArticuloWhereInput>
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    evaluacion?: XOR<EvaluacionNullableScalarRelationFilter, EvaluacionWhereInput> | null
+  }, "id" | "clienteId_articuloId">
 
   export type RequisitoClienteOrderByWithAggregationInput = {
     id?: SortOrder
@@ -15370,6 +21316,8 @@ export namespace Prisma {
     evidenciaUrl?: SortOrderInput | SortOrder
     observaciones?: SortOrderInput | SortOrder
     actualizadoEn?: SortOrder
+    cumplimiento?: SortOrderInput | SortOrder
+    evaluacionId?: SortOrderInput | SortOrder
     _count?: RequisitoClienteCountOrderByAggregateInput
     _avg?: RequisitoClienteAvgOrderByAggregateInput
     _max?: RequisitoClienteMaxOrderByAggregateInput
@@ -15390,6 +21338,8 @@ export namespace Prisma {
     evidenciaUrl?: StringNullableWithAggregatesFilter<"RequisitoCliente"> | string | null
     observaciones?: StringNullableWithAggregatesFilter<"RequisitoCliente"> | string | null
     actualizadoEn?: DateTimeWithAggregatesFilter<"RequisitoCliente"> | Date | string
+    cumplimiento?: BoolNullableWithAggregatesFilter<"RequisitoCliente"> | boolean | null
+    evaluacionId?: IntNullableWithAggregatesFilter<"RequisitoCliente"> | number | null
   }
 
   export type BitacoraEstadoWhereInput = {
@@ -15402,9 +21352,9 @@ export namespace Prisma {
     estadoNuevo?: IntFilter<"BitacoraEstado"> | number
     usuarioId?: IntFilter<"BitacoraEstado"> | number
     creadoEn?: DateTimeFilter<"BitacoraEstado"> | Date | string
-    requisito?: XOR<RequisitoClienteScalarRelationFilter, RequisitoClienteWhereInput>
     anterior?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
     nuevo?: XOR<EstadoScalarRelationFilter, EstadoWhereInput>
+    requisito?: XOR<RequisitoClienteScalarRelationFilter, RequisitoClienteWhereInput>
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }
 
@@ -15415,9 +21365,9 @@ export namespace Prisma {
     estadoNuevo?: SortOrder
     usuarioId?: SortOrder
     creadoEn?: SortOrder
-    requisito?: RequisitoClienteOrderByWithRelationInput
     anterior?: EstadoOrderByWithRelationInput
     nuevo?: EstadoOrderByWithRelationInput
+    requisito?: RequisitoClienteOrderByWithRelationInput
     usuario?: UsuarioOrderByWithRelationInput
   }
 
@@ -15431,9 +21381,9 @@ export namespace Prisma {
     estadoNuevo?: IntFilter<"BitacoraEstado"> | number
     usuarioId?: IntFilter<"BitacoraEstado"> | number
     creadoEn?: DateTimeFilter<"BitacoraEstado"> | Date | string
-    requisito?: XOR<RequisitoClienteScalarRelationFilter, RequisitoClienteWhereInput>
     anterior?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
     nuevo?: XOR<EstadoScalarRelationFilter, EstadoWhereInput>
+    requisito?: XOR<RequisitoClienteScalarRelationFilter, RequisitoClienteWhereInput>
     usuario?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
   }, "id">
 
@@ -15463,124 +21413,293 @@ export namespace Prisma {
     creadoEn?: DateTimeWithAggregatesFilter<"BitacoraEstado"> | Date | string
   }
 
+  export type EvaluacionWhereInput = {
+    AND?: EvaluacionWhereInput | EvaluacionWhereInput[]
+    OR?: EvaluacionWhereInput[]
+    NOT?: EvaluacionWhereInput | EvaluacionWhereInput[]
+    id?: IntFilter<"Evaluacion"> | number
+    clienteId?: IntFilter<"Evaluacion"> | number
+    normaId?: IntFilter<"Evaluacion"> | number
+    evaluadorId?: IntFilter<"Evaluacion"> | number
+    lugar?: StringFilter<"Evaluacion"> | string
+    creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    estadoId?: IntNullableFilter<"Evaluacion"> | number | null
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    evaluador?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
+    RequisitoCliente?: RequisitoClienteListRelationFilter
+    Grupos?: GrupoEvaluacionListRelationFilter
+    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+  }
+
+  export type EvaluacionOrderByWithRelationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    lugar?: SortOrder
+    creadoEn?: SortOrder
+    estadoId?: SortOrderInput | SortOrder
+    cliente?: ClienteOrderByWithRelationInput
+    evaluador?: UsuarioOrderByWithRelationInput
+    norma?: NormaOrderByWithRelationInput
+    EvaluacionArticulo?: EvaluacionArticuloOrderByRelationAggregateInput
+    RequisitoCliente?: RequisitoClienteOrderByRelationAggregateInput
+    Grupos?: GrupoEvaluacionOrderByRelationAggregateInput
+    estado?: EstadoOrderByWithRelationInput
+  }
+
+  export type EvaluacionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: EvaluacionWhereInput | EvaluacionWhereInput[]
+    OR?: EvaluacionWhereInput[]
+    NOT?: EvaluacionWhereInput | EvaluacionWhereInput[]
+    clienteId?: IntFilter<"Evaluacion"> | number
+    normaId?: IntFilter<"Evaluacion"> | number
+    evaluadorId?: IntFilter<"Evaluacion"> | number
+    lugar?: StringFilter<"Evaluacion"> | string
+    creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    estadoId?: IntNullableFilter<"Evaluacion"> | number | null
+    cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
+    evaluador?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
+    norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
+    EvaluacionArticulo?: EvaluacionArticuloListRelationFilter
+    RequisitoCliente?: RequisitoClienteListRelationFilter
+    Grupos?: GrupoEvaluacionListRelationFilter
+    estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+  }, "id">
+
+  export type EvaluacionOrderByWithAggregationInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    lugar?: SortOrder
+    creadoEn?: SortOrder
+    estadoId?: SortOrderInput | SortOrder
+    _count?: EvaluacionCountOrderByAggregateInput
+    _avg?: EvaluacionAvgOrderByAggregateInput
+    _max?: EvaluacionMaxOrderByAggregateInput
+    _min?: EvaluacionMinOrderByAggregateInput
+    _sum?: EvaluacionSumOrderByAggregateInput
+  }
+
+  export type EvaluacionScalarWhereWithAggregatesInput = {
+    AND?: EvaluacionScalarWhereWithAggregatesInput | EvaluacionScalarWhereWithAggregatesInput[]
+    OR?: EvaluacionScalarWhereWithAggregatesInput[]
+    NOT?: EvaluacionScalarWhereWithAggregatesInput | EvaluacionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Evaluacion"> | number
+    clienteId?: IntWithAggregatesFilter<"Evaluacion"> | number
+    normaId?: IntWithAggregatesFilter<"Evaluacion"> | number
+    evaluadorId?: IntWithAggregatesFilter<"Evaluacion"> | number
+    lugar?: StringWithAggregatesFilter<"Evaluacion"> | string
+    creadoEn?: DateTimeWithAggregatesFilter<"Evaluacion"> | Date | string
+    estadoId?: IntNullableWithAggregatesFilter<"Evaluacion"> | number | null
+  }
+
+  export type GrupoEvaluacionWhereInput = {
+    AND?: GrupoEvaluacionWhereInput | GrupoEvaluacionWhereInput[]
+    OR?: GrupoEvaluacionWhereInput[]
+    NOT?: GrupoEvaluacionWhereInput | GrupoEvaluacionWhereInput[]
+    id?: IntFilter<"GrupoEvaluacion"> | number
+    auditoriaId?: IntFilter<"GrupoEvaluacion"> | number
+    nombre?: StringFilter<"GrupoEvaluacion"> | string
+    orden?: IntNullableFilter<"GrupoEvaluacion"> | number | null
+    peso?: FloatNullableFilter<"GrupoEvaluacion"> | number | null
+    evaluacion?: XOR<EvaluacionScalarRelationFilter, EvaluacionWhereInput>
+    items?: EvaluacionArticuloListRelationFilter
+  }
+
+  export type GrupoEvaluacionOrderByWithRelationInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrderInput | SortOrder
+    peso?: SortOrderInput | SortOrder
+    evaluacion?: EvaluacionOrderByWithRelationInput
+    items?: EvaluacionArticuloOrderByRelationAggregateInput
+  }
+
+  export type GrupoEvaluacionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    auditoriaId_nombre?: GrupoEvaluacionAuditoriaIdNombreCompoundUniqueInput
+    AND?: GrupoEvaluacionWhereInput | GrupoEvaluacionWhereInput[]
+    OR?: GrupoEvaluacionWhereInput[]
+    NOT?: GrupoEvaluacionWhereInput | GrupoEvaluacionWhereInput[]
+    auditoriaId?: IntFilter<"GrupoEvaluacion"> | number
+    nombre?: StringFilter<"GrupoEvaluacion"> | string
+    orden?: IntNullableFilter<"GrupoEvaluacion"> | number | null
+    peso?: FloatNullableFilter<"GrupoEvaluacion"> | number | null
+    evaluacion?: XOR<EvaluacionScalarRelationFilter, EvaluacionWhereInput>
+    items?: EvaluacionArticuloListRelationFilter
+  }, "id" | "auditoriaId_nombre">
+
+  export type GrupoEvaluacionOrderByWithAggregationInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrderInput | SortOrder
+    peso?: SortOrderInput | SortOrder
+    _count?: GrupoEvaluacionCountOrderByAggregateInput
+    _avg?: GrupoEvaluacionAvgOrderByAggregateInput
+    _max?: GrupoEvaluacionMaxOrderByAggregateInput
+    _min?: GrupoEvaluacionMinOrderByAggregateInput
+    _sum?: GrupoEvaluacionSumOrderByAggregateInput
+  }
+
+  export type GrupoEvaluacionScalarWhereWithAggregatesInput = {
+    AND?: GrupoEvaluacionScalarWhereWithAggregatesInput | GrupoEvaluacionScalarWhereWithAggregatesInput[]
+    OR?: GrupoEvaluacionScalarWhereWithAggregatesInput[]
+    NOT?: GrupoEvaluacionScalarWhereWithAggregatesInput | GrupoEvaluacionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"GrupoEvaluacion"> | number
+    auditoriaId?: IntWithAggregatesFilter<"GrupoEvaluacion"> | number
+    nombre?: StringWithAggregatesFilter<"GrupoEvaluacion"> | string
+    orden?: IntNullableWithAggregatesFilter<"GrupoEvaluacion"> | number | null
+    peso?: FloatNullableWithAggregatesFilter<"GrupoEvaluacion"> | number | null
+  }
+
+  export type EvaluacionArticuloWhereInput = {
+    AND?: EvaluacionArticuloWhereInput | EvaluacionArticuloWhereInput[]
+    OR?: EvaluacionArticuloWhereInput[]
+    NOT?: EvaluacionArticuloWhereInput | EvaluacionArticuloWhereInput[]
+    id?: IntFilter<"EvaluacionArticulo"> | number
+    evaluacionid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    articuloid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    estadoid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    cumple?: BoolNullableFilter<"EvaluacionArticulo"> | boolean | null
+    resultado3?: EnumResultado3NullableFilter<"EvaluacionArticulo"> | $Enums.Resultado3 | null
+    observaciones?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    fecharevision?: DateTimeNullableFilter<"EvaluacionArticulo"> | Date | string | null
+    evidencia?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagenUrl?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagen?: BytesNullableFilter<"EvaluacionArticulo"> | Uint8Array | null
+    grupoId?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    grupo?: XOR<GrupoEvaluacionNullableScalarRelationFilter, GrupoEvaluacionWhereInput> | null
+    Articulo?: XOR<ArticuloNullableScalarRelationFilter, ArticuloWhereInput> | null
+    Estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    Evaluacion?: XOR<EvaluacionNullableScalarRelationFilter, EvaluacionWhereInput> | null
+  }
+
+  export type EvaluacionArticuloOrderByWithRelationInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrderInput | SortOrder
+    articuloid?: SortOrderInput | SortOrder
+    estadoid?: SortOrderInput | SortOrder
+    cumple?: SortOrderInput | SortOrder
+    resultado3?: SortOrderInput | SortOrder
+    observaciones?: SortOrderInput | SortOrder
+    fecharevision?: SortOrderInput | SortOrder
+    evidencia?: SortOrderInput | SortOrder
+    imagenUrl?: SortOrderInput | SortOrder
+    imagen?: SortOrderInput | SortOrder
+    grupoId?: SortOrderInput | SortOrder
+    grupo?: GrupoEvaluacionOrderByWithRelationInput
+    Articulo?: ArticuloOrderByWithRelationInput
+    Estado?: EstadoOrderByWithRelationInput
+    Evaluacion?: EvaluacionOrderByWithRelationInput
+  }
+
+  export type EvaluacionArticuloWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: EvaluacionArticuloWhereInput | EvaluacionArticuloWhereInput[]
+    OR?: EvaluacionArticuloWhereInput[]
+    NOT?: EvaluacionArticuloWhereInput | EvaluacionArticuloWhereInput[]
+    evaluacionid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    articuloid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    estadoid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    cumple?: BoolNullableFilter<"EvaluacionArticulo"> | boolean | null
+    resultado3?: EnumResultado3NullableFilter<"EvaluacionArticulo"> | $Enums.Resultado3 | null
+    observaciones?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    fecharevision?: DateTimeNullableFilter<"EvaluacionArticulo"> | Date | string | null
+    evidencia?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagenUrl?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagen?: BytesNullableFilter<"EvaluacionArticulo"> | Uint8Array | null
+    grupoId?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    grupo?: XOR<GrupoEvaluacionNullableScalarRelationFilter, GrupoEvaluacionWhereInput> | null
+    Articulo?: XOR<ArticuloNullableScalarRelationFilter, ArticuloWhereInput> | null
+    Estado?: XOR<EstadoNullableScalarRelationFilter, EstadoWhereInput> | null
+    Evaluacion?: XOR<EvaluacionNullableScalarRelationFilter, EvaluacionWhereInput> | null
+  }, "id">
+
+  export type EvaluacionArticuloOrderByWithAggregationInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrderInput | SortOrder
+    articuloid?: SortOrderInput | SortOrder
+    estadoid?: SortOrderInput | SortOrder
+    cumple?: SortOrderInput | SortOrder
+    resultado3?: SortOrderInput | SortOrder
+    observaciones?: SortOrderInput | SortOrder
+    fecharevision?: SortOrderInput | SortOrder
+    evidencia?: SortOrderInput | SortOrder
+    imagenUrl?: SortOrderInput | SortOrder
+    imagen?: SortOrderInput | SortOrder
+    grupoId?: SortOrderInput | SortOrder
+    _count?: EvaluacionArticuloCountOrderByAggregateInput
+    _avg?: EvaluacionArticuloAvgOrderByAggregateInput
+    _max?: EvaluacionArticuloMaxOrderByAggregateInput
+    _min?: EvaluacionArticuloMinOrderByAggregateInput
+    _sum?: EvaluacionArticuloSumOrderByAggregateInput
+  }
+
+  export type EvaluacionArticuloScalarWhereWithAggregatesInput = {
+    AND?: EvaluacionArticuloScalarWhereWithAggregatesInput | EvaluacionArticuloScalarWhereWithAggregatesInput[]
+    OR?: EvaluacionArticuloScalarWhereWithAggregatesInput[]
+    NOT?: EvaluacionArticuloScalarWhereWithAggregatesInput | EvaluacionArticuloScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"EvaluacionArticulo"> | number
+    evaluacionid?: IntNullableWithAggregatesFilter<"EvaluacionArticulo"> | number | null
+    articuloid?: IntNullableWithAggregatesFilter<"EvaluacionArticulo"> | number | null
+    estadoid?: IntNullableWithAggregatesFilter<"EvaluacionArticulo"> | number | null
+    cumple?: BoolNullableWithAggregatesFilter<"EvaluacionArticulo"> | boolean | null
+    resultado3?: EnumResultado3NullableWithAggregatesFilter<"EvaluacionArticulo"> | $Enums.Resultado3 | null
+    observaciones?: StringNullableWithAggregatesFilter<"EvaluacionArticulo"> | string | null
+    fecharevision?: DateTimeNullableWithAggregatesFilter<"EvaluacionArticulo"> | Date | string | null
+    evidencia?: StringNullableWithAggregatesFilter<"EvaluacionArticulo"> | string | null
+    imagenUrl?: StringNullableWithAggregatesFilter<"EvaluacionArticulo"> | string | null
+    imagen?: BytesNullableWithAggregatesFilter<"EvaluacionArticulo"> | Uint8Array | null
+    grupoId?: IntNullableWithAggregatesFilter<"EvaluacionArticulo"> | number | null
+  }
+
   export type RolCreateInput = {
     nombre: string
-    descripcion?: string | null
-    usuarios?: UsuarioCreateNestedManyWithoutRolInput
+    Usuario?: UsuarioCreateNestedManyWithoutRolInput
   }
 
   export type RolUncheckedCreateInput = {
     id?: number
     nombre: string
-    descripcion?: string | null
-    usuarios?: UsuarioUncheckedCreateNestedManyWithoutRolInput
+    Usuario?: UsuarioUncheckedCreateNestedManyWithoutRolInput
   }
 
   export type RolUpdateInput = {
     nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-    usuarios?: UsuarioUpdateManyWithoutRolNestedInput
+    Usuario?: UsuarioUpdateManyWithoutRolNestedInput
   }
 
   export type RolUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-    usuarios?: UsuarioUncheckedUpdateManyWithoutRolNestedInput
+    Usuario?: UsuarioUncheckedUpdateManyWithoutRolNestedInput
   }
 
   export type RolCreateManyInput = {
     id?: number
     nombre: string
-    descripcion?: string | null
   }
 
   export type RolUpdateManyMutationInput = {
     nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type RolUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type UsuarioCreateInput = {
-    nombre: string
-    email: string
-    passwordHash: string
-    creadoEn?: Date | string
-    rol: RolCreateNestedOneWithoutUsuariosInput
-    tokens?: RefreshTokenCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioUncheckedCreateInput = {
-    id?: number
-    nombre: string
-    email: string
-    passwordHash: string
-    rolId: number
-    creadoEn?: Date | string
-    tokens?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioUpdateInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    rol?: RolUpdateOneRequiredWithoutUsuariosNestedInput
-    tokens?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
-  }
-
-  export type UsuarioUncheckedUpdateInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    rolId?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    tokens?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
-  }
-
-  export type UsuarioCreateManyInput = {
-    id?: number
-    nombre: string
-    email: string
-    passwordHash: string
-    rolId: number
-    creadoEn?: Date | string
-  }
-
-  export type UsuarioUpdateManyMutationInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UsuarioUncheckedUpdateManyInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    rolId?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RefreshTokenCreateInput = {
     tokenHash: string
     caducaEn: Date | string
-    usuario: UsuarioCreateNestedOneWithoutTokensInput
+    usuario: UsuarioCreateNestedOneWithoutRefreshTokenInput
   }
 
   export type RefreshTokenUncheckedCreateInput = {
@@ -15593,7 +21712,7 @@ export namespace Prisma {
   export type RefreshTokenUpdateInput = {
     tokenHash?: StringFieldUpdateOperationsInput | string
     caducaEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuario?: UsuarioUpdateOneRequiredWithoutTokensNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutRefreshTokenNestedInput
   }
 
   export type RefreshTokenUncheckedUpdateInput = {
@@ -15629,9 +21748,10 @@ export namespace Prisma {
     contactoNombre?: string | null
     contactoEmail?: string | null
     contactoTel?: string | null
-    creadoEn?: Date | string
-    usuarios?: UsuarioClienteCreateNestedManyWithoutClienteInput
-    requisitos?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    Evaluacion?: EvaluacionCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateInput = {
@@ -15642,9 +21762,10 @@ export namespace Prisma {
     contactoNombre?: string | null
     contactoEmail?: string | null
     contactoTel?: string | null
-    creadoEn?: Date | string
-    usuarios?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
-    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    Evaluacion?: EvaluacionUncheckedCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUpdateInput = {
@@ -15654,9 +21775,10 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuarios?: UsuarioClienteUpdateManyWithoutClienteNestedInput
-    requisitos?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    Evaluacion?: EvaluacionUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateInput = {
@@ -15667,9 +21789,10 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuarios?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
-    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    Evaluacion?: EvaluacionUncheckedUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteCreateManyInput = {
@@ -15680,7 +21803,6 @@ export namespace Prisma {
     contactoNombre?: string | null
     contactoEmail?: string | null
     contactoTel?: string | null
-    creadoEn?: Date | string
   }
 
   export type ClienteUpdateManyMutationInput = {
@@ -15690,7 +21812,6 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClienteUncheckedUpdateManyInput = {
@@ -15701,12 +21822,85 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UsuarioCreateInput = {
+    nombre: string
+    email: string
+    passwordHash: string
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    clienteId?: number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUpdateInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioCreateManyInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    clienteId?: number | null
+  }
+
+  export type UsuarioUpdateManyMutationInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type UsuarioUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type UsuarioClienteCreateInput = {
-    usuario: UsuarioCreateNestedOneWithoutClientesInput
-    cliente: ClienteCreateNestedOneWithoutUsuariosInput
+    cliente: ClienteCreateNestedOneWithoutUsuarioClienteInput
+    usuario: UsuarioCreateNestedOneWithoutUsuarioClienteInput
   }
 
   export type UsuarioClienteUncheckedCreateInput = {
@@ -15715,8 +21909,8 @@ export namespace Prisma {
   }
 
   export type UsuarioClienteUpdateInput = {
-    usuario?: UsuarioUpdateOneRequiredWithoutClientesNestedInput
-    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutUsuarioClienteNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutUsuarioClienteNestedInput
   }
 
   export type UsuarioClienteUncheckedUpdateInput = {
@@ -15787,8 +21981,10 @@ export namespace Prisma {
     descripcion?: string | null
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
-    tipo: TipoRequisitoCreateNestedOneWithoutNormasInput
     articulos?: ArticuloCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoCreateNestedManyWithoutNormaInput
+    tipo: TipoRequisitoCreateNestedOneWithoutNormasInput
   }
 
   export type NormaUncheckedCreateInput = {
@@ -15800,6 +21996,8 @@ export namespace Prisma {
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
     articulos?: ArticuloUncheckedCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoUncheckedCreateNestedManyWithoutNormaInput
   }
 
   export type NormaUpdateInput = {
@@ -15808,8 +22006,10 @@ export namespace Prisma {
     descripcion?: NullableStringFieldUpdateOperationsInput | string | null
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
-    tipo?: TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput
     articulos?: ArticuloUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUpdateManyWithoutNormaNestedInput
+    tipo?: TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput
   }
 
   export type NormaUncheckedUpdateInput = {
@@ -15821,6 +22021,8 @@ export namespace Prisma {
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
     articulos?: ArticuloUncheckedUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUncheckedUpdateManyWithoutNormaNestedInput
   }
 
   export type NormaCreateManyInput = {
@@ -15855,7 +22057,11 @@ export namespace Prisma {
     numero?: string | null
     titulo?: string | null
     texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
     norma: NormaCreateNestedOneWithoutArticulosInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
   }
 
@@ -15865,6 +22071,10 @@ export namespace Prisma {
     numero?: string | null
     titulo?: string | null
     texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
   }
 
@@ -15872,7 +22082,11 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
   }
 
@@ -15882,6 +22096,10 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
   }
 
@@ -15891,12 +22109,17 @@ export namespace Prisma {
     numero?: string | null
     titulo?: string | null
     texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
   }
 
   export type ArticuloUpdateManyMutationInput = {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ArticuloUncheckedUpdateManyInput = {
@@ -15905,15 +22128,76 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type NormaGrupoCreateInput = {
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+    norma: NormaCreateNestedOneWithoutGruposInput
+    articulos?: ArticuloCreateNestedManyWithoutGrupoInput
+  }
+
+  export type NormaGrupoUncheckedCreateInput = {
+    id?: number
+    normaId: number
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+    articulos?: ArticuloUncheckedCreateNestedManyWithoutGrupoInput
+  }
+
+  export type NormaGrupoUpdateInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    norma?: NormaUpdateOneRequiredWithoutGruposNestedInput
+    articulos?: ArticuloUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type NormaGrupoUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUncheckedUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type NormaGrupoCreateManyInput = {
+    id?: number
+    normaId: number
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+  }
+
+  export type NormaGrupoUpdateManyMutationInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NormaGrupoUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EstadoCreateInput = {
     nombre: string
     colorHex?: string | null
     orden?: number | null
-    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
     bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
     bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEstadoInput
   }
 
   export type EstadoUncheckedCreateInput = {
@@ -15921,18 +22205,22 @@ export namespace Prisma {
     nombre: string
     colorHex?: string | null
     orden?: number | null
-    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
     bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
     bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEstadoInput
   }
 
   export type EstadoUpdateInput = {
     nombre?: StringFieldUpdateOperationsInput | string
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
     orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
     bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
     bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEstadoNestedInput
   }
 
   export type EstadoUncheckedUpdateInput = {
@@ -15940,9 +22228,11 @@ export namespace Prisma {
     nombre?: StringFieldUpdateOperationsInput | string
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
     orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
     bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
     bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput
   }
 
   export type EstadoCreateManyInput = {
@@ -15971,10 +22261,12 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
-    cliente: ClienteCreateNestedOneWithoutRequisitosInput
-    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
-    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    cumplimiento?: boolean | null
     bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
+    cliente: ClienteCreateNestedOneWithoutRequisitoClienteInput
+    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    evaluacion?: EvaluacionCreateNestedOneWithoutRequisitoClienteInput
   }
 
   export type RequisitoClienteUncheckedCreateInput = {
@@ -15987,6 +22279,8 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
     bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
   }
 
@@ -15996,10 +22290,12 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    cliente?: ClienteUpdateOneRequiredWithoutRequisitosNestedInput
-    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
-    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
     bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput
+    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    evaluacion?: EvaluacionUpdateOneWithoutRequisitoClienteNestedInput
   }
 
   export type RequisitoClienteUncheckedUpdateInput = {
@@ -16012,6 +22308,8 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
     bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
   }
 
@@ -16025,6 +22323,8 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
   }
 
   export type RequisitoClienteUpdateManyMutationInput = {
@@ -16033,6 +22333,7 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
   }
 
   export type RequisitoClienteUncheckedUpdateManyInput = {
@@ -16045,14 +22346,16 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type BitacoraEstadoCreateInput = {
     creadoEn?: Date | string
-    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
     anterior?: EstadoCreateNestedOneWithoutBitacorasAnteriorInput
     nuevo: EstadoCreateNestedOneWithoutBitacorasNuevoInput
-    usuario: UsuarioCreateNestedOneWithoutBitacorasInput
+    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
+    usuario: UsuarioCreateNestedOneWithoutBitacoraEstadoInput
   }
 
   export type BitacoraEstadoUncheckedCreateInput = {
@@ -16066,10 +22369,10 @@ export namespace Prisma {
 
   export type BitacoraEstadoUpdateInput = {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
     anterior?: EstadoUpdateOneWithoutBitacorasAnteriorNestedInput
     nuevo?: EstadoUpdateOneRequiredWithoutBitacorasNuevoNestedInput
-    usuario?: UsuarioUpdateOneRequiredWithoutBitacorasNestedInput
+    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutBitacoraEstadoNestedInput
   }
 
   export type BitacoraEstadoUncheckedUpdateInput = {
@@ -16103,6 +22406,235 @@ export namespace Prisma {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EvaluacionCreateInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionUpdateInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionCreateManyInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+  }
+
+  export type EvaluacionUpdateManyMutationInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EvaluacionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type GrupoEvaluacionCreateInput = {
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+    evaluacion: EvaluacionCreateNestedOneWithoutGruposInput
+    items?: EvaluacionArticuloCreateNestedManyWithoutGrupoInput
+  }
+
+  export type GrupoEvaluacionUncheckedCreateInput = {
+    id?: number
+    auditoriaId: number
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+    items?: EvaluacionArticuloUncheckedCreateNestedManyWithoutGrupoInput
+  }
+
+  export type GrupoEvaluacionUpdateInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+    evaluacion?: EvaluacionUpdateOneRequiredWithoutGruposNestedInput
+    items?: EvaluacionArticuloUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    auditoriaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+    items?: EvaluacionArticuloUncheckedUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type GrupoEvaluacionCreateManyInput = {
+    id?: number
+    auditoriaId: number
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+  }
+
+  export type GrupoEvaluacionUpdateManyMutationInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    auditoriaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloCreateInput = {
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupo?: GrupoEvaluacionCreateNestedOneWithoutItemsInput
+    Articulo?: ArticuloCreateNestedOneWithoutEvaluacionArticuloInput
+    Estado?: EstadoCreateNestedOneWithoutEvaluacionArticuloInput
+    Evaluacion?: EvaluacionCreateNestedOneWithoutEvaluacionArticuloInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type EvaluacionArticuloUpdateInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupo?: GrupoEvaluacionUpdateOneWithoutItemsNestedInput
+    Articulo?: ArticuloUpdateOneWithoutEvaluacionArticuloNestedInput
+    Estado?: EstadoUpdateOneWithoutEvaluacionArticuloNestedInput
+    Evaluacion?: EvaluacionUpdateOneWithoutEvaluacionArticuloNestedInput
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloCreateManyInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type EvaluacionArticuloUpdateManyMutationInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -16129,30 +22661,10 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
   export type UsuarioListRelationFilter = {
     every?: UsuarioWhereInput
     some?: UsuarioWhereInput
     none?: UsuarioWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type UsuarioOrderByRelationAggregateInput = {
@@ -16162,7 +22674,6 @@ export namespace Prisma {
   export type RolCountOrderByAggregateInput = {
     id?: SortOrder
     nombre?: SortOrder
-    descripcion?: SortOrder
   }
 
   export type RolAvgOrderByAggregateInput = {
@@ -16172,13 +22683,11 @@ export namespace Prisma {
   export type RolMaxOrderByAggregateInput = {
     id?: SortOrder
     nombre?: SortOrder
-    descripcion?: SortOrder
   }
 
   export type RolMinOrderByAggregateInput = {
     id?: SortOrder
     nombre?: SortOrder
-    descripcion?: SortOrder
   }
 
   export type RolSumOrderByAggregateInput = {
@@ -16219,24 +22728,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
@@ -16248,95 +22739,14 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
-  export type RolScalarRelationFilter = {
-    is?: RolWhereInput
-    isNot?: RolWhereInput
-  }
-
-  export type RefreshTokenListRelationFilter = {
-    every?: RefreshTokenWhereInput
-    some?: RefreshTokenWhereInput
-    none?: RefreshTokenWhereInput
-  }
-
-  export type UsuarioClienteListRelationFilter = {
-    every?: UsuarioClienteWhereInput
-    some?: UsuarioClienteWhereInput
-    none?: UsuarioClienteWhereInput
-  }
-
-  export type BitacoraEstadoListRelationFilter = {
-    every?: BitacoraEstadoWhereInput
-    some?: BitacoraEstadoWhereInput
-    none?: BitacoraEstadoWhereInput
-  }
-
-  export type RefreshTokenOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type UsuarioClienteOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type BitacoraEstadoOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
-  export type UsuarioCountOrderByAggregateInput = {
-    id?: SortOrder
-    nombre?: SortOrder
-    email?: SortOrder
-    passwordHash?: SortOrder
-    rolId?: SortOrder
-    creadoEn?: SortOrder
-  }
-
-  export type UsuarioAvgOrderByAggregateInput = {
-    id?: SortOrder
-    rolId?: SortOrder
-  }
-
-  export type UsuarioMaxOrderByAggregateInput = {
-    id?: SortOrder
-    nombre?: SortOrder
-    email?: SortOrder
-    passwordHash?: SortOrder
-    rolId?: SortOrder
-    creadoEn?: SortOrder
-  }
-
-  export type UsuarioMinOrderByAggregateInput = {
-    id?: SortOrder
-    nombre?: SortOrder
-    email?: SortOrder
-    passwordHash?: SortOrder
-    rolId?: SortOrder
-    creadoEn?: SortOrder
-  }
-
-  export type UsuarioSumOrderByAggregateInput = {
-    id?: SortOrder
-    rolId?: SortOrder
-  }
-
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
   export type UsuarioScalarRelationFilter = {
     is?: UsuarioWhereInput
     isNot?: UsuarioWhereInput
+  }
+
+  export type RefreshTokenUsuarioIdTokenHashCompoundUniqueInput = {
+    usuarioId: number
+    tokenHash: string
   }
 
   export type RefreshTokenCountOrderByAggregateInput = {
@@ -16370,13 +22780,67 @@ export namespace Prisma {
     usuarioId?: SortOrder
   }
 
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type StringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type EvaluacionListRelationFilter = {
+    every?: EvaluacionWhereInput
+    some?: EvaluacionWhereInput
+    none?: EvaluacionWhereInput
+  }
+
   export type RequisitoClienteListRelationFilter = {
     every?: RequisitoClienteWhereInput
     some?: RequisitoClienteWhereInput
     none?: RequisitoClienteWhereInput
   }
 
+  export type UsuarioClienteListRelationFilter = {
+    every?: UsuarioClienteWhereInput
+    some?: UsuarioClienteWhereInput
+    none?: UsuarioClienteWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
+  export type EvaluacionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type RequisitoClienteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UsuarioClienteOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16388,7 +22852,6 @@ export namespace Prisma {
     contactoNombre?: SortOrder
     contactoEmail?: SortOrder
     contactoTel?: SortOrder
-    creadoEn?: SortOrder
   }
 
   export type ClienteAvgOrderByAggregateInput = {
@@ -16403,7 +22866,6 @@ export namespace Prisma {
     contactoNombre?: SortOrder
     contactoEmail?: SortOrder
     contactoTel?: SortOrder
-    creadoEn?: SortOrder
   }
 
   export type ClienteMinOrderByAggregateInput = {
@@ -16414,11 +22876,124 @@ export namespace Prisma {
     contactoNombre?: SortOrder
     contactoEmail?: SortOrder
     contactoTel?: SortOrder
-    creadoEn?: SortOrder
   }
 
   export type ClienteSumOrderByAggregateInput = {
     id?: SortOrder
+  }
+
+  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type BitacoraEstadoListRelationFilter = {
+    every?: BitacoraEstadoWhereInput
+    some?: BitacoraEstadoWhereInput
+    none?: BitacoraEstadoWhereInput
+  }
+
+  export type RefreshTokenListRelationFilter = {
+    every?: RefreshTokenWhereInput
+    some?: RefreshTokenWhereInput
+    none?: RefreshTokenWhereInput
+  }
+
+  export type ClienteNullableScalarRelationFilter = {
+    is?: ClienteWhereInput | null
+    isNot?: ClienteWhereInput | null
+  }
+
+  export type RolScalarRelationFilter = {
+    is?: RolWhereInput
+    isNot?: RolWhereInput
+  }
+
+  export type BitacoraEstadoOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RefreshTokenOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type UsuarioCountOrderByAggregateInput = {
+    id?: SortOrder
+    nombre?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrder
+  }
+
+  export type UsuarioAvgOrderByAggregateInput = {
+    id?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrder
+  }
+
+  export type UsuarioMaxOrderByAggregateInput = {
+    id?: SortOrder
+    nombre?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrder
+  }
+
+  export type UsuarioMinOrderByAggregateInput = {
+    id?: SortOrder
+    nombre?: SortOrder
+    email?: SortOrder
+    passwordHash?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrder
+  }
+
+  export type UsuarioSumOrderByAggregateInput = {
+    id?: SortOrder
+    rolId?: SortOrder
+    clienteId?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type ClienteScalarRelationFilter = {
@@ -16503,18 +23078,28 @@ export namespace Prisma {
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
-  export type TipoRequisitoScalarRelationFilter = {
-    is?: TipoRequisitoWhereInput
-    isNot?: TipoRequisitoWhereInput
-  }
-
   export type ArticuloListRelationFilter = {
     every?: ArticuloWhereInput
     some?: ArticuloWhereInput
     none?: ArticuloWhereInput
   }
 
+  export type NormaGrupoListRelationFilter = {
+    every?: NormaGrupoWhereInput
+    some?: NormaGrupoWhereInput
+    none?: NormaGrupoWhereInput
+  }
+
+  export type TipoRequisitoScalarRelationFilter = {
+    is?: TipoRequisitoWhereInput
+    isNot?: TipoRequisitoWhereInput
+  }
+
   export type ArticuloOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NormaGrupoOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -16572,9 +23157,24 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NormaGrupoNullableScalarRelationFilter = {
+    is?: NormaGrupoWhereInput | null
+    isNot?: NormaGrupoWhereInput | null
+  }
+
   export type NormaScalarRelationFilter = {
     is?: NormaWhereInput
     isNot?: NormaWhereInput
+  }
+
+  export type EvaluacionArticuloListRelationFilter = {
+    every?: EvaluacionArticuloWhereInput
+    some?: EvaluacionArticuloWhereInput
+    none?: EvaluacionArticuloWhereInput
+  }
+
+  export type EvaluacionArticuloOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type ArticuloCountOrderByAggregateInput = {
@@ -16583,11 +23183,15 @@ export namespace Prisma {
     numero?: SortOrder
     titulo?: SortOrder
     texto?: SortOrder
+    modo_verificacion?: SortOrder
+    contenido_entregable?: SortOrder
+    grupoNormaId?: SortOrder
   }
 
   export type ArticuloAvgOrderByAggregateInput = {
     id?: SortOrder
     normaId?: SortOrder
+    grupoNormaId?: SortOrder
   }
 
   export type ArticuloMaxOrderByAggregateInput = {
@@ -16596,6 +23200,9 @@ export namespace Prisma {
     numero?: SortOrder
     titulo?: SortOrder
     texto?: SortOrder
+    modo_verificacion?: SortOrder
+    contenido_entregable?: SortOrder
+    grupoNormaId?: SortOrder
   }
 
   export type ArticuloMinOrderByAggregateInput = {
@@ -16604,22 +23211,51 @@ export namespace Prisma {
     numero?: SortOrder
     titulo?: SortOrder
     texto?: SortOrder
+    modo_verificacion?: SortOrder
+    contenido_entregable?: SortOrder
+    grupoNormaId?: SortOrder
   }
 
   export type ArticuloSumOrderByAggregateInput = {
     id?: SortOrder
     normaId?: SortOrder
+    grupoNormaId?: SortOrder
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  export type NormaGrupoCountOrderByAggregateInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    descripcion?: SortOrder
+  }
+
+  export type NormaGrupoAvgOrderByAggregateInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    orden?: SortOrder
+  }
+
+  export type NormaGrupoMaxOrderByAggregateInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    descripcion?: SortOrder
+  }
+
+  export type NormaGrupoMinOrderByAggregateInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    descripcion?: SortOrder
+  }
+
+  export type NormaGrupoSumOrderByAggregateInput = {
+    id?: SortOrder
+    normaId?: SortOrder
+    orden?: SortOrder
   }
 
   export type EstadoCountOrderByAggregateInput = {
@@ -16653,20 +23289,9 @@ export namespace Prisma {
     orden?: SortOrder
   }
 
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
   }
 
   export type ArticuloScalarRelationFilter = {
@@ -16679,6 +23304,16 @@ export namespace Prisma {
     isNot?: EstadoWhereInput | null
   }
 
+  export type EvaluacionNullableScalarRelationFilter = {
+    is?: EvaluacionWhereInput | null
+    isNot?: EvaluacionWhereInput | null
+  }
+
+  export type RequisitoClienteClienteIdArticuloIdCompoundUniqueInput = {
+    clienteId: number
+    articuloId: number
+  }
+
   export type RequisitoClienteCountOrderByAggregateInput = {
     id?: SortOrder
     clienteId?: SortOrder
@@ -16689,6 +23324,8 @@ export namespace Prisma {
     evidenciaUrl?: SortOrder
     observaciones?: SortOrder
     actualizadoEn?: SortOrder
+    cumplimiento?: SortOrder
+    evaluacionId?: SortOrder
   }
 
   export type RequisitoClienteAvgOrderByAggregateInput = {
@@ -16696,6 +23333,7 @@ export namespace Prisma {
     clienteId?: SortOrder
     articuloId?: SortOrder
     estadoId?: SortOrder
+    evaluacionId?: SortOrder
   }
 
   export type RequisitoClienteMaxOrderByAggregateInput = {
@@ -16708,6 +23346,8 @@ export namespace Prisma {
     evidenciaUrl?: SortOrder
     observaciones?: SortOrder
     actualizadoEn?: SortOrder
+    cumplimiento?: SortOrder
+    evaluacionId?: SortOrder
   }
 
   export type RequisitoClienteMinOrderByAggregateInput = {
@@ -16720,6 +23360,8 @@ export namespace Prisma {
     evidenciaUrl?: SortOrder
     observaciones?: SortOrder
     actualizadoEn?: SortOrder
+    cumplimiento?: SortOrder
+    evaluacionId?: SortOrder
   }
 
   export type RequisitoClienteSumOrderByAggregateInput = {
@@ -16727,16 +23369,25 @@ export namespace Prisma {
     clienteId?: SortOrder
     articuloId?: SortOrder
     estadoId?: SortOrder
+    evaluacionId?: SortOrder
   }
 
-  export type RequisitoClienteScalarRelationFilter = {
-    is?: RequisitoClienteWhereInput
-    isNot?: RequisitoClienteWhereInput
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
   export type EstadoScalarRelationFilter = {
     is?: EstadoWhereInput
     isNot?: EstadoWhereInput
+  }
+
+  export type RequisitoClienteScalarRelationFilter = {
+    is?: RequisitoClienteWhereInput
+    isNot?: RequisitoClienteWhereInput
   }
 
   export type BitacoraEstadoCountOrderByAggregateInput = {
@@ -16782,6 +23433,242 @@ export namespace Prisma {
     usuarioId?: SortOrder
   }
 
+  export type GrupoEvaluacionListRelationFilter = {
+    every?: GrupoEvaluacionWhereInput
+    some?: GrupoEvaluacionWhereInput
+    none?: GrupoEvaluacionWhereInput
+  }
+
+  export type GrupoEvaluacionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EvaluacionCountOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    lugar?: SortOrder
+    creadoEn?: SortOrder
+    estadoId?: SortOrder
+  }
+
+  export type EvaluacionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    estadoId?: SortOrder
+  }
+
+  export type EvaluacionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    lugar?: SortOrder
+    creadoEn?: SortOrder
+    estadoId?: SortOrder
+  }
+
+  export type EvaluacionMinOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    lugar?: SortOrder
+    creadoEn?: SortOrder
+    estadoId?: SortOrder
+  }
+
+  export type EvaluacionSumOrderByAggregateInput = {
+    id?: SortOrder
+    clienteId?: SortOrder
+    normaId?: SortOrder
+    evaluadorId?: SortOrder
+    estadoId?: SortOrder
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type EvaluacionScalarRelationFilter = {
+    is?: EvaluacionWhereInput
+    isNot?: EvaluacionWhereInput
+  }
+
+  export type GrupoEvaluacionAuditoriaIdNombreCompoundUniqueInput = {
+    auditoriaId: number
+    nombre: string
+  }
+
+  export type GrupoEvaluacionCountOrderByAggregateInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    peso?: SortOrder
+  }
+
+  export type GrupoEvaluacionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    orden?: SortOrder
+    peso?: SortOrder
+  }
+
+  export type GrupoEvaluacionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    peso?: SortOrder
+  }
+
+  export type GrupoEvaluacionMinOrderByAggregateInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    nombre?: SortOrder
+    orden?: SortOrder
+    peso?: SortOrder
+  }
+
+  export type GrupoEvaluacionSumOrderByAggregateInput = {
+    id?: SortOrder
+    auditoriaId?: SortOrder
+    orden?: SortOrder
+    peso?: SortOrder
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type EnumResultado3NullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Resultado3 | EnumResultado3FieldRefInput<$PrismaModel> | null
+    in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    not?: NestedEnumResultado3NullableFilter<$PrismaModel> | $Enums.Resultado3 | null
+  }
+
+  export type BytesNullableFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
+  }
+
+  export type GrupoEvaluacionNullableScalarRelationFilter = {
+    is?: GrupoEvaluacionWhereInput | null
+    isNot?: GrupoEvaluacionWhereInput | null
+  }
+
+  export type ArticuloNullableScalarRelationFilter = {
+    is?: ArticuloWhereInput | null
+    isNot?: ArticuloWhereInput | null
+  }
+
+  export type EvaluacionArticuloCountOrderByAggregateInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrder
+    articuloid?: SortOrder
+    estadoid?: SortOrder
+    cumple?: SortOrder
+    resultado3?: SortOrder
+    observaciones?: SortOrder
+    fecharevision?: SortOrder
+    evidencia?: SortOrder
+    imagenUrl?: SortOrder
+    imagen?: SortOrder
+    grupoId?: SortOrder
+  }
+
+  export type EvaluacionArticuloAvgOrderByAggregateInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrder
+    articuloid?: SortOrder
+    estadoid?: SortOrder
+    grupoId?: SortOrder
+  }
+
+  export type EvaluacionArticuloMaxOrderByAggregateInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrder
+    articuloid?: SortOrder
+    estadoid?: SortOrder
+    cumple?: SortOrder
+    resultado3?: SortOrder
+    observaciones?: SortOrder
+    fecharevision?: SortOrder
+    evidencia?: SortOrder
+    imagenUrl?: SortOrder
+    imagen?: SortOrder
+    grupoId?: SortOrder
+  }
+
+  export type EvaluacionArticuloMinOrderByAggregateInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrder
+    articuloid?: SortOrder
+    estadoid?: SortOrder
+    cumple?: SortOrder
+    resultado3?: SortOrder
+    observaciones?: SortOrder
+    fecharevision?: SortOrder
+    evidencia?: SortOrder
+    imagenUrl?: SortOrder
+    imagen?: SortOrder
+    grupoId?: SortOrder
+  }
+
+  export type EvaluacionArticuloSumOrderByAggregateInput = {
+    id?: SortOrder
+    evaluacionid?: SortOrder
+    articuloid?: SortOrder
+    estadoid?: SortOrder
+    grupoId?: SortOrder
+  }
+
+  export type EnumResultado3NullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Resultado3 | EnumResultado3FieldRefInput<$PrismaModel> | null
+    in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    not?: NestedEnumResultado3NullableWithAggregatesFilter<$PrismaModel> | $Enums.Resultado3 | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumResultado3NullableFilter<$PrismaModel>
+    _max?: NestedEnumResultado3NullableFilter<$PrismaModel>
+  }
+
+  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
   export type UsuarioCreateNestedManyWithoutRolInput = {
     create?: XOR<UsuarioCreateWithoutRolInput, UsuarioUncheckedCreateWithoutRolInput> | UsuarioCreateWithoutRolInput[] | UsuarioUncheckedCreateWithoutRolInput[]
     connectOrCreate?: UsuarioCreateOrConnectWithoutRolInput | UsuarioCreateOrConnectWithoutRolInput[]
@@ -16798,10 +23685,6 @@ export namespace Prisma {
 
   export type StringFieldUpdateOperationsInput = {
     set?: string
-  }
-
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
   }
 
   export type UsuarioUpdateManyWithoutRolNestedInput = {
@@ -16840,10 +23723,208 @@ export namespace Prisma {
     deleteMany?: UsuarioScalarWhereInput | UsuarioScalarWhereInput[]
   }
 
-  export type RolCreateNestedOneWithoutUsuariosInput = {
-    create?: XOR<RolCreateWithoutUsuariosInput, RolUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: RolCreateOrConnectWithoutUsuariosInput
-    connect?: RolWhereUniqueInput
+  export type UsuarioCreateNestedOneWithoutRefreshTokenInput = {
+    create?: XOR<UsuarioCreateWithoutRefreshTokenInput, UsuarioUncheckedCreateWithoutRefreshTokenInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutRefreshTokenInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutRefreshTokenNestedInput = {
+    create?: XOR<UsuarioCreateWithoutRefreshTokenInput, UsuarioUncheckedCreateWithoutRefreshTokenInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutRefreshTokenInput
+    upsert?: UsuarioUpsertWithoutRefreshTokenInput
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutRefreshTokenInput, UsuarioUpdateWithoutRefreshTokenInput>, UsuarioUncheckedUpdateWithoutRefreshTokenInput>
+  }
+
+  export type EvaluacionCreateNestedManyWithoutClienteInput = {
+    create?: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput> | EvaluacionCreateWithoutClienteInput[] | EvaluacionUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutClienteInput | EvaluacionCreateOrConnectWithoutClienteInput[]
+    createMany?: EvaluacionCreateManyClienteInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+  }
+
+  export type RequisitoClienteCreateNestedManyWithoutClienteInput = {
+    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
+    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type UsuarioCreateNestedManyWithoutClienteInput = {
+    create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
+    createMany?: UsuarioCreateManyClienteInputEnvelope
+    connect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+  }
+
+  export type UsuarioClienteCreateNestedManyWithoutClienteInput = {
+    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
+    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
+    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+  }
+
+  export type EvaluacionUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput> | EvaluacionCreateWithoutClienteInput[] | EvaluacionUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutClienteInput | EvaluacionCreateOrConnectWithoutClienteInput[]
+    createMany?: EvaluacionCreateManyClienteInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+  }
+
+  export type RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
+    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type UsuarioUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
+    createMany?: UsuarioCreateManyClienteInputEnvelope
+    connect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+  }
+
+  export type UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput = {
+    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
+    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
+    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
+  }
+
+  export type EvaluacionUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput> | EvaluacionCreateWithoutClienteInput[] | EvaluacionUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutClienteInput | EvaluacionCreateOrConnectWithoutClienteInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutClienteInput | EvaluacionUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: EvaluacionCreateManyClienteInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutClienteInput | EvaluacionUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutClienteInput | EvaluacionUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+  }
+
+  export type RequisitoClienteUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
+    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput | RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
+    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    update?: RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput | RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutClienteInput | RequisitoClienteUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type UsuarioUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
+    upsert?: UsuarioUpsertWithWhereUniqueWithoutClienteInput | UsuarioUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: UsuarioCreateManyClienteInputEnvelope
+    set?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    disconnect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    delete?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    connect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    update?: UsuarioUpdateWithWhereUniqueWithoutClienteInput | UsuarioUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: UsuarioUpdateManyWithWhereWithoutClienteInput | UsuarioUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: UsuarioScalarWhereInput | UsuarioScalarWhereInput[]
+  }
+
+  export type UsuarioClienteUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
+    upsert?: UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput | UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
+    set?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    disconnect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    delete?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    update?: UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput | UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: UsuarioClienteUpdateManyWithWhereWithoutClienteInput | UsuarioClienteUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput> | EvaluacionCreateWithoutClienteInput[] | EvaluacionUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutClienteInput | EvaluacionCreateOrConnectWithoutClienteInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutClienteInput | EvaluacionUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: EvaluacionCreateManyClienteInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutClienteInput | EvaluacionUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutClienteInput | EvaluacionUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+  }
+
+  export type RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
+    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput | RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
+    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    update?: RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput | RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutClienteInput | RequisitoClienteUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type UsuarioUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput> | UsuarioCreateWithoutClienteInput[] | UsuarioUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioCreateOrConnectWithoutClienteInput | UsuarioCreateOrConnectWithoutClienteInput[]
+    upsert?: UsuarioUpsertWithWhereUniqueWithoutClienteInput | UsuarioUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: UsuarioCreateManyClienteInputEnvelope
+    set?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    disconnect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    delete?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    connect?: UsuarioWhereUniqueInput | UsuarioWhereUniqueInput[]
+    update?: UsuarioUpdateWithWhereUniqueWithoutClienteInput | UsuarioUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: UsuarioUpdateManyWithWhereWithoutClienteInput | UsuarioUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: UsuarioScalarWhereInput | UsuarioScalarWhereInput[]
+  }
+
+  export type UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput = {
+    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
+    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
+    upsert?: UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput | UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput[]
+    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
+    set?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    disconnect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    delete?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
+    update?: UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput | UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput[]
+    updateMany?: UsuarioClienteUpdateManyWithWhereWithoutClienteInput | UsuarioClienteUpdateManyWithWhereWithoutClienteInput[]
+    deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
+  }
+
+  export type BitacoraEstadoCreateNestedManyWithoutUsuarioInput = {
+    create?: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput> | BitacoraEstadoCreateWithoutUsuarioInput[] | BitacoraEstadoUncheckedCreateWithoutUsuarioInput[]
+    connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutUsuarioInput | BitacoraEstadoCreateOrConnectWithoutUsuarioInput[]
+    createMany?: BitacoraEstadoCreateManyUsuarioInputEnvelope
+    connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
+  }
+
+  export type EvaluacionCreateNestedManyWithoutEvaluadorInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput> | EvaluacionCreateWithoutEvaluadorInput[] | EvaluacionUncheckedCreateWithoutEvaluadorInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluadorInput | EvaluacionCreateOrConnectWithoutEvaluadorInput[]
+    createMany?: EvaluacionCreateManyEvaluadorInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
   }
 
   export type RefreshTokenCreateNestedManyWithoutUsuarioInput = {
@@ -16853,6 +23934,18 @@ export namespace Prisma {
     connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
   }
 
+  export type ClienteCreateNestedOneWithoutUsuariosInput = {
+    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type RolCreateNestedOneWithoutUsuarioInput = {
+    create?: XOR<RolCreateWithoutUsuarioInput, RolUncheckedCreateWithoutUsuarioInput>
+    connectOrCreate?: RolCreateOrConnectWithoutUsuarioInput
+    connect?: RolWhereUniqueInput
+  }
+
   export type UsuarioClienteCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput> | UsuarioClienteCreateWithoutUsuarioInput[] | UsuarioClienteUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: UsuarioClienteCreateOrConnectWithoutUsuarioInput | UsuarioClienteCreateOrConnectWithoutUsuarioInput[]
@@ -16860,11 +23953,18 @@ export namespace Prisma {
     connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
   }
 
-  export type BitacoraEstadoCreateNestedManyWithoutUsuarioInput = {
+  export type BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput = {
     create?: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput> | BitacoraEstadoCreateWithoutUsuarioInput[] | BitacoraEstadoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutUsuarioInput | BitacoraEstadoCreateOrConnectWithoutUsuarioInput[]
     createMany?: BitacoraEstadoCreateManyUsuarioInputEnvelope
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
+  }
+
+  export type EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput> | EvaluacionCreateWithoutEvaluadorInput[] | EvaluacionUncheckedCreateWithoutEvaluadorInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluadorInput | EvaluacionCreateOrConnectWithoutEvaluadorInput[]
+    createMany?: EvaluacionCreateManyEvaluadorInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
   }
 
   export type RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput = {
@@ -16881,23 +23981,32 @@ export namespace Prisma {
     connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
   }
 
-  export type BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput = {
+  export type BitacoraEstadoUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput> | BitacoraEstadoCreateWithoutUsuarioInput[] | BitacoraEstadoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutUsuarioInput | BitacoraEstadoCreateOrConnectWithoutUsuarioInput[]
+    upsert?: BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput[]
     createMany?: BitacoraEstadoCreateManyUsuarioInputEnvelope
+    set?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
+    disconnect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
+    delete?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
+    update?: BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput[]
+    updateMany?: BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput | BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput[]
+    deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
-  }
-
-  export type RolUpdateOneRequiredWithoutUsuariosNestedInput = {
-    create?: XOR<RolCreateWithoutUsuariosInput, RolUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: RolCreateOrConnectWithoutUsuariosInput
-    upsert?: RolUpsertWithoutUsuariosInput
-    connect?: RolWhereUniqueInput
-    update?: XOR<XOR<RolUpdateToOneWithWhereWithoutUsuariosInput, RolUpdateWithoutUsuariosInput>, RolUncheckedUpdateWithoutUsuariosInput>
+  export type EvaluacionUpdateManyWithoutEvaluadorNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput> | EvaluacionCreateWithoutEvaluadorInput[] | EvaluacionUncheckedCreateWithoutEvaluadorInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluadorInput | EvaluacionCreateOrConnectWithoutEvaluadorInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutEvaluadorInput | EvaluacionUpsertWithWhereUniqueWithoutEvaluadorInput[]
+    createMany?: EvaluacionCreateManyEvaluadorInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutEvaluadorInput | EvaluacionUpdateWithWhereUniqueWithoutEvaluadorInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutEvaluadorInput | EvaluacionUpdateManyWithWhereWithoutEvaluadorInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
   }
 
   export type RefreshTokenUpdateManyWithoutUsuarioNestedInput = {
@@ -16914,6 +24023,24 @@ export namespace Prisma {
     deleteMany?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
   }
 
+  export type ClienteUpdateOneWithoutUsuariosNestedInput = {
+    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
+    upsert?: ClienteUpsertWithoutUsuariosInput
+    disconnect?: ClienteWhereInput | boolean
+    delete?: ClienteWhereInput | boolean
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuariosInput, ClienteUpdateWithoutUsuariosInput>, ClienteUncheckedUpdateWithoutUsuariosInput>
+  }
+
+  export type RolUpdateOneRequiredWithoutUsuarioNestedInput = {
+    create?: XOR<RolCreateWithoutUsuarioInput, RolUncheckedCreateWithoutUsuarioInput>
+    connectOrCreate?: RolCreateOrConnectWithoutUsuarioInput
+    upsert?: RolUpsertWithoutUsuarioInput
+    connect?: RolWhereUniqueInput
+    update?: XOR<XOR<RolUpdateToOneWithWhereWithoutUsuarioInput, RolUpdateWithoutUsuarioInput>, RolUncheckedUpdateWithoutUsuarioInput>
+  }
+
   export type UsuarioClienteUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput> | UsuarioClienteCreateWithoutUsuarioInput[] | UsuarioClienteUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: UsuarioClienteCreateOrConnectWithoutUsuarioInput | UsuarioClienteCreateOrConnectWithoutUsuarioInput[]
@@ -16928,7 +24055,15 @@ export namespace Prisma {
     deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
   }
 
-  export type BitacoraEstadoUpdateManyWithoutUsuarioNestedInput = {
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput = {
     create?: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput> | BitacoraEstadoCreateWithoutUsuarioInput[] | BitacoraEstadoUncheckedCreateWithoutUsuarioInput[]
     connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutUsuarioInput | BitacoraEstadoCreateOrConnectWithoutUsuarioInput[]
     upsert?: BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput[]
@@ -16940,6 +24075,20 @@ export namespace Prisma {
     update?: BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput[]
     updateMany?: BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput | BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput[]
     deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput> | EvaluacionCreateWithoutEvaluadorInput[] | EvaluacionUncheckedCreateWithoutEvaluadorInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluadorInput | EvaluacionCreateOrConnectWithoutEvaluadorInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutEvaluadorInput | EvaluacionUpsertWithWhereUniqueWithoutEvaluadorInput[]
+    createMany?: EvaluacionCreateManyEvaluadorInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutEvaluadorInput | EvaluacionUpdateWithWhereUniqueWithoutEvaluadorInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutEvaluadorInput | EvaluacionUpdateManyWithWhereWithoutEvaluadorInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
   }
 
   export type RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput = {
@@ -16970,144 +24119,32 @@ export namespace Prisma {
     deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
   }
 
-  export type BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput = {
-    create?: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput> | BitacoraEstadoCreateWithoutUsuarioInput[] | BitacoraEstadoUncheckedCreateWithoutUsuarioInput[]
-    connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutUsuarioInput | BitacoraEstadoCreateOrConnectWithoutUsuarioInput[]
-    upsert?: BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput[]
-    createMany?: BitacoraEstadoCreateManyUsuarioInputEnvelope
-    set?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
-    disconnect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
-    delete?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
-    connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
-    update?: BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput | BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput[]
-    updateMany?: BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput | BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput[]
-    deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
-  }
-
-  export type UsuarioCreateNestedOneWithoutTokensInput = {
-    create?: XOR<UsuarioCreateWithoutTokensInput, UsuarioUncheckedCreateWithoutTokensInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutTokensInput
-    connect?: UsuarioWhereUniqueInput
-  }
-
-  export type UsuarioUpdateOneRequiredWithoutTokensNestedInput = {
-    create?: XOR<UsuarioCreateWithoutTokensInput, UsuarioUncheckedCreateWithoutTokensInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutTokensInput
-    upsert?: UsuarioUpsertWithoutTokensInput
-    connect?: UsuarioWhereUniqueInput
-    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutTokensInput, UsuarioUpdateWithoutTokensInput>, UsuarioUncheckedUpdateWithoutTokensInput>
-  }
-
-  export type UsuarioClienteCreateNestedManyWithoutClienteInput = {
-    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
-    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
-    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-  }
-
-  export type RequisitoClienteCreateNestedManyWithoutClienteInput = {
-    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
-    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
-    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-  }
-
-  export type UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput = {
-    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
-    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
-    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-  }
-
-  export type RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput = {
-    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
-    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
-    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-  }
-
-  export type UsuarioClienteUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
-    upsert?: UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput | UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
-    set?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    disconnect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    delete?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    update?: UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput | UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: UsuarioClienteUpdateManyWithWhereWithoutClienteInput | UsuarioClienteUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
-  }
-
-  export type RequisitoClienteUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
-    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput | RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
-    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    update?: RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput | RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutClienteInput | RequisitoClienteUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
-  }
-
-  export type UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput> | UsuarioClienteCreateWithoutClienteInput[] | UsuarioClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: UsuarioClienteCreateOrConnectWithoutClienteInput | UsuarioClienteCreateOrConnectWithoutClienteInput[]
-    upsert?: UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput | UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: UsuarioClienteCreateManyClienteInputEnvelope
-    set?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    disconnect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    delete?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    connect?: UsuarioClienteWhereUniqueInput | UsuarioClienteWhereUniqueInput[]
-    update?: UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput | UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: UsuarioClienteUpdateManyWithWhereWithoutClienteInput | UsuarioClienteUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
-  }
-
-  export type RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput = {
-    create?: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput> | RequisitoClienteCreateWithoutClienteInput[] | RequisitoClienteUncheckedCreateWithoutClienteInput[]
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutClienteInput | RequisitoClienteCreateOrConnectWithoutClienteInput[]
-    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput | RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput[]
-    createMany?: RequisitoClienteCreateManyClienteInputEnvelope
-    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    update?: RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput | RequisitoClienteUpdateWithWhereUniqueWithoutClienteInput[]
-    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutClienteInput | RequisitoClienteUpdateManyWithWhereWithoutClienteInput[]
-    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
-  }
-
-  export type UsuarioCreateNestedOneWithoutClientesInput = {
-    create?: XOR<UsuarioCreateWithoutClientesInput, UsuarioUncheckedCreateWithoutClientesInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutClientesInput
-    connect?: UsuarioWhereUniqueInput
-  }
-
-  export type ClienteCreateNestedOneWithoutUsuariosInput = {
-    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
+  export type ClienteCreateNestedOneWithoutUsuarioClienteInput = {
+    create?: XOR<ClienteCreateWithoutUsuarioClienteInput, ClienteUncheckedCreateWithoutUsuarioClienteInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuarioClienteInput
     connect?: ClienteWhereUniqueInput
   }
 
-  export type UsuarioUpdateOneRequiredWithoutClientesNestedInput = {
-    create?: XOR<UsuarioCreateWithoutClientesInput, UsuarioUncheckedCreateWithoutClientesInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutClientesInput
-    upsert?: UsuarioUpsertWithoutClientesInput
+  export type UsuarioCreateNestedOneWithoutUsuarioClienteInput = {
+    create?: XOR<UsuarioCreateWithoutUsuarioClienteInput, UsuarioUncheckedCreateWithoutUsuarioClienteInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutUsuarioClienteInput
     connect?: UsuarioWhereUniqueInput
-    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutClientesInput, UsuarioUpdateWithoutClientesInput>, UsuarioUncheckedUpdateWithoutClientesInput>
   }
 
-  export type ClienteUpdateOneRequiredWithoutUsuariosNestedInput = {
-    create?: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutUsuariosInput
-    upsert?: ClienteUpsertWithoutUsuariosInput
+  export type ClienteUpdateOneRequiredWithoutUsuarioClienteNestedInput = {
+    create?: XOR<ClienteCreateWithoutUsuarioClienteInput, ClienteUncheckedCreateWithoutUsuarioClienteInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutUsuarioClienteInput
+    upsert?: ClienteUpsertWithoutUsuarioClienteInput
     connect?: ClienteWhereUniqueInput
-    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuariosInput, ClienteUpdateWithoutUsuariosInput>, ClienteUncheckedUpdateWithoutUsuariosInput>
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutUsuarioClienteInput, ClienteUpdateWithoutUsuarioClienteInput>, ClienteUncheckedUpdateWithoutUsuarioClienteInput>
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutUsuarioClienteNestedInput = {
+    create?: XOR<UsuarioCreateWithoutUsuarioClienteInput, UsuarioUncheckedCreateWithoutUsuarioClienteInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutUsuarioClienteInput
+    upsert?: UsuarioUpsertWithoutUsuarioClienteInput
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutUsuarioClienteInput, UsuarioUpdateWithoutUsuarioClienteInput>, UsuarioUncheckedUpdateWithoutUsuarioClienteInput>
   }
 
   export type NormaCreateNestedManyWithoutTipoInput = {
@@ -17152,17 +24189,31 @@ export namespace Prisma {
     deleteMany?: NormaScalarWhereInput | NormaScalarWhereInput[]
   }
 
-  export type TipoRequisitoCreateNestedOneWithoutNormasInput = {
-    create?: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
-    connectOrCreate?: TipoRequisitoCreateOrConnectWithoutNormasInput
-    connect?: TipoRequisitoWhereUniqueInput
-  }
-
   export type ArticuloCreateNestedManyWithoutNormaInput = {
     create?: XOR<ArticuloCreateWithoutNormaInput, ArticuloUncheckedCreateWithoutNormaInput> | ArticuloCreateWithoutNormaInput[] | ArticuloUncheckedCreateWithoutNormaInput[]
     connectOrCreate?: ArticuloCreateOrConnectWithoutNormaInput | ArticuloCreateOrConnectWithoutNormaInput[]
     createMany?: ArticuloCreateManyNormaInputEnvelope
     connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+  }
+
+  export type EvaluacionCreateNestedManyWithoutNormaInput = {
+    create?: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput> | EvaluacionCreateWithoutNormaInput[] | EvaluacionUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutNormaInput | EvaluacionCreateOrConnectWithoutNormaInput[]
+    createMany?: EvaluacionCreateManyNormaInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+  }
+
+  export type NormaGrupoCreateNestedManyWithoutNormaInput = {
+    create?: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput> | NormaGrupoCreateWithoutNormaInput[] | NormaGrupoUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutNormaInput | NormaGrupoCreateOrConnectWithoutNormaInput[]
+    createMany?: NormaGrupoCreateManyNormaInputEnvelope
+    connect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+  }
+
+  export type TipoRequisitoCreateNestedOneWithoutNormasInput = {
+    create?: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
+    connectOrCreate?: TipoRequisitoCreateOrConnectWithoutNormasInput
+    connect?: TipoRequisitoWhereUniqueInput
   }
 
   export type ArticuloUncheckedCreateNestedManyWithoutNormaInput = {
@@ -17172,16 +24223,22 @@ export namespace Prisma {
     connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
   }
 
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
+  export type EvaluacionUncheckedCreateNestedManyWithoutNormaInput = {
+    create?: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput> | EvaluacionCreateWithoutNormaInput[] | EvaluacionUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutNormaInput | EvaluacionCreateOrConnectWithoutNormaInput[]
+    createMany?: EvaluacionCreateManyNormaInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
   }
 
-  export type TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput = {
-    create?: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
-    connectOrCreate?: TipoRequisitoCreateOrConnectWithoutNormasInput
-    upsert?: TipoRequisitoUpsertWithoutNormasInput
-    connect?: TipoRequisitoWhereUniqueInput
-    update?: XOR<XOR<TipoRequisitoUpdateToOneWithWhereWithoutNormasInput, TipoRequisitoUpdateWithoutNormasInput>, TipoRequisitoUncheckedUpdateWithoutNormasInput>
+  export type NormaGrupoUncheckedCreateNestedManyWithoutNormaInput = {
+    create?: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput> | NormaGrupoCreateWithoutNormaInput[] | NormaGrupoUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutNormaInput | NormaGrupoCreateOrConnectWithoutNormaInput[]
+    createMany?: NormaGrupoCreateManyNormaInputEnvelope
+    connect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type ArticuloUpdateManyWithoutNormaNestedInput = {
@@ -17198,6 +24255,42 @@ export namespace Prisma {
     deleteMany?: ArticuloScalarWhereInput | ArticuloScalarWhereInput[]
   }
 
+  export type EvaluacionUpdateManyWithoutNormaNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput> | EvaluacionCreateWithoutNormaInput[] | EvaluacionUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutNormaInput | EvaluacionCreateOrConnectWithoutNormaInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutNormaInput | EvaluacionUpsertWithWhereUniqueWithoutNormaInput[]
+    createMany?: EvaluacionCreateManyNormaInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutNormaInput | EvaluacionUpdateWithWhereUniqueWithoutNormaInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutNormaInput | EvaluacionUpdateManyWithWhereWithoutNormaInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+  }
+
+  export type NormaGrupoUpdateManyWithoutNormaNestedInput = {
+    create?: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput> | NormaGrupoCreateWithoutNormaInput[] | NormaGrupoUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutNormaInput | NormaGrupoCreateOrConnectWithoutNormaInput[]
+    upsert?: NormaGrupoUpsertWithWhereUniqueWithoutNormaInput | NormaGrupoUpsertWithWhereUniqueWithoutNormaInput[]
+    createMany?: NormaGrupoCreateManyNormaInputEnvelope
+    set?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    disconnect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    delete?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    connect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    update?: NormaGrupoUpdateWithWhereUniqueWithoutNormaInput | NormaGrupoUpdateWithWhereUniqueWithoutNormaInput[]
+    updateMany?: NormaGrupoUpdateManyWithWhereWithoutNormaInput | NormaGrupoUpdateManyWithWhereWithoutNormaInput[]
+    deleteMany?: NormaGrupoScalarWhereInput | NormaGrupoScalarWhereInput[]
+  }
+
+  export type TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput = {
+    create?: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
+    connectOrCreate?: TipoRequisitoCreateOrConnectWithoutNormasInput
+    upsert?: TipoRequisitoUpsertWithoutNormasInput
+    connect?: TipoRequisitoWhereUniqueInput
+    update?: XOR<XOR<TipoRequisitoUpdateToOneWithWhereWithoutNormasInput, TipoRequisitoUpdateWithoutNormasInput>, TipoRequisitoUncheckedUpdateWithoutNormasInput>
+  }
+
   export type ArticuloUncheckedUpdateManyWithoutNormaNestedInput = {
     create?: XOR<ArticuloCreateWithoutNormaInput, ArticuloUncheckedCreateWithoutNormaInput> | ArticuloCreateWithoutNormaInput[] | ArticuloUncheckedCreateWithoutNormaInput[]
     connectOrCreate?: ArticuloCreateOrConnectWithoutNormaInput | ArticuloCreateOrConnectWithoutNormaInput[]
@@ -17212,10 +24305,51 @@ export namespace Prisma {
     deleteMany?: ArticuloScalarWhereInput | ArticuloScalarWhereInput[]
   }
 
+  export type EvaluacionUncheckedUpdateManyWithoutNormaNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput> | EvaluacionCreateWithoutNormaInput[] | EvaluacionUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutNormaInput | EvaluacionCreateOrConnectWithoutNormaInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutNormaInput | EvaluacionUpsertWithWhereUniqueWithoutNormaInput[]
+    createMany?: EvaluacionCreateManyNormaInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutNormaInput | EvaluacionUpdateWithWhereUniqueWithoutNormaInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutNormaInput | EvaluacionUpdateManyWithWhereWithoutNormaInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+  }
+
+  export type NormaGrupoUncheckedUpdateManyWithoutNormaNestedInput = {
+    create?: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput> | NormaGrupoCreateWithoutNormaInput[] | NormaGrupoUncheckedCreateWithoutNormaInput[]
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutNormaInput | NormaGrupoCreateOrConnectWithoutNormaInput[]
+    upsert?: NormaGrupoUpsertWithWhereUniqueWithoutNormaInput | NormaGrupoUpsertWithWhereUniqueWithoutNormaInput[]
+    createMany?: NormaGrupoCreateManyNormaInputEnvelope
+    set?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    disconnect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    delete?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    connect?: NormaGrupoWhereUniqueInput | NormaGrupoWhereUniqueInput[]
+    update?: NormaGrupoUpdateWithWhereUniqueWithoutNormaInput | NormaGrupoUpdateWithWhereUniqueWithoutNormaInput[]
+    updateMany?: NormaGrupoUpdateManyWithWhereWithoutNormaInput | NormaGrupoUpdateManyWithWhereWithoutNormaInput[]
+    deleteMany?: NormaGrupoScalarWhereInput | NormaGrupoScalarWhereInput[]
+  }
+
+  export type NormaGrupoCreateNestedOneWithoutArticulosInput = {
+    create?: XOR<NormaGrupoCreateWithoutArticulosInput, NormaGrupoUncheckedCreateWithoutArticulosInput>
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutArticulosInput
+    connect?: NormaGrupoWhereUniqueInput
+  }
+
   export type NormaCreateNestedOneWithoutArticulosInput = {
     create?: XOR<NormaCreateWithoutArticulosInput, NormaUncheckedCreateWithoutArticulosInput>
     connectOrCreate?: NormaCreateOrConnectWithoutArticulosInput
     connect?: NormaWhereUniqueInput
+  }
+
+  export type EvaluacionArticuloCreateNestedManyWithoutArticuloInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput> | EvaluacionArticuloCreateWithoutArticuloInput[] | EvaluacionArticuloUncheckedCreateWithoutArticuloInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutArticuloInput | EvaluacionArticuloCreateOrConnectWithoutArticuloInput[]
+    createMany?: EvaluacionArticuloCreateManyArticuloInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
   }
 
   export type RequisitoClienteCreateNestedManyWithoutArticuloInput = {
@@ -17225,11 +24359,28 @@ export namespace Prisma {
     connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
   }
 
+  export type EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput> | EvaluacionArticuloCreateWithoutArticuloInput[] | EvaluacionArticuloUncheckedCreateWithoutArticuloInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutArticuloInput | EvaluacionArticuloCreateOrConnectWithoutArticuloInput[]
+    createMany?: EvaluacionArticuloCreateManyArticuloInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
   export type RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput = {
     create?: XOR<RequisitoClienteCreateWithoutArticuloInput, RequisitoClienteUncheckedCreateWithoutArticuloInput> | RequisitoClienteCreateWithoutArticuloInput[] | RequisitoClienteUncheckedCreateWithoutArticuloInput[]
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutArticuloInput | RequisitoClienteCreateOrConnectWithoutArticuloInput[]
     createMany?: RequisitoClienteCreateManyArticuloInputEnvelope
     connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type NormaGrupoUpdateOneWithoutArticulosNestedInput = {
+    create?: XOR<NormaGrupoCreateWithoutArticulosInput, NormaGrupoUncheckedCreateWithoutArticulosInput>
+    connectOrCreate?: NormaGrupoCreateOrConnectWithoutArticulosInput
+    upsert?: NormaGrupoUpsertWithoutArticulosInput
+    disconnect?: NormaGrupoWhereInput | boolean
+    delete?: NormaGrupoWhereInput | boolean
+    connect?: NormaGrupoWhereUniqueInput
+    update?: XOR<XOR<NormaGrupoUpdateToOneWithWhereWithoutArticulosInput, NormaGrupoUpdateWithoutArticulosInput>, NormaGrupoUncheckedUpdateWithoutArticulosInput>
   }
 
   export type NormaUpdateOneRequiredWithoutArticulosNestedInput = {
@@ -17238,6 +24389,20 @@ export namespace Prisma {
     upsert?: NormaUpsertWithoutArticulosInput
     connect?: NormaWhereUniqueInput
     update?: XOR<XOR<NormaUpdateToOneWithWhereWithoutArticulosInput, NormaUpdateWithoutArticulosInput>, NormaUncheckedUpdateWithoutArticulosInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithoutArticuloNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput> | EvaluacionArticuloCreateWithoutArticuloInput[] | EvaluacionArticuloUncheckedCreateWithoutArticuloInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutArticuloInput | EvaluacionArticuloCreateOrConnectWithoutArticuloInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutArticuloInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutArticuloInput[]
+    createMany?: EvaluacionArticuloCreateManyArticuloInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutArticuloInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutArticuloInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutArticuloInput | EvaluacionArticuloUpdateManyWithWhereWithoutArticuloInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
   }
 
   export type RequisitoClienteUpdateManyWithoutArticuloNestedInput = {
@@ -17254,6 +24419,20 @@ export namespace Prisma {
     deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
   }
 
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput> | EvaluacionArticuloCreateWithoutArticuloInput[] | EvaluacionArticuloUncheckedCreateWithoutArticuloInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutArticuloInput | EvaluacionArticuloCreateOrConnectWithoutArticuloInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutArticuloInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutArticuloInput[]
+    createMany?: EvaluacionArticuloCreateManyArticuloInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutArticuloInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutArticuloInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutArticuloInput | EvaluacionArticuloUpdateManyWithWhereWithoutArticuloInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
   export type RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput = {
     create?: XOR<RequisitoClienteCreateWithoutArticuloInput, RequisitoClienteUncheckedCreateWithoutArticuloInput> | RequisitoClienteCreateWithoutArticuloInput[] | RequisitoClienteUncheckedCreateWithoutArticuloInput[]
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutArticuloInput | RequisitoClienteCreateOrConnectWithoutArticuloInput[]
@@ -17268,11 +24447,60 @@ export namespace Prisma {
     deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
   }
 
-  export type RequisitoClienteCreateNestedManyWithoutEstadoInput = {
-    create?: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput> | RequisitoClienteCreateWithoutEstadoInput[] | RequisitoClienteUncheckedCreateWithoutEstadoInput[]
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEstadoInput | RequisitoClienteCreateOrConnectWithoutEstadoInput[]
-    createMany?: RequisitoClienteCreateManyEstadoInputEnvelope
-    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  export type NormaCreateNestedOneWithoutGruposInput = {
+    create?: XOR<NormaCreateWithoutGruposInput, NormaUncheckedCreateWithoutGruposInput>
+    connectOrCreate?: NormaCreateOrConnectWithoutGruposInput
+    connect?: NormaWhereUniqueInput
+  }
+
+  export type ArticuloCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput> | ArticuloCreateWithoutGrupoInput[] | ArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: ArticuloCreateOrConnectWithoutGrupoInput | ArticuloCreateOrConnectWithoutGrupoInput[]
+    createMany?: ArticuloCreateManyGrupoInputEnvelope
+    connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+  }
+
+  export type ArticuloUncheckedCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput> | ArticuloCreateWithoutGrupoInput[] | ArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: ArticuloCreateOrConnectWithoutGrupoInput | ArticuloCreateOrConnectWithoutGrupoInput[]
+    createMany?: ArticuloCreateManyGrupoInputEnvelope
+    connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+  }
+
+  export type NormaUpdateOneRequiredWithoutGruposNestedInput = {
+    create?: XOR<NormaCreateWithoutGruposInput, NormaUncheckedCreateWithoutGruposInput>
+    connectOrCreate?: NormaCreateOrConnectWithoutGruposInput
+    upsert?: NormaUpsertWithoutGruposInput
+    connect?: NormaWhereUniqueInput
+    update?: XOR<XOR<NormaUpdateToOneWithWhereWithoutGruposInput, NormaUpdateWithoutGruposInput>, NormaUncheckedUpdateWithoutGruposInput>
+  }
+
+  export type ArticuloUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput> | ArticuloCreateWithoutGrupoInput[] | ArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: ArticuloCreateOrConnectWithoutGrupoInput | ArticuloCreateOrConnectWithoutGrupoInput[]
+    upsert?: ArticuloUpsertWithWhereUniqueWithoutGrupoInput | ArticuloUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: ArticuloCreateManyGrupoInputEnvelope
+    set?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    disconnect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    delete?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    update?: ArticuloUpdateWithWhereUniqueWithoutGrupoInput | ArticuloUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: ArticuloUpdateManyWithWhereWithoutGrupoInput | ArticuloUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: ArticuloScalarWhereInput | ArticuloScalarWhereInput[]
+  }
+
+  export type ArticuloUncheckedUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput> | ArticuloCreateWithoutGrupoInput[] | ArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: ArticuloCreateOrConnectWithoutGrupoInput | ArticuloCreateOrConnectWithoutGrupoInput[]
+    upsert?: ArticuloUpsertWithWhereUniqueWithoutGrupoInput | ArticuloUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: ArticuloCreateManyGrupoInputEnvelope
+    set?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    disconnect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    delete?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    connect?: ArticuloWhereUniqueInput | ArticuloWhereUniqueInput[]
+    update?: ArticuloUpdateWithWhereUniqueWithoutGrupoInput | ArticuloUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: ArticuloUpdateManyWithWhereWithoutGrupoInput | ArticuloUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: ArticuloScalarWhereInput | ArticuloScalarWhereInput[]
   }
 
   export type BitacoraEstadoCreateNestedManyWithoutAnteriorInput = {
@@ -17289,11 +24517,25 @@ export namespace Prisma {
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
   }
 
-  export type RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput = {
+  export type EvaluacionArticuloCreateNestedManyWithoutEstadoInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput> | EvaluacionArticuloCreateWithoutEstadoInput[] | EvaluacionArticuloUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEstadoInput | EvaluacionArticuloCreateOrConnectWithoutEstadoInput[]
+    createMany?: EvaluacionArticuloCreateManyEstadoInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
+  export type RequisitoClienteCreateNestedManyWithoutEstadoInput = {
     create?: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput> | RequisitoClienteCreateWithoutEstadoInput[] | RequisitoClienteUncheckedCreateWithoutEstadoInput[]
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEstadoInput | RequisitoClienteCreateOrConnectWithoutEstadoInput[]
     createMany?: RequisitoClienteCreateManyEstadoInputEnvelope
     connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type EvaluacionCreateNestedManyWithoutEstadoInput = {
+    create?: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput> | EvaluacionCreateWithoutEstadoInput[] | EvaluacionUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEstadoInput | EvaluacionCreateOrConnectWithoutEstadoInput[]
+    createMany?: EvaluacionCreateManyEstadoInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
   }
 
   export type BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput = {
@@ -17310,26 +24552,25 @@ export namespace Prisma {
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
+  export type EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput> | EvaluacionArticuloCreateWithoutEstadoInput[] | EvaluacionArticuloUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEstadoInput | EvaluacionArticuloCreateOrConnectWithoutEstadoInput[]
+    createMany?: EvaluacionArticuloCreateManyEstadoInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
   }
 
-  export type RequisitoClienteUpdateManyWithoutEstadoNestedInput = {
+  export type RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput = {
     create?: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput> | RequisitoClienteCreateWithoutEstadoInput[] | RequisitoClienteUncheckedCreateWithoutEstadoInput[]
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEstadoInput | RequisitoClienteCreateOrConnectWithoutEstadoInput[]
-    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput[]
     createMany?: RequisitoClienteCreateManyEstadoInputEnvelope
-    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
     connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
-    update?: RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput[]
-    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutEstadoInput | RequisitoClienteUpdateManyWithWhereWithoutEstadoInput[]
-    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type EvaluacionUncheckedCreateNestedManyWithoutEstadoInput = {
+    create?: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput> | EvaluacionCreateWithoutEstadoInput[] | EvaluacionUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEstadoInput | EvaluacionCreateOrConnectWithoutEstadoInput[]
+    createMany?: EvaluacionCreateManyEstadoInputEnvelope
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
   }
 
   export type BitacoraEstadoUpdateManyWithoutAnteriorNestedInput = {
@@ -17360,7 +24601,21 @@ export namespace Prisma {
     deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
   }
 
-  export type RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput = {
+  export type EvaluacionArticuloUpdateManyWithoutEstadoNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput> | EvaluacionArticuloCreateWithoutEstadoInput[] | EvaluacionArticuloUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEstadoInput | EvaluacionArticuloCreateOrConnectWithoutEstadoInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutEstadoInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutEstadoInput[]
+    createMany?: EvaluacionArticuloCreateManyEstadoInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutEstadoInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutEstadoInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutEstadoInput | EvaluacionArticuloUpdateManyWithWhereWithoutEstadoInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
+  export type RequisitoClienteUpdateManyWithoutEstadoNestedInput = {
     create?: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput> | RequisitoClienteCreateWithoutEstadoInput[] | RequisitoClienteUncheckedCreateWithoutEstadoInput[]
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEstadoInput | RequisitoClienteCreateOrConnectWithoutEstadoInput[]
     upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput[]
@@ -17372,6 +24627,20 @@ export namespace Prisma {
     update?: RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput[]
     updateMany?: RequisitoClienteUpdateManyWithWhereWithoutEstadoInput | RequisitoClienteUpdateManyWithWhereWithoutEstadoInput[]
     deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type EvaluacionUpdateManyWithoutEstadoNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput> | EvaluacionCreateWithoutEstadoInput[] | EvaluacionUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEstadoInput | EvaluacionCreateOrConnectWithoutEstadoInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutEstadoInput | EvaluacionUpsertWithWhereUniqueWithoutEstadoInput[]
+    createMany?: EvaluacionCreateManyEstadoInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutEstadoInput | EvaluacionUpdateWithWhereUniqueWithoutEstadoInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutEstadoInput | EvaluacionUpdateManyWithWhereWithoutEstadoInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
   }
 
   export type BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput = {
@@ -17402,22 +24671,46 @@ export namespace Prisma {
     deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
   }
 
-  export type ClienteCreateNestedOneWithoutRequisitosInput = {
-    create?: XOR<ClienteCreateWithoutRequisitosInput, ClienteUncheckedCreateWithoutRequisitosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutRequisitosInput
-    connect?: ClienteWhereUniqueInput
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput> | EvaluacionArticuloCreateWithoutEstadoInput[] | EvaluacionArticuloUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEstadoInput | EvaluacionArticuloCreateOrConnectWithoutEstadoInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutEstadoInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutEstadoInput[]
+    createMany?: EvaluacionArticuloCreateManyEstadoInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutEstadoInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutEstadoInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutEstadoInput | EvaluacionArticuloUpdateManyWithWhereWithoutEstadoInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
   }
 
-  export type ArticuloCreateNestedOneWithoutRequisitosClienteInput = {
-    create?: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
-    connectOrCreate?: ArticuloCreateOrConnectWithoutRequisitosClienteInput
-    connect?: ArticuloWhereUniqueInput
+  export type RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput> | RequisitoClienteCreateWithoutEstadoInput[] | RequisitoClienteUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEstadoInput | RequisitoClienteCreateOrConnectWithoutEstadoInput[]
+    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput[]
+    createMany?: RequisitoClienteCreateManyEstadoInputEnvelope
+    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    update?: RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput | RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput[]
+    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutEstadoInput | RequisitoClienteUpdateManyWithWhereWithoutEstadoInput[]
+    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
   }
 
-  export type EstadoCreateNestedOneWithoutRequisitosInput = {
-    create?: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
-    connectOrCreate?: EstadoCreateOrConnectWithoutRequisitosInput
-    connect?: EstadoWhereUniqueInput
+  export type EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput> | EvaluacionCreateWithoutEstadoInput[] | EvaluacionUncheckedCreateWithoutEstadoInput[]
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEstadoInput | EvaluacionCreateOrConnectWithoutEstadoInput[]
+    upsert?: EvaluacionUpsertWithWhereUniqueWithoutEstadoInput | EvaluacionUpsertWithWhereUniqueWithoutEstadoInput[]
+    createMany?: EvaluacionCreateManyEstadoInputEnvelope
+    set?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    disconnect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    delete?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    connect?: EvaluacionWhereUniqueInput | EvaluacionWhereUniqueInput[]
+    update?: EvaluacionUpdateWithWhereUniqueWithoutEstadoInput | EvaluacionUpdateWithWhereUniqueWithoutEstadoInput[]
+    updateMany?: EvaluacionUpdateManyWithWhereWithoutEstadoInput | EvaluacionUpdateManyWithWhereWithoutEstadoInput[]
+    deleteMany?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
   }
 
   export type BitacoraEstadoCreateNestedManyWithoutRequisitoInput = {
@@ -17427,6 +24720,30 @@ export namespace Prisma {
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
   }
 
+  export type ArticuloCreateNestedOneWithoutRequisitosClienteInput = {
+    create?: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
+    connectOrCreate?: ArticuloCreateOrConnectWithoutRequisitosClienteInput
+    connect?: ArticuloWhereUniqueInput
+  }
+
+  export type ClienteCreateNestedOneWithoutRequisitoClienteInput = {
+    create?: XOR<ClienteCreateWithoutRequisitoClienteInput, ClienteUncheckedCreateWithoutRequisitoClienteInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutRequisitoClienteInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type EstadoCreateNestedOneWithoutRequisitosInput = {
+    create?: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutRequisitosInput
+    connect?: EstadoWhereUniqueInput
+  }
+
+  export type EvaluacionCreateNestedOneWithoutRequisitoClienteInput = {
+    create?: XOR<EvaluacionCreateWithoutRequisitoClienteInput, EvaluacionUncheckedCreateWithoutRequisitoClienteInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutRequisitoClienteInput
+    connect?: EvaluacionWhereUniqueInput
+  }
+
   export type BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput = {
     create?: XOR<BitacoraEstadoCreateWithoutRequisitoInput, BitacoraEstadoUncheckedCreateWithoutRequisitoInput> | BitacoraEstadoCreateWithoutRequisitoInput[] | BitacoraEstadoUncheckedCreateWithoutRequisitoInput[]
     connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutRequisitoInput | BitacoraEstadoCreateOrConnectWithoutRequisitoInput[]
@@ -17434,30 +24751,8 @@ export namespace Prisma {
     connect?: BitacoraEstadoWhereUniqueInput | BitacoraEstadoWhereUniqueInput[]
   }
 
-  export type ClienteUpdateOneRequiredWithoutRequisitosNestedInput = {
-    create?: XOR<ClienteCreateWithoutRequisitosInput, ClienteUncheckedCreateWithoutRequisitosInput>
-    connectOrCreate?: ClienteCreateOrConnectWithoutRequisitosInput
-    upsert?: ClienteUpsertWithoutRequisitosInput
-    connect?: ClienteWhereUniqueInput
-    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutRequisitosInput, ClienteUpdateWithoutRequisitosInput>, ClienteUncheckedUpdateWithoutRequisitosInput>
-  }
-
-  export type ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput = {
-    create?: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
-    connectOrCreate?: ArticuloCreateOrConnectWithoutRequisitosClienteInput
-    upsert?: ArticuloUpsertWithoutRequisitosClienteInput
-    connect?: ArticuloWhereUniqueInput
-    update?: XOR<XOR<ArticuloUpdateToOneWithWhereWithoutRequisitosClienteInput, ArticuloUpdateWithoutRequisitosClienteInput>, ArticuloUncheckedUpdateWithoutRequisitosClienteInput>
-  }
-
-  export type EstadoUpdateOneWithoutRequisitosNestedInput = {
-    create?: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
-    connectOrCreate?: EstadoCreateOrConnectWithoutRequisitosInput
-    upsert?: EstadoUpsertWithoutRequisitosInput
-    disconnect?: EstadoWhereInput | boolean
-    delete?: EstadoWhereInput | boolean
-    connect?: EstadoWhereUniqueInput
-    update?: XOR<XOR<EstadoUpdateToOneWithWhereWithoutRequisitosInput, EstadoUpdateWithoutRequisitosInput>, EstadoUncheckedUpdateWithoutRequisitosInput>
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
   }
 
   export type BitacoraEstadoUpdateManyWithoutRequisitoNestedInput = {
@@ -17474,6 +24769,42 @@ export namespace Prisma {
     deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
   }
 
+  export type ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput = {
+    create?: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
+    connectOrCreate?: ArticuloCreateOrConnectWithoutRequisitosClienteInput
+    upsert?: ArticuloUpsertWithoutRequisitosClienteInput
+    connect?: ArticuloWhereUniqueInput
+    update?: XOR<XOR<ArticuloUpdateToOneWithWhereWithoutRequisitosClienteInput, ArticuloUpdateWithoutRequisitosClienteInput>, ArticuloUncheckedUpdateWithoutRequisitosClienteInput>
+  }
+
+  export type ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput = {
+    create?: XOR<ClienteCreateWithoutRequisitoClienteInput, ClienteUncheckedCreateWithoutRequisitoClienteInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutRequisitoClienteInput
+    upsert?: ClienteUpsertWithoutRequisitoClienteInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutRequisitoClienteInput, ClienteUpdateWithoutRequisitoClienteInput>, ClienteUncheckedUpdateWithoutRequisitoClienteInput>
+  }
+
+  export type EstadoUpdateOneWithoutRequisitosNestedInput = {
+    create?: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutRequisitosInput
+    upsert?: EstadoUpsertWithoutRequisitosInput
+    disconnect?: EstadoWhereInput | boolean
+    delete?: EstadoWhereInput | boolean
+    connect?: EstadoWhereUniqueInput
+    update?: XOR<XOR<EstadoUpdateToOneWithWhereWithoutRequisitosInput, EstadoUpdateWithoutRequisitosInput>, EstadoUncheckedUpdateWithoutRequisitosInput>
+  }
+
+  export type EvaluacionUpdateOneWithoutRequisitoClienteNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutRequisitoClienteInput, EvaluacionUncheckedCreateWithoutRequisitoClienteInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutRequisitoClienteInput
+    upsert?: EvaluacionUpsertWithoutRequisitoClienteInput
+    disconnect?: EvaluacionWhereInput | boolean
+    delete?: EvaluacionWhereInput | boolean
+    connect?: EvaluacionWhereUniqueInput
+    update?: XOR<XOR<EvaluacionUpdateToOneWithWhereWithoutRequisitoClienteInput, EvaluacionUpdateWithoutRequisitoClienteInput>, EvaluacionUncheckedUpdateWithoutRequisitoClienteInput>
+  }
+
   export type BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput = {
     create?: XOR<BitacoraEstadoCreateWithoutRequisitoInput, BitacoraEstadoUncheckedCreateWithoutRequisitoInput> | BitacoraEstadoCreateWithoutRequisitoInput[] | BitacoraEstadoUncheckedCreateWithoutRequisitoInput[]
     connectOrCreate?: BitacoraEstadoCreateOrConnectWithoutRequisitoInput | BitacoraEstadoCreateOrConnectWithoutRequisitoInput[]
@@ -17488,12 +24819,6 @@ export namespace Prisma {
     deleteMany?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
   }
 
-  export type RequisitoClienteCreateNestedOneWithoutBitacoraInput = {
-    create?: XOR<RequisitoClienteCreateWithoutBitacoraInput, RequisitoClienteUncheckedCreateWithoutBitacoraInput>
-    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutBitacoraInput
-    connect?: RequisitoClienteWhereUniqueInput
-  }
-
   export type EstadoCreateNestedOneWithoutBitacorasAnteriorInput = {
     create?: XOR<EstadoCreateWithoutBitacorasAnteriorInput, EstadoUncheckedCreateWithoutBitacorasAnteriorInput>
     connectOrCreate?: EstadoCreateOrConnectWithoutBitacorasAnteriorInput
@@ -17506,18 +24831,16 @@ export namespace Prisma {
     connect?: EstadoWhereUniqueInput
   }
 
-  export type UsuarioCreateNestedOneWithoutBitacorasInput = {
-    create?: XOR<UsuarioCreateWithoutBitacorasInput, UsuarioUncheckedCreateWithoutBitacorasInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutBitacorasInput
-    connect?: UsuarioWhereUniqueInput
-  }
-
-  export type RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput = {
+  export type RequisitoClienteCreateNestedOneWithoutBitacoraInput = {
     create?: XOR<RequisitoClienteCreateWithoutBitacoraInput, RequisitoClienteUncheckedCreateWithoutBitacoraInput>
     connectOrCreate?: RequisitoClienteCreateOrConnectWithoutBitacoraInput
-    upsert?: RequisitoClienteUpsertWithoutBitacoraInput
     connect?: RequisitoClienteWhereUniqueInput
-    update?: XOR<XOR<RequisitoClienteUpdateToOneWithWhereWithoutBitacoraInput, RequisitoClienteUpdateWithoutBitacoraInput>, RequisitoClienteUncheckedUpdateWithoutBitacoraInput>
+  }
+
+  export type UsuarioCreateNestedOneWithoutBitacoraEstadoInput = {
+    create?: XOR<UsuarioCreateWithoutBitacoraEstadoInput, UsuarioUncheckedCreateWithoutBitacoraEstadoInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutBitacoraEstadoInput
+    connect?: UsuarioWhereUniqueInput
   }
 
   export type EstadoUpdateOneWithoutBitacorasAnteriorNestedInput = {
@@ -17538,12 +24861,340 @@ export namespace Prisma {
     update?: XOR<XOR<EstadoUpdateToOneWithWhereWithoutBitacorasNuevoInput, EstadoUpdateWithoutBitacorasNuevoInput>, EstadoUncheckedUpdateWithoutBitacorasNuevoInput>
   }
 
-  export type UsuarioUpdateOneRequiredWithoutBitacorasNestedInput = {
-    create?: XOR<UsuarioCreateWithoutBitacorasInput, UsuarioUncheckedCreateWithoutBitacorasInput>
-    connectOrCreate?: UsuarioCreateOrConnectWithoutBitacorasInput
-    upsert?: UsuarioUpsertWithoutBitacorasInput
+  export type RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutBitacoraInput, RequisitoClienteUncheckedCreateWithoutBitacoraInput>
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutBitacoraInput
+    upsert?: RequisitoClienteUpsertWithoutBitacoraInput
+    connect?: RequisitoClienteWhereUniqueInput
+    update?: XOR<XOR<RequisitoClienteUpdateToOneWithWhereWithoutBitacoraInput, RequisitoClienteUpdateWithoutBitacoraInput>, RequisitoClienteUncheckedUpdateWithoutBitacoraInput>
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutBitacoraEstadoNestedInput = {
+    create?: XOR<UsuarioCreateWithoutBitacoraEstadoInput, UsuarioUncheckedCreateWithoutBitacoraEstadoInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutBitacoraEstadoInput
+    upsert?: UsuarioUpsertWithoutBitacoraEstadoInput
     connect?: UsuarioWhereUniqueInput
-    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutBitacorasInput, UsuarioUpdateWithoutBitacorasInput>, UsuarioUncheckedUpdateWithoutBitacorasInput>
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutBitacoraEstadoInput, UsuarioUpdateWithoutBitacoraEstadoInput>, UsuarioUncheckedUpdateWithoutBitacoraEstadoInput>
+  }
+
+  export type ClienteCreateNestedOneWithoutEvaluacionInput = {
+    create?: XOR<ClienteCreateWithoutEvaluacionInput, ClienteUncheckedCreateWithoutEvaluacionInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutEvaluacionInput
+    connect?: ClienteWhereUniqueInput
+  }
+
+  export type UsuarioCreateNestedOneWithoutEvaluacionesInput = {
+    create?: XOR<UsuarioCreateWithoutEvaluacionesInput, UsuarioUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutEvaluacionesInput
+    connect?: UsuarioWhereUniqueInput
+  }
+
+  export type NormaCreateNestedOneWithoutEvaluacionesInput = {
+    create?: XOR<NormaCreateWithoutEvaluacionesInput, NormaUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: NormaCreateOrConnectWithoutEvaluacionesInput
+    connect?: NormaWhereUniqueInput
+  }
+
+  export type EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput> | EvaluacionArticuloCreateWithoutEvaluacionInput[] | EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput | EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: EvaluacionArticuloCreateManyEvaluacionInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
+  export type RequisitoClienteCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput> | RequisitoClienteCreateWithoutEvaluacionInput[] | RequisitoClienteUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEvaluacionInput | RequisitoClienteCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: RequisitoClienteCreateManyEvaluacionInputEnvelope
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput> | GrupoEvaluacionCreateWithoutEvaluacionInput[] | GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput | GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: GrupoEvaluacionCreateManyEvaluacionInputEnvelope
+    connect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+  }
+
+  export type EstadoCreateNestedOneWithoutEvaluacionesInput = {
+    create?: XOR<EstadoCreateWithoutEvaluacionesInput, EstadoUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutEvaluacionesInput
+    connect?: EstadoWhereUniqueInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput> | EvaluacionArticuloCreateWithoutEvaluacionInput[] | EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput | EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: EvaluacionArticuloCreateManyEvaluacionInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
+  export type RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput> | RequisitoClienteCreateWithoutEvaluacionInput[] | RequisitoClienteUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEvaluacionInput | RequisitoClienteCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: RequisitoClienteCreateManyEvaluacionInputEnvelope
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+  }
+
+  export type GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput> | GrupoEvaluacionCreateWithoutEvaluacionInput[] | GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput | GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput[]
+    createMany?: GrupoEvaluacionCreateManyEvaluacionInputEnvelope
+    connect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+  }
+
+  export type ClienteUpdateOneRequiredWithoutEvaluacionNestedInput = {
+    create?: XOR<ClienteCreateWithoutEvaluacionInput, ClienteUncheckedCreateWithoutEvaluacionInput>
+    connectOrCreate?: ClienteCreateOrConnectWithoutEvaluacionInput
+    upsert?: ClienteUpsertWithoutEvaluacionInput
+    connect?: ClienteWhereUniqueInput
+    update?: XOR<XOR<ClienteUpdateToOneWithWhereWithoutEvaluacionInput, ClienteUpdateWithoutEvaluacionInput>, ClienteUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput = {
+    create?: XOR<UsuarioCreateWithoutEvaluacionesInput, UsuarioUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: UsuarioCreateOrConnectWithoutEvaluacionesInput
+    upsert?: UsuarioUpsertWithoutEvaluacionesInput
+    connect?: UsuarioWhereUniqueInput
+    update?: XOR<XOR<UsuarioUpdateToOneWithWhereWithoutEvaluacionesInput, UsuarioUpdateWithoutEvaluacionesInput>, UsuarioUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type NormaUpdateOneRequiredWithoutEvaluacionesNestedInput = {
+    create?: XOR<NormaCreateWithoutEvaluacionesInput, NormaUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: NormaCreateOrConnectWithoutEvaluacionesInput
+    upsert?: NormaUpsertWithoutEvaluacionesInput
+    connect?: NormaWhereUniqueInput
+    update?: XOR<XOR<NormaUpdateToOneWithWhereWithoutEvaluacionesInput, NormaUpdateWithoutEvaluacionesInput>, NormaUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput> | EvaluacionArticuloCreateWithoutEvaluacionInput[] | EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput | EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutEvaluacionInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: EvaluacionArticuloCreateManyEvaluacionInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutEvaluacionInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutEvaluacionInput | EvaluacionArticuloUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
+  export type RequisitoClienteUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput> | RequisitoClienteCreateWithoutEvaluacionInput[] | RequisitoClienteUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEvaluacionInput | RequisitoClienteCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutEvaluacionInput | RequisitoClienteUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: RequisitoClienteCreateManyEvaluacionInputEnvelope
+    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    update?: RequisitoClienteUpdateWithWhereUniqueWithoutEvaluacionInput | RequisitoClienteUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutEvaluacionInput | RequisitoClienteUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput> | GrupoEvaluacionCreateWithoutEvaluacionInput[] | GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput | GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: GrupoEvaluacionUpsertWithWhereUniqueWithoutEvaluacionInput | GrupoEvaluacionUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: GrupoEvaluacionCreateManyEvaluacionInputEnvelope
+    set?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    disconnect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    delete?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    connect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    update?: GrupoEvaluacionUpdateWithWhereUniqueWithoutEvaluacionInput | GrupoEvaluacionUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: GrupoEvaluacionUpdateManyWithWhereWithoutEvaluacionInput | GrupoEvaluacionUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: GrupoEvaluacionScalarWhereInput | GrupoEvaluacionScalarWhereInput[]
+  }
+
+  export type EstadoUpdateOneWithoutEvaluacionesNestedInput = {
+    create?: XOR<EstadoCreateWithoutEvaluacionesInput, EstadoUncheckedCreateWithoutEvaluacionesInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutEvaluacionesInput
+    upsert?: EstadoUpsertWithoutEvaluacionesInput
+    disconnect?: EstadoWhereInput | boolean
+    delete?: EstadoWhereInput | boolean
+    connect?: EstadoWhereUniqueInput
+    update?: XOR<XOR<EstadoUpdateToOneWithWhereWithoutEvaluacionesInput, EstadoUpdateWithoutEvaluacionesInput>, EstadoUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput> | EvaluacionArticuloCreateWithoutEvaluacionInput[] | EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput | EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutEvaluacionInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: EvaluacionArticuloCreateManyEvaluacionInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutEvaluacionInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutEvaluacionInput | EvaluacionArticuloUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
+  export type RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput> | RequisitoClienteCreateWithoutEvaluacionInput[] | RequisitoClienteUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: RequisitoClienteCreateOrConnectWithoutEvaluacionInput | RequisitoClienteCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: RequisitoClienteUpsertWithWhereUniqueWithoutEvaluacionInput | RequisitoClienteUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: RequisitoClienteCreateManyEvaluacionInputEnvelope
+    set?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    disconnect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    delete?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    connect?: RequisitoClienteWhereUniqueInput | RequisitoClienteWhereUniqueInput[]
+    update?: RequisitoClienteUpdateWithWhereUniqueWithoutEvaluacionInput | RequisitoClienteUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: RequisitoClienteUpdateManyWithWhereWithoutEvaluacionInput | RequisitoClienteUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: RequisitoClienteScalarWhereInput | RequisitoClienteScalarWhereInput[]
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput> | GrupoEvaluacionCreateWithoutEvaluacionInput[] | GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput[]
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput | GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput[]
+    upsert?: GrupoEvaluacionUpsertWithWhereUniqueWithoutEvaluacionInput | GrupoEvaluacionUpsertWithWhereUniqueWithoutEvaluacionInput[]
+    createMany?: GrupoEvaluacionCreateManyEvaluacionInputEnvelope
+    set?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    disconnect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    delete?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    connect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
+    update?: GrupoEvaluacionUpdateWithWhereUniqueWithoutEvaluacionInput | GrupoEvaluacionUpdateWithWhereUniqueWithoutEvaluacionInput[]
+    updateMany?: GrupoEvaluacionUpdateManyWithWhereWithoutEvaluacionInput | GrupoEvaluacionUpdateManyWithWhereWithoutEvaluacionInput[]
+    deleteMany?: GrupoEvaluacionScalarWhereInput | GrupoEvaluacionScalarWhereInput[]
+  }
+
+  export type EvaluacionCreateNestedOneWithoutGruposInput = {
+    create?: XOR<EvaluacionCreateWithoutGruposInput, EvaluacionUncheckedCreateWithoutGruposInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutGruposInput
+    connect?: EvaluacionWhereUniqueInput
+  }
+
+  export type EvaluacionArticuloCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput> | EvaluacionArticuloCreateWithoutGrupoInput[] | EvaluacionArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutGrupoInput | EvaluacionArticuloCreateOrConnectWithoutGrupoInput[]
+    createMany?: EvaluacionArticuloCreateManyGrupoInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
+  export type EvaluacionArticuloUncheckedCreateNestedManyWithoutGrupoInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput> | EvaluacionArticuloCreateWithoutGrupoInput[] | EvaluacionArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutGrupoInput | EvaluacionArticuloCreateOrConnectWithoutGrupoInput[]
+    createMany?: EvaluacionArticuloCreateManyGrupoInputEnvelope
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type EvaluacionUpdateOneRequiredWithoutGruposNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutGruposInput, EvaluacionUncheckedCreateWithoutGruposInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutGruposInput
+    upsert?: EvaluacionUpsertWithoutGruposInput
+    connect?: EvaluacionWhereUniqueInput
+    update?: XOR<XOR<EvaluacionUpdateToOneWithWhereWithoutGruposInput, EvaluacionUpdateWithoutGruposInput>, EvaluacionUncheckedUpdateWithoutGruposInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput> | EvaluacionArticuloCreateWithoutGrupoInput[] | EvaluacionArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutGrupoInput | EvaluacionArticuloCreateOrConnectWithoutGrupoInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutGrupoInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: EvaluacionArticuloCreateManyGrupoInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutGrupoInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutGrupoInput | EvaluacionArticuloUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutGrupoNestedInput = {
+    create?: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput> | EvaluacionArticuloCreateWithoutGrupoInput[] | EvaluacionArticuloUncheckedCreateWithoutGrupoInput[]
+    connectOrCreate?: EvaluacionArticuloCreateOrConnectWithoutGrupoInput | EvaluacionArticuloCreateOrConnectWithoutGrupoInput[]
+    upsert?: EvaluacionArticuloUpsertWithWhereUniqueWithoutGrupoInput | EvaluacionArticuloUpsertWithWhereUniqueWithoutGrupoInput[]
+    createMany?: EvaluacionArticuloCreateManyGrupoInputEnvelope
+    set?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    disconnect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    delete?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    connect?: EvaluacionArticuloWhereUniqueInput | EvaluacionArticuloWhereUniqueInput[]
+    update?: EvaluacionArticuloUpdateWithWhereUniqueWithoutGrupoInput | EvaluacionArticuloUpdateWithWhereUniqueWithoutGrupoInput[]
+    updateMany?: EvaluacionArticuloUpdateManyWithWhereWithoutGrupoInput | EvaluacionArticuloUpdateManyWithWhereWithoutGrupoInput[]
+    deleteMany?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+  }
+
+  export type GrupoEvaluacionCreateNestedOneWithoutItemsInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutItemsInput, GrupoEvaluacionUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutItemsInput
+    connect?: GrupoEvaluacionWhereUniqueInput
+  }
+
+  export type ArticuloCreateNestedOneWithoutEvaluacionArticuloInput = {
+    create?: XOR<ArticuloCreateWithoutEvaluacionArticuloInput, ArticuloUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: ArticuloCreateOrConnectWithoutEvaluacionArticuloInput
+    connect?: ArticuloWhereUniqueInput
+  }
+
+  export type EstadoCreateNestedOneWithoutEvaluacionArticuloInput = {
+    create?: XOR<EstadoCreateWithoutEvaluacionArticuloInput, EstadoUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutEvaluacionArticuloInput
+    connect?: EstadoWhereUniqueInput
+  }
+
+  export type EvaluacionCreateNestedOneWithoutEvaluacionArticuloInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluacionArticuloInput, EvaluacionUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluacionArticuloInput
+    connect?: EvaluacionWhereUniqueInput
+  }
+
+  export type NullableEnumResultado3FieldUpdateOperationsInput = {
+    set?: $Enums.Resultado3 | null
+  }
+
+  export type NullableBytesFieldUpdateOperationsInput = {
+    set?: Uint8Array | null
+  }
+
+  export type GrupoEvaluacionUpdateOneWithoutItemsNestedInput = {
+    create?: XOR<GrupoEvaluacionCreateWithoutItemsInput, GrupoEvaluacionUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: GrupoEvaluacionCreateOrConnectWithoutItemsInput
+    upsert?: GrupoEvaluacionUpsertWithoutItemsInput
+    disconnect?: GrupoEvaluacionWhereInput | boolean
+    delete?: GrupoEvaluacionWhereInput | boolean
+    connect?: GrupoEvaluacionWhereUniqueInput
+    update?: XOR<XOR<GrupoEvaluacionUpdateToOneWithWhereWithoutItemsInput, GrupoEvaluacionUpdateWithoutItemsInput>, GrupoEvaluacionUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ArticuloUpdateOneWithoutEvaluacionArticuloNestedInput = {
+    create?: XOR<ArticuloCreateWithoutEvaluacionArticuloInput, ArticuloUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: ArticuloCreateOrConnectWithoutEvaluacionArticuloInput
+    upsert?: ArticuloUpsertWithoutEvaluacionArticuloInput
+    disconnect?: ArticuloWhereInput | boolean
+    delete?: ArticuloWhereInput | boolean
+    connect?: ArticuloWhereUniqueInput
+    update?: XOR<XOR<ArticuloUpdateToOneWithWhereWithoutEvaluacionArticuloInput, ArticuloUpdateWithoutEvaluacionArticuloInput>, ArticuloUncheckedUpdateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EstadoUpdateOneWithoutEvaluacionArticuloNestedInput = {
+    create?: XOR<EstadoCreateWithoutEvaluacionArticuloInput, EstadoUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: EstadoCreateOrConnectWithoutEvaluacionArticuloInput
+    upsert?: EstadoUpsertWithoutEvaluacionArticuloInput
+    disconnect?: EstadoWhereInput | boolean
+    delete?: EstadoWhereInput | boolean
+    connect?: EstadoWhereUniqueInput
+    update?: XOR<XOR<EstadoUpdateToOneWithWhereWithoutEvaluacionArticuloInput, EstadoUpdateWithoutEvaluacionArticuloInput>, EstadoUncheckedUpdateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EvaluacionUpdateOneWithoutEvaluacionArticuloNestedInput = {
+    create?: XOR<EvaluacionCreateWithoutEvaluacionArticuloInput, EvaluacionUncheckedCreateWithoutEvaluacionArticuloInput>
+    connectOrCreate?: EvaluacionCreateOrConnectWithoutEvaluacionArticuloInput
+    upsert?: EvaluacionUpsertWithoutEvaluacionArticuloInput
+    disconnect?: EvaluacionWhereInput | boolean
+    delete?: EvaluacionWhereInput | boolean
+    connect?: EvaluacionWhereUniqueInput
+    update?: XOR<XOR<EvaluacionUpdateToOneWithWhereWithoutEvaluacionArticuloInput, EvaluacionUpdateWithoutEvaluacionArticuloInput>, EvaluacionUncheckedUpdateWithoutEvaluacionArticuloInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -17569,20 +25220,6 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -17629,6 +25266,45 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedStringNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  }
+
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -17655,56 +25331,6 @@ export namespace Prisma {
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
-  }
-
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -17734,14 +25360,103 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumResultado3NullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Resultado3 | EnumResultado3FieldRefInput<$PrismaModel> | null
+    in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    not?: NestedEnumResultado3NullableFilter<$PrismaModel> | $Enums.Resultado3 | null
+  }
+
+  export type NestedBytesNullableFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
+  }
+
+  export type NestedEnumResultado3NullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Resultado3 | EnumResultado3FieldRefInput<$PrismaModel> | null
+    in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
+    not?: NestedEnumResultado3NullableWithAggregatesFilter<$PrismaModel> | $Enums.Resultado3 | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumResultado3NullableFilter<$PrismaModel>
+    _max?: NestedEnumResultado3NullableFilter<$PrismaModel>
+  }
+
+  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
   export type UsuarioCreateWithoutRolInput = {
     nombre: string
     email: string
     passwordHash: string
-    creadoEn?: Date | string
-    tokens?: RefreshTokenCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioUncheckedCreateWithoutRolInput = {
@@ -17749,10 +25464,11 @@ export namespace Prisma {
     nombre: string
     email: string
     passwordHash: string
-    creadoEn?: Date | string
-    tokens?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    clienteId?: number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
   export type UsuarioCreateOrConnectWithoutRolInput = {
@@ -17790,249 +25506,176 @@ export namespace Prisma {
     email?: StringFilter<"Usuario"> | string
     passwordHash?: StringFilter<"Usuario"> | string
     rolId?: IntFilter<"Usuario"> | number
-    creadoEn?: DateTimeFilter<"Usuario"> | Date | string
+    clienteId?: IntNullableFilter<"Usuario"> | number | null
   }
 
-  export type RolCreateWithoutUsuariosInput = {
-    nombre: string
-    descripcion?: string | null
-  }
-
-  export type RolUncheckedCreateWithoutUsuariosInput = {
-    id?: number
-    nombre: string
-    descripcion?: string | null
-  }
-
-  export type RolCreateOrConnectWithoutUsuariosInput = {
-    where: RolWhereUniqueInput
-    create: XOR<RolCreateWithoutUsuariosInput, RolUncheckedCreateWithoutUsuariosInput>
-  }
-
-  export type RefreshTokenCreateWithoutUsuarioInput = {
-    tokenHash: string
-    caducaEn: Date | string
-  }
-
-  export type RefreshTokenUncheckedCreateWithoutUsuarioInput = {
-    id?: number
-    tokenHash: string
-    caducaEn: Date | string
-  }
-
-  export type RefreshTokenCreateOrConnectWithoutUsuarioInput = {
-    where: RefreshTokenWhereUniqueInput
-    create: XOR<RefreshTokenCreateWithoutUsuarioInput, RefreshTokenUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type RefreshTokenCreateManyUsuarioInputEnvelope = {
-    data: RefreshTokenCreateManyUsuarioInput | RefreshTokenCreateManyUsuarioInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UsuarioClienteCreateWithoutUsuarioInput = {
-    cliente: ClienteCreateNestedOneWithoutUsuariosInput
-  }
-
-  export type UsuarioClienteUncheckedCreateWithoutUsuarioInput = {
-    clienteId: number
-  }
-
-  export type UsuarioClienteCreateOrConnectWithoutUsuarioInput = {
-    where: UsuarioClienteWhereUniqueInput
-    create: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type UsuarioClienteCreateManyUsuarioInputEnvelope = {
-    data: UsuarioClienteCreateManyUsuarioInput | UsuarioClienteCreateManyUsuarioInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type BitacoraEstadoCreateWithoutUsuarioInput = {
-    creadoEn?: Date | string
-    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
-    anterior?: EstadoCreateNestedOneWithoutBitacorasAnteriorInput
-    nuevo: EstadoCreateNestedOneWithoutBitacorasNuevoInput
-  }
-
-  export type BitacoraEstadoUncheckedCreateWithoutUsuarioInput = {
-    id?: number
-    reqClienteId: number
-    estadoAnterior?: number | null
-    estadoNuevo: number
-    creadoEn?: Date | string
-  }
-
-  export type BitacoraEstadoCreateOrConnectWithoutUsuarioInput = {
-    where: BitacoraEstadoWhereUniqueInput
-    create: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type BitacoraEstadoCreateManyUsuarioInputEnvelope = {
-    data: BitacoraEstadoCreateManyUsuarioInput | BitacoraEstadoCreateManyUsuarioInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type RolUpsertWithoutUsuariosInput = {
-    update: XOR<RolUpdateWithoutUsuariosInput, RolUncheckedUpdateWithoutUsuariosInput>
-    create: XOR<RolCreateWithoutUsuariosInput, RolUncheckedCreateWithoutUsuariosInput>
-    where?: RolWhereInput
-  }
-
-  export type RolUpdateToOneWithWhereWithoutUsuariosInput = {
-    where?: RolWhereInput
-    data: XOR<RolUpdateWithoutUsuariosInput, RolUncheckedUpdateWithoutUsuariosInput>
-  }
-
-  export type RolUpdateWithoutUsuariosInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type RolUncheckedUpdateWithoutUsuariosInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type RefreshTokenUpsertWithWhereUniqueWithoutUsuarioInput = {
-    where: RefreshTokenWhereUniqueInput
-    update: XOR<RefreshTokenUpdateWithoutUsuarioInput, RefreshTokenUncheckedUpdateWithoutUsuarioInput>
-    create: XOR<RefreshTokenCreateWithoutUsuarioInput, RefreshTokenUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type RefreshTokenUpdateWithWhereUniqueWithoutUsuarioInput = {
-    where: RefreshTokenWhereUniqueInput
-    data: XOR<RefreshTokenUpdateWithoutUsuarioInput, RefreshTokenUncheckedUpdateWithoutUsuarioInput>
-  }
-
-  export type RefreshTokenUpdateManyWithWhereWithoutUsuarioInput = {
-    where: RefreshTokenScalarWhereInput
-    data: XOR<RefreshTokenUpdateManyMutationInput, RefreshTokenUncheckedUpdateManyWithoutUsuarioInput>
-  }
-
-  export type RefreshTokenScalarWhereInput = {
-    AND?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
-    OR?: RefreshTokenScalarWhereInput[]
-    NOT?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
-    id?: IntFilter<"RefreshToken"> | number
-    usuarioId?: IntFilter<"RefreshToken"> | number
-    tokenHash?: StringFilter<"RefreshToken"> | string
-    caducaEn?: DateTimeFilter<"RefreshToken"> | Date | string
-  }
-
-  export type UsuarioClienteUpsertWithWhereUniqueWithoutUsuarioInput = {
-    where: UsuarioClienteWhereUniqueInput
-    update: XOR<UsuarioClienteUpdateWithoutUsuarioInput, UsuarioClienteUncheckedUpdateWithoutUsuarioInput>
-    create: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type UsuarioClienteUpdateWithWhereUniqueWithoutUsuarioInput = {
-    where: UsuarioClienteWhereUniqueInput
-    data: XOR<UsuarioClienteUpdateWithoutUsuarioInput, UsuarioClienteUncheckedUpdateWithoutUsuarioInput>
-  }
-
-  export type UsuarioClienteUpdateManyWithWhereWithoutUsuarioInput = {
-    where: UsuarioClienteScalarWhereInput
-    data: XOR<UsuarioClienteUpdateManyMutationInput, UsuarioClienteUncheckedUpdateManyWithoutUsuarioInput>
-  }
-
-  export type UsuarioClienteScalarWhereInput = {
-    AND?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
-    OR?: UsuarioClienteScalarWhereInput[]
-    NOT?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
-    usuarioId?: IntFilter<"UsuarioCliente"> | number
-    clienteId?: IntFilter<"UsuarioCliente"> | number
-  }
-
-  export type BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput = {
-    where: BitacoraEstadoWhereUniqueInput
-    update: XOR<BitacoraEstadoUpdateWithoutUsuarioInput, BitacoraEstadoUncheckedUpdateWithoutUsuarioInput>
-    create: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput>
-  }
-
-  export type BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput = {
-    where: BitacoraEstadoWhereUniqueInput
-    data: XOR<BitacoraEstadoUpdateWithoutUsuarioInput, BitacoraEstadoUncheckedUpdateWithoutUsuarioInput>
-  }
-
-  export type BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput = {
-    where: BitacoraEstadoScalarWhereInput
-    data: XOR<BitacoraEstadoUpdateManyMutationInput, BitacoraEstadoUncheckedUpdateManyWithoutUsuarioInput>
-  }
-
-  export type BitacoraEstadoScalarWhereInput = {
-    AND?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
-    OR?: BitacoraEstadoScalarWhereInput[]
-    NOT?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
-    id?: IntFilter<"BitacoraEstado"> | number
-    reqClienteId?: IntFilter<"BitacoraEstado"> | number
-    estadoAnterior?: IntNullableFilter<"BitacoraEstado"> | number | null
-    estadoNuevo?: IntFilter<"BitacoraEstado"> | number
-    usuarioId?: IntFilter<"BitacoraEstado"> | number
-    creadoEn?: DateTimeFilter<"BitacoraEstado"> | Date | string
-  }
-
-  export type UsuarioCreateWithoutTokensInput = {
+  export type UsuarioCreateWithoutRefreshTokenInput = {
     nombre: string
     email: string
     passwordHash: string
-    creadoEn?: Date | string
-    rol: RolCreateNestedOneWithoutUsuariosInput
-    clientes?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
   }
 
-  export type UsuarioUncheckedCreateWithoutTokensInput = {
+  export type UsuarioUncheckedCreateWithoutRefreshTokenInput = {
     id?: number
     nombre: string
     email: string
     passwordHash: string
     rolId: number
-    creadoEn?: Date | string
-    clientes?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    clienteId?: number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
-  export type UsuarioCreateOrConnectWithoutTokensInput = {
+  export type UsuarioCreateOrConnectWithoutRefreshTokenInput = {
     where: UsuarioWhereUniqueInput
-    create: XOR<UsuarioCreateWithoutTokensInput, UsuarioUncheckedCreateWithoutTokensInput>
+    create: XOR<UsuarioCreateWithoutRefreshTokenInput, UsuarioUncheckedCreateWithoutRefreshTokenInput>
   }
 
-  export type UsuarioUpsertWithoutTokensInput = {
-    update: XOR<UsuarioUpdateWithoutTokensInput, UsuarioUncheckedUpdateWithoutTokensInput>
-    create: XOR<UsuarioCreateWithoutTokensInput, UsuarioUncheckedCreateWithoutTokensInput>
+  export type UsuarioUpsertWithoutRefreshTokenInput = {
+    update: XOR<UsuarioUpdateWithoutRefreshTokenInput, UsuarioUncheckedUpdateWithoutRefreshTokenInput>
+    create: XOR<UsuarioCreateWithoutRefreshTokenInput, UsuarioUncheckedCreateWithoutRefreshTokenInput>
     where?: UsuarioWhereInput
   }
 
-  export type UsuarioUpdateToOneWithWhereWithoutTokensInput = {
+  export type UsuarioUpdateToOneWithWhereWithoutRefreshTokenInput = {
     where?: UsuarioWhereInput
-    data: XOR<UsuarioUpdateWithoutTokensInput, UsuarioUncheckedUpdateWithoutTokensInput>
+    data: XOR<UsuarioUpdateWithoutRefreshTokenInput, UsuarioUncheckedUpdateWithoutRefreshTokenInput>
   }
 
-  export type UsuarioUpdateWithoutTokensInput = {
+  export type UsuarioUpdateWithoutRefreshTokenInput = {
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    rol?: RolUpdateOneRequiredWithoutUsuariosNestedInput
-    clientes?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
   }
 
-  export type UsuarioUncheckedUpdateWithoutTokensInput = {
+  export type UsuarioUncheckedUpdateWithoutRefreshTokenInput = {
     id?: IntFieldUpdateOperationsInput | number
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
     rolId?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    clientes?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type EvaluacionCreateWithoutClienteInput = {
+    lugar: string
+    creadoEn?: Date | string
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutClienteInput = {
+    id?: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutClienteInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput>
+  }
+
+  export type EvaluacionCreateManyClienteInputEnvelope = {
+    data: EvaluacionCreateManyClienteInput | EvaluacionCreateManyClienteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RequisitoClienteCreateWithoutClienteInput = {
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
+    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    evaluacion?: EvaluacionCreateNestedOneWithoutRequisitoClienteInput
+  }
+
+  export type RequisitoClienteUncheckedCreateWithoutClienteInput = {
+    id?: number
+    articuloId: number
+    estadoId?: number | null
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
+    bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
+  }
+
+  export type RequisitoClienteCreateOrConnectWithoutClienteInput = {
+    where: RequisitoClienteWhereUniqueInput
+    create: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput>
+  }
+
+  export type RequisitoClienteCreateManyClienteInputEnvelope = {
+    data: RequisitoClienteCreateManyClienteInput | RequisitoClienteCreateManyClienteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UsuarioCreateWithoutClienteInput = {
+    nombre: string
+    email: string
+    passwordHash: string
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutClienteInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutClienteInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput>
+  }
+
+  export type UsuarioCreateManyClienteInputEnvelope = {
+    data: UsuarioCreateManyClienteInput | UsuarioCreateManyClienteInput[]
+    skipDuplicates?: boolean
   }
 
   export type UsuarioClienteCreateWithoutClienteInput = {
-    usuario: UsuarioCreateNestedOneWithoutClientesInput
+    usuario: UsuarioCreateNestedOneWithoutUsuarioClienteInput
   }
 
   export type UsuarioClienteUncheckedCreateWithoutClienteInput = {
@@ -18049,53 +25692,33 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type RequisitoClienteCreateWithoutClienteInput = {
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
-    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
-    estado?: EstadoCreateNestedOneWithoutRequisitosInput
-    bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+  export type EvaluacionUpsertWithWhereUniqueWithoutClienteInput = {
+    where: EvaluacionWhereUniqueInput
+    update: XOR<EvaluacionUpdateWithoutClienteInput, EvaluacionUncheckedUpdateWithoutClienteInput>
+    create: XOR<EvaluacionCreateWithoutClienteInput, EvaluacionUncheckedCreateWithoutClienteInput>
   }
 
-  export type RequisitoClienteUncheckedCreateWithoutClienteInput = {
-    id?: number
-    articuloId: number
-    estadoId?: number | null
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
-    bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
+  export type EvaluacionUpdateWithWhereUniqueWithoutClienteInput = {
+    where: EvaluacionWhereUniqueInput
+    data: XOR<EvaluacionUpdateWithoutClienteInput, EvaluacionUncheckedUpdateWithoutClienteInput>
   }
 
-  export type RequisitoClienteCreateOrConnectWithoutClienteInput = {
-    where: RequisitoClienteWhereUniqueInput
-    create: XOR<RequisitoClienteCreateWithoutClienteInput, RequisitoClienteUncheckedCreateWithoutClienteInput>
+  export type EvaluacionUpdateManyWithWhereWithoutClienteInput = {
+    where: EvaluacionScalarWhereInput
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyWithoutClienteInput>
   }
 
-  export type RequisitoClienteCreateManyClienteInputEnvelope = {
-    data: RequisitoClienteCreateManyClienteInput | RequisitoClienteCreateManyClienteInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput = {
-    where: UsuarioClienteWhereUniqueInput
-    update: XOR<UsuarioClienteUpdateWithoutClienteInput, UsuarioClienteUncheckedUpdateWithoutClienteInput>
-    create: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput>
-  }
-
-  export type UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput = {
-    where: UsuarioClienteWhereUniqueInput
-    data: XOR<UsuarioClienteUpdateWithoutClienteInput, UsuarioClienteUncheckedUpdateWithoutClienteInput>
-  }
-
-  export type UsuarioClienteUpdateManyWithWhereWithoutClienteInput = {
-    where: UsuarioClienteScalarWhereInput
-    data: XOR<UsuarioClienteUpdateManyMutationInput, UsuarioClienteUncheckedUpdateManyWithoutClienteInput>
+  export type EvaluacionScalarWhereInput = {
+    AND?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+    OR?: EvaluacionScalarWhereInput[]
+    NOT?: EvaluacionScalarWhereInput | EvaluacionScalarWhereInput[]
+    id?: IntFilter<"Evaluacion"> | number
+    clienteId?: IntFilter<"Evaluacion"> | number
+    normaId?: IntFilter<"Evaluacion"> | number
+    evaluadorId?: IntFilter<"Evaluacion"> | number
+    lugar?: StringFilter<"Evaluacion"> | string
+    creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    estadoId?: IntNullableFilter<"Evaluacion"> | number | null
   }
 
   export type RequisitoClienteUpsertWithWhereUniqueWithoutClienteInput = {
@@ -18127,32 +25750,127 @@ export namespace Prisma {
     evidenciaUrl?: StringNullableFilter<"RequisitoCliente"> | string | null
     observaciones?: StringNullableFilter<"RequisitoCliente"> | string | null
     actualizadoEn?: DateTimeFilter<"RequisitoCliente"> | Date | string
+    cumplimiento?: BoolNullableFilter<"RequisitoCliente"> | boolean | null
+    evaluacionId?: IntNullableFilter<"RequisitoCliente"> | number | null
   }
 
-  export type UsuarioCreateWithoutClientesInput = {
-    nombre: string
-    email: string
-    passwordHash: string
-    creadoEn?: Date | string
-    rol: RolCreateNestedOneWithoutUsuariosInput
-    tokens?: RefreshTokenCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioUncheckedCreateWithoutClientesInput = {
-    id?: number
-    nombre: string
-    email: string
-    passwordHash: string
-    rolId: number
-    creadoEn?: Date | string
-    tokens?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
-    bitacoras?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
-  }
-
-  export type UsuarioCreateOrConnectWithoutClientesInput = {
+  export type UsuarioUpsertWithWhereUniqueWithoutClienteInput = {
     where: UsuarioWhereUniqueInput
-    create: XOR<UsuarioCreateWithoutClientesInput, UsuarioUncheckedCreateWithoutClientesInput>
+    update: XOR<UsuarioUpdateWithoutClienteInput, UsuarioUncheckedUpdateWithoutClienteInput>
+    create: XOR<UsuarioCreateWithoutClienteInput, UsuarioUncheckedCreateWithoutClienteInput>
+  }
+
+  export type UsuarioUpdateWithWhereUniqueWithoutClienteInput = {
+    where: UsuarioWhereUniqueInput
+    data: XOR<UsuarioUpdateWithoutClienteInput, UsuarioUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type UsuarioUpdateManyWithWhereWithoutClienteInput = {
+    where: UsuarioScalarWhereInput
+    data: XOR<UsuarioUpdateManyMutationInput, UsuarioUncheckedUpdateManyWithoutClienteInput>
+  }
+
+  export type UsuarioClienteUpsertWithWhereUniqueWithoutClienteInput = {
+    where: UsuarioClienteWhereUniqueInput
+    update: XOR<UsuarioClienteUpdateWithoutClienteInput, UsuarioClienteUncheckedUpdateWithoutClienteInput>
+    create: XOR<UsuarioClienteCreateWithoutClienteInput, UsuarioClienteUncheckedCreateWithoutClienteInput>
+  }
+
+  export type UsuarioClienteUpdateWithWhereUniqueWithoutClienteInput = {
+    where: UsuarioClienteWhereUniqueInput
+    data: XOR<UsuarioClienteUpdateWithoutClienteInput, UsuarioClienteUncheckedUpdateWithoutClienteInput>
+  }
+
+  export type UsuarioClienteUpdateManyWithWhereWithoutClienteInput = {
+    where: UsuarioClienteScalarWhereInput
+    data: XOR<UsuarioClienteUpdateManyMutationInput, UsuarioClienteUncheckedUpdateManyWithoutClienteInput>
+  }
+
+  export type UsuarioClienteScalarWhereInput = {
+    AND?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
+    OR?: UsuarioClienteScalarWhereInput[]
+    NOT?: UsuarioClienteScalarWhereInput | UsuarioClienteScalarWhereInput[]
+    usuarioId?: IntFilter<"UsuarioCliente"> | number
+    clienteId?: IntFilter<"UsuarioCliente"> | number
+  }
+
+  export type BitacoraEstadoCreateWithoutUsuarioInput = {
+    creadoEn?: Date | string
+    anterior?: EstadoCreateNestedOneWithoutBitacorasAnteriorInput
+    nuevo: EstadoCreateNestedOneWithoutBitacorasNuevoInput
+    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
+  }
+
+  export type BitacoraEstadoUncheckedCreateWithoutUsuarioInput = {
+    id?: number
+    reqClienteId: number
+    estadoAnterior?: number | null
+    estadoNuevo: number
+    creadoEn?: Date | string
+  }
+
+  export type BitacoraEstadoCreateOrConnectWithoutUsuarioInput = {
+    where: BitacoraEstadoWhereUniqueInput
+    create: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type BitacoraEstadoCreateManyUsuarioInputEnvelope = {
+    data: BitacoraEstadoCreateManyUsuarioInput | BitacoraEstadoCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EvaluacionCreateWithoutEvaluadorInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutEvaluadorInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutEvaluadorInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput>
+  }
+
+  export type EvaluacionCreateManyEvaluadorInputEnvelope = {
+    data: EvaluacionCreateManyEvaluadorInput | EvaluacionCreateManyEvaluadorInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RefreshTokenCreateWithoutUsuarioInput = {
+    tokenHash: string
+    caducaEn: Date | string
+  }
+
+  export type RefreshTokenUncheckedCreateWithoutUsuarioInput = {
+    id?: number
+    tokenHash: string
+    caducaEn: Date | string
+  }
+
+  export type RefreshTokenCreateOrConnectWithoutUsuarioInput = {
+    where: RefreshTokenWhereUniqueInput
+    create: XOR<RefreshTokenCreateWithoutUsuarioInput, RefreshTokenUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type RefreshTokenCreateManyUsuarioInputEnvelope = {
+    data: RefreshTokenCreateManyUsuarioInput | RefreshTokenCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClienteCreateWithoutUsuariosInput = {
@@ -18162,8 +25880,9 @@ export namespace Prisma {
     contactoNombre?: string | null
     contactoEmail?: string | null
     contactoTel?: string | null
-    creadoEn?: Date | string
-    requisitos?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    Evaluacion?: EvaluacionCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteUncheckedCreateWithoutUsuariosInput = {
@@ -18174,8 +25893,9 @@ export namespace Prisma {
     contactoNombre?: string | null
     contactoEmail?: string | null
     contactoTel?: string | null
-    creadoEn?: Date | string
-    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    Evaluacion?: EvaluacionUncheckedCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
   }
 
   export type ClienteCreateOrConnectWithoutUsuariosInput = {
@@ -18183,36 +25903,106 @@ export namespace Prisma {
     create: XOR<ClienteCreateWithoutUsuariosInput, ClienteUncheckedCreateWithoutUsuariosInput>
   }
 
-  export type UsuarioUpsertWithoutClientesInput = {
-    update: XOR<UsuarioUpdateWithoutClientesInput, UsuarioUncheckedUpdateWithoutClientesInput>
-    create: XOR<UsuarioCreateWithoutClientesInput, UsuarioUncheckedCreateWithoutClientesInput>
-    where?: UsuarioWhereInput
+  export type RolCreateWithoutUsuarioInput = {
+    nombre: string
   }
 
-  export type UsuarioUpdateToOneWithWhereWithoutClientesInput = {
-    where?: UsuarioWhereInput
-    data: XOR<UsuarioUpdateWithoutClientesInput, UsuarioUncheckedUpdateWithoutClientesInput>
+  export type RolUncheckedCreateWithoutUsuarioInput = {
+    id?: number
+    nombre: string
   }
 
-  export type UsuarioUpdateWithoutClientesInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    rol?: RolUpdateOneRequiredWithoutUsuariosNestedInput
-    tokens?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+  export type RolCreateOrConnectWithoutUsuarioInput = {
+    where: RolWhereUniqueInput
+    create: XOR<RolCreateWithoutUsuarioInput, RolUncheckedCreateWithoutUsuarioInput>
   }
 
-  export type UsuarioUncheckedUpdateWithoutClientesInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    email?: StringFieldUpdateOperationsInput | string
-    passwordHash?: StringFieldUpdateOperationsInput | string
-    rolId?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    tokens?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+  export type UsuarioClienteCreateWithoutUsuarioInput = {
+    cliente: ClienteCreateNestedOneWithoutUsuarioClienteInput
+  }
+
+  export type UsuarioClienteUncheckedCreateWithoutUsuarioInput = {
+    clienteId: number
+  }
+
+  export type UsuarioClienteCreateOrConnectWithoutUsuarioInput = {
+    where: UsuarioClienteWhereUniqueInput
+    create: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type UsuarioClienteCreateManyUsuarioInputEnvelope = {
+    data: UsuarioClienteCreateManyUsuarioInput | UsuarioClienteCreateManyUsuarioInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BitacoraEstadoUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: BitacoraEstadoWhereUniqueInput
+    update: XOR<BitacoraEstadoUpdateWithoutUsuarioInput, BitacoraEstadoUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<BitacoraEstadoCreateWithoutUsuarioInput, BitacoraEstadoUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type BitacoraEstadoUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: BitacoraEstadoWhereUniqueInput
+    data: XOR<BitacoraEstadoUpdateWithoutUsuarioInput, BitacoraEstadoUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type BitacoraEstadoUpdateManyWithWhereWithoutUsuarioInput = {
+    where: BitacoraEstadoScalarWhereInput
+    data: XOR<BitacoraEstadoUpdateManyMutationInput, BitacoraEstadoUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type BitacoraEstadoScalarWhereInput = {
+    AND?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
+    OR?: BitacoraEstadoScalarWhereInput[]
+    NOT?: BitacoraEstadoScalarWhereInput | BitacoraEstadoScalarWhereInput[]
+    id?: IntFilter<"BitacoraEstado"> | number
+    reqClienteId?: IntFilter<"BitacoraEstado"> | number
+    estadoAnterior?: IntNullableFilter<"BitacoraEstado"> | number | null
+    estadoNuevo?: IntFilter<"BitacoraEstado"> | number
+    usuarioId?: IntFilter<"BitacoraEstado"> | number
+    creadoEn?: DateTimeFilter<"BitacoraEstado"> | Date | string
+  }
+
+  export type EvaluacionUpsertWithWhereUniqueWithoutEvaluadorInput = {
+    where: EvaluacionWhereUniqueInput
+    update: XOR<EvaluacionUpdateWithoutEvaluadorInput, EvaluacionUncheckedUpdateWithoutEvaluadorInput>
+    create: XOR<EvaluacionCreateWithoutEvaluadorInput, EvaluacionUncheckedCreateWithoutEvaluadorInput>
+  }
+
+  export type EvaluacionUpdateWithWhereUniqueWithoutEvaluadorInput = {
+    where: EvaluacionWhereUniqueInput
+    data: XOR<EvaluacionUpdateWithoutEvaluadorInput, EvaluacionUncheckedUpdateWithoutEvaluadorInput>
+  }
+
+  export type EvaluacionUpdateManyWithWhereWithoutEvaluadorInput = {
+    where: EvaluacionScalarWhereInput
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyWithoutEvaluadorInput>
+  }
+
+  export type RefreshTokenUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: RefreshTokenWhereUniqueInput
+    update: XOR<RefreshTokenUpdateWithoutUsuarioInput, RefreshTokenUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<RefreshTokenCreateWithoutUsuarioInput, RefreshTokenUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type RefreshTokenUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: RefreshTokenWhereUniqueInput
+    data: XOR<RefreshTokenUpdateWithoutUsuarioInput, RefreshTokenUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type RefreshTokenUpdateManyWithWhereWithoutUsuarioInput = {
+    where: RefreshTokenScalarWhereInput
+    data: XOR<RefreshTokenUpdateManyMutationInput, RefreshTokenUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type RefreshTokenScalarWhereInput = {
+    AND?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+    OR?: RefreshTokenScalarWhereInput[]
+    NOT?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+    id?: IntFilter<"RefreshToken"> | number
+    usuarioId?: IntFilter<"RefreshToken"> | number
+    tokenHash?: StringFilter<"RefreshToken"> | string
+    caducaEn?: DateTimeFilter<"RefreshToken"> | Date | string
   }
 
   export type ClienteUpsertWithoutUsuariosInput = {
@@ -18233,8 +26023,9 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisitos?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    Evaluacion?: EvaluacionUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutClienteNestedInput
   }
 
   export type ClienteUncheckedUpdateWithoutUsuariosInput = {
@@ -18245,8 +26036,173 @@ export namespace Prisma {
     contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
     contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
     contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    Evaluacion?: EvaluacionUncheckedUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type RolUpsertWithoutUsuarioInput = {
+    update: XOR<RolUpdateWithoutUsuarioInput, RolUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<RolCreateWithoutUsuarioInput, RolUncheckedCreateWithoutUsuarioInput>
+    where?: RolWhereInput
+  }
+
+  export type RolUpdateToOneWithWhereWithoutUsuarioInput = {
+    where?: RolWhereInput
+    data: XOR<RolUpdateWithoutUsuarioInput, RolUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type RolUpdateWithoutUsuarioInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RolUncheckedUpdateWithoutUsuarioInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type UsuarioClienteUpsertWithWhereUniqueWithoutUsuarioInput = {
+    where: UsuarioClienteWhereUniqueInput
+    update: XOR<UsuarioClienteUpdateWithoutUsuarioInput, UsuarioClienteUncheckedUpdateWithoutUsuarioInput>
+    create: XOR<UsuarioClienteCreateWithoutUsuarioInput, UsuarioClienteUncheckedCreateWithoutUsuarioInput>
+  }
+
+  export type UsuarioClienteUpdateWithWhereUniqueWithoutUsuarioInput = {
+    where: UsuarioClienteWhereUniqueInput
+    data: XOR<UsuarioClienteUpdateWithoutUsuarioInput, UsuarioClienteUncheckedUpdateWithoutUsuarioInput>
+  }
+
+  export type UsuarioClienteUpdateManyWithWhereWithoutUsuarioInput = {
+    where: UsuarioClienteScalarWhereInput
+    data: XOR<UsuarioClienteUpdateManyMutationInput, UsuarioClienteUncheckedUpdateManyWithoutUsuarioInput>
+  }
+
+  export type ClienteCreateWithoutUsuarioClienteInput = {
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    Evaluacion?: EvaluacionCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutUsuarioClienteInput = {
+    id?: number
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    Evaluacion?: EvaluacionUncheckedCreateNestedManyWithoutClienteInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutUsuarioClienteInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutUsuarioClienteInput, ClienteUncheckedCreateWithoutUsuarioClienteInput>
+  }
+
+  export type UsuarioCreateWithoutUsuarioClienteInput = {
+    nombre: string
+    email: string
+    passwordHash: string
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutUsuarioClienteInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    clienteId?: number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutUsuarioClienteInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutUsuarioClienteInput, UsuarioUncheckedCreateWithoutUsuarioClienteInput>
+  }
+
+  export type ClienteUpsertWithoutUsuarioClienteInput = {
+    update: XOR<ClienteUpdateWithoutUsuarioClienteInput, ClienteUncheckedUpdateWithoutUsuarioClienteInput>
+    create: XOR<ClienteCreateWithoutUsuarioClienteInput, ClienteUncheckedCreateWithoutUsuarioClienteInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutUsuarioClienteInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutUsuarioClienteInput, ClienteUncheckedUpdateWithoutUsuarioClienteInput>
+  }
+
+  export type ClienteUpdateWithoutUsuarioClienteInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    Evaluacion?: EvaluacionUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutUsuarioClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    Evaluacion?: EvaluacionUncheckedUpdateManyWithoutClienteNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type UsuarioUpsertWithoutUsuarioClienteInput = {
+    update: XOR<UsuarioUpdateWithoutUsuarioClienteInput, UsuarioUncheckedUpdateWithoutUsuarioClienteInput>
+    create: XOR<UsuarioCreateWithoutUsuarioClienteInput, UsuarioUncheckedCreateWithoutUsuarioClienteInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutUsuarioClienteInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutUsuarioClienteInput, UsuarioUncheckedUpdateWithoutUsuarioClienteInput>
+  }
+
+  export type UsuarioUpdateWithoutUsuarioClienteInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutUsuarioClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type NormaCreateWithoutTipoInput = {
@@ -18256,6 +26212,8 @@ export namespace Prisma {
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
     articulos?: ArticuloCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoCreateNestedManyWithoutNormaInput
   }
 
   export type NormaUncheckedCreateWithoutTipoInput = {
@@ -18266,6 +26224,8 @@ export namespace Prisma {
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
     articulos?: ArticuloUncheckedCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoUncheckedCreateNestedManyWithoutNormaInput
   }
 
   export type NormaCreateOrConnectWithoutTipoInput = {
@@ -18307,6 +26267,97 @@ export namespace Prisma {
     urlOficial?: StringNullableFilter<"Norma"> | string | null
   }
 
+  export type ArticuloCreateWithoutNormaInput = {
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
+    requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloUncheckedCreateWithoutNormaInput = {
+    id?: number
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
+    requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloCreateOrConnectWithoutNormaInput = {
+    where: ArticuloWhereUniqueInput
+    create: XOR<ArticuloCreateWithoutNormaInput, ArticuloUncheckedCreateWithoutNormaInput>
+  }
+
+  export type ArticuloCreateManyNormaInputEnvelope = {
+    data: ArticuloCreateManyNormaInput | ArticuloCreateManyNormaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EvaluacionCreateWithoutNormaInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutNormaInput = {
+    id?: number
+    clienteId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutNormaInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput>
+  }
+
+  export type EvaluacionCreateManyNormaInputEnvelope = {
+    data: EvaluacionCreateManyNormaInput | EvaluacionCreateManyNormaInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NormaGrupoCreateWithoutNormaInput = {
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+    articulos?: ArticuloCreateNestedManyWithoutGrupoInput
+  }
+
+  export type NormaGrupoUncheckedCreateWithoutNormaInput = {
+    id?: number
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+    articulos?: ArticuloUncheckedCreateNestedManyWithoutGrupoInput
+  }
+
+  export type NormaGrupoCreateOrConnectWithoutNormaInput = {
+    where: NormaGrupoWhereUniqueInput
+    create: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput>
+  }
+
+  export type NormaGrupoCreateManyNormaInputEnvelope = {
+    data: NormaGrupoCreateManyNormaInput | NormaGrupoCreateManyNormaInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TipoRequisitoCreateWithoutNormasInput = {
     nombre: string
     descripcion?: string | null
@@ -18321,53 +26372,6 @@ export namespace Prisma {
   export type TipoRequisitoCreateOrConnectWithoutNormasInput = {
     where: TipoRequisitoWhereUniqueInput
     create: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
-  }
-
-  export type ArticuloCreateWithoutNormaInput = {
-    numero?: string | null
-    titulo?: string | null
-    texto?: string | null
-    requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
-  }
-
-  export type ArticuloUncheckedCreateWithoutNormaInput = {
-    id?: number
-    numero?: string | null
-    titulo?: string | null
-    texto?: string | null
-    requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
-  }
-
-  export type ArticuloCreateOrConnectWithoutNormaInput = {
-    where: ArticuloWhereUniqueInput
-    create: XOR<ArticuloCreateWithoutNormaInput, ArticuloUncheckedCreateWithoutNormaInput>
-  }
-
-  export type ArticuloCreateManyNormaInputEnvelope = {
-    data: ArticuloCreateManyNormaInput | ArticuloCreateManyNormaInput[]
-    skipDuplicates?: boolean
-  }
-
-  export type TipoRequisitoUpsertWithoutNormasInput = {
-    update: XOR<TipoRequisitoUpdateWithoutNormasInput, TipoRequisitoUncheckedUpdateWithoutNormasInput>
-    create: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
-    where?: TipoRequisitoWhereInput
-  }
-
-  export type TipoRequisitoUpdateToOneWithWhereWithoutNormasInput = {
-    where?: TipoRequisitoWhereInput
-    data: XOR<TipoRequisitoUpdateWithoutNormasInput, TipoRequisitoUncheckedUpdateWithoutNormasInput>
-  }
-
-  export type TipoRequisitoUpdateWithoutNormasInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
-  }
-
-  export type TipoRequisitoUncheckedUpdateWithoutNormasInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ArticuloUpsertWithWhereUniqueWithoutNormaInput = {
@@ -18395,6 +26399,94 @@ export namespace Prisma {
     numero?: StringNullableFilter<"Articulo"> | string | null
     titulo?: StringNullableFilter<"Articulo"> | string | null
     texto?: StringNullableFilter<"Articulo"> | string | null
+    modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
+    contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
+    grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
+  }
+
+  export type EvaluacionUpsertWithWhereUniqueWithoutNormaInput = {
+    where: EvaluacionWhereUniqueInput
+    update: XOR<EvaluacionUpdateWithoutNormaInput, EvaluacionUncheckedUpdateWithoutNormaInput>
+    create: XOR<EvaluacionCreateWithoutNormaInput, EvaluacionUncheckedCreateWithoutNormaInput>
+  }
+
+  export type EvaluacionUpdateWithWhereUniqueWithoutNormaInput = {
+    where: EvaluacionWhereUniqueInput
+    data: XOR<EvaluacionUpdateWithoutNormaInput, EvaluacionUncheckedUpdateWithoutNormaInput>
+  }
+
+  export type EvaluacionUpdateManyWithWhereWithoutNormaInput = {
+    where: EvaluacionScalarWhereInput
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyWithoutNormaInput>
+  }
+
+  export type NormaGrupoUpsertWithWhereUniqueWithoutNormaInput = {
+    where: NormaGrupoWhereUniqueInput
+    update: XOR<NormaGrupoUpdateWithoutNormaInput, NormaGrupoUncheckedUpdateWithoutNormaInput>
+    create: XOR<NormaGrupoCreateWithoutNormaInput, NormaGrupoUncheckedCreateWithoutNormaInput>
+  }
+
+  export type NormaGrupoUpdateWithWhereUniqueWithoutNormaInput = {
+    where: NormaGrupoWhereUniqueInput
+    data: XOR<NormaGrupoUpdateWithoutNormaInput, NormaGrupoUncheckedUpdateWithoutNormaInput>
+  }
+
+  export type NormaGrupoUpdateManyWithWhereWithoutNormaInput = {
+    where: NormaGrupoScalarWhereInput
+    data: XOR<NormaGrupoUpdateManyMutationInput, NormaGrupoUncheckedUpdateManyWithoutNormaInput>
+  }
+
+  export type NormaGrupoScalarWhereInput = {
+    AND?: NormaGrupoScalarWhereInput | NormaGrupoScalarWhereInput[]
+    OR?: NormaGrupoScalarWhereInput[]
+    NOT?: NormaGrupoScalarWhereInput | NormaGrupoScalarWhereInput[]
+    id?: IntFilter<"NormaGrupo"> | number
+    normaId?: IntFilter<"NormaGrupo"> | number
+    nombre?: StringFilter<"NormaGrupo"> | string
+    orden?: IntNullableFilter<"NormaGrupo"> | number | null
+    descripcion?: StringNullableFilter<"NormaGrupo"> | string | null
+  }
+
+  export type TipoRequisitoUpsertWithoutNormasInput = {
+    update: XOR<TipoRequisitoUpdateWithoutNormasInput, TipoRequisitoUncheckedUpdateWithoutNormasInput>
+    create: XOR<TipoRequisitoCreateWithoutNormasInput, TipoRequisitoUncheckedCreateWithoutNormasInput>
+    where?: TipoRequisitoWhereInput
+  }
+
+  export type TipoRequisitoUpdateToOneWithWhereWithoutNormasInput = {
+    where?: TipoRequisitoWhereInput
+    data: XOR<TipoRequisitoUpdateWithoutNormasInput, TipoRequisitoUncheckedUpdateWithoutNormasInput>
+  }
+
+  export type TipoRequisitoUpdateWithoutNormasInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type TipoRequisitoUncheckedUpdateWithoutNormasInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type NormaGrupoCreateWithoutArticulosInput = {
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+    norma: NormaCreateNestedOneWithoutGruposInput
+  }
+
+  export type NormaGrupoUncheckedCreateWithoutArticulosInput = {
+    id?: number
+    normaId: number
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
+  }
+
+  export type NormaGrupoCreateOrConnectWithoutArticulosInput = {
+    where: NormaGrupoWhereUniqueInput
+    create: XOR<NormaGrupoCreateWithoutArticulosInput, NormaGrupoUncheckedCreateWithoutArticulosInput>
   }
 
   export type NormaCreateWithoutArticulosInput = {
@@ -18403,6 +26495,8 @@ export namespace Prisma {
     descripcion?: string | null
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
+    evaluaciones?: EvaluacionCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoCreateNestedManyWithoutNormaInput
     tipo: TipoRequisitoCreateNestedOneWithoutNormasInput
   }
 
@@ -18414,11 +26508,50 @@ export namespace Prisma {
     descripcion?: string | null
     fechaPublicacion?: Date | string | null
     urlOficial?: string | null
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoUncheckedCreateNestedManyWithoutNormaInput
   }
 
   export type NormaCreateOrConnectWithoutArticulosInput = {
     where: NormaWhereUniqueInput
     create: XOR<NormaCreateWithoutArticulosInput, NormaUncheckedCreateWithoutArticulosInput>
+  }
+
+  export type EvaluacionArticuloCreateWithoutArticuloInput = {
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupo?: GrupoEvaluacionCreateNestedOneWithoutItemsInput
+    Estado?: EstadoCreateNestedOneWithoutEvaluacionArticuloInput
+    Evaluacion?: EvaluacionCreateNestedOneWithoutEvaluacionArticuloInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateWithoutArticuloInput = {
+    id?: number
+    evaluacionid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type EvaluacionArticuloCreateOrConnectWithoutArticuloInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    create: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput>
+  }
+
+  export type EvaluacionArticuloCreateManyArticuloInputEnvelope = {
+    data: EvaluacionArticuloCreateManyArticuloInput | EvaluacionArticuloCreateManyArticuloInput[]
+    skipDuplicates?: boolean
   }
 
   export type RequisitoClienteCreateWithoutArticuloInput = {
@@ -18427,9 +26560,11 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
-    cliente: ClienteCreateNestedOneWithoutRequisitosInput
-    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    cumplimiento?: boolean | null
     bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+    cliente: ClienteCreateNestedOneWithoutRequisitoClienteInput
+    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    evaluacion?: EvaluacionCreateNestedOneWithoutRequisitoClienteInput
   }
 
   export type RequisitoClienteUncheckedCreateWithoutArticuloInput = {
@@ -18441,6 +26576,8 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
     bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
   }
 
@@ -18452,6 +26589,32 @@ export namespace Prisma {
   export type RequisitoClienteCreateManyArticuloInputEnvelope = {
     data: RequisitoClienteCreateManyArticuloInput | RequisitoClienteCreateManyArticuloInput[]
     skipDuplicates?: boolean
+  }
+
+  export type NormaGrupoUpsertWithoutArticulosInput = {
+    update: XOR<NormaGrupoUpdateWithoutArticulosInput, NormaGrupoUncheckedUpdateWithoutArticulosInput>
+    create: XOR<NormaGrupoCreateWithoutArticulosInput, NormaGrupoUncheckedCreateWithoutArticulosInput>
+    where?: NormaGrupoWhereInput
+  }
+
+  export type NormaGrupoUpdateToOneWithWhereWithoutArticulosInput = {
+    where?: NormaGrupoWhereInput
+    data: XOR<NormaGrupoUpdateWithoutArticulosInput, NormaGrupoUncheckedUpdateWithoutArticulosInput>
+  }
+
+  export type NormaGrupoUpdateWithoutArticulosInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    norma?: NormaUpdateOneRequiredWithoutGruposNestedInput
+  }
+
+  export type NormaGrupoUncheckedUpdateWithoutArticulosInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type NormaUpsertWithoutArticulosInput = {
@@ -18471,6 +26634,8 @@ export namespace Prisma {
     descripcion?: NullableStringFieldUpdateOperationsInput | string | null
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluaciones?: EvaluacionUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUpdateManyWithoutNormaNestedInput
     tipo?: TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput
   }
 
@@ -18482,6 +26647,42 @@ export namespace Prisma {
     descripcion?: NullableStringFieldUpdateOperationsInput | string | null
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUncheckedUpdateManyWithoutNormaNestedInput
+  }
+
+  export type EvaluacionArticuloUpsertWithWhereUniqueWithoutArticuloInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    update: XOR<EvaluacionArticuloUpdateWithoutArticuloInput, EvaluacionArticuloUncheckedUpdateWithoutArticuloInput>
+    create: XOR<EvaluacionArticuloCreateWithoutArticuloInput, EvaluacionArticuloUncheckedCreateWithoutArticuloInput>
+  }
+
+  export type EvaluacionArticuloUpdateWithWhereUniqueWithoutArticuloInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    data: XOR<EvaluacionArticuloUpdateWithoutArticuloInput, EvaluacionArticuloUncheckedUpdateWithoutArticuloInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithWhereWithoutArticuloInput = {
+    where: EvaluacionArticuloScalarWhereInput
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyWithoutArticuloInput>
+  }
+
+  export type EvaluacionArticuloScalarWhereInput = {
+    AND?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+    OR?: EvaluacionArticuloScalarWhereInput[]
+    NOT?: EvaluacionArticuloScalarWhereInput | EvaluacionArticuloScalarWhereInput[]
+    id?: IntFilter<"EvaluacionArticulo"> | number
+    evaluacionid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    articuloid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    estadoid?: IntNullableFilter<"EvaluacionArticulo"> | number | null
+    cumple?: BoolNullableFilter<"EvaluacionArticulo"> | boolean | null
+    resultado3?: EnumResultado3NullableFilter<"EvaluacionArticulo"> | $Enums.Resultado3 | null
+    observaciones?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    fecharevision?: DateTimeNullableFilter<"EvaluacionArticulo"> | Date | string | null
+    evidencia?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagenUrl?: StringNullableFilter<"EvaluacionArticulo"> | string | null
+    imagen?: BytesNullableFilter<"EvaluacionArticulo"> | Uint8Array | null
+    grupoId?: IntNullableFilter<"EvaluacionArticulo"> | number | null
   }
 
   export type RequisitoClienteUpsertWithWhereUniqueWithoutArticuloInput = {
@@ -18500,44 +26701,122 @@ export namespace Prisma {
     data: XOR<RequisitoClienteUpdateManyMutationInput, RequisitoClienteUncheckedUpdateManyWithoutArticuloInput>
   }
 
-  export type RequisitoClienteCreateWithoutEstadoInput = {
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
-    cliente: ClienteCreateNestedOneWithoutRequisitosInput
-    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
-    bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+  export type NormaCreateWithoutGruposInput = {
+    codigo: string
+    titulo: string
+    descripcion?: string | null
+    fechaPublicacion?: Date | string | null
+    urlOficial?: string | null
+    articulos?: ArticuloCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutNormaInput
+    tipo: TipoRequisitoCreateNestedOneWithoutNormasInput
   }
 
-  export type RequisitoClienteUncheckedCreateWithoutEstadoInput = {
+  export type NormaUncheckedCreateWithoutGruposInput = {
     id?: number
-    clienteId: number
-    articuloId: number
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
-    bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
+    codigo: string
+    titulo: string
+    tipoId: number
+    descripcion?: string | null
+    fechaPublicacion?: Date | string | null
+    urlOficial?: string | null
+    articulos?: ArticuloUncheckedCreateNestedManyWithoutNormaInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutNormaInput
   }
 
-  export type RequisitoClienteCreateOrConnectWithoutEstadoInput = {
-    where: RequisitoClienteWhereUniqueInput
-    create: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput>
+  export type NormaCreateOrConnectWithoutGruposInput = {
+    where: NormaWhereUniqueInput
+    create: XOR<NormaCreateWithoutGruposInput, NormaUncheckedCreateWithoutGruposInput>
   }
 
-  export type RequisitoClienteCreateManyEstadoInputEnvelope = {
-    data: RequisitoClienteCreateManyEstadoInput | RequisitoClienteCreateManyEstadoInput[]
+  export type ArticuloCreateWithoutGrupoInput = {
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    norma: NormaCreateNestedOneWithoutArticulosInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
+    requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloUncheckedCreateWithoutGrupoInput = {
+    id?: number
+    normaId: number
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
+    requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloCreateOrConnectWithoutGrupoInput = {
+    where: ArticuloWhereUniqueInput
+    create: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type ArticuloCreateManyGrupoInputEnvelope = {
+    data: ArticuloCreateManyGrupoInput | ArticuloCreateManyGrupoInput[]
     skipDuplicates?: boolean
+  }
+
+  export type NormaUpsertWithoutGruposInput = {
+    update: XOR<NormaUpdateWithoutGruposInput, NormaUncheckedUpdateWithoutGruposInput>
+    create: XOR<NormaCreateWithoutGruposInput, NormaUncheckedCreateWithoutGruposInput>
+    where?: NormaWhereInput
+  }
+
+  export type NormaUpdateToOneWithWhereWithoutGruposInput = {
+    where?: NormaWhereInput
+    data: XOR<NormaUpdateWithoutGruposInput, NormaUncheckedUpdateWithoutGruposInput>
+  }
+
+  export type NormaUpdateWithoutGruposInput = {
+    codigo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutNormaNestedInput
+    tipo?: TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput
+  }
+
+  export type NormaUncheckedUpdateWithoutGruposInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    codigo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    tipoId?: IntFieldUpdateOperationsInput | number
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUncheckedUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutNormaNestedInput
+  }
+
+  export type ArticuloUpsertWithWhereUniqueWithoutGrupoInput = {
+    where: ArticuloWhereUniqueInput
+    update: XOR<ArticuloUpdateWithoutGrupoInput, ArticuloUncheckedUpdateWithoutGrupoInput>
+    create: XOR<ArticuloCreateWithoutGrupoInput, ArticuloUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type ArticuloUpdateWithWhereUniqueWithoutGrupoInput = {
+    where: ArticuloWhereUniqueInput
+    data: XOR<ArticuloUpdateWithoutGrupoInput, ArticuloUncheckedUpdateWithoutGrupoInput>
+  }
+
+  export type ArticuloUpdateManyWithWhereWithoutGrupoInput = {
+    where: ArticuloScalarWhereInput
+    data: XOR<ArticuloUpdateManyMutationInput, ArticuloUncheckedUpdateManyWithoutGrupoInput>
   }
 
   export type BitacoraEstadoCreateWithoutAnteriorInput = {
     creadoEn?: Date | string
-    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
     nuevo: EstadoCreateNestedOneWithoutBitacorasNuevoInput
-    usuario: UsuarioCreateNestedOneWithoutBitacorasInput
+    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
+    usuario: UsuarioCreateNestedOneWithoutBitacoraEstadoInput
   }
 
   export type BitacoraEstadoUncheckedCreateWithoutAnteriorInput = {
@@ -18560,9 +26839,9 @@ export namespace Prisma {
 
   export type BitacoraEstadoCreateWithoutNuevoInput = {
     creadoEn?: Date | string
-    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
     anterior?: EstadoCreateNestedOneWithoutBitacorasAnteriorInput
-    usuario: UsuarioCreateNestedOneWithoutBitacorasInput
+    requisito: RequisitoClienteCreateNestedOneWithoutBitacoraInput
+    usuario: UsuarioCreateNestedOneWithoutBitacoraEstadoInput
   }
 
   export type BitacoraEstadoUncheckedCreateWithoutNuevoInput = {
@@ -18583,20 +26862,111 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput = {
+  export type EvaluacionArticuloCreateWithoutEstadoInput = {
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupo?: GrupoEvaluacionCreateNestedOneWithoutItemsInput
+    Articulo?: ArticuloCreateNestedOneWithoutEvaluacionArticuloInput
+    Evaluacion?: EvaluacionCreateNestedOneWithoutEvaluacionArticuloInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateWithoutEstadoInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type EvaluacionArticuloCreateOrConnectWithoutEstadoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    create: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput>
+  }
+
+  export type EvaluacionArticuloCreateManyEstadoInputEnvelope = {
+    data: EvaluacionArticuloCreateManyEstadoInput | EvaluacionArticuloCreateManyEstadoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RequisitoClienteCreateWithoutEstadoInput = {
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
+    cliente: ClienteCreateNestedOneWithoutRequisitoClienteInput
+    evaluacion?: EvaluacionCreateNestedOneWithoutRequisitoClienteInput
+  }
+
+  export type RequisitoClienteUncheckedCreateWithoutEstadoInput = {
+    id?: number
+    clienteId: number
+    articuloId: number
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
+    bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
+  }
+
+  export type RequisitoClienteCreateOrConnectWithoutEstadoInput = {
     where: RequisitoClienteWhereUniqueInput
-    update: XOR<RequisitoClienteUpdateWithoutEstadoInput, RequisitoClienteUncheckedUpdateWithoutEstadoInput>
     create: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput>
   }
 
-  export type RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput = {
-    where: RequisitoClienteWhereUniqueInput
-    data: XOR<RequisitoClienteUpdateWithoutEstadoInput, RequisitoClienteUncheckedUpdateWithoutEstadoInput>
+  export type RequisitoClienteCreateManyEstadoInputEnvelope = {
+    data: RequisitoClienteCreateManyEstadoInput | RequisitoClienteCreateManyEstadoInput[]
+    skipDuplicates?: boolean
   }
 
-  export type RequisitoClienteUpdateManyWithWhereWithoutEstadoInput = {
-    where: RequisitoClienteScalarWhereInput
-    data: XOR<RequisitoClienteUpdateManyMutationInput, RequisitoClienteUncheckedUpdateManyWithoutEstadoInput>
+  export type EvaluacionCreateWithoutEstadoInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutEstadoInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutEstadoInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput>
+  }
+
+  export type EvaluacionCreateManyEstadoInputEnvelope = {
+    data: EvaluacionCreateManyEstadoInput | EvaluacionCreateManyEstadoInput[]
+    skipDuplicates?: boolean
   }
 
   export type BitacoraEstadoUpsertWithWhereUniqueWithoutAnteriorInput = {
@@ -18631,81 +27001,59 @@ export namespace Prisma {
     data: XOR<BitacoraEstadoUpdateManyMutationInput, BitacoraEstadoUncheckedUpdateManyWithoutNuevoInput>
   }
 
-  export type ClienteCreateWithoutRequisitosInput = {
-    nombre: string
-    nit?: string | null
-    direccion?: string | null
-    contactoNombre?: string | null
-    contactoEmail?: string | null
-    contactoTel?: string | null
-    creadoEn?: Date | string
-    usuarios?: UsuarioClienteCreateNestedManyWithoutClienteInput
+  export type EvaluacionArticuloUpsertWithWhereUniqueWithoutEstadoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    update: XOR<EvaluacionArticuloUpdateWithoutEstadoInput, EvaluacionArticuloUncheckedUpdateWithoutEstadoInput>
+    create: XOR<EvaluacionArticuloCreateWithoutEstadoInput, EvaluacionArticuloUncheckedCreateWithoutEstadoInput>
   }
 
-  export type ClienteUncheckedCreateWithoutRequisitosInput = {
-    id?: number
-    nombre: string
-    nit?: string | null
-    direccion?: string | null
-    contactoNombre?: string | null
-    contactoEmail?: string | null
-    contactoTel?: string | null
-    creadoEn?: Date | string
-    usuarios?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
+  export type EvaluacionArticuloUpdateWithWhereUniqueWithoutEstadoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    data: XOR<EvaluacionArticuloUpdateWithoutEstadoInput, EvaluacionArticuloUncheckedUpdateWithoutEstadoInput>
   }
 
-  export type ClienteCreateOrConnectWithoutRequisitosInput = {
-    where: ClienteWhereUniqueInput
-    create: XOR<ClienteCreateWithoutRequisitosInput, ClienteUncheckedCreateWithoutRequisitosInput>
+  export type EvaluacionArticuloUpdateManyWithWhereWithoutEstadoInput = {
+    where: EvaluacionArticuloScalarWhereInput
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyWithoutEstadoInput>
   }
 
-  export type ArticuloCreateWithoutRequisitosClienteInput = {
-    numero?: string | null
-    titulo?: string | null
-    texto?: string | null
-    norma: NormaCreateNestedOneWithoutArticulosInput
+  export type RequisitoClienteUpsertWithWhereUniqueWithoutEstadoInput = {
+    where: RequisitoClienteWhereUniqueInput
+    update: XOR<RequisitoClienteUpdateWithoutEstadoInput, RequisitoClienteUncheckedUpdateWithoutEstadoInput>
+    create: XOR<RequisitoClienteCreateWithoutEstadoInput, RequisitoClienteUncheckedCreateWithoutEstadoInput>
   }
 
-  export type ArticuloUncheckedCreateWithoutRequisitosClienteInput = {
-    id?: number
-    normaId: number
-    numero?: string | null
-    titulo?: string | null
-    texto?: string | null
+  export type RequisitoClienteUpdateWithWhereUniqueWithoutEstadoInput = {
+    where: RequisitoClienteWhereUniqueInput
+    data: XOR<RequisitoClienteUpdateWithoutEstadoInput, RequisitoClienteUncheckedUpdateWithoutEstadoInput>
   }
 
-  export type ArticuloCreateOrConnectWithoutRequisitosClienteInput = {
-    where: ArticuloWhereUniqueInput
-    create: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
+  export type RequisitoClienteUpdateManyWithWhereWithoutEstadoInput = {
+    where: RequisitoClienteScalarWhereInput
+    data: XOR<RequisitoClienteUpdateManyMutationInput, RequisitoClienteUncheckedUpdateManyWithoutEstadoInput>
   }
 
-  export type EstadoCreateWithoutRequisitosInput = {
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
-    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+  export type EvaluacionUpsertWithWhereUniqueWithoutEstadoInput = {
+    where: EvaluacionWhereUniqueInput
+    update: XOR<EvaluacionUpdateWithoutEstadoInput, EvaluacionUncheckedUpdateWithoutEstadoInput>
+    create: XOR<EvaluacionCreateWithoutEstadoInput, EvaluacionUncheckedCreateWithoutEstadoInput>
   }
 
-  export type EstadoUncheckedCreateWithoutRequisitosInput = {
-    id?: number
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
-    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+  export type EvaluacionUpdateWithWhereUniqueWithoutEstadoInput = {
+    where: EvaluacionWhereUniqueInput
+    data: XOR<EvaluacionUpdateWithoutEstadoInput, EvaluacionUncheckedUpdateWithoutEstadoInput>
   }
 
-  export type EstadoCreateOrConnectWithoutRequisitosInput = {
-    where: EstadoWhereUniqueInput
-    create: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
+  export type EvaluacionUpdateManyWithWhereWithoutEstadoInput = {
+    where: EvaluacionScalarWhereInput
+    data: XOR<EvaluacionUpdateManyMutationInput, EvaluacionUncheckedUpdateManyWithoutEstadoInput>
   }
 
   export type BitacoraEstadoCreateWithoutRequisitoInput = {
     creadoEn?: Date | string
     anterior?: EstadoCreateNestedOneWithoutBitacorasAnteriorInput
     nuevo: EstadoCreateNestedOneWithoutBitacorasNuevoInput
-    usuario: UsuarioCreateNestedOneWithoutBitacorasInput
+    usuario: UsuarioCreateNestedOneWithoutBitacoraEstadoInput
   }
 
   export type BitacoraEstadoUncheckedCreateWithoutRequisitoInput = {
@@ -18726,38 +27074,132 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
-  export type ClienteUpsertWithoutRequisitosInput = {
-    update: XOR<ClienteUpdateWithoutRequisitosInput, ClienteUncheckedUpdateWithoutRequisitosInput>
-    create: XOR<ClienteCreateWithoutRequisitosInput, ClienteUncheckedCreateWithoutRequisitosInput>
-    where?: ClienteWhereInput
+  export type ArticuloCreateWithoutRequisitosClienteInput = {
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
+    norma: NormaCreateNestedOneWithoutArticulosInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
   }
 
-  export type ClienteUpdateToOneWithWhereWithoutRequisitosInput = {
-    where?: ClienteWhereInput
-    data: XOR<ClienteUpdateWithoutRequisitosInput, ClienteUncheckedUpdateWithoutRequisitosInput>
+  export type ArticuloUncheckedCreateWithoutRequisitosClienteInput = {
+    id?: number
+    normaId: number
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
   }
 
-  export type ClienteUpdateWithoutRequisitosInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    nit?: NullableStringFieldUpdateOperationsInput | string | null
-    direccion?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuarios?: UsuarioClienteUpdateManyWithoutClienteNestedInput
+  export type ArticuloCreateOrConnectWithoutRequisitosClienteInput = {
+    where: ArticuloWhereUniqueInput
+    create: XOR<ArticuloCreateWithoutRequisitosClienteInput, ArticuloUncheckedCreateWithoutRequisitosClienteInput>
   }
 
-  export type ClienteUncheckedUpdateWithoutRequisitosInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    nit?: NullableStringFieldUpdateOperationsInput | string | null
-    direccion?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
-    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    usuarios?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
+  export type ClienteCreateWithoutRequisitoClienteInput = {
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    Evaluacion?: EvaluacionCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutRequisitoClienteInput = {
+    id?: number
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    Evaluacion?: EvaluacionUncheckedCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutRequisitoClienteInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutRequisitoClienteInput, ClienteUncheckedCreateWithoutRequisitoClienteInput>
+  }
+
+  export type EstadoCreateWithoutRequisitosInput = {
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoUncheckedCreateWithoutRequisitosInput = {
+    id?: number
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoCreateOrConnectWithoutRequisitosInput = {
+    where: EstadoWhereUniqueInput
+    create: XOR<EstadoCreateWithoutRequisitosInput, EstadoUncheckedCreateWithoutRequisitosInput>
+  }
+
+  export type EvaluacionCreateWithoutRequisitoClienteInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutRequisitoClienteInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutRequisitoClienteInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutRequisitoClienteInput, EvaluacionUncheckedCreateWithoutRequisitoClienteInput>
+  }
+
+  export type BitacoraEstadoUpsertWithWhereUniqueWithoutRequisitoInput = {
+    where: BitacoraEstadoWhereUniqueInput
+    update: XOR<BitacoraEstadoUpdateWithoutRequisitoInput, BitacoraEstadoUncheckedUpdateWithoutRequisitoInput>
+    create: XOR<BitacoraEstadoCreateWithoutRequisitoInput, BitacoraEstadoUncheckedCreateWithoutRequisitoInput>
+  }
+
+  export type BitacoraEstadoUpdateWithWhereUniqueWithoutRequisitoInput = {
+    where: BitacoraEstadoWhereUniqueInput
+    data: XOR<BitacoraEstadoUpdateWithoutRequisitoInput, BitacoraEstadoUncheckedUpdateWithoutRequisitoInput>
+  }
+
+  export type BitacoraEstadoUpdateManyWithWhereWithoutRequisitoInput = {
+    where: BitacoraEstadoScalarWhereInput
+    data: XOR<BitacoraEstadoUpdateManyMutationInput, BitacoraEstadoUncheckedUpdateManyWithoutRequisitoInput>
   }
 
   export type ArticuloUpsertWithoutRequisitosClienteInput = {
@@ -18775,7 +27217,11 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
   }
 
   export type ArticuloUncheckedUpdateWithoutRequisitosClienteInput = {
@@ -18784,6 +27230,46 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
+  }
+
+  export type ClienteUpsertWithoutRequisitoClienteInput = {
+    update: XOR<ClienteUpdateWithoutRequisitoClienteInput, ClienteUncheckedUpdateWithoutRequisitoClienteInput>
+    create: XOR<ClienteCreateWithoutRequisitoClienteInput, ClienteUncheckedCreateWithoutRequisitoClienteInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutRequisitoClienteInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutRequisitoClienteInput, ClienteUncheckedUpdateWithoutRequisitoClienteInput>
+  }
+
+  export type ClienteUpdateWithoutRequisitoClienteInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    Evaluacion?: EvaluacionUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutRequisitoClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    Evaluacion?: EvaluacionUncheckedUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
   }
 
   export type EstadoUpsertWithoutRequisitosInput = {
@@ -18803,6 +27289,8 @@ export namespace Prisma {
     orden?: NullableIntFieldUpdateOperationsInput | number | null
     bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
     bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEstadoNestedInput
   }
 
   export type EstadoUncheckedUpdateWithoutRequisitosInput = {
@@ -18812,22 +27300,94 @@ export namespace Prisma {
     orden?: NullableIntFieldUpdateOperationsInput | number | null
     bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
     bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput
   }
 
-  export type BitacoraEstadoUpsertWithWhereUniqueWithoutRequisitoInput = {
-    where: BitacoraEstadoWhereUniqueInput
-    update: XOR<BitacoraEstadoUpdateWithoutRequisitoInput, BitacoraEstadoUncheckedUpdateWithoutRequisitoInput>
-    create: XOR<BitacoraEstadoCreateWithoutRequisitoInput, BitacoraEstadoUncheckedCreateWithoutRequisitoInput>
+  export type EvaluacionUpsertWithoutRequisitoClienteInput = {
+    update: XOR<EvaluacionUpdateWithoutRequisitoClienteInput, EvaluacionUncheckedUpdateWithoutRequisitoClienteInput>
+    create: XOR<EvaluacionCreateWithoutRequisitoClienteInput, EvaluacionUncheckedCreateWithoutRequisitoClienteInput>
+    where?: EvaluacionWhereInput
   }
 
-  export type BitacoraEstadoUpdateWithWhereUniqueWithoutRequisitoInput = {
-    where: BitacoraEstadoWhereUniqueInput
-    data: XOR<BitacoraEstadoUpdateWithoutRequisitoInput, BitacoraEstadoUncheckedUpdateWithoutRequisitoInput>
+  export type EvaluacionUpdateToOneWithWhereWithoutRequisitoClienteInput = {
+    where?: EvaluacionWhereInput
+    data: XOR<EvaluacionUpdateWithoutRequisitoClienteInput, EvaluacionUncheckedUpdateWithoutRequisitoClienteInput>
   }
 
-  export type BitacoraEstadoUpdateManyWithWhereWithoutRequisitoInput = {
-    where: BitacoraEstadoScalarWhereInput
-    data: XOR<BitacoraEstadoUpdateManyMutationInput, BitacoraEstadoUncheckedUpdateManyWithoutRequisitoInput>
+  export type EvaluacionUpdateWithoutRequisitoClienteInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutRequisitoClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EstadoCreateWithoutBitacorasAnteriorInput = {
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoUncheckedCreateWithoutBitacorasAnteriorInput = {
+    id?: number
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoCreateOrConnectWithoutBitacorasAnteriorInput = {
+    where: EstadoWhereUniqueInput
+    create: XOR<EstadoCreateWithoutBitacorasAnteriorInput, EstadoUncheckedCreateWithoutBitacorasAnteriorInput>
+  }
+
+  export type EstadoCreateWithoutBitacorasNuevoInput = {
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoUncheckedCreateWithoutBitacorasNuevoInput = {
+    id?: number
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoCreateOrConnectWithoutBitacorasNuevoInput = {
+    where: EstadoWhereUniqueInput
+    create: XOR<EstadoCreateWithoutBitacorasNuevoInput, EstadoUncheckedCreateWithoutBitacorasNuevoInput>
   }
 
   export type RequisitoClienteCreateWithoutBitacoraInput = {
@@ -18836,9 +27396,11 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
-    cliente: ClienteCreateNestedOneWithoutRequisitosInput
+    cumplimiento?: boolean | null
     articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
+    cliente: ClienteCreateNestedOneWithoutRequisitoClienteInput
     estado?: EstadoCreateNestedOneWithoutRequisitosInput
+    evaluacion?: EvaluacionCreateNestedOneWithoutRequisitoClienteInput
   }
 
   export type RequisitoClienteUncheckedCreateWithoutBitacoraInput = {
@@ -18851,6 +27413,8 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
   }
 
   export type RequisitoClienteCreateOrConnectWithoutBitacoraInput = {
@@ -18858,74 +27422,96 @@ export namespace Prisma {
     create: XOR<RequisitoClienteCreateWithoutBitacoraInput, RequisitoClienteUncheckedCreateWithoutBitacoraInput>
   }
 
-  export type EstadoCreateWithoutBitacorasAnteriorInput = {
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
-    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
-  }
-
-  export type EstadoUncheckedCreateWithoutBitacorasAnteriorInput = {
-    id?: number
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
-    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
-  }
-
-  export type EstadoCreateOrConnectWithoutBitacorasAnteriorInput = {
-    where: EstadoWhereUniqueInput
-    create: XOR<EstadoCreateWithoutBitacorasAnteriorInput, EstadoUncheckedCreateWithoutBitacorasAnteriorInput>
-  }
-
-  export type EstadoCreateWithoutBitacorasNuevoInput = {
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
-    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
-  }
-
-  export type EstadoUncheckedCreateWithoutBitacorasNuevoInput = {
-    id?: number
-    nombre: string
-    colorHex?: string | null
-    orden?: number | null
-    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
-    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
-  }
-
-  export type EstadoCreateOrConnectWithoutBitacorasNuevoInput = {
-    where: EstadoWhereUniqueInput
-    create: XOR<EstadoCreateWithoutBitacorasNuevoInput, EstadoUncheckedCreateWithoutBitacorasNuevoInput>
-  }
-
-  export type UsuarioCreateWithoutBitacorasInput = {
+  export type UsuarioCreateWithoutBitacoraEstadoInput = {
     nombre: string
     email: string
     passwordHash: string
-    creadoEn?: Date | string
-    rol: RolCreateNestedOneWithoutUsuariosInput
-    tokens?: RefreshTokenCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
   }
 
-  export type UsuarioUncheckedCreateWithoutBitacorasInput = {
+  export type UsuarioUncheckedCreateWithoutBitacoraEstadoInput = {
     id?: number
     nombre: string
     email: string
     passwordHash: string
     rolId: number
-    creadoEn?: Date | string
-    tokens?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
-    clientes?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
+    clienteId?: number | null
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEvaluadorInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
   }
 
-  export type UsuarioCreateOrConnectWithoutBitacorasInput = {
+  export type UsuarioCreateOrConnectWithoutBitacoraEstadoInput = {
     where: UsuarioWhereUniqueInput
-    create: XOR<UsuarioCreateWithoutBitacorasInput, UsuarioUncheckedCreateWithoutBitacorasInput>
+    create: XOR<UsuarioCreateWithoutBitacoraEstadoInput, UsuarioUncheckedCreateWithoutBitacoraEstadoInput>
+  }
+
+  export type EstadoUpsertWithoutBitacorasAnteriorInput = {
+    update: XOR<EstadoUpdateWithoutBitacorasAnteriorInput, EstadoUncheckedUpdateWithoutBitacorasAnteriorInput>
+    create: XOR<EstadoCreateWithoutBitacorasAnteriorInput, EstadoUncheckedCreateWithoutBitacorasAnteriorInput>
+    where?: EstadoWhereInput
+  }
+
+  export type EstadoUpdateToOneWithWhereWithoutBitacorasAnteriorInput = {
+    where?: EstadoWhereInput
+    data: XOR<EstadoUpdateWithoutBitacorasAnteriorInput, EstadoUncheckedUpdateWithoutBitacorasAnteriorInput>
+  }
+
+  export type EstadoUpdateWithoutBitacorasAnteriorInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EstadoUncheckedUpdateWithoutBitacorasAnteriorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EstadoUpsertWithoutBitacorasNuevoInput = {
+    update: XOR<EstadoUpdateWithoutBitacorasNuevoInput, EstadoUncheckedUpdateWithoutBitacorasNuevoInput>
+    create: XOR<EstadoCreateWithoutBitacorasNuevoInput, EstadoUncheckedCreateWithoutBitacorasNuevoInput>
+    where?: EstadoWhereInput
+  }
+
+  export type EstadoUpdateToOneWithWhereWithoutBitacorasNuevoInput = {
+    where?: EstadoWhereInput
+    data: XOR<EstadoUpdateWithoutBitacorasNuevoInput, EstadoUncheckedUpdateWithoutBitacorasNuevoInput>
+  }
+
+  export type EstadoUpdateWithoutBitacorasNuevoInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EstadoUncheckedUpdateWithoutBitacorasNuevoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput
   }
 
   export type RequisitoClienteUpsertWithoutBitacoraInput = {
@@ -18945,9 +27531,11 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    cliente?: ClienteUpdateOneRequiredWithoutRequisitosNestedInput
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
     articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput
     estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    evaluacion?: EvaluacionUpdateOneWithoutRequisitoClienteNestedInput
   }
 
   export type RequisitoClienteUncheckedUpdateWithoutBitacoraInput = {
@@ -18960,94 +27548,791 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type EstadoUpsertWithoutBitacorasAnteriorInput = {
-    update: XOR<EstadoUpdateWithoutBitacorasAnteriorInput, EstadoUncheckedUpdateWithoutBitacorasAnteriorInput>
-    create: XOR<EstadoCreateWithoutBitacorasAnteriorInput, EstadoUncheckedCreateWithoutBitacorasAnteriorInput>
-    where?: EstadoWhereInput
-  }
-
-  export type EstadoUpdateToOneWithWhereWithoutBitacorasAnteriorInput = {
-    where?: EstadoWhereInput
-    data: XOR<EstadoUpdateWithoutBitacorasAnteriorInput, EstadoUncheckedUpdateWithoutBitacorasAnteriorInput>
-  }
-
-  export type EstadoUpdateWithoutBitacorasAnteriorInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
-    orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
-    bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
-  }
-
-  export type EstadoUncheckedUpdateWithoutBitacorasAnteriorInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
-    orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
-    bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
-  }
-
-  export type EstadoUpsertWithoutBitacorasNuevoInput = {
-    update: XOR<EstadoUpdateWithoutBitacorasNuevoInput, EstadoUncheckedUpdateWithoutBitacorasNuevoInput>
-    create: XOR<EstadoCreateWithoutBitacorasNuevoInput, EstadoUncheckedCreateWithoutBitacorasNuevoInput>
-    where?: EstadoWhereInput
-  }
-
-  export type EstadoUpdateToOneWithWhereWithoutBitacorasNuevoInput = {
-    where?: EstadoWhereInput
-    data: XOR<EstadoUpdateWithoutBitacorasNuevoInput, EstadoUncheckedUpdateWithoutBitacorasNuevoInput>
-  }
-
-  export type EstadoUpdateWithoutBitacorasNuevoInput = {
-    nombre?: StringFieldUpdateOperationsInput | string
-    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
-    orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
-    bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
-  }
-
-  export type EstadoUncheckedUpdateWithoutBitacorasNuevoInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    nombre?: StringFieldUpdateOperationsInput | string
-    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
-    orden?: NullableIntFieldUpdateOperationsInput | number | null
-    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
-    bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
-  }
-
-  export type UsuarioUpsertWithoutBitacorasInput = {
-    update: XOR<UsuarioUpdateWithoutBitacorasInput, UsuarioUncheckedUpdateWithoutBitacorasInput>
-    create: XOR<UsuarioCreateWithoutBitacorasInput, UsuarioUncheckedCreateWithoutBitacorasInput>
+  export type UsuarioUpsertWithoutBitacoraEstadoInput = {
+    update: XOR<UsuarioUpdateWithoutBitacoraEstadoInput, UsuarioUncheckedUpdateWithoutBitacoraEstadoInput>
+    create: XOR<UsuarioCreateWithoutBitacoraEstadoInput, UsuarioUncheckedCreateWithoutBitacoraEstadoInput>
     where?: UsuarioWhereInput
   }
 
-  export type UsuarioUpdateToOneWithWhereWithoutBitacorasInput = {
+  export type UsuarioUpdateToOneWithWhereWithoutBitacoraEstadoInput = {
     where?: UsuarioWhereInput
-    data: XOR<UsuarioUpdateWithoutBitacorasInput, UsuarioUncheckedUpdateWithoutBitacorasInput>
+    data: XOR<UsuarioUpdateWithoutBitacoraEstadoInput, UsuarioUncheckedUpdateWithoutBitacoraEstadoInput>
   }
 
-  export type UsuarioUpdateWithoutBitacorasInput = {
+  export type UsuarioUpdateWithoutBitacoraEstadoInput = {
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    rol?: RolUpdateOneRequiredWithoutUsuariosNestedInput
-    tokens?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
   }
 
-  export type UsuarioUncheckedUpdateWithoutBitacorasInput = {
+  export type UsuarioUncheckedUpdateWithoutBitacoraEstadoInput = {
     id?: IntFieldUpdateOperationsInput | number
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
     rolId?: IntFieldUpdateOperationsInput | number
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type ClienteCreateWithoutEvaluacionInput = {
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteUncheckedCreateWithoutEvaluacionInput = {
+    id?: number
+    nombre: string
+    nit?: string | null
+    direccion?: string | null
+    contactoNombre?: string | null
+    contactoEmail?: string | null
+    contactoTel?: string | null
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutClienteInput
+    usuarios?: UsuarioUncheckedCreateNestedManyWithoutClienteInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutClienteInput
+  }
+
+  export type ClienteCreateOrConnectWithoutEvaluacionInput = {
+    where: ClienteWhereUniqueInput
+    create: XOR<ClienteCreateWithoutEvaluacionInput, ClienteUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type UsuarioCreateWithoutEvaluacionesInput = {
+    nombre: string
+    email: string
+    passwordHash: string
+    BitacoraEstado?: BitacoraEstadoCreateNestedManyWithoutUsuarioInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUsuarioInput
+    Cliente?: ClienteCreateNestedOneWithoutUsuariosInput
+    rol: RolCreateNestedOneWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioUncheckedCreateWithoutEvaluacionesInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+    clienteId?: number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedCreateNestedManyWithoutUsuarioInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUsuarioInput
+    UsuarioCliente?: UsuarioClienteUncheckedCreateNestedManyWithoutUsuarioInput
+  }
+
+  export type UsuarioCreateOrConnectWithoutEvaluacionesInput = {
+    where: UsuarioWhereUniqueInput
+    create: XOR<UsuarioCreateWithoutEvaluacionesInput, UsuarioUncheckedCreateWithoutEvaluacionesInput>
+  }
+
+  export type NormaCreateWithoutEvaluacionesInput = {
+    codigo: string
+    titulo: string
+    descripcion?: string | null
+    fechaPublicacion?: Date | string | null
+    urlOficial?: string | null
+    articulos?: ArticuloCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoCreateNestedManyWithoutNormaInput
+    tipo: TipoRequisitoCreateNestedOneWithoutNormasInput
+  }
+
+  export type NormaUncheckedCreateWithoutEvaluacionesInput = {
+    id?: number
+    codigo: string
+    titulo: string
+    tipoId: number
+    descripcion?: string | null
+    fechaPublicacion?: Date | string | null
+    urlOficial?: string | null
+    articulos?: ArticuloUncheckedCreateNestedManyWithoutNormaInput
+    grupos?: NormaGrupoUncheckedCreateNestedManyWithoutNormaInput
+  }
+
+  export type NormaCreateOrConnectWithoutEvaluacionesInput = {
+    where: NormaWhereUniqueInput
+    create: XOR<NormaCreateWithoutEvaluacionesInput, NormaUncheckedCreateWithoutEvaluacionesInput>
+  }
+
+  export type EvaluacionArticuloCreateWithoutEvaluacionInput = {
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupo?: GrupoEvaluacionCreateNestedOneWithoutItemsInput
+    Articulo?: ArticuloCreateNestedOneWithoutEvaluacionArticuloInput
+    Estado?: EstadoCreateNestedOneWithoutEvaluacionArticuloInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput = {
+    id?: number
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type EvaluacionArticuloCreateOrConnectWithoutEvaluacionInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    create: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type EvaluacionArticuloCreateManyEvaluacionInputEnvelope = {
+    data: EvaluacionArticuloCreateManyEvaluacionInput | EvaluacionArticuloCreateManyEvaluacionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type RequisitoClienteCreateWithoutEvaluacionInput = {
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    bitacora?: BitacoraEstadoCreateNestedManyWithoutRequisitoInput
+    articulo: ArticuloCreateNestedOneWithoutRequisitosClienteInput
+    cliente: ClienteCreateNestedOneWithoutRequisitoClienteInput
+    estado?: EstadoCreateNestedOneWithoutRequisitosInput
+  }
+
+  export type RequisitoClienteUncheckedCreateWithoutEvaluacionInput = {
+    id?: number
+    clienteId: number
+    articuloId: number
+    estadoId?: number | null
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    bitacora?: BitacoraEstadoUncheckedCreateNestedManyWithoutRequisitoInput
+  }
+
+  export type RequisitoClienteCreateOrConnectWithoutEvaluacionInput = {
+    where: RequisitoClienteWhereUniqueInput
+    create: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type RequisitoClienteCreateManyEvaluacionInputEnvelope = {
+    data: RequisitoClienteCreateManyEvaluacionInput | RequisitoClienteCreateManyEvaluacionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type GrupoEvaluacionCreateWithoutEvaluacionInput = {
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+    items?: EvaluacionArticuloCreateNestedManyWithoutGrupoInput
+  }
+
+  export type GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput = {
+    id?: number
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+    items?: EvaluacionArticuloUncheckedCreateNestedManyWithoutGrupoInput
+  }
+
+  export type GrupoEvaluacionCreateOrConnectWithoutEvaluacionInput = {
+    where: GrupoEvaluacionWhereUniqueInput
+    create: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type GrupoEvaluacionCreateManyEvaluacionInputEnvelope = {
+    data: GrupoEvaluacionCreateManyEvaluacionInput | GrupoEvaluacionCreateManyEvaluacionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EstadoCreateWithoutEvaluacionesInput = {
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoUncheckedCreateWithoutEvaluacionesInput = {
+    id?: number
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEstadoInput
+    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoCreateOrConnectWithoutEvaluacionesInput = {
+    where: EstadoWhereUniqueInput
+    create: XOR<EstadoCreateWithoutEvaluacionesInput, EstadoUncheckedCreateWithoutEvaluacionesInput>
+  }
+
+  export type ClienteUpsertWithoutEvaluacionInput = {
+    update: XOR<ClienteUpdateWithoutEvaluacionInput, ClienteUncheckedUpdateWithoutEvaluacionInput>
+    create: XOR<ClienteCreateWithoutEvaluacionInput, ClienteUncheckedCreateWithoutEvaluacionInput>
+    where?: ClienteWhereInput
+  }
+
+  export type ClienteUpdateToOneWithWhereWithoutEvaluacionInput = {
+    where?: ClienteWhereInput
+    data: XOR<ClienteUpdateWithoutEvaluacionInput, ClienteUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type ClienteUpdateWithoutEvaluacionInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutClienteNestedInput
+  }
+
+  export type ClienteUncheckedUpdateWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    nit?: NullableStringFieldUpdateOperationsInput | string | null
+    direccion?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoNombre?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    contactoTel?: NullableStringFieldUpdateOperationsInput | string | null
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutClienteNestedInput
+    usuarios?: UsuarioUncheckedUpdateManyWithoutClienteNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutClienteNestedInput
+  }
+
+  export type UsuarioUpsertWithoutEvaluacionesInput = {
+    update: XOR<UsuarioUpdateWithoutEvaluacionesInput, UsuarioUncheckedUpdateWithoutEvaluacionesInput>
+    create: XOR<UsuarioCreateWithoutEvaluacionesInput, UsuarioUncheckedCreateWithoutEvaluacionesInput>
+    where?: UsuarioWhereInput
+  }
+
+  export type UsuarioUpdateToOneWithWhereWithoutEvaluacionesInput = {
+    where?: UsuarioWhereInput
+    data: XOR<UsuarioUpdateWithoutEvaluacionesInput, UsuarioUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type UsuarioUpdateWithoutEvaluacionesInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutEvaluacionesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type NormaUpsertWithoutEvaluacionesInput = {
+    update: XOR<NormaUpdateWithoutEvaluacionesInput, NormaUncheckedUpdateWithoutEvaluacionesInput>
+    create: XOR<NormaCreateWithoutEvaluacionesInput, NormaUncheckedCreateWithoutEvaluacionesInput>
+    where?: NormaWhereInput
+  }
+
+  export type NormaUpdateToOneWithWhereWithoutEvaluacionesInput = {
+    where?: NormaWhereInput
+    data: XOR<NormaUpdateWithoutEvaluacionesInput, NormaUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type NormaUpdateWithoutEvaluacionesInput = {
+    codigo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUpdateManyWithoutNormaNestedInput
+    tipo?: TipoRequisitoUpdateOneRequiredWithoutNormasNestedInput
+  }
+
+  export type NormaUncheckedUpdateWithoutEvaluacionesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    codigo?: StringFieldUpdateOperationsInput | string
+    titulo?: StringFieldUpdateOperationsInput | string
+    tipoId?: IntFieldUpdateOperationsInput | number
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUncheckedUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUncheckedUpdateManyWithoutNormaNestedInput
+  }
+
+  export type EvaluacionArticuloUpsertWithWhereUniqueWithoutEvaluacionInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    update: XOR<EvaluacionArticuloUpdateWithoutEvaluacionInput, EvaluacionArticuloUncheckedUpdateWithoutEvaluacionInput>
+    create: XOR<EvaluacionArticuloCreateWithoutEvaluacionInput, EvaluacionArticuloUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type EvaluacionArticuloUpdateWithWhereUniqueWithoutEvaluacionInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    data: XOR<EvaluacionArticuloUpdateWithoutEvaluacionInput, EvaluacionArticuloUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithWhereWithoutEvaluacionInput = {
+    where: EvaluacionArticuloScalarWhereInput
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionInput>
+  }
+
+  export type RequisitoClienteUpsertWithWhereUniqueWithoutEvaluacionInput = {
+    where: RequisitoClienteWhereUniqueInput
+    update: XOR<RequisitoClienteUpdateWithoutEvaluacionInput, RequisitoClienteUncheckedUpdateWithoutEvaluacionInput>
+    create: XOR<RequisitoClienteCreateWithoutEvaluacionInput, RequisitoClienteUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type RequisitoClienteUpdateWithWhereUniqueWithoutEvaluacionInput = {
+    where: RequisitoClienteWhereUniqueInput
+    data: XOR<RequisitoClienteUpdateWithoutEvaluacionInput, RequisitoClienteUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type RequisitoClienteUpdateManyWithWhereWithoutEvaluacionInput = {
+    where: RequisitoClienteScalarWhereInput
+    data: XOR<RequisitoClienteUpdateManyMutationInput, RequisitoClienteUncheckedUpdateManyWithoutEvaluacionInput>
+  }
+
+  export type GrupoEvaluacionUpsertWithWhereUniqueWithoutEvaluacionInput = {
+    where: GrupoEvaluacionWhereUniqueInput
+    update: XOR<GrupoEvaluacionUpdateWithoutEvaluacionInput, GrupoEvaluacionUncheckedUpdateWithoutEvaluacionInput>
+    create: XOR<GrupoEvaluacionCreateWithoutEvaluacionInput, GrupoEvaluacionUncheckedCreateWithoutEvaluacionInput>
+  }
+
+  export type GrupoEvaluacionUpdateWithWhereUniqueWithoutEvaluacionInput = {
+    where: GrupoEvaluacionWhereUniqueInput
+    data: XOR<GrupoEvaluacionUpdateWithoutEvaluacionInput, GrupoEvaluacionUncheckedUpdateWithoutEvaluacionInput>
+  }
+
+  export type GrupoEvaluacionUpdateManyWithWhereWithoutEvaluacionInput = {
+    where: GrupoEvaluacionScalarWhereInput
+    data: XOR<GrupoEvaluacionUpdateManyMutationInput, GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionInput>
+  }
+
+  export type GrupoEvaluacionScalarWhereInput = {
+    AND?: GrupoEvaluacionScalarWhereInput | GrupoEvaluacionScalarWhereInput[]
+    OR?: GrupoEvaluacionScalarWhereInput[]
+    NOT?: GrupoEvaluacionScalarWhereInput | GrupoEvaluacionScalarWhereInput[]
+    id?: IntFilter<"GrupoEvaluacion"> | number
+    auditoriaId?: IntFilter<"GrupoEvaluacion"> | number
+    nombre?: StringFilter<"GrupoEvaluacion"> | string
+    orden?: IntNullableFilter<"GrupoEvaluacion"> | number | null
+    peso?: FloatNullableFilter<"GrupoEvaluacion"> | number | null
+  }
+
+  export type EstadoUpsertWithoutEvaluacionesInput = {
+    update: XOR<EstadoUpdateWithoutEvaluacionesInput, EstadoUncheckedUpdateWithoutEvaluacionesInput>
+    create: XOR<EstadoCreateWithoutEvaluacionesInput, EstadoUncheckedCreateWithoutEvaluacionesInput>
+    where?: EstadoWhereInput
+  }
+
+  export type EstadoUpdateToOneWithWhereWithoutEvaluacionesInput = {
+    where?: EstadoWhereInput
+    data: XOR<EstadoUpdateWithoutEvaluacionesInput, EstadoUncheckedUpdateWithoutEvaluacionesInput>
+  }
+
+  export type EstadoUpdateWithoutEvaluacionesInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
+    bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EstadoUncheckedUpdateWithoutEvaluacionesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
+    bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEstadoNestedInput
+    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EvaluacionCreateWithoutGruposInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutGruposInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutGruposInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutGruposInput, EvaluacionUncheckedCreateWithoutGruposInput>
+  }
+
+  export type EvaluacionArticuloCreateWithoutGrupoInput = {
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    Articulo?: ArticuloCreateNestedOneWithoutEvaluacionArticuloInput
+    Estado?: EstadoCreateNestedOneWithoutEvaluacionArticuloInput
+    Evaluacion?: EvaluacionCreateNestedOneWithoutEvaluacionArticuloInput
+  }
+
+  export type EvaluacionArticuloUncheckedCreateWithoutGrupoInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+  }
+
+  export type EvaluacionArticuloCreateOrConnectWithoutGrupoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    create: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type EvaluacionArticuloCreateManyGrupoInputEnvelope = {
+    data: EvaluacionArticuloCreateManyGrupoInput | EvaluacionArticuloCreateManyGrupoInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EvaluacionUpsertWithoutGruposInput = {
+    update: XOR<EvaluacionUpdateWithoutGruposInput, EvaluacionUncheckedUpdateWithoutGruposInput>
+    create: XOR<EvaluacionCreateWithoutGruposInput, EvaluacionUncheckedCreateWithoutGruposInput>
+    where?: EvaluacionWhereInput
+  }
+
+  export type EvaluacionUpdateToOneWithWhereWithoutGruposInput = {
+    where?: EvaluacionWhereInput
+    data: XOR<EvaluacionUpdateWithoutGruposInput, EvaluacionUncheckedUpdateWithoutGruposInput>
+  }
+
+  export type EvaluacionUpdateWithoutGruposInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    tokens?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutGruposInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionArticuloUpsertWithWhereUniqueWithoutGrupoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    update: XOR<EvaluacionArticuloUpdateWithoutGrupoInput, EvaluacionArticuloUncheckedUpdateWithoutGrupoInput>
+    create: XOR<EvaluacionArticuloCreateWithoutGrupoInput, EvaluacionArticuloUncheckedCreateWithoutGrupoInput>
+  }
+
+  export type EvaluacionArticuloUpdateWithWhereUniqueWithoutGrupoInput = {
+    where: EvaluacionArticuloWhereUniqueInput
+    data: XOR<EvaluacionArticuloUpdateWithoutGrupoInput, EvaluacionArticuloUncheckedUpdateWithoutGrupoInput>
+  }
+
+  export type EvaluacionArticuloUpdateManyWithWhereWithoutGrupoInput = {
+    where: EvaluacionArticuloScalarWhereInput
+    data: XOR<EvaluacionArticuloUpdateManyMutationInput, EvaluacionArticuloUncheckedUpdateManyWithoutGrupoInput>
+  }
+
+  export type GrupoEvaluacionCreateWithoutItemsInput = {
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+    evaluacion: EvaluacionCreateNestedOneWithoutGruposInput
+  }
+
+  export type GrupoEvaluacionUncheckedCreateWithoutItemsInput = {
+    id?: number
+    auditoriaId: number
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+  }
+
+  export type GrupoEvaluacionCreateOrConnectWithoutItemsInput = {
+    where: GrupoEvaluacionWhereUniqueInput
+    create: XOR<GrupoEvaluacionCreateWithoutItemsInput, GrupoEvaluacionUncheckedCreateWithoutItemsInput>
+  }
+
+  export type ArticuloCreateWithoutEvaluacionArticuloInput = {
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
+    norma: NormaCreateNestedOneWithoutArticulosInput
+    requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloUncheckedCreateWithoutEvaluacionArticuloInput = {
+    id?: number
+    normaId: number
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
+    requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
+  }
+
+  export type ArticuloCreateOrConnectWithoutEvaluacionArticuloInput = {
+    where: ArticuloWhereUniqueInput
+    create: XOR<ArticuloCreateWithoutEvaluacionArticuloInput, ArticuloUncheckedCreateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EstadoCreateWithoutEvaluacionArticuloInput = {
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoCreateNestedManyWithoutNuevoInput
+    requisitos?: RequisitoClienteCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoUncheckedCreateWithoutEvaluacionArticuloInput = {
+    id?: number
+    nombre: string
+    colorHex?: string | null
+    orden?: number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedCreateNestedManyWithoutAnteriorInput
+    bitacorasNuevo?: BitacoraEstadoUncheckedCreateNestedManyWithoutNuevoInput
+    requisitos?: RequisitoClienteUncheckedCreateNestedManyWithoutEstadoInput
+    evaluaciones?: EvaluacionUncheckedCreateNestedManyWithoutEstadoInput
+  }
+
+  export type EstadoCreateOrConnectWithoutEvaluacionArticuloInput = {
+    where: EstadoWhereUniqueInput
+    create: XOR<EstadoCreateWithoutEvaluacionArticuloInput, EstadoUncheckedCreateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EvaluacionCreateWithoutEvaluacionArticuloInput = {
+    lugar: string
+    creadoEn?: Date | string
+    cliente: ClienteCreateNestedOneWithoutEvaluacionInput
+    evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
+    norma: NormaCreateNestedOneWithoutEvaluacionesInput
+    RequisitoCliente?: RequisitoClienteCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionCreateNestedManyWithoutEvaluacionInput
+    estado?: EstadoCreateNestedOneWithoutEvaluacionesInput
+  }
+
+  export type EvaluacionUncheckedCreateWithoutEvaluacionArticuloInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+    RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
+    Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
+  }
+
+  export type EvaluacionCreateOrConnectWithoutEvaluacionArticuloInput = {
+    where: EvaluacionWhereUniqueInput
+    create: XOR<EvaluacionCreateWithoutEvaluacionArticuloInput, EvaluacionUncheckedCreateWithoutEvaluacionArticuloInput>
+  }
+
+  export type GrupoEvaluacionUpsertWithoutItemsInput = {
+    update: XOR<GrupoEvaluacionUpdateWithoutItemsInput, GrupoEvaluacionUncheckedUpdateWithoutItemsInput>
+    create: XOR<GrupoEvaluacionCreateWithoutItemsInput, GrupoEvaluacionUncheckedCreateWithoutItemsInput>
+    where?: GrupoEvaluacionWhereInput
+  }
+
+  export type GrupoEvaluacionUpdateToOneWithWhereWithoutItemsInput = {
+    where?: GrupoEvaluacionWhereInput
+    data: XOR<GrupoEvaluacionUpdateWithoutItemsInput, GrupoEvaluacionUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type GrupoEvaluacionUpdateWithoutItemsInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+    evaluacion?: EvaluacionUpdateOneRequiredWithoutGruposNestedInput
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateWithoutItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    auditoriaId?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type ArticuloUpsertWithoutEvaluacionArticuloInput = {
+    update: XOR<ArticuloUpdateWithoutEvaluacionArticuloInput, ArticuloUncheckedUpdateWithoutEvaluacionArticuloInput>
+    create: XOR<ArticuloCreateWithoutEvaluacionArticuloInput, ArticuloUncheckedCreateWithoutEvaluacionArticuloInput>
+    where?: ArticuloWhereInput
+  }
+
+  export type ArticuloUpdateToOneWithWhereWithoutEvaluacionArticuloInput = {
+    where?: ArticuloWhereInput
+    data: XOR<ArticuloUpdateWithoutEvaluacionArticuloInput, ArticuloUncheckedUpdateWithoutEvaluacionArticuloInput>
+  }
+
+  export type ArticuloUpdateWithoutEvaluacionArticuloInput = {
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    titulo?: NullableStringFieldUpdateOperationsInput | string | null
+    texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
+    norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
+    requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
+  }
+
+  export type ArticuloUncheckedUpdateWithoutEvaluacionArticuloInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    titulo?: NullableStringFieldUpdateOperationsInput | string | null
+    texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+    requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
+  }
+
+  export type EstadoUpsertWithoutEvaluacionArticuloInput = {
+    update: XOR<EstadoUpdateWithoutEvaluacionArticuloInput, EstadoUncheckedUpdateWithoutEvaluacionArticuloInput>
+    create: XOR<EstadoCreateWithoutEvaluacionArticuloInput, EstadoUncheckedCreateWithoutEvaluacionArticuloInput>
+    where?: EstadoWhereInput
+  }
+
+  export type EstadoUpdateToOneWithWhereWithoutEvaluacionArticuloInput = {
+    where?: EstadoWhereInput
+    data: XOR<EstadoUpdateWithoutEvaluacionArticuloInput, EstadoUncheckedUpdateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EstadoUpdateWithoutEvaluacionArticuloInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUpdateManyWithoutAnteriorNestedInput
+    bitacorasNuevo?: BitacoraEstadoUpdateManyWithoutNuevoNestedInput
+    requisitos?: RequisitoClienteUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EstadoUncheckedUpdateWithoutEvaluacionArticuloInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacorasAnterior?: BitacoraEstadoUncheckedUpdateManyWithoutAnteriorNestedInput
+    bitacorasNuevo?: BitacoraEstadoUncheckedUpdateManyWithoutNuevoNestedInput
+    requisitos?: RequisitoClienteUncheckedUpdateManyWithoutEstadoNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEstadoNestedInput
+  }
+
+  export type EvaluacionUpsertWithoutEvaluacionArticuloInput = {
+    update: XOR<EvaluacionUpdateWithoutEvaluacionArticuloInput, EvaluacionUncheckedUpdateWithoutEvaluacionArticuloInput>
+    create: XOR<EvaluacionCreateWithoutEvaluacionArticuloInput, EvaluacionUncheckedCreateWithoutEvaluacionArticuloInput>
+    where?: EvaluacionWhereInput
+  }
+
+  export type EvaluacionUpdateToOneWithWhereWithoutEvaluacionArticuloInput = {
+    where?: EvaluacionWhereInput
+    data: XOR<EvaluacionUpdateWithoutEvaluacionArticuloInput, EvaluacionUncheckedUpdateWithoutEvaluacionArticuloInput>
+  }
+
+  export type EvaluacionUpdateWithoutEvaluacionArticuloInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutEvaluacionArticuloInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
   }
 
   export type UsuarioCreateManyRolInput = {
@@ -19055,17 +28340,18 @@ export namespace Prisma {
     nombre: string
     email: string
     passwordHash: string
-    creadoEn?: Date | string
+    clienteId?: number | null
   }
 
   export type UsuarioUpdateWithoutRolInput = {
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    tokens?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    Cliente?: ClienteUpdateOneWithoutUsuariosNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateWithoutRolInput = {
@@ -19073,10 +28359,11 @@ export namespace Prisma {
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    tokens?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
-    clientes?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
-    bitacoras?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
   }
 
   export type UsuarioUncheckedUpdateManyWithoutRolInput = {
@@ -19084,7 +28371,173 @@ export namespace Prisma {
     nombre?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     passwordHash?: StringFieldUpdateOperationsInput | string
+    clienteId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionCreateManyClienteInput = {
+    id?: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+  }
+
+  export type RequisitoClienteCreateManyClienteInput = {
+    id?: number
+    articuloId: number
+    estadoId?: number | null
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
+  }
+
+  export type UsuarioCreateManyClienteInput = {
+    id?: number
+    nombre: string
+    email: string
+    passwordHash: string
+    rolId: number
+  }
+
+  export type UsuarioClienteCreateManyClienteInput = {
+    usuarioId: number
+  }
+
+  export type EvaluacionUpdateWithoutClienteInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type RequisitoClienteUpdateWithoutClienteInput = {
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
+    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    evaluacion?: EvaluacionUpdateOneWithoutRequisitoClienteNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateManyWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type UsuarioUpdateWithoutClienteInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    BitacoraEstado?: BitacoraEstadoUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUsuarioNestedInput
+    rol?: RolUpdateOneRequiredWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+    BitacoraEstado?: BitacoraEstadoUncheckedUpdateManyWithoutUsuarioNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutEvaluadorNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUsuarioNestedInput
+    UsuarioCliente?: UsuarioClienteUncheckedUpdateManyWithoutUsuarioNestedInput
+  }
+
+  export type UsuarioUncheckedUpdateManyWithoutClienteInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    rolId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type UsuarioClienteUpdateWithoutClienteInput = {
+    usuario?: UsuarioUpdateOneRequiredWithoutUsuarioClienteNestedInput
+  }
+
+  export type UsuarioClienteUncheckedUpdateWithoutClienteInput = {
+    usuarioId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type UsuarioClienteUncheckedUpdateManyWithoutClienteInput = {
+    usuarioId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BitacoraEstadoCreateManyUsuarioInput = {
+    id?: number
+    reqClienteId: number
+    estadoAnterior?: number | null
+    estadoNuevo: number
+    creadoEn?: Date | string
+  }
+
+  export type EvaluacionCreateManyEvaluadorInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
   }
 
   export type RefreshTokenCreateManyUsuarioInput = {
@@ -19097,12 +28550,59 @@ export namespace Prisma {
     clienteId: number
   }
 
-  export type BitacoraEstadoCreateManyUsuarioInput = {
-    id?: number
-    reqClienteId: number
-    estadoAnterior?: number | null
-    estadoNuevo: number
-    creadoEn?: Date | string
+  export type BitacoraEstadoUpdateWithoutUsuarioInput = {
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    anterior?: EstadoUpdateOneWithoutBitacorasAnteriorNestedInput
+    nuevo?: EstadoUpdateOneRequiredWithoutBitacorasNuevoNestedInput
+    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
+  }
+
+  export type BitacoraEstadoUncheckedUpdateWithoutUsuarioInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reqClienteId?: IntFieldUpdateOperationsInput | number
+    estadoAnterior?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoNuevo?: IntFieldUpdateOperationsInput | number
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BitacoraEstadoUncheckedUpdateManyWithoutUsuarioInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reqClienteId?: IntFieldUpdateOperationsInput | number
+    estadoAnterior?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoNuevo?: IntFieldUpdateOperationsInput | number
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EvaluacionUpdateWithoutEvaluadorInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutEvaluadorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutEvaluadorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type RefreshTokenUpdateWithoutUsuarioInput = {
@@ -19123,7 +28623,7 @@ export namespace Prisma {
   }
 
   export type UsuarioClienteUpdateWithoutUsuarioInput = {
-    cliente?: ClienteUpdateOneRequiredWithoutUsuariosNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutUsuarioClienteNestedInput
   }
 
   export type UsuarioClienteUncheckedUpdateWithoutUsuarioInput = {
@@ -19132,90 +28632,6 @@ export namespace Prisma {
 
   export type UsuarioClienteUncheckedUpdateManyWithoutUsuarioInput = {
     clienteId?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type BitacoraEstadoUpdateWithoutUsuarioInput = {
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
-    anterior?: EstadoUpdateOneWithoutBitacorasAnteriorNestedInput
-    nuevo?: EstadoUpdateOneRequiredWithoutBitacorasNuevoNestedInput
-  }
-
-  export type BitacoraEstadoUncheckedUpdateWithoutUsuarioInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    reqClienteId?: IntFieldUpdateOperationsInput | number
-    estadoAnterior?: NullableIntFieldUpdateOperationsInput | number | null
-    estadoNuevo?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type BitacoraEstadoUncheckedUpdateManyWithoutUsuarioInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    reqClienteId?: IntFieldUpdateOperationsInput | number
-    estadoAnterior?: NullableIntFieldUpdateOperationsInput | number | null
-    estadoNuevo?: IntFieldUpdateOperationsInput | number
-    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-  }
-
-  export type UsuarioClienteCreateManyClienteInput = {
-    usuarioId: number
-  }
-
-  export type RequisitoClienteCreateManyClienteInput = {
-    id?: number
-    articuloId: number
-    estadoId?: number | null
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
-  }
-
-  export type UsuarioClienteUpdateWithoutClienteInput = {
-    usuario?: UsuarioUpdateOneRequiredWithoutClientesNestedInput
-  }
-
-  export type UsuarioClienteUncheckedUpdateWithoutClienteInput = {
-    usuarioId?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type UsuarioClienteUncheckedUpdateManyWithoutClienteInput = {
-    usuarioId?: IntFieldUpdateOperationsInput | number
-  }
-
-  export type RequisitoClienteUpdateWithoutClienteInput = {
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
-    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
-    bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
-  }
-
-  export type RequisitoClienteUncheckedUpdateWithoutClienteInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    articuloId?: IntFieldUpdateOperationsInput | number
-    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
-  }
-
-  export type RequisitoClienteUncheckedUpdateManyWithoutClienteInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    articuloId?: IntFieldUpdateOperationsInput | number
-    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type NormaCreateManyTipoInput = {
@@ -19234,6 +28650,8 @@ export namespace Prisma {
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
     articulos?: ArticuloUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUpdateManyWithoutNormaNestedInput
   }
 
   export type NormaUncheckedUpdateWithoutTipoInput = {
@@ -19244,6 +28662,8 @@ export namespace Prisma {
     fechaPublicacion?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     urlOficial?: NullableStringFieldUpdateOperationsInput | string | null
     articulos?: ArticuloUncheckedUpdateManyWithoutNormaNestedInput
+    evaluaciones?: EvaluacionUncheckedUpdateManyWithoutNormaNestedInput
+    grupos?: NormaGrupoUncheckedUpdateManyWithoutNormaNestedInput
   }
 
   export type NormaUncheckedUpdateManyWithoutTipoInput = {
@@ -19260,12 +28680,35 @@ export namespace Prisma {
     numero?: string | null
     titulo?: string | null
     texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+    grupoNormaId?: number | null
+  }
+
+  export type EvaluacionCreateManyNormaInput = {
+    id?: number
+    clienteId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
+    estadoId?: number | null
+  }
+
+  export type NormaGrupoCreateManyNormaInput = {
+    id?: number
+    nombre: string
+    orden?: number | null
+    descripcion?: string | null
   }
 
   export type ArticuloUpdateWithoutNormaInput = {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
   }
 
@@ -19274,6 +28717,10 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
   }
 
@@ -19282,6 +28729,77 @@ export namespace Prisma {
     numero?: NullableStringFieldUpdateOperationsInput | string | null
     titulo?: NullableStringFieldUpdateOperationsInput | string | null
     texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionUpdateWithoutNormaInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+    estado?: EstadoUpdateOneWithoutEvaluacionesNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutNormaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutNormaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type NormaGrupoUpdateWithoutNormaInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type NormaGrupoUncheckedUpdateWithoutNormaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+    articulos?: ArticuloUncheckedUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type NormaGrupoUncheckedUpdateManyWithoutNormaInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    descripcion?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type EvaluacionArticuloCreateManyArticuloInput = {
+    id?: number
+    evaluacionid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
   }
 
   export type RequisitoClienteCreateManyArticuloInput = {
@@ -19293,6 +28811,49 @@ export namespace Prisma {
     evidenciaUrl?: string | null
     observaciones?: string | null
     actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
+  }
+
+  export type EvaluacionArticuloUpdateWithoutArticuloInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupo?: GrupoEvaluacionUpdateOneWithoutItemsNestedInput
+    Estado?: EstadoUpdateOneWithoutEvaluacionArticuloNestedInput
+    Evaluacion?: EvaluacionUpdateOneWithoutEvaluacionArticuloNestedInput
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateWithoutArticuloInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutArticuloInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type RequisitoClienteUpdateWithoutArticuloInput = {
@@ -19301,9 +28862,11 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    cliente?: ClienteUpdateOneRequiredWithoutRequisitosNestedInput
-    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
     bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput
+    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+    evaluacion?: EvaluacionUpdateOneWithoutRequisitoClienteNestedInput
   }
 
   export type RequisitoClienteUncheckedUpdateWithoutArticuloInput = {
@@ -19315,6 +28878,8 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
     bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
   }
 
@@ -19327,17 +28892,51 @@ export namespace Prisma {
     evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
     observaciones?: NullableStringFieldUpdateOperationsInput | string | null
     actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type RequisitoClienteCreateManyEstadoInput = {
+  export type ArticuloCreateManyGrupoInput = {
     id?: number
-    clienteId: number
-    articuloId: number
-    nombreDocEntregado?: string | null
-    fechaEntrega?: Date | string | null
-    evidenciaUrl?: string | null
-    observaciones?: string | null
-    actualizadoEn?: Date | string
+    normaId: number
+    numero?: string | null
+    titulo?: string | null
+    texto?: string | null
+    modo_verificacion?: string | null
+    contenido_entregable?: string | null
+  }
+
+  export type ArticuloUpdateWithoutGrupoInput = {
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    titulo?: NullableStringFieldUpdateOperationsInput | string | null
+    texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
+    requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
+  }
+
+  export type ArticuloUncheckedUpdateWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    titulo?: NullableStringFieldUpdateOperationsInput | string | null
+    texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
+    requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
+  }
+
+  export type ArticuloUncheckedUpdateManyWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    numero?: NullableStringFieldUpdateOperationsInput | string | null
+    titulo?: NullableStringFieldUpdateOperationsInput | string | null
+    texto?: NullableStringFieldUpdateOperationsInput | string | null
+    modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
+    contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BitacoraEstadoCreateManyAnteriorInput = {
@@ -19356,45 +28955,47 @@ export namespace Prisma {
     creadoEn?: Date | string
   }
 
-  export type RequisitoClienteUpdateWithoutEstadoInput = {
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    cliente?: ClienteUpdateOneRequiredWithoutRequisitosNestedInput
-    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
-    bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+  export type EvaluacionArticuloCreateManyEstadoInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
   }
 
-  export type RequisitoClienteUncheckedUpdateWithoutEstadoInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    clienteId?: IntFieldUpdateOperationsInput | number
-    articuloId?: IntFieldUpdateOperationsInput | number
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
+  export type RequisitoClienteCreateManyEstadoInput = {
+    id?: number
+    clienteId: number
+    articuloId: number
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+    evaluacionId?: number | null
   }
 
-  export type RequisitoClienteUncheckedUpdateManyWithoutEstadoInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    clienteId?: IntFieldUpdateOperationsInput | number
-    articuloId?: IntFieldUpdateOperationsInput | number
-    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
-    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
-    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
-    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  export type EvaluacionCreateManyEstadoInput = {
+    id?: number
+    clienteId: number
+    normaId: number
+    evaluadorId: number
+    lugar: string
+    creadoEn?: Date | string
   }
 
   export type BitacoraEstadoUpdateWithoutAnteriorInput = {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
     nuevo?: EstadoUpdateOneRequiredWithoutBitacorasNuevoNestedInput
-    usuario?: UsuarioUpdateOneRequiredWithoutBitacorasNestedInput
+    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutBitacoraEstadoNestedInput
   }
 
   export type BitacoraEstadoUncheckedUpdateWithoutAnteriorInput = {
@@ -19415,9 +29016,9 @@ export namespace Prisma {
 
   export type BitacoraEstadoUpdateWithoutNuevoInput = {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
-    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
     anterior?: EstadoUpdateOneWithoutBitacorasAnteriorNestedInput
-    usuario?: UsuarioUpdateOneRequiredWithoutBitacorasNestedInput
+    requisito?: RequisitoClienteUpdateOneRequiredWithoutBitacoraNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutBitacoraEstadoNestedInput
   }
 
   export type BitacoraEstadoUncheckedUpdateWithoutNuevoInput = {
@@ -19436,6 +29037,119 @@ export namespace Prisma {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type EvaluacionArticuloUpdateWithoutEstadoInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupo?: GrupoEvaluacionUpdateOneWithoutItemsNestedInput
+    Articulo?: ArticuloUpdateOneWithoutEvaluacionArticuloNestedInput
+    Evaluacion?: EvaluacionUpdateOneWithoutEvaluacionArticuloNestedInput
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type RequisitoClienteUpdateWithoutEstadoInput = {
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput
+    evaluacion?: EvaluacionUpdateOneWithoutRequisitoClienteNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
+    bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateManyWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    evaluacionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionUpdateWithoutEstadoInput = {
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
+    evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
+    norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
+    EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
+    RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
+    Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
+  }
+
+  export type EvaluacionUncheckedUpdateManyWithoutEstadoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    normaId?: IntFieldUpdateOperationsInput | number
+    evaluadorId?: IntFieldUpdateOperationsInput | number
+    lugar?: StringFieldUpdateOperationsInput | string
+    creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type BitacoraEstadoCreateManyRequisitoInput = {
     id?: number
     estadoAnterior?: number | null
@@ -19448,7 +29162,7 @@ export namespace Prisma {
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
     anterior?: EstadoUpdateOneWithoutBitacorasAnteriorNestedInput
     nuevo?: EstadoUpdateOneRequiredWithoutBitacorasNuevoNestedInput
-    usuario?: UsuarioUpdateOneRequiredWithoutBitacorasNestedInput
+    usuario?: UsuarioUpdateOneRequiredWithoutBitacoraEstadoNestedInput
   }
 
   export type BitacoraEstadoUncheckedUpdateWithoutRequisitoInput = {
@@ -19465,6 +29179,198 @@ export namespace Prisma {
     estadoNuevo?: IntFieldUpdateOperationsInput | number
     usuarioId?: IntFieldUpdateOperationsInput | number
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EvaluacionArticuloCreateManyEvaluacionInput = {
+    id?: number
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+    grupoId?: number | null
+  }
+
+  export type RequisitoClienteCreateManyEvaluacionInput = {
+    id?: number
+    clienteId: number
+    articuloId: number
+    estadoId?: number | null
+    nombreDocEntregado?: string | null
+    fechaEntrega?: Date | string | null
+    evidenciaUrl?: string | null
+    observaciones?: string | null
+    actualizadoEn?: Date | string
+    cumplimiento?: boolean | null
+  }
+
+  export type GrupoEvaluacionCreateManyEvaluacionInput = {
+    id?: number
+    nombre: string
+    orden?: number | null
+    peso?: number | null
+  }
+
+  export type EvaluacionArticuloUpdateWithoutEvaluacionInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupo?: GrupoEvaluacionUpdateOneWithoutItemsNestedInput
+    Articulo?: ArticuloUpdateOneWithoutEvaluacionArticuloNestedInput
+    Estado?: EstadoUpdateOneWithoutEvaluacionArticuloNestedInput
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    grupoId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type RequisitoClienteUpdateWithoutEvaluacionInput = {
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bitacora?: BitacoraEstadoUpdateManyWithoutRequisitoNestedInput
+    articulo?: ArticuloUpdateOneRequiredWithoutRequisitosClienteNestedInput
+    cliente?: ClienteUpdateOneRequiredWithoutRequisitoClienteNestedInput
+    estado?: EstadoUpdateOneWithoutRequisitosNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    bitacora?: BitacoraEstadoUncheckedUpdateManyWithoutRequisitoNestedInput
+  }
+
+  export type RequisitoClienteUncheckedUpdateManyWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    clienteId?: IntFieldUpdateOperationsInput | number
+    articuloId?: IntFieldUpdateOperationsInput | number
+    estadoId?: NullableIntFieldUpdateOperationsInput | number | null
+    nombreDocEntregado?: NullableStringFieldUpdateOperationsInput | string | null
+    fechaEntrega?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidenciaUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    actualizadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    cumplimiento?: NullableBoolFieldUpdateOperationsInput | boolean | null
+  }
+
+  export type GrupoEvaluacionUpdateWithoutEvaluacionInput = {
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+    items?: EvaluacionArticuloUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+    items?: EvaluacionArticuloUncheckedUpdateManyWithoutGrupoNestedInput
+  }
+
+  export type GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    nombre?: StringFieldUpdateOperationsInput | string
+    orden?: NullableIntFieldUpdateOperationsInput | number | null
+    peso?: NullableFloatFieldUpdateOperationsInput | number | null
+  }
+
+  export type EvaluacionArticuloCreateManyGrupoInput = {
+    id?: number
+    evaluacionid?: number | null
+    articuloid?: number | null
+    estadoid?: number | null
+    cumple?: boolean | null
+    resultado3?: $Enums.Resultado3 | null
+    observaciones?: string | null
+    fecharevision?: Date | string | null
+    evidencia?: string | null
+    imagenUrl?: string | null
+    imagen?: Uint8Array | null
+  }
+
+  export type EvaluacionArticuloUpdateWithoutGrupoInput = {
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    Articulo?: ArticuloUpdateOneWithoutEvaluacionArticuloNestedInput
+    Estado?: EstadoUpdateOneWithoutEvaluacionArticuloNestedInput
+    Evaluacion?: EvaluacionUpdateOneWithoutEvaluacionArticuloNestedInput
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+  }
+
+  export type EvaluacionArticuloUncheckedUpdateManyWithoutGrupoInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evaluacionid?: NullableIntFieldUpdateOperationsInput | number | null
+    articuloid?: NullableIntFieldUpdateOperationsInput | number | null
+    estadoid?: NullableIntFieldUpdateOperationsInput | number | null
+    cumple?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    resultado3?: NullableEnumResultado3FieldUpdateOperationsInput | $Enums.Resultado3 | null
+    observaciones?: NullableStringFieldUpdateOperationsInput | string | null
+    fecharevision?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    evidencia?: NullableStringFieldUpdateOperationsInput | string | null
+    imagenUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imagen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
   }
 
 

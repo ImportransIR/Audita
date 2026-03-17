@@ -96,9 +96,14 @@ async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } 
   ========================= */
 router.get("/", async (_req, res) => {
   try {
-    // Solo evaluaciones TERMINADAS (estadoId = 3)
+    // Solo evaluaciones TERMINADAS (estadoId = 3 o relación con estado id=3)
     const evaluaciones = await prisma.evaluacion.findMany({
-      where: { estadoId: 3 },
+      where: {
+        OR: [
+          { estadoId: 3 },
+          { estado: { id: 3 } }
+        ]
+      },
       include: { cliente: true, norma: true },
       orderBy: { creadoEn: "desc" },
     });
