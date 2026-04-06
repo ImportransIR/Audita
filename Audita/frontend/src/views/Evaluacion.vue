@@ -86,7 +86,11 @@ onMounted(async () => {
       documento: a.documento || "",
       observaciones: a.observaciones || "",
       imagenUrl: a.imagenUrl || "",
+      tieneImagenBinaria: Boolean(a.tieneImagenBinaria),
+      adjuntoUrl: a.adjuntoUrl || null,
+      adjuntoNombre: a.adjuntoNombre || null,
       archivoImagen: null,
+      archivoAdjunto: null,
     }));
 
     // posicionamiento por query (?a=<articuloId>)
@@ -130,6 +134,7 @@ async function guardarArticulo() {
     if (art.observaciones) fd.append("observaciones", art.observaciones);
     if (art.imagenUrl) fd.append("imagen_url", art.imagenUrl);
     if (art.archivoImagen) fd.append("imagen", art.archivoImagen); // <input type="file">
+    if (art.archivoAdjunto) fd.append("adjunto", art.archivoAdjunto);
 
     const res = await fetch(
       `http://localhost:3000/api/evaluacion/auditoria/item/${art.idEA}`,
@@ -146,6 +151,13 @@ async function guardarArticulo() {
     }
 
     await res.json();
+    if (art.archivoImagen) art.tieneImagenBinaria = true;
+    if (art.archivoAdjunto) {
+      art.adjuntoUrl = `/api/evaluacion/auditoria/item/${art.idEA}/adjunto`;
+      art.adjuntoNombre = art.archivoAdjunto.name || "Adjunto";
+      art.archivoAdjunto = null;
+    }
+    if (art.archivoImagen) art.archivoImagen = null;
     await cargarFinalizada();
   } catch (e) {
     console.error("Error guardando artículo:", e);
@@ -342,6 +354,31 @@ watch(mostrarMenu, (val) => {
         </div>
       </div>
 
+      <div class="row-eval" style="margin-top: 0.4rem">
+        <div class="col-eval">
+          <label>Subir documento adjunto (opcional):</label>
+          <input
+            type="file"
+            class="input-eval"
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv"
+            @change="
+              (e) =>
+                (articuloActual.archivoAdjunto = e.target.files?.[0] || null)
+            "
+          />
+        </div>
+        <div class="col-eval" v-if="articuloActual.adjuntoUrl">
+          <label>Documento adjunto actual:</label>
+          <a
+            class="adjunto-link"
+            :href="`http://localhost:3000${articuloActual.adjuntoUrl}`"
+            target="_blank"
+          >
+            Abrir adjunto {{ articuloActual.adjuntoNombre || "documento" }}
+          </a>
+        </div>
+      </div>
+
       <!-- Vista previa si hay URL -->
       <div v-if="articuloActual.imagenUrl" style="margin: 0.4rem 0 1rem">
         <img
@@ -352,7 +389,7 @@ watch(mostrarMenu, (val) => {
       </div>
 
       <!-- Enlace a la imagen binaria guardada en DB (si existe) -->
-      <div style="margin: 0.2rem 0 1rem">
+      <div v-if="articuloActual.tieneImagenBinaria" style="margin: 0.2rem 0 1rem">
         <a
           :href="`http://localhost:3000/api/evaluacion/auditoria/item/${articuloActual.idEA}/imagen`"
           target="_blank"
@@ -652,6 +689,14 @@ button[disabled] {
 .btn-primario {
   background: #639765;
   color: #fff;
+}
+
+.adjunto-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: #1d4ed8;
+  text-decoration: underline;
 }
 
 /* Estado */
