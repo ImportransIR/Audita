@@ -75,6 +75,29 @@ function imageBufferToDataUrl(buffer) {
   return `data:${mime};base64,${b.toString("base64")}`;
 }
 
+function guessMimeFromBuffer(buffer) {
+  if (!buffer || !buffer.length) return "application/octet-stream";
+  const b = Buffer.from(buffer);
+
+  if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    return "image/png";
+  }
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if (b.length >= 6 && b.slice(0, 6).toString("ascii") === "GIF87a") return "image/gif";
+  if (b.length >= 6 && b.slice(0, 6).toString("ascii") === "GIF89a") return "image/gif";
+  if (b.length >= 12 && b.slice(0, 4).toString("ascii") === "RIFF" && b.slice(8, 12).toString("ascii") === "WEBP") {
+    return "image/webp";
+  }
+
+  return "application/octet-stream";
+}
+
+function isImageBuffer(buffer) {
+  return guessMimeFromBuffer(buffer).startsWith("image/");
+}
+
 /** Espera a que la página esté totalmente renderizada: DOM, fuentes, imágenes y red ociosa */
 async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } = {}) {
   try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
@@ -222,7 +245,7 @@ router.get("/:id/descargar", async (req, res) => {
           evidencia: ea.evidencia ?? "",
         });
 
-        if (ea.imagen) {
+        if (ea.imagen && isImageBuffer(ea.imagen)) {
           evidencias.push({
             grupo: nombreGrupo,
             numero: ea.Articulo?.numero ?? "",
@@ -308,7 +331,7 @@ router.get("/:id/descargar", async (req, res) => {
       }));
 
       for (const ea of EvaluacionArticulo) {
-        if (ea.imagen) {
+        if (ea.imagen && isImageBuffer(ea.imagen)) {
           evidencias.push({
             numero: ea.Articulo?.numero ?? "",
             titulo: ea.Articulo?.titulo ?? "",

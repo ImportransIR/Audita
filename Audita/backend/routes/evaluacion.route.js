@@ -1,5 +1,8 @@
 import express from "express";
 import multer from "multer";
+import fs from "fs/promises";
+import path from "path";
+import { fileURLToPath } from "url";
 import { prisma } from "../prisma.js";
 
 const router = express.Router();
@@ -9,6 +12,150 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
 });
+
+const uploadEvidencia = upload.fields([
+  { name: "imagen", maxCount: 1 },
+  { name: "adjunto", maxCount: 1 },
+]);
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ADJUNTOS_DIR = path.resolve(__dirname, "../assets/adjuntos");
+
+const MIME_BY_EXT = {
+  ".pdf": "application/pdf",
+  ".doc": "application/msword",
+  ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".xls": "application/vnd.ms-excel",
+  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ".ppt": "application/vnd.ms-powerpoint",
+  ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  ".txt": "text/plain",
+  ".csv": "text/csv",
+};
+
+function isImageMime(mime = "") {
+  return String(mime).toLowerCase().startsWith("image/");
+}
+
+function guessMimeFromBuffer(buffer) {
+  if (!buffer || !buffer.length) return "application/octet-stream";
+  const b = Buffer.from(buffer);
+
+  if (b.length >= 4 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    return "image/png";
+  }
+  if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if (b.length >= 6 && b.slice(0, 6).toString("ascii") === "GIF87a") return "image/gif";
+  if (b.length >= 6 && b.slice(0, 6).toString("ascii") === "GIF89a") return "image/gif";
+  if (b.length >= 12 && b.slice(0, 4).toString("ascii") === "RIFF" && b.slice(8, 12).toString("ascii") === "WEBP") {
+    return "image/webp";
+  }
+  if (b.length >= 4 && b.slice(0, 4).toString("ascii") === "%PDF") return "application/pdf";
+  if (b.length >= 2 && b[0] === 0x50 && b[1] === 0x4b) {
+    return "application/vnd.openxmlformats-officedocument";
+  }
+
+  return "application/octet-stream";
+}
+
+function extFromMime(mime = "") {
+  const m = String(mime).toLowerCase();
+  if (m === "application/pdf") return ".pdf";
+  if (m === "image/png") return ".png";
+  if (m === "image/jpeg") return ".jpg";
+  if (m === "image/gif") return ".gif";
+  if (m === "image/webp") return ".webp";
+  return "";
+}
+
+function parseEvidencia(raw) {
+  if (!raw || typeof raw !== "string") {
+    return { documentoNombre: "", adjunto: null };
+  }
+  const trimmed = raw.trim();
+  if (!trimmed) return { documentoNombre: "", adjunto: null };
+
+  try {
+    const parsed = JSON.parse(trimmed);
+    if (parsed && typeof parsed === "object") {
+      return {
+        documentoNombre: String(parsed.documentoNombre || "").trim(),
+        adjunto:
+          parsed.adjunto && typeof parsed.adjunto === "object"
+            ? {
+                path: String(parsed.adjunto.path || "").trim(),
+                originalName: String(parsed.adjunto.originalName || "").trim(),
+                mimeType: String(parsed.adjunto.mimeType || "").trim(),
+              }
+            : null,
+      };
+    }
+  } catch {
+    // compatibilidad con datos legacy: evidencia era texto plano
+  }
+
+  return { documentoNombre: trimmed, adjunto: null };
+}
+
+function stringifyEvidencia({ documentoNombre, adjunto }) {
+  const nombre = String(documentoNombre || "").trim();
+  if (!adjunto) return nombre || null;
+
+  return JSON.stringify({
+    documentoNombre: nombre,
+    adjunto: {
+      path: adjunto.path,
+      originalName: adjunto.originalName,
+      mimeType: adjunto.mimeType,
+    },
+  });
+}
+
+async function guardarAdjuntoEnDisco(file) {
+  if (!file) return null;
+
+  await fs.mkdir(ADJUNTOS_DIR, { recursive: true });
+
+  const originalName = String(file.originalname || "adjunto.bin");
+  const ext = path.extname(originalName).toLowerCase();
+  const safeBase = path.basename(originalName, ext).replace(/[^a-zA-Z0-9_-]/g, "_") || "adjunto";
+  const safeExt = ext || extFromMime(file.mimetype) || ".bin";
+  const filename = `${Date.now()}-${Math.round(Math.random() * 1e6)}-${safeBase}${safeExt}`;
+  const absolutePath = path.join(ADJUNTOS_DIR, filename);
+
+  await fs.writeFile(absolutePath, file.buffer);
+
+  return {
+    path: filename,
+    originalName,
+    mimeType: file.mimetype || MIME_BY_EXT[safeExt] || "application/octet-stream",
+  };
+}
+
+function obtenerArchivoSubido(req) {
+  const imagen = req.files?.imagen?.[0] || null;
+  const adjunto = req.files?.adjunto?.[0] || null;
+  return { imagen, adjunto };
+}
+
+function clasificarArchivosSubidos({ imagen, adjunto }) {
+  let archivoImagen = null;
+  let archivoAdjunto = adjunto || null;
+
+  if (imagen) {
+    if (isImageMime(imagen.mimetype) || isImageMime(guessMimeFromBuffer(imagen.buffer))) {
+      archivoImagen = imagen;
+    } else if (!archivoAdjunto) {
+      // Compatibilidad: clientes viejos que envían cualquier archivo en el campo "imagen"
+      archivoAdjunto = imagen;
+    }
+  }
+
+  return { archivoImagen, archivoAdjunto };
+}
 
 /* ========================
    ESTADOS y HELPERS
@@ -105,6 +252,7 @@ router.get("/:id/articulos", async (req, res) => {
 
   const respuesta = articulos.map((a) => {
     const avance = avances.find((ea) => ea.articuloid === a.id) || {};
+    const evidencia = parseEvidencia(avance.evidencia ?? "");
     return {
       id: a.id,
       numero: a.numero,
@@ -113,10 +261,11 @@ router.get("/:id/articulos", async (req, res) => {
       modoVerificacion: a.modo_verificacion ?? "",
       contenidoEntregable: a.contenido_entregable ?? "",
       cumple: avance.cumple ?? null,
-      documento: avance.evidencia ?? "",
+      documento: evidencia.documentoNombre ?? "",
       observaciones: avance.observaciones ?? "",
       // si quieres exponer también en SÍ/NO:
       imagenUrl: avance.imagenUrl ?? null,
+      tieneAdjunto: Boolean(evidencia.adjunto),
     };
   });
 
@@ -124,7 +273,7 @@ router.get("/:id/articulos", async (req, res) => {
 });
 
 // Guardar (sí/no) con URL/imagen y ACTUALIZAR estado
-router.post("/:evalId/articulo/:articuloId/guardar", upload.single("imagen"), async (req, res) => {
+router.post("/:evalId/articulo/:articuloId/guardar", uploadEvidencia, async (req, res) => {
   const evaluacionid = Number(req.params.evalId);
   const articuloid   = Number(req.params.articuloId);
 
@@ -138,20 +287,28 @@ router.post("/:evalId/articulo/:articuloId/guardar", upload.single("imagen"), as
   const documento     = req.body.documento ?? null;
   const observaciones = req.body.observaciones ?? null;
   const imagen_url    = (req.body.imagen_url?.trim() || null);
-  const archivo       = req.file; // Buffer en memoria si se subió
+  const { imagen, adjunto } = obtenerArchivoSubido(req);
+  const { archivoImagen, archivoAdjunto } = clasificarArchivosSubidos({ imagen, adjunto });
 
   try {
     const existente = await prisma.evaluacionArticulo.findFirst({
       where: { evaluacionid, articuloid },
-      select: { id: true },
+      select: { id: true, evidencia: true },
     });
+
+    const evidenciaActual = parseEvidencia(existente?.evidencia || null);
+    const documentoNombre = String(documento ?? evidenciaActual.documentoNombre ?? "").trim();
+    let adjuntoGuardado = evidenciaActual.adjunto;
+    if (archivoAdjunto) {
+      adjuntoGuardado = await guardarAdjuntoEnDisco(archivoAdjunto);
+    }
 
     const data = {
       cumple,
-      evidencia: documento,
+      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoGuardado }),
       observaciones,
       imagenUrl: imagen_url,
-      ...(archivo ? { imagen: archivo.buffer } : {}), // solo si se sube
+      ...(archivoImagen ? { imagen: archivoImagen.buffer } : {}),
     };
 
     if (existente) {
@@ -272,7 +429,11 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
       orderBy: [{ grupo: { orden: "asc" } }, { Articulo: { id: "asc" } }],
     });
 
-    const items = rows.map((e) => ({
+    const items = rows.map((e) => {
+      const evidencia = parseEvidencia(e.evidencia || "");
+      const mimeImagen = guessMimeFromBuffer(e.imagen);
+
+      return {
       idEA: e.id,
       articuloId: e.articuloid ?? e.Articulo?.id ?? null,
       grupo: e.grupo ? { id: e.grupo.id, nombre: e.grupo.nombre, orden: e.grupo.orden } : null,
@@ -282,10 +443,15 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
       modoVerificacion: e.Articulo?.modo_verificacion || "",
       contenidoEntregable: e.Articulo?.contenido_entregable || "",
       resultado3: e.resultado3 ?? null,
-      documento: e.evidencia || "",
+      documento: evidencia.documentoNombre || "",
       observaciones: e.observaciones || "",
       imagenUrl: e.imagenUrl ?? null, // <- añadimos la URL si existe
-    }));
+      tieneImagenBinaria: isImageMime(mimeImagen),
+      tieneAdjunto: Boolean(evidencia.adjunto),
+      adjuntoNombre: evidencia.adjunto?.originalName || null,
+      adjuntoUrl: evidencia.adjunto ? `/api/evaluacion/auditoria/item/${e.id}/adjunto` : null,
+      };
+    });
 
     const norm = (num = "") =>
       String(num).split(".")
@@ -307,7 +473,7 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
 });
 
 // Guardar auditoría (3 vías) con URL/imagen
-router.put("/auditoria/item/:idEA", upload.single("imagen"), async (req, res) => {
+router.put("/auditoria/item/:idEA", uploadEvidencia, async (req, res) => {
   const idEA = Number(req.params.idEA);
 
   const resultado3Raw = req.body.resultado3 ?? null;
@@ -320,21 +486,29 @@ router.put("/auditoria/item/:idEA", upload.single("imagen"), async (req, res) =>
   const documento     = req.body.documento ?? null;
   const observaciones = req.body.observaciones ?? null;
   const imagen_url    = (req.body.imagen_url?.trim() || null);
-  const archivo       = req.file;
+  const { imagen, adjunto } = obtenerArchivoSubido(req);
+  const { archivoImagen, archivoAdjunto } = clasificarArchivosSubidos({ imagen, adjunto });
 
   try {
     const ea = await prisma.evaluacionArticulo.findUnique({
       where: { id: idEA },
-      select: { evaluacionid: true },
+      select: { evaluacionid: true, evidencia: true },
     });
     if (!ea) return res.status(404).json({ error: "Ítem no encontrado" });
 
+    const evidenciaActual = parseEvidencia(ea.evidencia || null);
+    const documentoNombre = String(documento ?? evidenciaActual.documentoNombre ?? "").trim();
+    let adjuntoGuardado = evidenciaActual.adjunto;
+    if (archivoAdjunto) {
+      adjuntoGuardado = await guardarAdjuntoEnDisco(archivoAdjunto);
+    }
+
     const data = {
       resultado3,
-      evidencia: documento,
+      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoGuardado }),
       observaciones,
       imagenUrl: imagen_url,
-      ...(archivo ? { imagen: archivo.buffer } : {}),
+      ...(archivoImagen ? { imagen: archivoImagen.buffer } : {}),
     };
 
     await prisma.evaluacionArticulo.update({ where: { id: idEA }, data });
@@ -358,12 +532,60 @@ router.get("/auditoria/item/:idEA/imagen", async (req, res) => {
       select: { imagen: true },
     });
     if (!row || !row.imagen) return res.status(404).send("Sin imagen");
-    // Si decides guardar mimetype en el futuro, úsalo aquí:
-    res.set("Content-Type", "application/octet-stream");
+
+    const mime = guessMimeFromBuffer(row.imagen);
+    if (!isImageMime(mime)) return res.status(404).send("Sin imagen");
+
+    res.set("Content-Type", mime);
     res.send(Buffer.from(row.imagen));
   } catch (e) {
     console.error("GET /auditoria/item/:idEA/imagen", e);
     res.status(500).send("Error al obtener imagen");
+  }
+});
+
+router.get("/auditoria/item/:idEA/adjunto", async (req, res) => {
+  const idEA = Number(req.params.idEA);
+
+  try {
+    const row = await prisma.evaluacionArticulo.findUnique({
+      where: { id: idEA },
+      select: { evidencia: true, imagen: true },
+    });
+    if (!row) return res.status(404).send("Adjunto no encontrado");
+
+    const evidencia = parseEvidencia(row.evidencia || "");
+
+    if (evidencia.adjunto?.path) {
+      const safeName = path.basename(evidencia.adjunto.path);
+      const absolutePath = path.join(ADJUNTOS_DIR, safeName);
+      const fileBuffer = await fs.readFile(absolutePath);
+      const ext = path.extname(safeName).toLowerCase();
+      const mime = evidencia.adjunto.mimeType || MIME_BY_EXT[ext] || "application/octet-stream";
+
+      res.set("Content-Type", mime);
+      res.set(
+        "Content-Disposition",
+        `inline; filename*=UTF-8''${encodeURIComponent(evidencia.adjunto.originalName || safeName)}`
+      );
+      return res.send(fileBuffer);
+    }
+
+    // Compatibilidad con datos legacy donde un documento quedó en el binario "imagen"
+    if (row.imagen) {
+      const mimeLegacy = guessMimeFromBuffer(row.imagen);
+      if (!isImageMime(mimeLegacy)) {
+        const filename = `${(evidencia.documentoNombre || "adjunto").replace(/[^a-zA-Z0-9_-]/g, "_")}${extFromMime(mimeLegacy)}`;
+        res.set("Content-Type", mimeLegacy);
+        res.set("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(filename || "adjunto")}`);
+        return res.send(Buffer.from(row.imagen));
+      }
+    }
+
+    return res.status(404).send("Adjunto no encontrado");
+  } catch (e) {
+    console.error("GET /auditoria/item/:idEA/adjunto", e);
+    return res.status(500).send("Error al obtener adjunto");
   }
 });
 
