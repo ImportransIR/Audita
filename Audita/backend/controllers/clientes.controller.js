@@ -1,4 +1,7 @@
 import { prisma } from "../prisma.js";
+import bcrypt from "bcryptjs";
+
+const SALT_ROUNDS = 10;
 
 export const listarClientes = async (req, res) => {
   try {
@@ -106,12 +109,12 @@ export const crearCliente = async (req, res) => {
       const cliente = await tx.cliente.create({ data: dataCliente });
       
       if (usuario && clave) {
-        // Por ahora passwordHash = clave (según seed.js), pero idealmente usar bcrypt
+        const passwordHash = await bcrypt.hash(String(clave), SALT_ROUNDS);
         await tx.usuario.create({
           data: {
             nombre: contactoNombre || nombre,
             email: usuario,
-            passwordHash: clave,
+            passwordHash,
             rolId: 3, // Rol 'cliente' según seed.js
             clienteId: cliente.id
           }
@@ -153,18 +156,21 @@ export const actualizarCliente = async (req, res) => {
 
         if (usuarioExistente) {
             const updateData = { email: usuario };
-            if (clave) updateData.passwordHash = clave;
+          if (clave) {
+            updateData.passwordHash = await bcrypt.hash(String(clave), SALT_ROUNDS);
+          }
             await tx.usuario.update({
                 where: { id: usuarioExistente.id },
                 data: updateData
             });
         } else if (clave) {
+          const passwordHash = await bcrypt.hash(String(clave), SALT_ROUNDS);
             // Si no existe pero mandaron clave, lo creamos
             await tx.usuario.create({
                 data: {
                     nombre: contactoNombre || nombre,
                     email: usuario,
-                    passwordHash: clave,
+              passwordHash,
                     rolId: 3,
                     clienteId: cliente.id
                 }

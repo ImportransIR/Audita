@@ -13,6 +13,9 @@
     th { background:#eaf1ff; }
     tfoot td { font-weight:bold; background:#eaf7ea; }
     .row-left { text-align:left; }
+    thead { display: table-header-group; }
+    tfoot { display: table-row-group; }
+    tr, td, th { page-break-inside: avoid; break-inside: avoid; }
 
     /* TABLA DE LICENCIA / DATOS DE LA INSTALACIÓN */
     .licencia-block{
@@ -281,33 +284,15 @@
     (function () {
       Chart.defaults.devicePixelRatio = 2;
 
-      const nombresGrupo = {
-        1: "Información Normativa y Legal",
-        2: "Requisitos Generales - Estructura Empresarial",
-        3: "Organización del personal de la Instalación - Capacitación y entrenamiento",
-        4: "Memoria Descriptiva de la Instalación",
-        5: "Instalaciones y fuentes radiactivas",
-        6: "Protección Radiológica",
-        7: "Comunicación y manejo de Incidentes",
-        8: "Gestión y Mejora Continua",
-        9: "Gestión Documental"
-      };
-
       const filasGrupos = Array.from(document.querySelectorAll('#tabla-grupos tbody tr'));
       const labels = [], dataPct = [];
       filasGrupos.forEach(tr => {
         const tdGrupo = tr.querySelector('td[data-grupo]');
-        const n = parseInt(tdGrupo.getAttribute('data-grupo'), 10);
-        tdGrupo.textContent = n + '. ' + (nombresGrupo[n] || '');
+        const nombreGrupo = (tdGrupo.textContent || '').trim() || 'Sin grupo asignado';
         const tdPct = tr.querySelector('td:last-child');
         const pct = parseFloat(tdPct.textContent.replace('%','').trim());
-        labels.push(String(n));
+        labels.push(nombreGrupo);
         dataPct.push(isNaN(pct) ? 0 : pct);
-      });
-
-      document.querySelectorAll('#tabla-detalle td[data-grupo]').forEach(td => {
-        const n = parseInt(td.getAttribute('data-grupo'), 10);
-        td.textContent = n + '. ' + (nombresGrupo[n] || '');
       });
 
       const colorBarra = "#4e79a7";
@@ -331,7 +316,7 @@
             legend: { display: false },
             tooltip: {
               callbacks: {
-                title: (ctx) => ctx[0].label + '. ' + nombresGrupo[ctx[0].label],
+                title: (ctx) => ctx[0].label,
                 label: (ctx) => ctx.parsed.y + '%'
               }
             },

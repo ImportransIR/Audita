@@ -13,12 +13,16 @@
     th { background:#eaf1ff; }
     tfoot td { font-weight:bold; background:#eaf7ea; }
     .row-left { text-align:left; }
+    thead { display: table-header-group; }
+    tfoot { display: table-row-group; }
+    tr, td, th { page-break-inside: avoid; break-inside: avoid; }
 
-    /* Ajuste de anchos detalle */
-    #tabla-detalle th:nth-child(2), #tabla-detalle td:nth-child(2) { width:6%; }
-    #tabla-detalle th:nth-child(4), #tabla-detalle td:nth-child(4) { width:8%; }
-    #tabla-detalle th:nth-child(3), #tabla-detalle td:nth-child(3) { width:28%; }
-    #tabla-detalle th:nth-child(5), #tabla-detalle td:nth-child(5) { width:50%; }
+    .tabla-detalle-grupo { table-layout: fixed; }
+    .tabla-detalle-grupo th:nth-child(1), .tabla-detalle-grupo td:nth-child(1) { width: 8%; }
+    .tabla-detalle-grupo th:nth-child(2), .tabla-detalle-grupo td:nth-child(2) { width: 24%; }
+    .tabla-detalle-grupo th:nth-child(3), .tabla-detalle-grupo td:nth-child(3) { width: 32%; }
+    .tabla-detalle-grupo th:nth-child(4), .tabla-detalle-grupo td:nth-child(4) { width: 12%; }
+    .tabla-detalle-grupo th:nth-child(5), .tabla-detalle-grupo td:nth-child(5) { width: 24%; }
 
     .seccion { margin-top:18px; }
     .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; text-align:left; }
@@ -38,6 +42,10 @@
     .chart-frame canvas {
       width: 100% !important;
       height: 210px !important;
+      display: block;
+    }
+    .chart-image {
+      width: 100%;
       display: block;
     }
     .highlight-block {
@@ -73,6 +81,26 @@
     .anexo-item { margin: 10px 0 16px; page-break-inside: avoid; }
     .anexo-title { font-size: 12px; font-weight: bold; margin-bottom: 6px; }
     .anexo-item img { max-width: 100%; border: 1px solid #dcdcdc; border-radius: 6px; }
+
+    .grupo-bloque {
+      margin-top: 12px;
+      break-inside: avoid-page;
+      page-break-inside: avoid;
+    }
+    .grupo-titulo {
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 8px;
+      border: 1px solid #cbd7ef;
+      border-bottom: 0;
+      background: #f3f7ff;
+      page-break-after: avoid;
+    }
+
+    @media print {
+      .grupo-bloque { break-inside: avoid-page; page-break-inside: avoid; }
+      .grupo-titulo { page-break-after: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -149,33 +177,38 @@
 
   <!-- GRÁFICA -->
   <div class="chart-frame seccion">
-    <canvas id="barPR" width="1840" height="420"></canvas>
+    <img class="chart-image" src="{{graficoBarras}}" alt="Resultados por grupo" />
   </div>
 
   <!-- TABLA DETALLE -->
   <div class="seccion titulo-seccion">Detalle por ítem</div>
-  <table id="tabla-detalle">
-    <thead>
-      <tr>
-        <th class="row-left">Grupo</th>
-        <th>Nº ítem</th>
-        <th class="row-left">Ítem</th>
-        <th>Estado</th>
-        <th class="row-left">Observaciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      {{#each detalle}}
-      <tr>
-        <td class="row-left" data-grupo="{{this.grupo}}">{{this.grupo}}</td>
-        <td>{{this.numero}}</td>
-        <td class="row-left">{{this.item}}</td>
-        <td>{{this.estado}}</td>
-        <td class="row-left">{{{highlightTags this.observaciones}}}</td>
-      </tr>
-      {{/each}}
-    </tbody>
-  </table>
+  {{#each detalleGrupos}}
+    <section class="grupo-bloque">
+      <div class="grupo-titulo">{{this.nombre}}</div>
+      <table class="tabla-detalle-grupo">
+        <thead>
+          <tr>
+            <th>Nº ítem</th>
+            <th class="row-left">Título</th>
+            <th class="row-left">Ítem</th>
+            <th>Estado</th>
+            <th class="row-left">Observaciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each this.items}}
+          <tr>
+            <td>{{this.numero}}</td>
+            <td class="row-left">{{this.titulo}}</td>
+            <td class="row-left">{{this.item}}</td>
+            <td>{{this.estado}}</td>
+            <td class="row-left">{{{highlightTags this.observaciones}}}</td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  {{/each}}
 
   {{#if evidenciasCount}}
   <div class="seccion titulo-seccion">Anexos de evidencia</div>
@@ -189,95 +222,5 @@
   </div>
   {{/if}}
 
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
-  <script>
-    (function () {
-      Chart.defaults.devicePixelRatio = 2;
-
-      const nombresGrupo = {
-        1: "Información Normativa y Legal",
-        2: "Requisitos Generales - Estructura Empresarial",
-        3: "Organización del personal de la Instalación - Capacitación y entrenamiento",
-        4: "Memoria Descriptiva de la Instalación",
-        5: "Instalaciones y fuentes radiactivas",
-        6: "Protección Radiológica",
-        7: "Comunicación y manejo de Incidentes",
-        8: "Gestión y Mejora Continua",
-        9: "Gestión Documental"
-      };
-
-      const filasGrupos = Array.from(document.querySelectorAll('#tabla-grupos tbody tr'));
-      const labels = [], dataPct = [];
-      filasGrupos.forEach(tr => {
-        const tdGrupo = tr.querySelector('td[data-grupo]');
-        const n = parseInt(tdGrupo.getAttribute('data-grupo'), 10);
-        tdGrupo.textContent = n + '. ' + (nombresGrupo[n] || '');
-        const tdPct = tr.querySelector('td:last-child');
-        const pct = parseFloat(tdPct.textContent.replace('%','').trim());
-        labels.push(String(n));
-        dataPct.push(isNaN(pct) ? 0 : pct);
-      });
-
-      document.querySelectorAll('#tabla-detalle td[data-grupo]').forEach(td => {
-        const n = parseInt(td.getAttribute('data-grupo'), 10);
-        td.textContent = n + '. ' + (nombresGrupo[n] || '');
-      });
-
-      const colorBarra = "#4e79a7";
-      const colorBorde = "#2f5c8a";
-
-      new Chart(document.getElementById('barPR'), {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [{
-            data: dataPct,
-            backgroundColor: colorBarra,
-            borderColor: colorBorde,
-            borderWidth: 1.5
-          }]
-        },
-        options: {
-          maintainAspectRatio: false,
-          layout: { padding: { top: 14, right: 8, left: 8, bottom: 8 } },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: (ctx) => ctx[0].label + '. ' + nombresGrupo[ctx[0].label],
-                label: (ctx) => ctx.parsed.y + '%'
-              }
-            },
-            datalabels: {
-              anchor: 'end',
-              align: 'start',
-              offset: -2,
-              clamp: true,
-              color: '#333',
-              font: { size: 10, weight: 'bold' },
-              formatter: (v) => '%' + Math.round(v)
-            }
-          },
-          scales: {
-            x: {
-              title: { display: true, text: 'Grupos', font: { size: 12 } },
-              grid: { color: 'rgba(0,0,0,.08)' }
-            },
-            y: {
-              beginAtZero: true,
-              min: 0,
-              max: 100,
-              ticks: { stepSize: 20, callback: v => v + '%' },
-              title: { display: true, text: '% de cumplimiento', font: { size: 12 } },
-              grid: { color: 'rgba(0,0,0,.08)' }
-            }
-          }
-        },
-        plugins: [ChartDataLabels]
-      });
-    })();
-  </script>
 </body>
 </html>

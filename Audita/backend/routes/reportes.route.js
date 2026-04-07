@@ -98,6 +98,26 @@ function isImageBuffer(buffer) {
   return guessMimeFromBuffer(buffer).startsWith("image/");
 }
 
+const esCollator = new Intl.Collator("es", { numeric: true, sensitivity: "base" });
+
+function toSafeText(value) {
+  if (value === null || value === undefined) return "";
+  return String(value).trim();
+}
+
+function getGroupOrder(grupo) {
+  const order = Number(grupo?.orden);
+  return Number.isFinite(order) ? order : Number.MAX_SAFE_INTEGER;
+}
+
+function getGroupName(grupo) {
+  const nombre = toSafeText(grupo?.nombre);
+  if (nombre) return nombre;
+  const order = Number(grupo?.orden);
+  if (Number.isFinite(order)) return `Grupo ${order}`;
+  return "Sin grupo asignado";
+}
+
 /** Espera a que la página esté totalmente renderizada: DOM, fuentes, imágenes y red ociosa */
 async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } = {}) {
   try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
@@ -212,35 +232,51 @@ router.get("/:id/descargar", async (req, res) => {
         r === "PARCIAL" ? "Cumple parcialmente" :
         r === "NO_CUMPLE" ? "No cumple" : "Sin revisar";
 
-      const gruposMap = new Map(); // {orden -> {nombre, items[]}}
-      const detalleFilas = [];
+      const orderedEvaluacionArticulos = [...EvaluacionArticulo].sort((a, b) => {
+        const groupOrderDiff = getGroupOrder(a.grupo) - getGroupOrder(b.grupo);
+        if (groupOrderDiff !== 0) return groupOrderDiff;
+
+        const groupNameDiff = esCollator.compare(getGroupName(a.grupo), getGroupName(b.grupo));
+        if (groupNameDiff !== 0) return groupNameDiff;
+
+        const numeroA = toSafeText(a.Articulo?.numero);
+        const numeroB = toSafeText(b.Articulo?.numero);
+        const numeroDiff = esCollator.compare(numeroA, numeroB);
+        if (numeroDiff !== 0) return numeroDiff;
+
+        const articuloIdA = Number(a.Articulo?.id ?? Number.MAX_SAFE_INTEGER);
+        const articuloIdB = Number(b.Articulo?.id ?? Number.MAX_SAFE_INTEGER);
+        if (articuloIdA !== articuloIdB) return articuloIdA - articuloIdB;
+
+        return Number(a.id ?? 0) - Number(b.id ?? 0);
+      });
+
+      const gruposMap = new Map();
 
       const evidencias = [];
 
-      for (const ea of EvaluacionArticulo) {
+      for (const ea of orderedEvaluacionArticulos) {
         const r = ea.resultado3 ?? null;
-        const key = ea.grupo?.orden ?? 999;
-        const nombreGrupo =
-          ea.grupo?.nombre ??
-          (ea.grupo?.orden ? `Grupo ${ea.grupo.orden}` : "Sin grupo");
+        const nombreGrupo = getGroupName(ea.grupo);
+        const groupKey = ea.grupo?.id ? `grupo-${ea.grupo.id}` : "grupo-sin-asignar";
+        const numeroArticulo = toSafeText(ea.Articulo?.numero) || toSafeText(ea.Articulo?.id) || toSafeText(ea.id);
 
-        if (!gruposMap.has(key)) gruposMap.set(key, { nombre: nombreGrupo, items: [] });
-        gruposMap.get(key).items.push({
-          numero: ea.Articulo?.numero ?? "",
+        if (!gruposMap.has(groupKey)) {
+          gruposMap.set(groupKey, {
+            id: groupKey,
+            nombre: nombreGrupo,
+            orden: getGroupOrder(ea.grupo),
+            items: [],
+          });
+        }
+
+        gruposMap.get(groupKey).items.push({
+          numero: numeroArticulo,
           titulo: ea.Articulo?.titulo ?? "",
+          item: ea.Articulo?.texto ?? "",
+          estado: estadoEtiqueta(r),
           resultado3: r,
           puntaje: score[r] ?? 0,
-          observaciones: ea.observaciones ?? "",
-          evidencia: ea.evidencia ?? "",
-        });
-
-        // 👇 Ahora “titulo” y “item” (texto) van por separado, como en tu HTML:
-        detalleFilas.push({
-          grupo: nombreGrupo,
-          numero: ea.Articulo?.numero ?? "",
-          titulo: ea.Articulo?.titulo ?? "",   // 👈 NUEVA COLUMNA “Título”
-          item: ea.Articulo?.texto ?? "",      // 👈 COLUMNA “Ítem” (texto del artículo)
-          estado: estadoEtiqueta(r),
           observaciones: ea.observaciones ?? "",
           evidencia: ea.evidencia ?? "",
         });
@@ -248,7 +284,7 @@ router.get("/:id/descargar", async (req, res) => {
         if (ea.imagen && isImageBuffer(ea.imagen)) {
           evidencias.push({
             grupo: nombreGrupo,
-            numero: ea.Articulo?.numero ?? "",
+            numero: numeroArticulo,
             titulo: ea.Articulo?.titulo ?? "",
             dataUrl: imageBufferToDataUrl(ea.imagen),
           });
@@ -259,9 +295,13 @@ router.get("/:id/descargar", async (req, res) => {
       let totalPosible = 0;
       let totalObtenido = 0;
 
-      const claves = Array.from(gruposMap.keys()).sort((a, b) => a - b);
-      for (const k of claves) {
-        const g = gruposMap.get(k);
+      const detalleGrupos = Array.from(gruposMap.values()).sort((a, b) => {
+        const orderDiff = a.orden - b.orden;
+        if (orderDiff !== 0) return orderDiff;
+        return esCollator.compare(a.nombre, b.nombre);
+      });
+
+      for (const g of detalleGrupos) {
         const posible = g.items.length * 2;
         const obtenido = g.items.reduce((acc, it) => acc + (it.puntaje ?? 0), 0);
         const pct = posible ? Math.round((obtenido / posible) * 100) : 0;
@@ -307,11 +347,7 @@ router.get("/:id/descargar", async (req, res) => {
         filas,
         total: { posible: totalPosible, obtenido: totalObtenido, pct: pctFinal },
         graficoBarras,
-        detalle: detalleFilas.sort(
-          (a, b) =>
-            a.grupo.localeCompare(b.grupo, "es", { sensitivity: "base" }) ||
-            String(a.numero).localeCompare(String(b.numero), "es", { numeric: true })
-        ),
+        detalleGrupos,
         evidencias,
         evidenciasCount: evidencias.length,
       });

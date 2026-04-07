@@ -4,6 +4,30 @@ import { prisma } from "../prisma.js";
 
 const JWT_SECRET = process.env.JWT_SECRET || "lex-dev-secret-change-me";
 const JWT_EXPIRES = process.env.JWT_EXPIRES || "8h";
+const SALT_ROUNDS = 10;
+
+async function validarPasswordYMigrarSiLegacy(usuario, passwordIngresada) {
+  const hashGuardado = String(usuario.passwordHash || "");
+
+  try {
+    const okBcrypt = await bcrypt.compare(passwordIngresada, hashGuardado);
+    if (okBcrypt) return true;
+  } catch {
+    // Si el hash no tiene formato bcrypt, hacemos fallback legacy abajo.
+  }
+
+  // Compatibilidad legacy: cuentas antiguas guardadas en texto plano.
+  if (passwordIngresada === hashGuardado) {
+    const nuevoHash = await bcrypt.hash(passwordIngresada, SALT_ROUNDS);
+    await prisma.usuario.update({
+      where: { id: usuario.id },
+      data: { passwordHash: nuevoHash },
+    });
+    return true;
+  }
+
+  return false;
+}
 
 export async function login(req, res) {
   try {
@@ -22,7 +46,7 @@ export async function login(req, res) {
       return res.status(401).json({ error: "Credenciales inválidas" });
     }
 
-    const ok = await bcrypt.compare(password, usuario.passwordHash);
+    const ok = await validarPasswordYMigrarSiLegacy(usuario, password);
     if (!ok) {
       return res.status(401).json({ error: "Credenciales inválidas" });
     }
