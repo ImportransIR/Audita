@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import { prisma } from "../prisma.js";
 
+// TODO: revisar rename manual de LEX a Audita
 const JWT_SECRET = process.env.JWT_SECRET || "lex-dev-secret-change-me";
 
 export function authenticateToken(req, res, next) {

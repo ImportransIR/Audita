@@ -36,7 +36,7 @@ app.use(express.json());
 
 // --- Health & root ---
 app.get("/", (_req, res) => {
-  res.send("¡Backend LEX funcionando correctamente en Render!");
+  res.send("¡Backend Audita funcionando correctamente en Render!");
 });
 app.get("/health", (_req, res) => res.send("ok"));
 app.get("/healthz", (_req, res) => res.send("ok")); // alias

@@ -20,6 +20,7 @@ const routes = [
   { path: '/reset', component: ResetPassword },
   { path: '/new', component: New },
   {
+    // TODO: revisar rename manual de LEX a Audita
     path: '/lex',
     component: Layout,
     meta: { requiresAuth: true },

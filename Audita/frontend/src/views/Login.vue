@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { setSession } from '../auth'
+import { API_URL } from '../config/api'
 
 const email = ref('')
 const password = ref('')
@@ -10,10 +11,6 @@ const loading = ref(false)
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-
-const API_URL = import.meta.env.MODE === 'production'
-  ? 'https://lex-backend-production.up.railway.app'
-  : 'http://localhost:3000'
 
 const handleLogin = async () => {
   error.value = ''
@@ -30,6 +27,7 @@ const handleLogin = async () => {
     if (!res.ok) throw new Error(data.error || 'No se pudo iniciar sesión')
 
     setSession(data.token, data.user)
+    // TODO: revisar rename manual de LEX a Audita
     router.push('/lex/dashboard')
   } catch (e) {
     error.value = e.message
@@ -42,7 +40,7 @@ const handleLogin = async () => {
 <template>
   <div class="login-container">
     <div class="left-panel">
-      <h1>LEX</h1>
+      <h1>Audita</h1>
       <img src="../assets/hand.png" alt="Handshake" class="handshake" />
       <h2>Cumplimiento Normativo</h2>
       <p>Gestiona tus obligaciones legales, asigna tareas y mantente al día con las regulaciones</p>

@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { prisma } from "../prisma.js";
 
+// TODO: revisar rename manual de LEX a Audita
 const JWT_SECRET = process.env.JWT_SECRET || "lex-dev-secret-change-me";
 const JWT_EXPIRES = process.env.JWT_EXPIRES || "8h";
 const SALT_ROUNDS = 10;

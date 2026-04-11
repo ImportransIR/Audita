@@ -1,5 +1,6 @@
 services:
   - type: web
+    # TODO: revisar rename manual de LEX a Audita
     name: lex-backend
     env: docker
     plan: free

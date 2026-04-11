@@ -17,7 +17,7 @@ const handleLogin = () => {
 <template>
   <div class="new-password">
     <div class="left-panel">
-      <h1>LEX</h1>
+      <h1>Audita</h1>
       <img src="../assets/hand.png" alt="Handshake" class="handshake" />
       <h2>Cumplimiento Normativo</h2>
       <p>Gestiona tus obligaciones legales, asigna tareas y mantente al día con las regulaciones</p>

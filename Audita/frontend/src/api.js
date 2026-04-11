@@ -1,8 +1,7 @@
-const API_URL = import.meta.env.MODE === 'production'
-  ? 'https://lex-backend-production.up.railway.app'
-  : 'http://localhost:3000';
+import { API_URL } from './config/api';
 
 const authHeaders = () => {
+  // TODO: revisar rename manual de LEX a Audita
   const token = localStorage.getItem('lex_token') || '';
   return token ? { Authorization: `Bearer ${token}` } : {};
 };
@@ -251,10 +250,6 @@ export async function crearNorma(datos) {
 
 // api.js
 export async function obtenerAsignaciones() {
-  const API_URL = import.meta.env.MODE === 'production'
-    ? 'https://lex-backend-production.up.railway.app'
-    : 'http://localhost:3000';
-
   const res = await fetch(`${API_URL}/api/evaluacion/asignaciones`, {
     cache: 'no-store',
   });
@@ -274,10 +269,6 @@ export async function obtenerAsignaciones() {
 
 
 export async function crearAsignacion(datos) {
-  const API_URL = import.meta.env.MODE === 'production'
-    ? 'https://lex-backend-production.up.railway.app'
-    : 'http://localhost:3000';
-
   try {
     const res = await fetch(`${API_URL}/api/asignaciones`, {
       method: 'POST',

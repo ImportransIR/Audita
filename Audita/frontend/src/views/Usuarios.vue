@@ -93,7 +93,7 @@
             <p class="section-desc">Credenciales para que el cliente acceda a la plataforma.</p>
             <div class="form-group">
               <label>Usuario (Email de acceso)</label>
-              <input v-model="form.usuario" type="email" placeholder="usuario@lex.com" />
+              <input v-model="form.usuario" type="email" placeholder="usuario@audita.com" />
             </div>
             <div class="form-group">
               <label>Contraseña {{ editando ? '(dejar en blanco para no cambiar)' : '' }}</label>

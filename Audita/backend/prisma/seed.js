@@ -19,10 +19,11 @@ async function main() {
   const roleMap = Object.fromEntries(roles.map((r) => [r.nombre.toLowerCase(), r.id]));
 
   // Usuarios de desarrollo (solo local)
+  // TODO: revisar rename manual de LEX a Audita
   const devUsers = [
-    { nombre: 'Admin LEX', email: 'admin@lex.local', password: 'Admin123*', rol: 'admin' },
-    { nombre: 'Evaluador LEX', email: 'evaluador@lex.local', password: 'Eval123*', rol: 'evaluador' },
-    { nombre: 'Cliente LEX', email: 'cliente@lex.local', password: 'Cliente123*', rol: 'cliente' },
+    { nombre: 'Admin Audita', email: 'admin@audita.local', password: 'Admin123*', rol: 'admin' },
+    { nombre: 'Evaluador Audita', email: 'evaluador@audita.local', password: 'Eval123*', rol: 'evaluador' },
+    { nombre: 'Cliente Audita', email: 'cliente@audita.local', password: 'Cliente123*', rol: 'cliente' },
   ];
 
   for (const u of devUsers) {

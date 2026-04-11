@@ -1,10 +1,10 @@
-# LEX
+# Audita
 
-LEX es una plataforma de gestion de auditorias y cumplimiento normativo que permite administrar clientes, usuarios, asignaciones, evaluaciones por norma y la generacion de reportes tecnicos en HTML/PDF con soporte de evidencias.
+Audita es una plataforma de gestion de auditorias y cumplimiento normativo que permite administrar clientes, usuarios, asignaciones, evaluaciones por norma y la generacion de reportes tecnicos en HTML/PDF con soporte de evidencias.
 
 ## 1. Proposito del sistema
 
-LEX centraliza el proceso de evaluacion de cumplimiento para organizaciones que deben auditar requisitos normativos.
+Audita centraliza el proceso de evaluacion de cumplimiento para organizaciones que deben auditar requisitos normativos.
 
 Problema que resuelve:
 - Evita llevar auditorias en archivos dispersos o formatos manuales.
@@ -45,7 +45,7 @@ Roles/usuarios que participan (segun configuracion de la organizacion):
 
 ## 3. Arquitectura general
 
-LEX esta dividido en frontend, backend, base de datos relacional y motor de reporteria.
+Audita esta dividido en frontend, backend, base de datos relacional y motor de reporteria.
 
 ### Frontend
 - Aplicacion SPA en Vue.
@@ -120,7 +120,7 @@ LEX esta dividido en frontend, backend, base de datos relacional y motor de repo
 
 ## 5. Flujo funcional del sistema
 
-Flujo sugerido de uso de LEX:
+Flujo sugerido de uso de Audita:
 
 1. Configuracion inicial de clientes
 - Se registran los clientes y sus datos base.
@@ -190,7 +190,7 @@ Relaciones clave:
 
 ## 7. Funcionalidad de evidencias
 
-LEX diferencia explicitamente dos tipos de soporte:
+Audita diferencia explicitamente dos tipos de soporte:
 
 - Imagenes
 	- Se usan como evidencia visual del hallazgo o verificacion.
@@ -216,7 +216,7 @@ Objetivo del reporte:
 
 ## 9. Seguridad y acceso
 
-LEX incorpora un esquema base de seguridad por usuario/rol:
+Audita incorpora un esquema base de seguridad por usuario/rol:
 - Autenticacion por credenciales y token JWT.
 - Proteccion de rutas y operaciones sensibles.
 - Restriccion de modulos/campos segun perfil.
@@ -386,7 +386,7 @@ Para cerrar la documentacion a nivel productivo, completar:
 
 ---
 
-README orientado a operacion y evolucion del proyecto LEX. Ajustar este documento conforme avance el modelo funcional, la arquitectura y las reglas de negocio.
+README orientado a operacion y evolucion del proyecto Audita. Ajustar este documento conforme avance el modelo funcional, la arquitectura y las reglas de negocio.
 
 ## 15. Fase 2 (operativa para equipo tecnico)
 
@@ -561,7 +561,7 @@ Espacio para planificar siguientes iteraciones:
 
 ## 16. Fase 3 (gobierno, calidad y escalamiento)
 
-Esta fase define reglas para operar LEX con mayor control, previsibilidad y calidad en el tiempo.
+Esta fase define reglas para operar Audita con mayor control, previsibilidad y calidad en el tiempo.
 
 ### 16.1 Gobierno funcional y tecnico
 
@@ -683,7 +683,7 @@ Se recomienda mantener un backlog tecnico con:
 - Esfuerzo estimado.
 - Prioridad acordada.
 
-Ejemplos para LEX:
+Ejemplos para Audita:
 - Homologar completamente flujos legacy y actuales de evaluacion.
 - Consolidar convenciones de endpoints y naming.
 - Fortalecer pruebas automatizadas en rutas core.

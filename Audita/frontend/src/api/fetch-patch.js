@@ -1,5 +1,6 @@
 // Normaliza todas las llamadas fetch para que pasen por el proxy /api de Vercel
-const OLD = "https://lex-backend-production.up.railway.app";
+import { API_URL } from "../config/api";
+
 const origFetch = window.fetch.bind(window);
 
 window.fetch = (input, init) => {
@@ -7,7 +8,7 @@ window.fetch = (input, init) => {
 
   // 1) Quita cualquier dominio absoluto
   url = url.replace(/^https?:\/\/[^/]+/i, "");
-  url = url.replace(OLD, "");
+  url = url.replace(API_URL, "");
 
   // 2) Asegura EXACTAMENTE un prefijo "/api/" (sin duplicar)
   if (url === "/api" || url.startsWith("/api/")) {
