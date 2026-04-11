@@ -6,6 +6,13 @@ const SALT_ROUNDS = 10;
 export async function listarUsuarios(req, res) {
   try {
     const usuarios = await prisma.usuario.findMany({
+      where: {
+        NOT: {
+          email: {
+            endsWith: "@lex.local",
+          },
+        },
+      },
       include: { rol: true },
       orderBy: { id: "asc" },
     });

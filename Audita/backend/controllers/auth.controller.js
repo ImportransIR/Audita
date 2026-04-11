@@ -39,6 +39,7 @@ export async function login(req, res) {
     }
 
     const usuario = await prisma.usuario.findUnique({
+      // TODO: bloquear login de cuentas legacy @lex.local cuando se confirme plan de migracion.
       where: { email: String(email).toLowerCase().trim() },
       include: { rol: true },
     });
