@@ -1,0 +1,576 @@
+{
+  "meta": {
+    "codigo": "PESV-40595-2022",
+    "titulo": "PESV - Resolucion 40595 de 2022",
+    "referencia": "Resolucion 40595 de 2022",
+    "entidad": "Ministerio de Transporte",
+    "tipoPreferido": "Resolucion",
+    "descripcion": "Lista de verificacion de cumplimiento de los requisitos del Plan Estrategico de Seguridad Vial (PESV) - Nivel Avanzado, con base en la Metodologia de la Resolucion 40595 de 2022 del Ministerio de Transporte."
+  },
+  "pasos": [
+    {
+      "numero": 1,
+      "nombre": "PASO 1. Lider del diseno e implementacion del PESV",
+      "items": [
+        {
+          "codigo": "1.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Se tiene designada una persona con poder de decision en los temas relacionados con la gestion de la seguridad vial para que lidere el diseno e implementacion del PESV y lo articule con el SG-SST?",
+          "documentoSugerido": "Designacion de funciones y responsabilidades del lider del PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "1.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "El lider del diseno e implementacion del PESV es el responsable de diligenciar el reporte de autogestion anual y los resultados de la medicion de los indicadores del plan estrategico de seguridad vial.",
+          "documentoSugerido": "Soporte de reporte de cumplimiento en SISPESV.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nombre": "PASO 2. Comite de seguridad vial",
+      "items": [
+        {
+          "codigo": "2.1",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "El nivel directivo designo los miembros del Comite de Seguridad Vial (CSV), incluyendo el lider del PESV, y se recomienda numero impar de participantes?",
+          "documentoSugerido": "Designacion de miembros del CSV y acta de constitucion.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "2.2",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "En caso de que el Comite de Seguridad Vial este integrado con el COPASST, cumple los requisitos definidos en la normatividad vigente?",
+          "documentoSugerido": "Acta de conformacion y responsabilidades.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "2.3",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "El Comite de Seguridad Vial cumple con las responsabilidades y funciones del paso 2?",
+          "documentoSugerido": "Actas de reunion, plan de trabajo y seguimiento trimestral.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nombre": "PASO 3. Politica de Seguridad Vial de la organizacion",
+      "items": [
+        {
+          "codigo": "3.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion cuenta con politica de seguridad vial documentada para desplazamientos laborales y trayectos in itinere?",
+          "documentoSugerido": "Politica de seguridad vial firmada por nivel directivo.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "3.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La politica de seguridad vial cumple con los requisitos definidos para este paso?",
+          "documentoSugerido": "Documento de politica de seguridad vial con codigo interno.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nombre": "PASO 4. Liderazgo, compromiso y corresponsabilidad del nivel directivo",
+      "items": [
+        {
+          "codigo": "4.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "El nivel directivo demuestra liderazgo, compromiso y corresponsabilidad para el cumplimiento del PESV?",
+          "documentoSugerido": "Actas de revision por la alta direccion y soportes de rendicion de cuentas.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nombre": "PASO 5. Diagnostico",
+      "items": [
+        {
+          "codigo": "5.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio lineas base para identificar problemas de seguridad vial segun metodologia PESV?",
+          "documentoSugerido": "Diagnostico de seguridad vial inicial y actualizado.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "5.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "El diagnostico del PESV contiene los requisitos minimos definidos en el paso 5?",
+          "documentoSugerido": "Consolidado de sedes, servicios, contratos, rutas y colaboradores.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "5.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Cuando aplica, el diagnostico del PESV se actualiza al menos una vez al ano?",
+          "documentoSugerido": "Evidencia de actualizacion periodica del diagnostico.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "nombre": "PASO 6. Caracterizacion, evaluacion y control de riesgos",
+      "items": [
+        {
+          "codigo": "6.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Existe procedimiento definido y aplicado para evaluacion y control de riesgos en seguridad vial?",
+          "documentoSugerido": "Procedimiento de identificacion, evaluacion y control de riesgos viales.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "6.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion identifica riesgos con herramientas para su valoracion y control?",
+          "documentoSugerido": "Matriz de riesgos viales vigente.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 7,
+      "nombre": "PASO 7. Objetivos y metas del PESV",
+      "items": [
+        {
+          "codigo": "7.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Estan definidos objetivos y metas del PESV enfocados en prevencion vial y medibles?",
+          "documentoSugerido": "Objetivos y metas del PESV con responsables y cronograma.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "7.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Los objetivos y metas son coherentes con politica, evaluacion y gestion de riesgos del PESV?",
+          "documentoSugerido": "Acta de aprobacion y trazabilidad con politica y riesgos.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "7.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Los objetivos y metas fueron comunicados y socializados a los colaboradores?",
+          "documentoSugerido": "Registros de comunicacion y socializacion.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 8,
+      "nombre": "PASO 8. Programas de gestion de riesgos criticos y factores de desempeno",
+      "items": [
+        {
+          "codigo": "8.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio programas de gestion para riesgos criticos y factores de desempeno del PESV?",
+          "documentoSugerido": "Programas y procedimientos para velocidad, fatiga, distraccion, alcohol y sustancias.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "8.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Los programas se actualizan al menos una vez al ano cuando aplica?",
+          "documentoSugerido": "Versionado y control anual de programas.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "8.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Los programas fueron divulgados y se hace analisis trimestral en comite de seguridad vial?",
+          "documentoSugerido": "Actas de comite y soportes de divulgacion.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 9,
+      "nombre": "PASO 9. Plan anual de trabajo",
+      "items": [
+        {
+          "codigo": "9.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "El plan anual del PESV contiene objetivos, metas, responsables, recursos y cronograma?",
+          "documentoSugerido": "Plan anual de trabajo PESV aprobado.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 10,
+      "nombre": "PASO 10. Competencia y plan anual de formacion",
+      "items": [
+        {
+          "codigo": "10.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio y documento competencias en seguridad vial por rol?",
+          "documentoSugerido": "Matriz o manual de competencias en seguridad vial.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "10.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio mecanismos de sensibilizacion para promover habitos y conductas seguras?",
+          "documentoSugerido": "Plan de capacitacion y sensibilizacion.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "10.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Existe plan anual de formacion en seguridad vial por actor vial?",
+          "documentoSugerido": "Plan anual de formacion en seguridad vial.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 11,
+      "nombre": "PASO 11. Responsabilidad y comportamiento seguro",
+      "items": [
+        {
+          "codigo": "11.1",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion asigno y comunico funciones y responsabilidades en seguridad vial?",
+          "documentoSugerido": "Manual de funciones por actor vial.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "11.2",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion evalua la competencia en seguridad vial de colaboradores periodicamente?",
+          "documentoSugerido": "Procedimiento de evaluacion de competencia y registros.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "11.3",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion cuenta con procedimiento documentado para evaluar competencia de conductores?",
+          "documentoSugerido": "Procedimiento para evaluacion de conductores.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "11.4",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion definio metodologias para promover comportamientos interdependientes y habitos seguros?",
+          "documentoSugerido": "Procedimiento de evaluacion de comportamiento seguro.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 12,
+      "nombre": "PASO 12. Plan de preparacion y respuesta ante emergencias viales",
+      "items": [
+        {
+          "codigo": "12.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion elaboro un plan de preparacion y respuesta ante emergencias viales?",
+          "documentoSugerido": "Plan de emergencias viales y simulacros.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "12.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "El plan de preparacion incluye protocolos de atencion y rutas de emergencia segun riesgos viales?",
+          "documentoSugerido": "Protocolos de atencion a victimas y numeros de emergencia.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 13,
+      "nombre": "PASO 13. Investigacion interna de siniestros viales",
+      "items": [
+        {
+          "codigo": "13.1",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion documento y aplica tecnica, metodologia o procedimiento para investigar siniestros viales?",
+          "documentoSugerido": "Procedimiento de reporte, registro e investigacion de siniestros.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "13.2",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion divulga lecciones aprendidas de siniestros viales?",
+          "documentoSugerido": "Registro de lecciones aprendidas y socializacion.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 14,
+      "nombre": "PASO 14. Vias seguras administradas por la organizacion",
+      "items": [
+        {
+          "codigo": "14.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento e implemento operacion y mantenimiento de vias publicas o privadas bajo su control?",
+          "documentoSugerido": "Programa de mantenimiento e inspeccion de vias.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "14.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento registro y analisis de siniestros viales sobre vias que administra o controla?",
+          "documentoSugerido": "Registro y analisis de siniestros viales.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "14.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Para concesiones viales, se cumplen los requisitos minimos mencionados para este paso cuando aplica?",
+          "documentoSugerido": "Soportes de cumplimiento para concesiones viales.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 15,
+      "nombre": "PASO 15. Planificacion de desplazamientos laborales",
+      "items": [
+        {
+          "codigo": "15.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento e implemento lineamientos para planificacion de viajes misionales y desplazamientos laborales?",
+          "documentoSugerido": "Procedimiento de planificacion de desplazamientos laborales.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 16,
+      "nombre": "PASO 16. Inspeccion de vehiculos y equipos",
+      "items": [
+        {
+          "codigo": "16.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio procedimiento y formato para inspeccion preoperacional diaria de vehiculos y equipos?",
+          "documentoSugerido": "Procedimiento y registro de inspeccion preoperacional.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "16.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La inspeccion considera estado, funcionamiento, equipos de seguridad y elementos minimos definidos?",
+          "documentoSugerido": "Lista de chequeo de vehiculos y equipos.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 17,
+      "nombre": "PASO 17. Mantenimiento y control de vehiculos seguros y equipos",
+      "items": [
+        {
+          "codigo": "17.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio e implemento plan de mantenimiento preventivo para vehiculos propios o al servicio?",
+          "documentoSugerido": "Plan de mantenimiento preventivo y correctivo.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "17.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento hojas de vida de cada vehiculo automotor y no automotor al servicio?",
+          "documentoSugerido": "Hojas de vida y registros de mantenimiento.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "17.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento mantenimiento de vehiculos de propiedad de colaboradores puestos al servicio cuando aplica?",
+          "documentoSugerido": "Registros de mantenimiento de vehiculos de terceros.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 18,
+      "nombre": "PASO 18. Gestion del cambio y gestion de contratistas",
+      "items": [
+        {
+          "codigo": "18.1",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion dispone de procedimiento para evaluar impactos de cambios internos y externos en seguridad vial?",
+          "documentoSugerido": "Procedimiento de gestion del cambio.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "18.2",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion realizo analisis de impacto de cambios planeados y no planeados para prevenir riesgos?",
+          "documentoSugerido": "Analisis de impacto de cambios en seguridad vial.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "18.3",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion verifico cumplimiento de contratistas para implementar PESV y gestion de seguridad vial de contratistas cuando aplica?",
+          "documentoSugerido": "Protocolos y manuales para contratistas.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "18.4",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion establecio disposiciones de seguridad vial que deben cumplir contratistas, subcontratistas y terceros?",
+          "documentoSugerido": "Disposiciones de seguridad vial para contratistas.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "18.5",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion definio responsabilidades de supervision del cumplimiento de obligaciones en seguridad vial de contratistas?",
+          "documentoSugerido": "Matriz de supervision y responsabilidades de contratistas.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 19,
+      "nombre": "PASO 19. Archivo y retencion documental",
+      "items": [
+        {
+          "codigo": "19.1",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion mantiene disponibles, controlados y actualizados los documentos del PESV y su retencion documental?",
+          "documentoSugerido": "Procedimiento y listado maestro documental PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "19.2",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion realiza retencion documental con identificacion, legibilidad, acceso y proteccion de evidencias del PESV?",
+          "documentoSugerido": "Registros y evidencias de implementacion PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "19.3",
+          "nivel": "ESTANDAR AVANZADO",
+          "requisito": "La organizacion realiza almacenamiento de registros de inspecciones preoperacionales?",
+          "documentoSugerido": "Soporte de archivo de inspecciones preoperacionales.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 20,
+      "nombre": "PASO 20. Indicadores y reporte de autogestion",
+      "items": [
+        {
+          "codigo": "20.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion registra, mide y analiza indicadores minimos de gestion del PESV de acuerdo con el anexo tecnico?",
+          "documentoSugerido": "Protocolo de manejo de indicadores y registros trimestrales.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "20.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio indicadores adicionales a los minimos requeridos cuando corresponde?",
+          "documentoSugerido": "Matriz de indicadores adicionales del PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "20.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion realiza reporte de autogestion anual ante entidad verificadora con resultado de indicadores?",
+          "documentoSugerido": "Reporte anual de autogestion PESV y soporte de envio.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 21,
+      "nombre": "PASO 21. Registro y analisis estadistico de siniestros viales",
+      "items": [
+        {
+          "codigo": "21.1",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion definio lineas base de siniestralidad vial y su periodicidad de medicion?",
+          "documentoSugerido": "Linea base de siniestralidad y perdida de siniestros viales.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "21.2",
+          "nivel": "AVANZADO",
+          "requisito": "La organizacion lleva registro estadistico, tendencia y proyeccion de siniestros viales?",
+          "documentoSugerido": "Registro estadistico y analisis de siniestros viales.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "21.3",
+          "nivel": "AVANZADO",
+          "requisito": "El comite de seguridad vial analiza resultados de siniestralidad vial conforme al paso 21?",
+          "documentoSugerido": "Actas de comite con analisis de siniestralidad vial.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 22,
+      "nombre": "PASO 22. Auditoria anual",
+      "items": [
+        {
+          "codigo": "22.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion realiza auditorias internas anuales para evaluar implementacion, seguimiento y mejora del PESV?",
+          "documentoSugerido": "Plan de auditoria e informes de auditoria al PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "22.2",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion documento y aplico procedimiento para realizacion de auditorias internas al PESV?",
+          "documentoSugerido": "Procedimiento de auditorias internas al PESV.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "22.3",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio competencia de auditores internos segun requisitos establecidos?",
+          "documentoSugerido": "Perfiles y evidencia de competencia de auditores.",
+          "observacionBase": ""
+        },
+        {
+          "codigo": "22.4",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "Los auditores internos son diferentes al lider del PESV y se planifican auditorias con el comite de seguridad vial?",
+          "documentoSugerido": "Plan anual de auditorias y actas de comite.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 23,
+      "nombre": "PASO 23. Mejora continua: acciones preventivas y correctivas",
+      "items": [
+        {
+          "codigo": "23.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion definio e implemento acciones preventivas y correctivas con base en indicadores y auditorias del PESV?",
+          "documentoSugerido": "Planes de mejora y acciones correctivas/preventivas del PESV.",
+          "observacionBase": ""
+        }
+      ]
+    },
+    {
+      "numero": 24,
+      "nombre": "PASO 24. Mecanismos de comunicacion y participacion",
+      "items": [
+        {
+          "codigo": "24.1",
+          "nivel": "TODOS LOS NIVELES",
+          "requisito": "La organizacion puso a disposicion los mecanismos de comunicacion y participacion para promover la seguridad vial con la frecuencia definida en el paso 24?",
+          "documentoSugerido": "Evidencias de comunicacion y participacion en seguridad vial.",
+          "observacionBase": ""
+        }
+      ]
+    }
+  ]
+}

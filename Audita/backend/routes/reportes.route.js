@@ -118,6 +118,22 @@ function getGroupName(grupo) {
   return "Sin grupo asignado";
 }
 
+function isThreeStateNorm(norma) {
+  if (!norma) return false;
+
+  const tipoNombre = String(norma.tipo?.nombre || "").toLowerCase();
+  const codigo = String(norma.codigo || "").toUpperCase();
+  const titulo = String(norma.titulo || "").toUpperCase();
+
+  return (
+    tipoNombre === "auditoria" ||
+    tipoNombre === "auditoría" ||
+    norma.tipoId === 3 ||
+    codigo.startsWith("PESV") ||
+    titulo.includes("PESV")
+  );
+}
+
 /** Espera a que la página esté totalmente renderizada: DOM, fuentes, imágenes y red ociosa */
 async function waitFullyRendered(page, { idleMs = 800, totalTimeoutMs = 60000 } = {}) {
   try { await page.waitForNetworkIdle({ idleTime: idleMs, timeout: totalTimeoutMs }); } catch {}
@@ -219,8 +235,7 @@ router.get("/:id/descargar", async (req, res) => {
       day: "2-digit",
     });
 
-    const esAuditoria =
-      norma?.tipo?.nombre === "Auditoría" || norma?.tipoId === 3;
+    const esAuditoria = isThreeStateNorm(norma);
 
     let html;
 

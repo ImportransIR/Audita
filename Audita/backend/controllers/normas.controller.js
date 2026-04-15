@@ -134,10 +134,21 @@ export async function obtenerNormaPorId(req, res) {
     const norma = await prisma.norma.findUnique({
       where: { id: Number(id) },
       include: { 
-        articulos: { where: { grupoNormaId: null } }, // Artículos sueltos (modo plano viejo)
+        articulos: {
+          where: { grupoNormaId: null }, // Artículos sueltos (modo plano viejo)
+          orderBy: [
+            { numero: 'asc' },
+            { id: 'asc' }
+          ]
+        },
         grupos: {
           include: {
-            articulos: true // Artículos por grupo (modo nuevo estructurado)
+            articulos: {
+              orderBy: [
+                { numero: 'asc' },
+                { id: 'asc' }
+              ]
+            } // Artículos por grupo (modo nuevo estructurado)
           },
           orderBy: { orden: 'asc' }
         }

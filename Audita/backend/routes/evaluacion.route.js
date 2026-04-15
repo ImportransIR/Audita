@@ -157,6 +157,22 @@ function clasificarArchivosSubidos({ imagen, adjunto }) {
   return { archivoImagen, archivoAdjunto };
 }
 
+function isThreeStateNorm(norma) {
+  if (!norma) return false;
+
+  const tipoNombre = String(norma.tipo?.nombre || "").toLowerCase();
+  const codigo = String(norma.codigo || "").toUpperCase();
+  const titulo = String(norma.titulo || "").toUpperCase();
+
+  return (
+    tipoNombre === "auditoria" ||
+    tipoNombre === "auditoría" ||
+    norma.tipoId === 3 ||
+    codigo.startsWith("PESV") ||
+    titulo.includes("PESV")
+  );
+}
+
 /* ========================
    ESTADOS y HELPERS
 ======================== */
@@ -377,6 +393,24 @@ router.get("/:id/finalizada", async (req, res) => {
   }
 });
 
+router.get("/:id/auditoria/finalizada", async (req, res) => {
+  const evaluacionId = Number(req.params.id);
+
+  try {
+    const total = await prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } });
+    if (total === 0) return res.json({ finalizada: false });
+
+    const contestadas = await prisma.evaluacionArticulo.count({
+      where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
+    });
+
+    res.json({ finalizada: total > 0 && total === contestadas });
+  } catch (e) {
+    console.error("GET /:id/auditoria/finalizada", e);
+    res.status(500).json({ error: "Error al verificar finalización" });
+  }
+});
+
 // Datos generales
 router.get("/:id", async (req, res) => {
   const evaluacionId = Number(req.params.id);
@@ -410,10 +444,8 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
     });
     if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
-    const esAuditoria =
-      (evaluacion.norma?.tipo?.nombre === "Auditoría") ||
-      (evaluacion.norma?.tipoId === 3);
-    if (!esAuditoria) return res.status(400).json({ error: "Solo aplica para Auditoría" });
+    const esAuditoria = isThreeStateNorm(evaluacion.norma);
+    if (!esAuditoria) return res.status(400).json({ error: "Solo aplica para normas de auditoría o PESV" });
 
     const rows = await prisma.evaluacionArticulo.findMany({
       where: { evaluacionid: evaluacionId },

@@ -61,11 +61,12 @@ onUnmounted(() => {
 });
 
 function irADetalleNorma(req) {
-  if (req.tipoId === 3 || req.tipo?.nombre === 'Auditoría') {
-    router.push(`/lex/auditoria/${req.id}`);
-  } else {
+  const esAuditoria = Boolean(req.esAuditoria) || req.tipoId === 3 || req.tipo?.nombre === 'Auditoría';
+  if (esAuditoria) {
     router.push(`/lex/requisito/${req.id}`);
+    return;
   }
+  router.push(`/lex/requisito/${req.id}`);
 }
 
 </script>
@@ -104,14 +105,14 @@ function irADetalleNorma(req) {
         <tbody>
           <tr
             v-for="(req, i) in requisitos"
-            :key="req.id"
+            :key="req.uniqueKey || req.id"
             @click="irADetalleNorma(req)"
           >
             <td>{{ i + 1 }}</td>
-            <td>{{ req.tipo?.nombre || req.tipo }}</td>
-            <td>{{ req.codigo }}</td>
-            <td>{{ req.descripcion }}</td>
-            <td>{{ req.cantidad }}</td>
+            <td>{{ req.tipo?.nombre || req.tipo || 'Sin tipo' }}</td>
+            <td>{{ req.codigo || '-' }}</td>
+            <td>{{ req.descripcion || '-' }}</td>
+            <td>{{ req.cantidad ?? 0 }}</td>
           </tr>
         </tbody>
       </table>

@@ -29,8 +29,10 @@ router.get("/", async (req, res) => {
     const estados = await prisma.estado.findMany();
 
     const data = asignaciones.map(evaluacion => {
-      const totalArticulos = evaluacion.norma.articulos.length;
-      const evaluados = evaluacion.EvaluacionArticulo.filter(a => a.cumple !== null).length;
+      const totalArticulos = evaluacion.EvaluacionArticulo.length;
+      const evaluados = evaluacion.EvaluacionArticulo.filter(
+        (a) => a.cumple !== null || a.resultado3 !== null
+      ).length;
 
       // Determina el estado
       let estadoNombre = "Sin iniciar";
