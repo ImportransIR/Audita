@@ -3,6 +3,7 @@ import { Router } from "express";
 import https from "https";
 import fs from "fs";
 import path from "path";
+import { spawnSync } from "child_process";
 import { fileURLToPath } from "url";
 import puppeteer from "puppeteer";
 import handlebars from "handlebars";
@@ -38,6 +39,9 @@ const router = Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const TEMPLATES_DIR = path.resolve(__dirname, "../templates");
+const PUPPETEER_CACHE_DIR = process.env.PUPPETEER_CACHE_DIR || path.resolve(process.cwd(), ".cache", "puppeteer");
+process.env.PUPPETEER_CACHE_DIR = PUPPETEER_CACHE_DIR;
+let chromeInstallAttempted = false;
 
 /** Genera un gráfico con quickchart y lo retorna en base64 (con verificación de status) */
 function chartToBase64(chartConfig) {
@@ -85,7 +89,41 @@ function resolveChromiumExecutablePath() {
   return undefined;
 }
 
-async function launchBrowserWithFallback() {
+function installChromeIfMissing() {
+  if (chromeInstallAttempted) return false;
+  chromeInstallAttempted = true;
+
+  try {
+    fs.mkdirSync(PUPPETEER_CACHE_DIR, { recursive: true });
+  } catch (err) {
+    console.error("No se pudo crear PUPPETEER_CACHE_DIR", err?.message || err);
+  }
+
+  const command = process.platform === "win32" ? "npx.cmd" : "npx";
+  console.log("Intentando instalar Chrome para Puppeteer en runtime...");
+
+  const result = spawnSync(command, ["puppeteer", "browsers", "install", "chrome"], {
+    env: { ...process.env, PUPPETEER_CACHE_DIR },
+    stdio: "inherit",
+    shell: false,
+    timeout: 240000,
+  });
+
+  if (result.error) {
+    console.error("Fallo al ejecutar instalacion de Chrome", result.error);
+    return false;
+  }
+
+  if (result.status !== 0) {
+    console.error(`Instalacion de Chrome finalizo con codigo ${result.status}`);
+    return false;
+  }
+
+  console.log("Chrome instalado correctamente para Puppeteer.");
+  return true;
+}
+
+async function tryLaunchBrowserAttempts() {
   const resolvedPath = resolveChromiumExecutablePath();
   const launchArgs = [
     "--no-sandbox",
@@ -113,14 +151,30 @@ async function launchBrowserWithFallback() {
         timeout: 90000,
         protocolTimeout: 90000,
       });
-      return browser;
+      return { browser, lastError: null };
     } catch (err) {
       lastError = err;
       console.error(`Puppeteer launch failed (${attempt.label})`, err?.message || err);
     }
   }
 
-  throw lastError || new Error("No se pudo iniciar Chromium/Puppeteer");
+  return { browser: null, lastError };
+}
+
+async function launchBrowserWithFallback() {
+  const firstTry = await tryLaunchBrowserAttempts();
+  if (firstTry.browser) return firstTry.browser;
+
+  const msg = String(firstTry.lastError?.message || "").toLowerCase();
+  const looksLikeMissingChrome = msg.includes("could not find chrome") || msg.includes("executable");
+
+  if (looksLikeMissingChrome && installChromeIfMissing()) {
+    const secondTry = await tryLaunchBrowserAttempts();
+    if (secondTry.browser) return secondTry.browser;
+    throw secondTry.lastError || new Error("No se pudo iniciar Chromium/Puppeteer tras instalar Chrome");
+  }
+
+  throw firstTry.lastError || new Error("No se pudo iniciar Chromium/Puppeteer");
 }
 
 function imageBufferToDataUrl(buffer) {
