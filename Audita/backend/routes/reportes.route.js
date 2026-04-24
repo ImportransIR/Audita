@@ -99,28 +99,43 @@ function installChromeIfMissing() {
     console.error("No se pudo crear PUPPETEER_CACHE_DIR", err?.message || err);
   }
 
-  const command = process.platform === "win32" ? "npx.cmd" : "npx";
   console.log("Intentando instalar Chrome para Puppeteer en runtime...");
 
-  const result = spawnSync(command, ["puppeteer", "browsers", "install", "chrome"], {
-    env: { ...process.env, PUPPETEER_CACHE_DIR },
-    stdio: "inherit",
-    shell: false,
-    timeout: 240000,
-  });
+  const commands = [
+    {
+      cmd: process.platform === "win32" ? "npx.cmd" : "npx",
+      args: ["--yes", "puppeteer", "browsers", "install", "chrome", "--path", PUPPETEER_CACHE_DIR],
+      label: "npx",
+    },
+    {
+      cmd: process.platform === "win32" ? "npm.cmd" : "npm",
+      args: ["exec", "--yes", "puppeteer", "browsers", "install", "chrome", "--", "--path", PUPPETEER_CACHE_DIR],
+      label: "npm-exec",
+    },
+  ];
 
-  if (result.error) {
-    console.error("Fallo al ejecutar instalacion de Chrome", result.error);
-    return false;
+  for (const runner of commands) {
+    const result = spawnSync(runner.cmd, runner.args, {
+      env: { ...process.env, PUPPETEER_CACHE_DIR },
+      stdio: "inherit",
+      shell: false,
+      timeout: 300000,
+    });
+
+    if (result.error) {
+      console.error(`Fallo instalando Chrome (${runner.label})`, result.error);
+      continue;
+    }
+
+    if (result.status === 0) {
+      console.log(`Chrome instalado correctamente para Puppeteer (${runner.label}).`);
+      return true;
+    }
+
+    console.error(`Instalacion de Chrome (${runner.label}) finalizo con codigo ${result.status}`);
   }
 
-  if (result.status !== 0) {
-    console.error(`Instalacion de Chrome finalizo con codigo ${result.status}`);
-    return false;
-  }
-
-  console.log("Chrome instalado correctamente para Puppeteer.");
-  return true;
+  return false;
 }
 
 async function tryLaunchBrowserAttempts() {
@@ -165,10 +180,7 @@ async function launchBrowserWithFallback() {
   const firstTry = await tryLaunchBrowserAttempts();
   if (firstTry.browser) return firstTry.browser;
 
-  const msg = String(firstTry.lastError?.message || "").toLowerCase();
-  const looksLikeMissingChrome = msg.includes("could not find chrome") || msg.includes("executable");
-
-  if (looksLikeMissingChrome && installChromeIfMissing()) {
+  if (installChromeIfMissing()) {
     const secondTry = await tryLaunchBrowserAttempts();
     if (secondTry.browser) return secondTry.browser;
     throw secondTry.lastError || new Error("No se pudo iniciar Chromium/Puppeteer tras instalar Chrome");
