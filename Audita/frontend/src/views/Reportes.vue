@@ -1,11 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue';
+import { API_URL } from '../config/api';
 
 const reportes = ref([]);
 
 onMounted(async () => {
   try {
-    const res = await fetch('http://localhost:3000/api/reportes');
+    const res = await fetch(`${API_URL}/api/reportes`);
     if (!res.ok) throw new Error('No se pudieron obtener los reportes');
     reportes.value = await res.json();
   } catch (error) {
@@ -14,7 +15,7 @@ onMounted(async () => {
 });
 
 function descargar(id) {
-  window.open(`http://localhost:3000/api/reportes/${id}/descargar`, '_blank');
+  window.open(`${API_URL}/api/reportes/${id}/descargar`, '_blank');
 }
 </script>
 
