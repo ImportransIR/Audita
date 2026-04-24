@@ -6,6 +6,7 @@ import path from "path";
 import { spawnSync } from "child_process";
 import { fileURLToPath } from "url";
 import puppeteer from "puppeteer";
+import chromium from "@sparticuz/chromium";
 import handlebars from "handlebars";
 import { prisma } from "../prisma.js";
 
@@ -67,7 +68,16 @@ function chartToBase64(chartConfig) {
   });
 }
 
-function resolveChromiumExecutablePath() {
+async function resolveChromiumExecutablePath() {
+  if (process.platform === "linux") {
+    try {
+      const bundledPath = await chromium.executablePath();
+      if (bundledPath && fs.existsSync(bundledPath)) return bundledPath;
+    } catch (err) {
+      console.error("No se pudo resolver Chromium empaquetado", err?.message || err);
+    }
+  }
+
   const candidates = [
     process.env.PUPPETEER_EXECUTABLE_PATH,
     "/usr/bin/chromium-browser",
@@ -139,8 +149,9 @@ function installChromeIfMissing() {
 }
 
 async function tryLaunchBrowserAttempts() {
-  const resolvedPath = resolveChromiumExecutablePath();
+  const resolvedPath = await resolveChromiumExecutablePath();
   const launchArgs = [
+    ...(Array.isArray(chromium.args) ? chromium.args : []),
     "--no-sandbox",
     "--disable-setuid-sandbox",
     "--disable-dev-shm-usage",
@@ -160,9 +171,9 @@ async function tryLaunchBrowserAttempts() {
   for (const attempt of attempts) {
     try {
       const browser = await puppeteer.launch({
-        headless: true,
+        headless: chromium.headless ?? true,
         ...attempt.options,
-        args: launchArgs,
+        args: [...new Set(launchArgs)],
         timeout: 90000,
         protocolTimeout: 90000,
       });
