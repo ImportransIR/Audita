@@ -63,6 +63,66 @@ function chartToBase64(chartConfig) {
   });
 }
 
+function resolveChromiumExecutablePath() {
+  const candidates = [
+    process.env.PUPPETEER_EXECUTABLE_PATH,
+    "/usr/bin/chromium-browser",
+    "/usr/bin/chromium",
+    "/snap/bin/chromium",
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    try {
+      if (fs.existsSync(candidate)) return candidate;
+    } catch {
+      // Ignorar rutas inválidas y seguir con candidatos.
+    }
+  }
+
+  return undefined;
+}
+
+async function launchBrowserWithFallback() {
+  const resolvedPath = resolveChromiumExecutablePath();
+  const launchArgs = [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--no-zygote",
+    "--single-process",
+  ];
+
+  const attempts = [
+    { label: "resolved-path", options: { executablePath: resolvedPath } },
+    { label: "env-path", options: { executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined } },
+    { label: "bundled-browser", options: { executablePath: undefined } },
+  ];
+
+  let lastError;
+
+  for (const attempt of attempts) {
+    try {
+      const browser = await puppeteer.launch({
+        headless: true,
+        ...attempt.options,
+        args: launchArgs,
+        timeout: 90000,
+        protocolTimeout: 90000,
+      });
+      return browser;
+    } catch (err) {
+      lastError = err;
+      console.error(`Puppeteer launch failed (${attempt.label})`, err?.message || err);
+    }
+  }
+
+  throw lastError || new Error("No se pudo iniciar Chromium/Puppeteer");
+}
+
 function imageBufferToDataUrl(buffer) {
   if (!buffer) return null;
   const b = Buffer.from(buffer);
@@ -400,14 +460,19 @@ router.get("/:id/descargar", async (req, res) => {
         ? Math.round((cumplidos / revisados) * 100)
         : 0;
 
-      const grafico = await chartToBase64({
-        type: "doughnut",
-        data: {
-          labels: ["Cumplidos", "No cumplidos"],
-          datasets: [{ data: [cumplidos, noCumplidos] }],
-        },
-        options: { plugins: { legend: { display: false } } },
-      });
+      let grafico = "";
+      try {
+        grafico = await chartToBase64({
+          type: "doughnut",
+          data: {
+            labels: ["Cumplidos", "No cumplidos"],
+            datasets: [{ data: [cumplidos, noCumplidos] }],
+          },
+          options: { plugins: { legend: { display: false } } },
+        });
+      } catch (chartErr) {
+        console.warn("QuickChart no disponible; se genera PDF sin gráfico.", chartErr?.message || chartErr);
+      }
 
       const templateFile = norma?.codigo === "40306" ? "40306.html" : "40234.html";
       const templatePath = path.join(TEMPLATES_DIR, templateFile);
@@ -428,20 +493,7 @@ router.get("/:id/descargar", async (req, res) => {
     // ===== Generación del PDF con Puppeteer =====
     let browser;
     try {
-      // Si defines PUPPETEER_EXECUTABLE_PATH usará tu Chrome; si no, usará el Chromium de puppeteer
-      const executablePath = process.env.PUPPETEER_EXECUTABLE_PATH || undefined;
-
-      browser = await puppeteer.launch({
-        headless: "new",
-        executablePath,
-        args: [
-          "--no-sandbox",
-          "--disable-setuid-sandbox",
-          "--disable-dev-shm-usage",
-          "--disable-gpu",
-        ],
-        timeout: 90000,
-      });
+      browser = await launchBrowserWithFallback();
 
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 900 });
