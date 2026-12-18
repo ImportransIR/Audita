@@ -176,9 +176,11 @@
   <div class="titulo-seccion">Resultados por grupo</div>
 
   <!-- GRÁFICA -->
+  {{#if graficoBarras}}
   <div class="chart-frame seccion">
     <img class="chart-image" src="{{graficoBarras}}" alt="Resultados por grupo" />
   </div>
+  {{/if}}
 
   <!-- TABLA DETALLE -->
   <div class="seccion titulo-seccion">Detalle por ítem</div>

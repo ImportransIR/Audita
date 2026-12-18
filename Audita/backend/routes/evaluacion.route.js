@@ -114,25 +114,26 @@ function stringifyEvidencia({ documentoNombre, adjunto }) {
   });
 }
 
-async function guardarAdjuntoEnDisco(file) {
-  if (!file) return null;
-
-  await fs.mkdir(ADJUNTOS_DIR, { recursive: true });
-
-  const originalName = String(file.originalname || "adjunto.bin");
-  const ext = path.extname(originalName).toLowerCase();
-  const safeBase = path.basename(originalName, ext).replace(/[^a-zA-Z0-9_-]/g, "_") || "adjunto";
-  const safeExt = ext || extFromMime(file.mimetype) || ".bin";
-  const filename = `${Date.now()}-${Math.round(Math.random() * 1e6)}-${safeBase}${safeExt}`;
-  const absolutePath = path.join(ADJUNTOS_DIR, filename);
-
-  await fs.writeFile(absolutePath, file.buffer);
-
+// Datos para guardar un documento adjunto EN LA BASE (no en disco: Render lo borra al reiniciar)
+function datosAdjunto(file) {
+  if (!file) return {};
+  // multer entrega el nombre como latin1: se re-decodifica para no dañar tildes y eñes
+  const nombre = file.originalname
+    ? Buffer.from(file.originalname, "latin1").toString("utf8")
+    : "adjunto.bin";
+  const ext = path.extname(nombre).toLowerCase();
   return {
-    path: filename,
-    originalName,
-    mimeType: file.mimetype || MIME_BY_EXT[safeExt] || "application/octet-stream",
+    adjunto: file.buffer,
+    adjuntoNombre: nombre,
+    adjuntoMime: file.mimetype || MIME_BY_EXT[ext] || "application/octet-stream",
   };
+}
+
+// Info de adjunto para los listados: primero el guardado en base; si no, el legacy en disco
+function infoAdjunto(ea, evidencia) {
+  if (ea.adjuntoNombre) return { tiene: true, nombre: ea.adjuntoNombre };
+  if (evidencia.adjunto) return { tiene: true, nombre: evidencia.adjunto.originalName || null };
+  return { tiene: false, nombre: null };
 }
 
 function obtenerArchivoSubido(req) {
@@ -257,13 +258,19 @@ router.get("/:id/articulos", async (req, res) => {
   });
   if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
-  const articulos = await prisma.articulo.findMany({
-    where: { normaId: evaluacion.normaId },
-    orderBy: { id: "asc" },
-  });
-
   const avances = await prisma.evaluacionArticulo.findMany({
     where: { evaluacionid: evaluacionId },
+    omit: { adjunto: true, imagen: true },
+  });
+
+  // Criterios activos + los archivados que ya tienen respuesta en esta evaluación
+  const idsConAvance = avances.map((ea) => ea.articuloid).filter(Boolean);
+  const articulos = await prisma.articulo.findMany({
+    where: {
+      normaId: evaluacion.normaId,
+      OR: [{ activo: true }, { id: { in: idsConAvance } }],
+    },
+    orderBy: { id: "asc" },
   });
 
   const respuesta = articulos.map((a) => {
@@ -281,7 +288,7 @@ router.get("/:id/articulos", async (req, res) => {
       observaciones: avance.observaciones ?? "",
       // si quieres exponer también en SÍ/NO:
       imagenUrl: avance.imagenUrl ?? null,
-      tieneAdjunto: Boolean(evidencia.adjunto),
+      tieneAdjunto: infoAdjunto(avance, evidencia).tiene,
     };
   });
 
@@ -314,14 +321,13 @@ router.post("/:evalId/articulo/:articuloId/guardar", uploadEvidencia, async (req
 
     const evidenciaActual = parseEvidencia(existente?.evidencia || null);
     const documentoNombre = String(documento ?? evidenciaActual.documentoNombre ?? "").trim();
-    let adjuntoGuardado = evidenciaActual.adjunto;
-    if (archivoAdjunto) {
-      adjuntoGuardado = await guardarAdjuntoEnDisco(archivoAdjunto);
-    }
+    // Si llega un adjunto nuevo se guarda en la base y se suelta la referencia legacy en disco
+    const adjuntoLegacy = archivoAdjunto ? null : evidenciaActual.adjunto;
 
     const data = {
       cumple,
-      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoGuardado }),
+      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoLegacy }),
+      ...datosAdjunto(archivoAdjunto),
       observaciones,
       imagenUrl: imagen_url,
       ...(archivoImagen ? { imagen: archivoImagen.buffer } : {}),
@@ -359,7 +365,7 @@ router.get("/:id/progreso", async (req, res) => {
 
     if (articulosEvaluacion.length === 0) {
       const primero = await prisma.articulo.findFirst({
-        where: { normaId: evaluacion.normaId },
+        where: { normaId: evaluacion.normaId, activo: true },
         orderBy: { id: "asc" },
       });
       return res.json({ articuloId: primero?.id ?? null });
@@ -449,6 +455,7 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
 
     const rows = await prisma.evaluacionArticulo.findMany({
       where: { evaluacionid: evaluacionId },
+      omit: { adjunto: true },
       include: {
         Articulo: {
           select: {
@@ -479,9 +486,9 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
       observaciones: e.observaciones || "",
       imagenUrl: e.imagenUrl ?? null, // <- añadimos la URL si existe
       tieneImagenBinaria: isImageMime(mimeImagen),
-      tieneAdjunto: Boolean(evidencia.adjunto),
-      adjuntoNombre: evidencia.adjunto?.originalName || null,
-      adjuntoUrl: evidencia.adjunto ? `/api/evaluacion/auditoria/item/${e.id}/adjunto` : null,
+      tieneAdjunto: infoAdjunto(e, evidencia).tiene,
+      adjuntoNombre: infoAdjunto(e, evidencia).nombre,
+      adjuntoUrl: infoAdjunto(e, evidencia).tiene ? `/api/evaluacion/auditoria/item/${e.id}/adjunto` : null,
       };
     });
 
@@ -530,14 +537,12 @@ router.put("/auditoria/item/:idEA", uploadEvidencia, async (req, res) => {
 
     const evidenciaActual = parseEvidencia(ea.evidencia || null);
     const documentoNombre = String(documento ?? evidenciaActual.documentoNombre ?? "").trim();
-    let adjuntoGuardado = evidenciaActual.adjunto;
-    if (archivoAdjunto) {
-      adjuntoGuardado = await guardarAdjuntoEnDisco(archivoAdjunto);
-    }
+    const adjuntoLegacy = archivoAdjunto ? null : evidenciaActual.adjunto;
 
     const data = {
       resultado3,
-      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoGuardado }),
+      evidencia: stringifyEvidencia({ documentoNombre, adjunto: adjuntoLegacy }),
+      ...datosAdjunto(archivoAdjunto),
       observaciones,
       imagenUrl: imagen_url,
       ...(archivoImagen ? { imagen: archivoImagen.buffer } : {}),
@@ -582,16 +587,30 @@ router.get("/auditoria/item/:idEA/adjunto", async (req, res) => {
   try {
     const row = await prisma.evaluacionArticulo.findUnique({
       where: { id: idEA },
-      select: { evidencia: true, imagen: true },
+      select: { evidencia: true, imagen: true, adjunto: true, adjuntoNombre: true, adjuntoMime: true },
     });
     if (!row) return res.status(404).send("Adjunto no encontrado");
 
+    // 1) Adjunto guardado en la base
+    if (row.adjunto) {
+      const nombre = row.adjuntoNombre || "adjunto";
+      res.set("Content-Type", row.adjuntoMime || "application/octet-stream");
+      res.set("Content-Disposition", `inline; filename*=UTF-8''${encodeURIComponent(nombre)}`);
+      return res.send(Buffer.from(row.adjunto));
+    }
+
+    // 2) Legacy: adjunto en disco (puede no existir si Render se reinició)
     const evidencia = parseEvidencia(row.evidencia || "");
 
     if (evidencia.adjunto?.path) {
       const safeName = path.basename(evidencia.adjunto.path);
       const absolutePath = path.join(ADJUNTOS_DIR, safeName);
-      const fileBuffer = await fs.readFile(absolutePath);
+      let fileBuffer;
+      try {
+        fileBuffer = await fs.readFile(absolutePath);
+      } catch {
+        return res.status(404).send("El adjunto ya no está disponible en el servidor (se guardó antes de la actualización).");
+      }
       const ext = path.extname(safeName).toLowerCase();
       const mime = evidencia.adjunto.mimeType || MIME_BY_EXT[ext] || "application/octet-stream";
 

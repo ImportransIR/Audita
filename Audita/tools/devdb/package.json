@@ -1,0 +1,14 @@
+{
+  "name": "audita-devdb",
+  "private": true,
+  "type": "module",
+  "description": "Base PostgreSQL local para desarrollo de Audita (no se despliega).",
+  "scripts": {
+    "start": "node start.mjs",
+    "copiar-prod": "node copiar-prod.mjs"
+  },
+  "dependencies": {
+    "embedded-postgres": "17.12.0-beta.19",
+    "pg": "^8.16.0"
+  }
+}

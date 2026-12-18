@@ -74,7 +74,7 @@ onUnmounted(() => {
 
 async function irAEvaluacion(id) {
   try {
-    const res = await fetch(`http://localhost:3000/api/evaluacion/${id}/progreso`);
+    const res = await fetch(`/api/evaluacion/${id}/progreso`);
     if (!res.ok) throw new Error("No se pudo obtener el progreso");
 
     const { articuloId } = await res.json();

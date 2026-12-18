@@ -180,6 +180,7 @@ exports.Prisma.ArticuloScalarFieldEnum = {
   texto: 'texto',
   modo_verificacion: 'modo_verificacion',
   contenido_entregable: 'contenido_entregable',
+  activo: 'activo',
   grupoNormaId: 'grupoNormaId'
 };
 
@@ -251,6 +252,9 @@ exports.Prisma.EvaluacionArticuloScalarFieldEnum = {
   evidencia: 'evidencia',
   imagenUrl: 'imagenUrl',
   imagen: 'imagen',
+  adjunto: 'adjunto',
+  adjuntoNombre: 'adjuntoNombre',
+  adjuntoMime: 'adjuntoMime',
   grupoId: 'grupoId'
 };
 

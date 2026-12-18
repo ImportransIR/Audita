@@ -1,5 +1,5 @@
 import express from 'express';
-import { crearNorma, obtenerNormaPorId, editarNorma } from '../controllers/normas.controller.js';
+import { crearNorma, obtenerNormaPorId, editarNorma, duplicarNorma } from '../controllers/normas.controller.js';
 import { prisma } from "../prisma.js";  
 
 
@@ -17,5 +17,6 @@ router.get('/tipos', async (req, res) => {
 router.post('/', crearNorma);
 router.get('/:id', obtenerNormaPorId);
 router.put('/:id', editarNorma);
+router.post('/:id/duplicar', duplicarNorma);
 
 export default router;

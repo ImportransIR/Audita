@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { API_URL } from '../config/api';
+import { descargarArchivo } from '../api/archivos';
 
 const reportes = ref([]);
+const generando = ref(null); // id del reporte que se está generando
 
 onMounted(async () => {
   try {
@@ -14,8 +16,15 @@ onMounted(async () => {
   }
 });
 
-function descargar(id) {
-  window.open(`${API_URL}/api/reportes/${id}/descargar`, '_blank');
+// El PDF se descarga con la sesión del usuario (la API ya no es pública)
+async function descargar(id) {
+  if (generando.value) return;
+  generando.value = id;
+  try {
+    await descargarArchivo(`/api/reportes/${id}/descargar`, `informe-evaluacion-${id}.pdf`);
+  } finally {
+    generando.value = null;
+  }
 }
 </script>
 
@@ -40,8 +49,8 @@ function descargar(id) {
             <td>{{ reporte.requisito.nombre }}</td>
             <td>{{ new Date(reporte.fecha).toLocaleDateString() }}</td>
             <td>
-              <button class="btn-descargar" @click="descargar(reporte.id)">
-                Descargar
+              <button class="btn-descargar" :disabled="generando !== null" @click="descargar(reporte.id)">
+                {{ generando === reporte.id ? 'Generando…' : 'Descargar' }}
               </button>
             </td>
           </tr>

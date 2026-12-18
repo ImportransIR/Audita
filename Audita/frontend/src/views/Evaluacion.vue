@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import { abrirArchivo } from "../api/archivos";
 
 const route = useRoute();
 const router = useRouter();
@@ -43,7 +44,7 @@ const opcionesResultado = [
 async function cargarFinalizada() {
   try {
     const resEval = await fetch(
-      `http://localhost:3000/api/evaluacion/${evaluacionId}/auditoria/finalizada`,
+      `/api/evaluacion/${evaluacionId}/auditoria/finalizada`,
       { cache: "no-store" }
     );
     if (resEval.ok) {
@@ -65,7 +66,7 @@ onMounted(async () => {
 
     // artículos auditoría
     const res = await fetch(
-      `http://localhost:3000/api/evaluacion/${evaluacionId}/auditoria/articulos`,
+      `/api/evaluacion/${evaluacionId}/auditoria/articulos`,
       { cache: "no-store" }
     );
     if (!res.ok)
@@ -137,7 +138,7 @@ async function guardarArticulo() {
     if (art.archivoAdjunto) fd.append("adjunto", art.archivoAdjunto);
 
     const res = await fetch(
-      `http://localhost:3000/api/evaluacion/auditoria/item/${art.idEA}`,
+      `/api/evaluacion/auditoria/item/${art.idEA}`,
       { method: "PUT", body: fd } // NO pongas Content-Type manualmente
     );
 
@@ -371,8 +372,8 @@ watch(mostrarMenu, (val) => {
           <label>Documento adjunto actual:</label>
           <a
             class="adjunto-link"
-            :href="`http://localhost:3000${articuloActual.adjuntoUrl}`"
-            target="_blank"
+            href="#"
+            @click.prevent="abrirArchivo(articuloActual.adjuntoUrl)"
           >
             Abrir adjunto {{ articuloActual.adjuntoNombre || "documento" }}
           </a>
@@ -391,8 +392,8 @@ watch(mostrarMenu, (val) => {
       <!-- Enlace a la imagen binaria guardada en DB (si existe) -->
       <div v-if="articuloActual.tieneImagenBinaria" style="margin: 0.2rem 0 1rem">
         <a
-          :href="`http://localhost:3000/api/evaluacion/auditoria/item/${articuloActual.idEA}/imagen`"
-          target="_blank"
+          href="#"
+          @click.prevent="abrirArchivo(`/api/evaluacion/auditoria/item/${articuloActual.idEA}/imagen`)"
         >
           Ver imagen guardada en la base de datos
         </a>

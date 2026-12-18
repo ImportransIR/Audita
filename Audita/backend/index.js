@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import "dotenv/config";
 import { prisma } from "./prisma.js";
+import { authenticateToken } from "./middlewares/auth.middleware.js";
 
 // Rutas
 import asignacionesRoutes from "./routes/asignaciones.route.js";
@@ -44,12 +45,21 @@ app.get("/healthz", (_req, res) => res.send("ok")); // alias
 // --- Test DB ---
 app.get("/test-db", async (_req, res) => {
   try {
-    const cliente = await prisma.cliente.findFirst();
-    res.json({ ok: true, cliente: cliente ?? null });
+    // Solo confirma la conexión; no expone datos (esta ruta es pública)
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ ok: true });
   } catch (error) {
     console.error("Error al conectar con la DB:", error);
     res.status(500).json({ ok: false, error: "Fallo al consultar la base de datos." });
   }
+});
+
+// --- Autenticación obligatoria en toda la API ---
+// Únicas rutas públicas: el login. (/, /health, /healthz y /test-db están fuera de /api)
+const RUTAS_PUBLICAS = new Set(["/auth/login"]);
+app.use("/api", (req, res, next) => {
+  if (req.method === "OPTIONS" || RUTAS_PUBLICAS.has(req.path)) return next();
+  return authenticateToken(req, res, next);
 });
 
 // --- Rutas API ---

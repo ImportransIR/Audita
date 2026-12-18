@@ -42,6 +42,12 @@ function normalizeTitle(value) {
 }
 
 function normalizeNormKey(norma) {
+  // Una norma con criterios o auditorías es siempre una entrada propia (p. ej. variantes
+  // por cliente o copias duplicadas). Solo se consolidan los registros vacíos repetidos.
+  const tieneContenido =
+    Number(norma?._count?.articulos || 0) > 0 || Number(norma?._count?.evaluaciones || 0) > 0;
+  if (tieneContenido) return `ID:${norma?.id ?? 'NA'}`;
+
   const codigo = codeMergeKey(norma?.codigo);
   if (codigo) return `C:${codigo}`;
 
@@ -138,8 +144,9 @@ export async function obtenerRequisitos(req, res) {
         },
         _count: {
           select: {
-            articulos: true,
-            grupos: true
+            articulos: { where: { activo: true } },
+            grupos: true,
+            evaluaciones: true
           }
         }
       }
@@ -169,8 +176,9 @@ export async function obtenerResumenRequisitos(req, res) {
         },
         _count: {
           select: {
-            articulos: true,
-            grupos: true
+            articulos: { where: { activo: true } },
+            grupos: true,
+            evaluaciones: true
           }
         }
       }

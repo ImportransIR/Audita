@@ -72,7 +72,7 @@ router.get("/filtros/evaluadores", async (req, res) => {
 router.get("/articulos", async (req, res) => {
   const { normaId } = req.query;
   if (!normaId) return res.json([]);
-  const articulos = await prisma.articulo.findMany({ where: { normaId: Number(normaId) } });
+  const articulos = await prisma.articulo.findMany({ where: { normaId: Number(normaId), activo: true } });
   res.json(articulos);
 });
 

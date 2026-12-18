@@ -239,6 +239,15 @@ export async function editarNorma(id, datos) {
   return await res.json();
 }
 
+export async function duplicarNorma(id, datos = {}) {
+  const res = await fetch(`${API_URL}/api/normas/${id}/duplicar`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(datos)
+  });
+  return await res.json();
+}
+
 export async function crearNorma(datos) {
   const res = await fetch(`${API_URL}/api/normas`, {
     method: 'POST',

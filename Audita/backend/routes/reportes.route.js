@@ -64,7 +64,10 @@ function chartToBase64(chartConfig) {
           resolve(`data:image/png;base64,${b64}`);
         });
       })
-      .on("error", reject);
+      .on("error", reject)
+      .setTimeout(15000, function () {
+        this.destroy(new Error("QuickChart no respondió en 15 s"));
+      });
   });
 }
 
@@ -345,6 +348,7 @@ router.get("/:id/descargar", async (req, res) => {
         evaluador: true,
         norma: { include: { tipo: true } },
         EvaluacionArticulo: {
+          omit: { adjunto: true }, // el documento adjunto no va en el PDF
           include: {
             Articulo: {
               select: {
@@ -467,7 +471,10 @@ router.get("/:id/descargar", async (req, res) => {
         ? Math.round((totalObtenido / totalPosible) * 100)
         : 0;
 
-      const graficoBarras = await chartToBase64({
+      // Si QuickChart (servicio externo) no responde, el informe se genera igual, sin gráfico
+      let graficoBarras = "";
+      try {
+      graficoBarras = await chartToBase64({
         type: "bar",
         data: {
           labels: filas.map((f) => f.elemento),
@@ -482,6 +489,9 @@ router.get("/:id/descargar", async (req, res) => {
           layout: { padding: 8 },
         },
       });
+      } catch (chartErr) {
+        console.warn("QuickChart no disponible; se genera el informe sin gráfico.", chartErr?.message || chartErr);
+      }
 
       const templatePath = path.join(TEMPLATES_DIR, "auditoriaCPR.html");
       const source = fs.readFileSync(templatePath, "utf-8");

@@ -1,11 +1,13 @@
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { obtenerNormaPorId, obtenerTiposNorma, crearNorma, editarNorma } from '@/api';
+import { obtenerNormaPorId, obtenerTiposNorma, crearNorma, editarNorma, duplicarNorma } from '@/api';
 
 const route = useRoute();
 const router = useRouter();
-const isEdit = ref(!!route.params.id);
+// 'nueva' (o cualquier valor no numérico) = crear; un número = editar esa norma
+const normaId = ref(/^\d+$/.test(String(route.params.id || '')) ? Number(route.params.id) : null);
+const isEdit = computed(() => normaId.value !== null);
 
 const tiposNorma = ref([]);
 const loading = ref(true);
@@ -39,18 +41,17 @@ function showError(msg) {
   setTimeout(() => { error.value = ''; }, 3500);
 }
 
-onMounted(async () => {
-  try {
-    tiposNorma.value = await obtenerTiposNorma();
-    if (isEdit.value) {
-      const data = await obtenerNormaPorId(route.params.id);
-      if (!data) throw new Error('No se encontró la norma');
+async function cargarNorma() {
+      const data = await obtenerNormaPorId(normaId.value);
+      if (!data || data.error) throw new Error(data?.error || 'No se encontró la norma');
 
       const gruposFormateados = data.grupos?.length > 0
         ? data.grupos.map(g => ({
+            id: g.id,
             nombre: g.nombre || '',
             descripcion: g.descripcion || '',
             articulos: (g.articulos || []).map(a => ({
+              id: a.id,
               numero: a.numero || '',
               titulo: a.titulo || '',
               descripcion: a.texto || '',
@@ -66,6 +67,7 @@ onMounted(async () => {
             nombre: 'Artículos generales',
             descripcion: '',
             articulos: data.articulos.map(a => ({
+              id: a.id,
               numero: a.numero || '',
               titulo: a.titulo || '',
               descripcion: a.texto || '',
@@ -84,7 +86,12 @@ onMounted(async () => {
           nombre: '', descripcion: '', articulos: [{ titulo: '', numero: '', descripcion: '', entregable: '', contenido_entregable: '' }]
         }]
       };
-    }
+}
+
+onMounted(async () => {
+  try {
+    tiposNorma.value = await obtenerTiposNorma();
+    if (isEdit.value) await cargarNorma();
   } catch (e) {
     showError(e.message || 'Error cargando datos');
   }
@@ -132,10 +139,12 @@ async function guardar() {
       tipoId: Number(normaForm.value.tipoId),
       descripcion: normaForm.value.descripcion,
       grupos: normaForm.value.grupos.map((g, gi) => ({
+         id: g.id,
          nombre: g.nombre || `Grupo ${gi + 1}`,
          orden: gi + 1,
          descripcion: g.descripcion,
          articulos: g.articulos.map(a => ({
+           id: a.id,
            numero: a.numero,
            titulo: a.titulo,
            texto: a.descripcion,
@@ -147,17 +156,48 @@ async function guardar() {
     
     let result;
     if (isEdit.value) {
-      result = await editarNorma(route.params.id, payload);
+      result = await editarNorma(normaId.value, payload);
       if (result.error) throw new Error(result.error);
-      showSuccess('¡Norma actualizada!');
+      const r = result.resumen || {};
+      const partes = ['¡Norma actualizada!'];
+      if (r.creados) partes.push(`${r.creados} criterio(s) nuevo(s)`);
+      if (r.archivados) partes.push(`${r.archivados} criterio(s) archivado(s): tenían respuestas en auditorías anteriores y se conservan allí`);
+      if (r.eliminados) partes.push(`${r.eliminados} eliminado(s)`);
+      showSuccess(partes.join(' · '));
+      // Recargar para obtener los ids de los criterios nuevos
+      await cargarNorma();
     } else {
       result = await crearNorma(payload);
       if (result.error) throw new Error(result.error);
       showSuccess('¡Norma creada!');
-      setTimeout(() => router.replace(`/lex/norma/${result.id}`), 800);
+      // Pasar a modo edición de la norma recién creada
+      normaId.value = result.id;
+      router.replace(`/lex/requisito/${result.id}`);
+      await cargarNorma();
     }
   } catch (e) {
     showError(e.message || 'Error al guardar');
+  }
+  guardando.value = false;
+}
+
+async function duplicar() {
+  const sugerido = `${normaForm.value.titulo || 'Norma'} (copia)`;
+  const titulo = window.prompt(
+    'Nombre de la copia. Se copian los grupos y criterios vigentes, sin auditorías ni respuestas.',
+    sugerido
+  );
+  if (titulo === null) return; // cancelado
+  guardando.value = true;
+  try {
+    const copia = await duplicarNorma(normaId.value, { titulo: titulo.trim() || sugerido });
+    if (!copia?.id) throw new Error(copia?.error || 'No se pudo duplicar la norma');
+    normaId.value = copia.id;
+    router.replace(`/lex/requisito/${copia.id}`);
+    await cargarNorma();
+    showSuccess('Copia creada. Ajusta el código y los criterios para el cliente y guarda.');
+  } catch (e) {
+    showError(e.message || 'Error al duplicar');
   }
   guardando.value = false;
 }
@@ -251,6 +291,7 @@ function volver() {
     </div>
 
     <div class="form-actions">
+      <button v-if="isEdit" :disabled="guardando" @click="duplicar" class="btn-secundario" title="Crear una copia para ajustarla a otro cliente">Duplicar</button>
       <button :disabled="guardando" @click="guardar">{{ isEdit ? 'Actualizar Norma' : 'Guardar Norma' }}</button>
     </div>
   </div>
@@ -408,7 +449,9 @@ h2 {
   resize: vertical;
 }
 
-.form-actions { margin-top: 2rem; text-align: right; }
+.form-actions { margin-top: 2rem; display: flex; justify-content: flex-end; gap: 0.8rem; }
+.btn-secundario { background: #fff; color: #233c7a; border: 1.5px solid #233c7a; border-radius: 8px; padding: 0.5rem 1.3rem; cursor: pointer; font-weight: 600; }
+.btn-secundario:hover { background: #eef2ff; }
 button { font-family: inherit; }
 .btn-back { background: #233c7a; color: #fff; padding: 0.5rem 1.3rem; border: none; border-radius: 8px; cursor: pointer; margin-bottom: 1rem; }
 

@@ -108,7 +108,11 @@ model Articulo {
   texto                String?
   modo_verificacion    String?
   contenido_entregable String?
-  
+
+  // false = criterio archivado: se quitó de la norma pero tiene respuestas en auditorías
+  // anteriores. No aparece en el editor ni en asignaciones nuevas; se conserva para el historial.
+  activo               Boolean              @default(true)
+
   // NUEVO: relación al grupo de la norma (nullable para backwards compatibility)
   grupoNormaId         Int?
   grupo                NormaGrupo?          @relation(fields: [grupoNormaId], references: [id], onDelete: SetNull)
@@ -235,6 +239,11 @@ model EvaluacionArticulo {
   evidencia     String?
   imagenUrl     String?   @map("imagen_url")
   imagen    Bytes?
+
+  // Documento adjunto guardado en la base (antes iba al disco de Render, que se borra al reiniciar)
+  adjunto       Bytes?
+  adjuntoNombre String?
+  adjuntoMime   String?
 
   // NUEVO: relación al grupo (nullable para no romper)
   grupoId Int?
