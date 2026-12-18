@@ -2,255 +2,356 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Lista de Chequeo PR</title>
+  <title>Informe de evaluación</title>
   <style>
-    body { font-family: Arial, Helvetica, sans-serif; color:#222; }
-    h1 { font-size:22px; margin:6px 0 2px 0; }
-    .sub { color:#555; font-size:12px; margin-bottom:16px; }
-
-    table { width:100%; border-collapse:collapse; margin-top:10px; }
-    th, td { border:1px solid #dcdcdc; padding:6px; font-size:11px; text-align:center; }
-    th { background:#eaf1ff; }
-    tfoot td { font-weight:bold; background:#eaf7ea; }
-    .row-left { text-align:left; }
-    thead { display: table-header-group; }
-    tfoot { display: table-row-group; }
-    tr, td, th { page-break-inside: avoid; break-inside: avoid; }
-
-    .tabla-detalle-grupo { table-layout: fixed; }
-    .tabla-detalle-grupo th:nth-child(1), .tabla-detalle-grupo td:nth-child(1) { width: 6%; }
-    .tabla-detalle-grupo th:nth-child(2), .tabla-detalle-grupo td:nth-child(2) { width: 15%; }
-    .tabla-detalle-grupo th:nth-child(3), .tabla-detalle-grupo td:nth-child(3) { width: 28%; }
-    .tabla-detalle-grupo th:nth-child(4), .tabla-detalle-grupo td:nth-child(4) { width: 10%; }
-    .tabla-detalle-grupo th:nth-child(5), .tabla-detalle-grupo td:nth-child(5) { width: 41%; }
-
-    .seccion { margin-top:18px; }
-    .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; text-align:left; }
-
-    /* Marco de la gráfica */
-    .chart-frame {
-      box-sizing: border-box;
-      width: 100%;
-      max-width: 920px;
-      margin: 6px auto;
-      padding: 10px 14px;
-      border: 1px solid #dcdcdc;
-      border-radius: 8px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
-      page-break-inside: avoid;
+    /* Colores de marca (los mismos de la app) */
+    :root {
+      --azul: #233c7a;
+      --azul-osc: #1a2d5c;
+      --azul-claro: #eef3fb;
+      --verde: #8dc63f;
+      --texto: #1f2a3d;
+      --texto-2: #5b6b82;
+      --borde: #dfe5ee;
     }
-    .chart-frame canvas {
-      width: 100% !important;
-      height: 210px !important;
-      display: block;
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: var(--texto); font-size: 11px; line-height: 1.4; margin: 0; }
+
+    /* ===== Encabezado ===== */
+    .encabezado { display: flex; align-items: stretch; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+    .enc-logo { width: 150px; display: flex; align-items: center; justify-content: center; padding: 10px; border-right: 1px solid var(--borde); }
+    .enc-logo img { max-width: 120px; max-height: 64px; }
+    .enc-titulo { flex: 1; padding: 12px 18px; display: flex; flex-direction: column; justify-content: center; }
+    .enc-titulo .tipo { font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--verde); text-transform: uppercase; }
+    .enc-titulo h1 { margin: 3px 0 0; font-size: 17px; line-height: 1.25; color: var(--azul); }
+    .enc-meta { width: 170px; background: var(--azul); color: #fff; font-size: 10px; }
+    .enc-meta div { padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,.15); }
+    .enc-meta div:last-child { border-bottom: 0; }
+    .enc-meta span { display: block; font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+    .enc-meta b { font-size: 11px; word-break: break-word; }
+
+    .franja-verde { height: 4px; background: var(--verde); border-radius: 2px; margin: 8px 0 14px; }
+
+    /* ===== Ficha (empresa, lugar, evaluador…) ===== */
+    .ficha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+    .ficha div { padding: 7px 12px; border-right: 1px solid var(--borde); border-bottom: 1px solid var(--borde); white-space: pre-line; }
+    .ficha div:nth-child(3n) { border-right: 0; }
+    .ficha span { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-2); }
+    .ficha .ancho { grid-column: span 3; border-right: 0; }
+
+    /* ===== Títulos de sección ===== */
+    h2 { font-size: 13px; color: var(--azul); margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--azul-claro); page-break-after: avoid; break-after: avoid; }
+
+    /* ===== Tarjetas de resumen ===== */
+    .resumen { display: flex; gap: 8px; align-items: stretch; page-break-inside: avoid; }
+    .kpi { flex: 0 0 230px; flex-direction: row !important; align-items: center; gap: 12px; background: var(--azul); color: #fff; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
+    .kpi svg { flex: 0 0 76px; }
+    .kpi .kpi-txt { display: flex; flex-direction: column; }
+    .kpi .valor { font-size: 30px; font-weight: 800; line-height: 1; }
+    .kpi .etq { font-size: 10px; opacity: .85; margin-top: 4px; }
+    .kpi .puntos { font-size: 9px; opacity: .7; margin-top: 6px; }
+    .conteos { flex: 1; display: flex; gap: 8px; }
+    .conteo { flex: 1; border: 1px solid var(--borde); border-top-width: 4px; border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .conteo b { display: block; font-size: 22px; line-height: 1.1; }
+    .conteo span { font-size: 10px; color: var(--texto-2); }
+    .conteo.cumple { border-top-color: #2e9e4a; }
+    .conteo.parcial { border-top-color: #e0a100; }
+    .conteo.nocumple { border-top-color: #d0392b; }
+    .conteo.noaplica { border-top-color: #9aa5b4; }
+    .conteo.pendiente { border-top-color: #4469c8; }
+    .nota { color: var(--texto-2); font-size: 9px; margin-top: 6px; }
+
+    /* Barra de distribución de resultados */
+    .distrib { margin-top: 10px; page-break-inside: avoid; }
+    .distrib-barra { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: #fff; }
+    .distrib-barra div { height: 100%; }
+    .distrib-ley { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 9.5px; color: var(--texto-2); }
+    .distrib-ley i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+    .bg-cumple { background: #2e9e4a; } .bg-parcial { background: #e0a100; } .bg-nocumple { background: #d0392b; }
+    .bg-noaplica { background: #b5bfcc; } .bg-pendiente { background: #4469c8; }
+
+    /* Bloques que nunca se parten entre páginas (la gráfica de grupos) */
+    .no-partir, .encabezado, .ficha, .resumen, .distrib, .datos tr, .grupos tr, .hallazgos tr, .anexo-item, .sin-hallazgos, .kpi, .conteo {
+      break-inside: avoid; page-break-inside: avoid;
     }
-    .chart-image {
-      width: 100%;
-      display: block;
-    }
-    .highlight-block {
-      display: inline-block;
-      padding: 3px 6px;
-      margin-bottom: 4px;
-      border-radius: 4px;
-      font-size: 11px;
-    }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    /* el título de "Datos de la auditoría" y "Hallazgos" no queda solo al final de la página */
+    .seccion-junta { break-inside: avoid; page-break-inside: avoid; }
+
+    /* Hallazgos que requieren atención */
+    .hallazgos { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .hallazgos th { background: var(--azul-claro); color: var(--azul); font-size: 9px; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 6px 7px; }
+    .hallazgos td { padding: 6px 7px; border-bottom: 1px solid var(--borde); vertical-align: top; font-size: 10px; }
+    .hallazgos tr { break-inside: avoid; page-break-inside: avoid; }
+    .hallazgos .h-num { width: 7%; font-weight: 700; color: var(--azul); }
+    .hallazgos .h-crit { width: 50%; }
+    .hallazgos .h-grupo { width: 25%; color: var(--texto-2); }
+    .hallazgos .h-res { width: 18%; }
+    .hallazgos .estado { white-space: nowrap; }
+    .sin-hallazgos { background: #e5f6e8; color: #1e7b34; border-radius: 8px; padding: 10px 12px; font-weight: 600; }
+
+    /* ===== Datos de la auditoría (Excel) ===== */
+    .datos { width: 100%; border-collapse: collapse; }
+    .datos td { border-bottom: 1px solid var(--borde); padding: 6px 8px; vertical-align: top; white-space: pre-line; }
+    .datos td.etq { width: 30%; color: var(--texto-2); font-weight: 600; }
+
+    /* ===== Resultados por grupo: tabla + barras ===== */
+    .grupos { width: 100%; border-collapse: collapse; page-break-inside: auto; }
+    .grupos th { background: var(--azul-claro); color: var(--azul); font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 7px 8px; }
+    .grupos th.num, .grupos td.num { text-align: center; width: 70px; }
+    .grupos td { padding: 7px 8px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+    .grupos tr { page-break-inside: avoid; break-inside: avoid; }
+    .grupos td.barra-celda { width: 36%; }
+    .barra { display: flex; align-items: center; gap: 6px; }
+    .pista { flex: 1; height: 10px; background: #e8edf6; border-radius: 4px; overflow: hidden; }
+    .relleno { height: 100%; background: var(--azul); border-radius: 0 4px 4px 0; }
+    .pct { width: 38px; text-align: right; font-weight: 700; color: var(--texto); }
+    .pct.na { width: auto; font-weight: 400; color: var(--texto-2); font-style: italic; }
+    .grupos tfoot td { font-weight: 700; background: var(--azul-claro); border-bottom: 0; }
+
+    /* ===== Detalle por criterio ===== */
+    .grupo-bloque { margin-top: 14px; }
+    .grupo-titulo { display: flex; justify-content: space-between; align-items: center; background: var(--azul); color: #fff; padding: 6px 10px; border-radius: 8px 8px 0 0; font-weight: 700; font-size: 11px; page-break-after: avoid; break-after: avoid; }
+    .grupo-titulo .gpct { font-size: 10px; font-weight: 600; background: rgba(255,255,255,.16); padding: 2px 8px; border-radius: 999px; white-space: nowrap; margin-left: 10px; }
+    .detalle { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    /* Cada criterio es un bloque indivisible: nunca queda cortado entre dos páginas */
+    .fila { break-inside: avoid; page-break-inside: avoid; }
+    .detalle td:first-child { border-left: 1px solid var(--borde); }
+    .detalle td:last-child { border-right: 1px solid var(--borde); }
+    .detalle thead { display: table-header-group; }
+    .detalle th { background: var(--azul-claro); color: var(--azul); font-size: 9px; text-transform: uppercase; letter-spacing: .04em; text-align: left; padding: 6px 7px; }
+    .detalle td { padding: 6px 7px; border-bottom: 1px solid var(--borde); vertical-align: top; font-size: 10px; line-height: 1.35; }
+    /* Ninguna fila se corta entre páginas: si no cabe, pasa completa a la siguiente */
+    .detalle tr { page-break-inside: avoid; break-inside: avoid; }
+    .grupo-bloque > .fila:nth-child(odd) .detalle td { background: #fafbfd; }
+    .detalle .c-num { width: 7%; font-weight: 700; color: var(--azul); }
+    .detalle .c-crit { width: 41%; }
+    .detalle .c-res { width: 15%; }
+    .detalle .c-obs { width: 37%; white-space: pre-line; }
+    .crit-titulo { font-weight: 700; margin-bottom: 2px; white-space: pre-line; }
+    .crit-texto { color: #34425a; white-space: pre-line; }
+    .ref { color: var(--texto-2); font-size: 9px; margin-top: 4px; font-style: italic; }
+    .vacio { color: #a3aebd; }
+
+    .estado { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 700; line-height: 1.25; }
+    .estado.cumple { background: #e5f6e8; color: #1e7b34; }
+    .estado.parcial { background: #fff4dd; color: #8a5a00; }
+    .estado.nocumple { background: #fde8e6; color: #a5281b; }
+    .estado.noaplica { background: #eef0f3; color: #556070; }
+    .estado.pendiente { background: #e9eefc; color: #3651a0; }
+
+    /* Etiquetas dentro de las observaciones (OM:, NC:, NCM:, OBS:) */
+    .highlight-block { display: inline-block; padding: 2px 6px; margin-bottom: 3px; border-radius: 4px; }
     .tag-om { background-color: #eaf1ff; border-left: 3px solid #5a97e2; color: #1e3a5f; }
     .tag-nc { background-color: #ffeaea; border-left: 3px solid #e74c3c; color: #5a1913; }
     .tag-ncm { background-color: #fff3e0; border-left: 3px solid #f39c12; color: #5a3c00; }
     .tag-obs { background-color: #f7f7f7; border-left: 3px solid #7f8c8d; color: #2c3e50; }
-    
-    .header-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-      font-size: 11px;
-    }
-    .header-table td {
-      border: 1px solid #000;
-      padding: 6px;
-      vertical-align: middle;
-    }
-    .header-table .center-bold {
-      text-align: center;
-      font-weight: bold;
-    }
-    .header-table .uppercase { text-transform: uppercase; }
 
-    .datos-auditoria td { text-align:left; vertical-align:top; white-space:pre-line; }
-    .datos-auditoria td.etiqueta { width:28%; font-weight:bold; background:#f6f8fb; }
-    .resumen-resultados td { font-size:12px; }
-    .resumen-resultados .n { font-size:16px; font-weight:bold; display:block; }
-    .ref { color:#555; font-size:10px; margin-top:4px; font-style:italic; }
-    .anexos { margin-top: 18px; }
+    /* ===== Anexos ===== */
     .anexo-item { margin: 10px 0 16px; page-break-inside: avoid; }
-    .anexo-title { font-size: 12px; font-weight: bold; margin-bottom: 6px; }
-    .anexo-item img { max-width: 100%; border: 1px solid #dcdcdc; border-radius: 6px; }
+    .anexo-title { font-weight: 700; margin-bottom: 6px; color: var(--azul); }
+    .anexo-item img { max-width: 100%; border: 1px solid var(--borde); border-radius: 6px; }
 
-    .grupo-bloque {
-      margin-top: 12px;
-      /* un capítulo largo puede seguir en la página siguiente (antes dejaba páginas en blanco) */
-      break-inside: auto;
-      page-break-inside: auto;
-    }
-    .grupo-titulo {
-      font-size: 12px;
-      font-weight: bold;
-      padding: 6px 8px;
-      border: 1px solid #cbd7ef;
-      border-bottom: 0;
-      background: #f3f7ff;
-      page-break-after: avoid;
-    }
+    /* ===== Tarjetas de criterio ===== */
+    .grupo-bloque { margin-top: 16px; }
+    .grupo-titulo { border-radius: 8px; margin-bottom: 8px; }
+    .crit { border: 1px solid var(--borde); border-left: 4px solid #9aa5b4; border-radius: 8px; margin-bottom: 8px; background: #fff; overflow: hidden; }
+    .crit.cumple { border-left-color: #2e9e4a; }
+    .crit.parcial { border-left-color: #e0a100; }
+    .crit.nocumple { border-left-color: #d0392b; }
+    .crit.noaplica { border-left-color: #b5bfcc; }
+    .crit.pendiente { border-left-color: #4469c8; }
+    .crit-cab { display: flex; align-items: center; gap: 10px; padding: 7px 10px; background: #f7f9fc; border-bottom: 1px solid var(--borde); }
+    .crit-num { flex: 0 0 auto; min-width: 30px; text-align: center; font-weight: 800; font-size: 10px; color: #fff; background: var(--azul); border-radius: 5px; padding: 2px 6px; }
+    .crit-nombre { flex: 1; font-weight: 700; font-size: 10.5px; color: var(--texto); line-height: 1.3; white-space: pre-line; }
+    .crit-cab .estado { flex: 0 0 auto; white-space: nowrap; }
+    .crit-cuerpo { padding: 8px 12px 10px; font-size: 10px; line-height: 1.5; }
+    .crit-preg { color: #34425a; white-space: pre-line; }
+    .crit .ref { margin-top: 3px; }
+    .crit-obs { margin-top: 8px; background: #f5f7fb; border-radius: 6px; padding: 8px 10px; white-space: pre-line; color: var(--texto); text-align: justify; }
+    .crit-obs-etq { font-size: 8.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); margin-bottom: 3px; }
 
-    @media print {
-      .grupo-bloque { break-inside: auto; page-break-inside: auto; }
-      .grupo-titulo { page-break-after: avoid; }
-    }
+    /* El detalle empieza en página nueva y cada grupo (título) también */
+    h2.detalle-inicio { break-before: page; page-break-before: always; margin-top: 0; }
+    .grupo-bloque + .grupo-bloque { break-before: page; page-break-before: always; }
+    h2.detalle-inicio + .grupo-bloque { margin-top: 8px; }
   </style>
 </head>
 <body>
-  <!-- HEADER FORMATO (EXCEL-LIKE) -->
-  <table class="header-table">
-    <tr>
-      <!-- Logo placeholder -->
-      <td rowspan="3" style="width: 20%; text-align: center; background: #fff;">
-         <!-- Se puede reemplazar el src por un logo en base64 o URL real -->
-         <img src="https://via.placeholder.com/120x60?text=LOGO+AUDITA" alt="Logo" style="max-width: 100%; max-height: 60px;" />
-      </td>
-      <td rowspan="2" class="center-bold uppercase" style="width: 60%; font-size: 14px;">
-        FORMATO<br>
-        {{titulo}}
-      </td>
-      <td style="width: 20%; font-weight: bold;">
-        CÓDIGO: {{codigoNorma}}
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <strong>VERSIÓN:</strong> 01
-      </td>
-    </tr>
-    <tr>
-      <td class="center-bold" style="background-color: #f0f0f0;">
-        EMPRESA: {{cliente}} - NIT: {{clienteNit}}
-      </td>
-      <td>
-        <strong>FECHA:</strong> {{fecha}}
-      </td>
-    </tr>
-    <tr>
-      <td colspan="3">
-        <strong>LUGAR/INSTALACIÓN:</strong> {{lugar}} &nbsp;|&nbsp; 
-        <strong>DIRECCIÓN:</strong> {{clienteDireccion}} &nbsp;|&nbsp;
-        <strong>EVALUADOR:</strong> {{evaluador}}
-      </td>
-    </tr>
-  </table>
+  <!-- ENCABEZADO -->
+  <div class="encabezado">
+    <div class="enc-logo">{{#if logo}}<img src="{{logo}}" alt="Importrans" />{{/if}}</div>
+    <div class="enc-titulo">
+      <div class="tipo">Informe de evaluación</div>
+      <h1>{{titulo}}</h1>
+    </div>
+    <div class="enc-meta">
+      <div><span>Código</span><b>{{codigoNorma}}</b></div>
+      <div><span>Versión</span><b>01</b></div>
+      <div><span>Fecha</span><b>{{fecha}}</b></div>
+    </div>
+  </div>
+  <div class="franja-verde"></div>
 
-  {{#if datosAuditoria.length}}
-  <!-- DATOS DE LA AUDITORÍA (cargada desde la lista de chequeo en Excel) -->
-  <div class="seccion titulo-seccion">Datos de la auditoría</div>
-  <table class="datos-auditoria">
-    {{#each datosAuditoria}}
-    <tr><td class="etiqueta">{{this.etiqueta}}</td><td>{{this.valor}}</td></tr>
-    {{/each}}
-  </table>
-  {{/if}}
+  <div class="ficha">
+    <div><span>Empresa</span>{{cliente}}</div>
+    <div><span>NIT</span>{{clienteNit}}</div>
+    <div><span>Evaluador</span>{{evaluador}}</div>
+    <div class="ancho"><span>Lugar / instalación</span>{{lugar}}</div>
+    <div class="ancho"><span>Dirección</span>{{clienteDireccion}}</div>
+  </div>
 
-  {{#if resumenResultados.length}}
-  <div class="seccion titulo-seccion">Resumen de resultados ({{totalCriterios}} criterios)</div>
-  <table class="resumen-resultados">
-    <tr>
+  <!-- RESUMEN -->
+  <h2>Resumen de resultados</h2>
+  <div class="resumen">
+    <div class="kpi">
+      <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
+        <circle cx="38" cy="38" r="30" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9" />
+        <circle cx="38" cy="38" r="30" fill="none" stroke="#8dc63f" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="{{anillo.trazo}} {{anillo.circ}}" transform="rotate(-90 38 38)" />
+      </svg>
+      <div class="kpi-txt">
+        <div class="valor">{{total.pct}}%</div>
+        <div class="etq">Cumplimiento general</div>
+        <div class="puntos">{{total.obtenido}} de {{total.posible}} puntos<br>{{totalCriterios}} criterios</div>
+      </div>
+    </div>
+    <div class="conteos">
       {{#each resumenResultados}}
-      <td><span class="n">{{this.n}}</span>{{this.etiqueta}}</td>
+      <div class="conteo {{this.clase}}"><b>{{this.n}}</b><span>{{this.etiqueta}}</span></div>
       {{/each}}
-    </tr>
-  </table>
+    </div>
+  </div>
+  {{#if distribucion.length}}
+  <div class="distrib">
+    <div class="distrib-barra">
+      {{#each distribucion}}<div class="bg-{{this.clase}}" style="width: {{this.pct}}%"></div>{{/each}}
+    </div>
+    <div class="distrib-ley">
+      {{#each distribucion}}<span><i class="bg-{{this.clase}}"></i>{{this.etiqueta}}: <b>{{this.n}}</b> ({{this.pct}}%)</span>{{/each}}
+    </div>
+  </div>
   {{/if}}
+  <div class="nota">Cumple = 2 puntos · Cumple parcialmente = 1 · No cumple = 0. Los criterios "No aplica" no entran en el cálculo.</div>
 
-  <!-- TABLA DE RESULTADOS -->
-  <table id="tabla-grupos">
+  <!-- RESULTADOS POR GRUPO (tabla con barras; no depende de servicios externos) -->
+  <div class="no-partir">
+  <h2>Resultados por grupo</h2>
+  <table class="grupos">
     <thead>
       <tr>
-        <th class="row-left">Elemento (Grupo)</th>
-        <th>Puntaje posible</th>
-        <th>Puntaje obtenido</th>
+        <th>Grupo</th>
+        <th class="num">Puntaje posible</th>
+        <th class="num">Puntaje obtenido</th>
         <th>% de cumplimiento</th>
       </tr>
     </thead>
     <tbody>
       {{#each filas}}
       <tr>
-        <td class="row-left" data-grupo="{{this.elemento}}">{{this.elemento}}</td>
-        <td>{{this.posible}}</td>
-        <td>{{this.obtenido}}</td>
-        <td>{{this.pctTexto}}</td>
+        <td>{{this.elemento}}</td>
+        <td class="num">{{this.posible}}</td>
+        <td class="num">{{this.obtenido}}</td>
+        <td class="barra-celda">
+          {{#if this.posible}}
+          <div class="barra"><div class="pista"><div class="relleno" style="width: {{this.pct}}%"></div></div><div class="pct">{{this.pct}}%</div></div>
+          {{else}}
+          <div class="barra"><div class="pct na">No aplica</div></div>
+          {{/if}}
+        </td>
       </tr>
       {{/each}}
     </tbody>
     <tfoot>
       <tr>
-        <td class="row-left">RESULTADO FINAL</td>
-        <td>{{total.posible}}</td>
-        <td>{{total.obtenido}}</td>
-        <td>{{total.pct}}%</td>
+        <td>Resultado final</td>
+        <td class="num">{{total.posible}}</td>
+        <td class="num">{{total.obtenido}}</td>
+        <td class="barra-celda"><div class="barra"><div class="pista"><div class="relleno" style="width: {{total.pct}}%"></div></div><div class="pct">{{total.pct}}%</div></div></td>
       </tr>
     </tfoot>
   </table>
+  </div>
 
-  <!-- TÍTULO DE LA GRÁFICA -->
-  <div class="titulo-seccion">Resultados por grupo</div>
+  <!-- HALLAZGOS -->
+  {{#if hallazgos.length}}
+  <div class="fila">
+    <h2>Hallazgos que requieren atención</h2>
+    <table class="hallazgos"><thead><tr><th class="h-num">Nº</th><th class="h-crit">Criterio</th><th class="h-grupo">Grupo</th><th class="h-res">Resultado</th></tr></thead></table>
+    {{#each hallazgosPrimero}}<table class="hallazgos"><tr><td class="h-num">{{this.numero}}</td><td class="h-crit">{{this.criterio}}</td><td class="h-grupo">{{this.grupo}}</td><td class="h-res"><span class="estado {{this.estadoClase}}">{{this.estado}}</span></td></tr></table>{{/each}}
+  </div>
+  {{#each hallazgosResto}}
+  <div class="fila"><table class="hallazgos"><tr><td class="h-num">{{this.numero}}</td><td class="h-crit">{{this.criterio}}</td><td class="h-grupo">{{this.grupo}}</td><td class="h-res"><span class="estado {{this.estadoClase}}">{{this.estado}}</span></td></tr></table></div>
+  {{/each}}
+  {{else}}
+  <h2>Hallazgos que requieren atención</h2>
+  <div class="sin-hallazgos">✓ Todos los criterios evaluados cumplen.</div>
+  {{/if}}
 
-  <!-- GRÁFICA -->
-  {{#if graficoBarras}}
-  <div class="chart-frame seccion">
-    <img class="chart-image" src="{{graficoBarras}}" alt="Resultados por grupo" />
+  {{#if datosAuditoria.length}}
+  <div class="seccion-junta">
+  <h2>Datos de la auditoría</h2>
+  <table class="datos">
+    {{#each datosAuditoria}}
+    <tr><td class="etq">{{this.etiqueta}}</td><td>{{this.valor}}</td></tr>
+    {{/each}}
+  </table>
   </div>
   {{/if}}
 
-  <!-- TABLA DETALLE -->
-  <div class="seccion titulo-seccion">Detalle por ítem</div>
+  <!-- DETALLE POR CRITERIO -->
+  <h2 class="detalle-inicio">Detalle por criterio</h2>
   {{#each detalleGrupos}}
-    <section class="grupo-bloque">
-      <div class="grupo-titulo">{{this.nombre}}</div>
-      <table class="tabla-detalle-grupo">
-        <thead>
-          <tr>
-            <th>Nº ítem</th>
-            <th class="row-left">Título</th>
-            <th class="row-left">Ítem</th>
-            <th>Estado</th>
-            <th class="row-left">Observaciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {{#each this.items}}
-          <tr>
-            <td>{{this.numero}}</td>
-            <td class="row-left">{{this.titulo}}</td>
-            <td class="row-left">{{this.item}}{{#if this.referencia}}<div class="ref">Ref.: {{this.referencia}}</div>{{/if}}</td>
-            <td>{{this.estado}}</td>
-            <td class="row-left">{{{highlightTags this.observaciones}}}</td>
-          </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    </section>
+  <section class="grupo-bloque">
+    <!-- título del grupo + primer criterio: un solo bloque que no se parte -->
+    <div class="fila">
+      <div class="grupo-titulo"><span>{{this.nombre}}</span><span class="gpct">{{this.pctTexto}}</span></div>
+      {{#each this.primero}}
+      <div class="crit {{this.estadoClase}}">
+        <div class="crit-cab">
+          <span class="crit-num">{{this.numero}}</span>
+          <div class="crit-nombre">{{#if this.titulo}}{{this.titulo}}{{else}}Criterio {{this.numero}}{{/if}}</div>
+          <span class="estado {{this.estadoClase}}">{{this.estado}}</span>
+        </div>
+        <div class="crit-cuerpo">
+          <div class="crit-preg">{{this.item}}</div>
+          {{#if this.referencia}}<div class="ref">Referencia: {{this.referencia}}</div>{{/if}}
+          {{#if this.observaciones}}
+          <div class="crit-obs"><div class="crit-obs-etq">Observaciones</div>{{{highlightTags this.observaciones}}}</div>
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{#each this.resto}}
+    <div class="fila">
+      <div class="crit {{this.estadoClase}}">
+        <div class="crit-cab">
+          <span class="crit-num">{{this.numero}}</span>
+          <div class="crit-nombre">{{#if this.titulo}}{{this.titulo}}{{else}}Criterio {{this.numero}}{{/if}}</div>
+          <span class="estado {{this.estadoClase}}">{{this.estado}}</span>
+        </div>
+        <div class="crit-cuerpo">
+          <div class="crit-preg">{{this.item}}</div>
+          {{#if this.referencia}}<div class="ref">Referencia: {{this.referencia}}</div>{{/if}}
+          {{#if this.observaciones}}
+          <div class="crit-obs"><div class="crit-obs-etq">Observaciones</div>{{{highlightTags this.observaciones}}}</div>
+          {{/if}}
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </section>
   {{/each}}
 
   {{#if evidenciasCount}}
-  <div class="seccion titulo-seccion">Anexos de evidencia</div>
-  <div class="anexos">
-    {{#each evidencias}}
-      <div class="anexo-item">
-        <div class="anexo-title">Item {{this.numero}} - {{this.titulo}} ({{this.grupo}})</div>
-        <img src="{{this.dataUrl}}" alt="Evidencia {{this.numero}}" />
-      </div>
-    {{/each}}
+  <h2>Anexos de evidencia</h2>
+  {{#each evidencias}}
+  <div class="anexo-item">
+    <div class="anexo-title">Criterio {{this.numero}}{{#if this.titulo}} – {{this.titulo}}{{/if}} ({{this.grupo}})</div>
+    <img src="{{this.dataUrl}}" alt="Evidencia {{this.numero}}" />
   </div>
+  {{/each}}
   {{/if}}
-
 </body>
 </html>

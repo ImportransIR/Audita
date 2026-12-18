@@ -40,6 +40,14 @@ const router = Router();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const TEMPLATES_DIR = path.resolve(__dirname, "../templates");
+
+// Logo de Importrans para el encabezado del informe (se carga una vez)
+let LOGO_INFORME = "";
+try {
+  LOGO_INFORME = `data:image/png;base64,${fs.readFileSync(path.join(TEMPLATES_DIR, "img", "logoIR.png")).toString("base64")}`;
+} catch {
+  console.warn("No se encontró templates/img/logoIR.png; el informe sale sin logo.");
+}
 const PUPPETEER_CACHE_DIR = process.env.PUPPETEER_CACHE_DIR || path.resolve(process.cwd(), ".cache", "puppeteer");
 process.env.PUPPETEER_CACHE_DIR = PUPPETEER_CACHE_DIR;
 let chromeInstallAttempted = false;
@@ -76,18 +84,6 @@ function chartToBase64(chartConfig, { version, width, height } = {}) {
   });
 }
 
-// Parte un texto largo en líneas de ~34 caracteres (las etiquetas del gráfico se cortaban)
-function partirEtiqueta(texto, max = 34) {
-  const palabras = String(texto || "").split(/\s+/);
-  const lineas = [];
-  let actual = "";
-  for (const p of palabras) {
-    if (actual && (actual + " " + p).length > max) { lineas.push(actual); actual = p; }
-    else actual = actual ? actual + " " + p : p;
-  }
-  if (actual) lineas.push(actual);
-  return lineas.length > 1 ? lineas : lineas[0] || "";
-}
 
 async function resolveChromiumExecutablePath() {
   if (process.platform === "linux") {
@@ -456,6 +452,7 @@ router.get("/:id/descargar", async (req, res) => {
           item: ea.Articulo?.texto ?? "",
           referencia: ea.Articulo?.referencia ?? "",
           estado: estadoEtiqueta(r),
+          estadoClase: { CUMPLE: "cumple", PARCIAL: "parcial", NO_CUMPLE: "nocumple", NO_APLICA: "noaplica" }[r] || "pendiente",
           resultado3: r,
           puntaje: score[r] ?? 0,
           observaciones: ea.observaciones ?? "",
@@ -488,6 +485,10 @@ router.get("/:id/descargar", async (req, res) => {
         const obtenido = aplicables.reduce((acc, it) => acc + (it.puntaje ?? 0), 0);
         const pct = posible ? Math.round((obtenido / posible) * 100) : 0;
 
+        g.pctTexto = posible ? `${pct}% de cumplimiento` : "No aplica";
+        // El título del grupo va siempre junto con su primer criterio (nunca queda solo al final de una página)
+        g.primero = g.items.slice(0, 1);
+        g.resto = g.items.slice(1);
         filas.push({ elemento: g.nombre, posible, obtenido, pct, pctTexto: posible ? `${pct}%` : "No aplica" });
         totalPosible += posible;
         totalObtenido += obtenido;
@@ -497,30 +498,7 @@ router.get("/:id/descargar", async (req, res) => {
         ? Math.round((totalObtenido / totalPosible) * 100)
         : 0;
 
-      // Si QuickChart (servicio externo) no responde, el informe se genera igual, sin gráfico
-      let graficoBarras = "";
-      try {
-      graficoBarras = await chartToBase64({
-        type: "bar",
-        data: {
-          labels: filas.map((f) => partirEtiqueta(f.elemento)),
-          datasets: [
-            { label: "% de cumplimiento", data: filas.map((f) => (f.posible ? f.pct : null)), backgroundColor: "#4e79a7" },
-          ],
-        },
-        options: {
-          indexAxis: "y",
-          plugins: {
-            legend: { display: false },
-            datalabels: { anchor: "end", align: "end", color: "#1e3a5f", font: { weight: "bold" } },
-          },
-          scales: { x: { min: 0, max: 100, ticks: { stepSize: 10 } } },
-          layout: { padding: { right: 40, left: 8, top: 8, bottom: 8 } },
-        },
-      }, { version: 3, width: 700, height: 80 + filas.length * 45 });
-      } catch (chartErr) {
-        console.warn("QuickChart no disponible; se genera el informe sin gráfico.", chartErr?.message || chartErr);
-      }
+      // La gráfica por grupo se dibuja en el HTML del informe (barras), sin servicios externos
 
       // Auditorías cargadas desde Excel: datos del encabezado y conteo por resultado
       const ETIQUETAS_ENCABEZADO = [
@@ -536,12 +514,33 @@ router.get("/:id/descargar", async (req, res) => {
       const todos = detalleGrupos.flatMap((g) => g.items);
       const conteo = (v) => todos.filter((it) => it.resultado3 === v).length;
       const resumenResultados = [
-        { etiqueta: "Cumple", n: conteo("CUMPLE") },
-        { etiqueta: "Cumple parcialmente", n: conteo("PARCIAL") },
-        { etiqueta: "No cumple", n: conteo("NO_CUMPLE") },
-        { etiqueta: "No aplica", n: conteo("NO_APLICA") },
-        { etiqueta: "Sin revisar", n: todos.filter((it) => !it.resultado3).length },
-      ].filter((x) => x.n > 0);
+        { etiqueta: "Cumple", clase: "cumple", n: conteo("CUMPLE") },
+        { etiqueta: "Cumple parcialmente", clase: "parcial", n: conteo("PARCIAL") },
+        { etiqueta: "No cumple", clase: "nocumple", n: conteo("NO_CUMPLE") },
+        { etiqueta: "No aplica", clase: "noaplica", n: conteo("NO_APLICA") },
+        { etiqueta: "Sin revisar", clase: "pendiente", n: todos.filter((it) => !it.resultado3).length },
+      ].filter((x, i) => i < 3 || x.n > 0); // los tres primeros siempre; "No aplica" y "Sin revisar" solo si hay
+      // Barra de distribución: proporción de cada resultado sobre el total de criterios
+      for (const r of resumenResultados) {
+        r.pct = todos.length ? Math.round((r.n / todos.length) * 1000) / 10 : 0;
+      }
+      const distribucion = resumenResultados.filter((r) => r.n > 0);
+      // Anillo del cumplimiento general (SVG): longitud del trazo sobre la circunferencia
+      const CIRC = 2 * Math.PI * 30;
+      const anillo = { circ: CIRC.toFixed(1), trazo: ((pctFinal / 100) * CIRC).toFixed(1) };
+      // Hallazgos que requieren atención: primero "No cumple", luego "Cumple parcialmente"
+      const recortar = (t, n = 120) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
+      const hallazgos = ["NO_CUMPLE", "PARCIAL"].flatMap((tipo) =>
+        detalleGrupos.flatMap((g) =>
+          g.items.filter((it) => it.resultado3 === tipo).map((it) => ({
+            numero: it.numero,
+            grupo: g.nombre,
+            criterio: recortar(toSafeText(it.item) || toSafeText(it.titulo)),
+            estado: it.estado,
+            estadoClase: it.estadoClase,
+          }))
+        )
+      );
 
       const templatePath = path.join(TEMPLATES_DIR, "auditoriaCPR.html");
       const source = fs.readFileSync(templatePath, "utf-8");
@@ -558,10 +557,15 @@ router.get("/:id/descargar", async (req, res) => {
         fecha,
         filas,
         total: { posible: totalPosible, obtenido: totalObtenido, pct: pctFinal },
-        graficoBarras,
+        logo: LOGO_INFORME,
         detalleGrupos,
         datosAuditoria,
-        resumenResultados: datosAuditoria.length ? resumenResultados : [],
+        resumenResultados,
+        distribucion,
+        anillo,
+        hallazgos,
+        hallazgosPrimero: hallazgos.slice(0, 1),
+        hallazgosResto: hallazgos.slice(1),
         totalCriterios: todos.length,
         evidencias,
         evidenciasCount: evidencias.length,
@@ -642,10 +646,17 @@ router.get("/:id/descargar", async (req, res) => {
       await page.setContent(html, { waitUntil: "domcontentloaded", timeout: 90000 });
       await waitFullyRendered(page, { idleMs: 800, totalTimeoutMs: 60000 });
 
+      const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const pie = [norma?.codigo, cliente?.nombre, fecha].filter(Boolean).map(esc).join(" · ");
       const pdfBuffer = await page.pdf({
         format: "A4",
         printBackground: true,
-        margin: { top: "40px", bottom: "40px", left: "40px", right: "40px" },
+        displayHeaderFooter: true,
+        headerTemplate: "<span></span>",
+        footerTemplate: `<div style="width:100%;font-family:Arial,sans-serif;font-size:8px;color:#6b7a90;padding:0 40px;display:flex;justify-content:space-between;">
+          <span>Informe de evaluación · ${pie}</span>
+          <span>Página <span class="pageNumber"></span> de <span class="totalPages"></span></span></div>`,
+        margin: { top: "36px", bottom: "48px", left: "36px", right: "36px" },
       });
 
       res.set({
