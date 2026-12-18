@@ -200,4 +200,18 @@ Si algo falla en el paso 6: revertir el merge en `main`. Las columnas nuevas no 
   - se corrigieron el gráfico (que se dibujaba mal en todos los informes), el ancho de la columna de observaciones y los espacios en blanco; el informe de Bavaria pasó de 19 a 11 páginas.
 - **Migración `importacion_excel`:** solo agrega columnas y el valor del enum.
 
-**Pendiente para publicar:** el mismo procedimiento de la Fase 1: ensayo en Neon `dev-fernando`, `migrate deploy` en `main`, commit y merge a `main`.
+**Publicada el 18/12/2026** (commit `e679dab`):
+- Ensayo en Neon `dev-fernando`: migración aplicada; pruebas de la 1811 (requisito nuevo), PR y PR Bavaria, y auditorías API y UI correctas. Datos de ensayo borrados.
+- Respaldo de producción: rama Neon `respaldo-antes-fase2-2026-12-18` (`br-square-boat-ac38dwmv`).
+- Neon `main`: `migrate deploy` correcto; totales sin cambios (9 auditorías, 16 requisitos, 8 clientes).
+- `main` en GitHub → Render live y Vercel con la pantalla nueva; la API sin sesión responde 401.
+- Pendiente: primera carga real en producción con la cuenta del usuario.
+
+## 11. Nuevo diseño del informe PDF (publicado 18/12/2026, commit `d6e1175`)
+
+- Encabezado con logo de Importrans (`backend/templates/img/logoIR.png`), ficha de empresa y pie "Página X de Y".
+- Resumen con anillo de cumplimiento, tarjetas por resultado y barra de distribución.
+- Resultados por grupo con barras HTML (sin QuickChart); el bloque no se parte entre páginas.
+- Sección "Hallazgos que requieren atención" (No cumple, luego Parcial).
+- Detalle en tarjetas por criterio a todo el ancho; ninguna tarjeta se corta; cada grupo empieza en página nueva (pedido del usuario).
+- Generación en ~2 s por informe.
