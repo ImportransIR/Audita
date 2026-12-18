@@ -98,7 +98,8 @@ export namespace $Enums {
   export const Resultado3: {
   CUMPLE: 'CUMPLE',
   PARCIAL: 'PARCIAL',
-  NO_CUMPLE: 'NO_CUMPLE'
+  NO_CUMPLE: 'NO_CUMPLE',
+  NO_APLICA: 'NO_APLICA'
 };
 
 export type Resultado3 = (typeof Resultado3)[keyof typeof Resultado3]
@@ -10638,6 +10639,9 @@ export namespace Prisma {
     modo_verificacion: string | null
     contenido_entregable: string | null
     activo: boolean | null
+    referencia: string | null
+    aplicabilidad: string | null
+    naturaleza: string | null
     grupoNormaId: number | null
   }
 
@@ -10650,6 +10654,9 @@ export namespace Prisma {
     modo_verificacion: string | null
     contenido_entregable: string | null
     activo: boolean | null
+    referencia: string | null
+    aplicabilidad: string | null
+    naturaleza: string | null
     grupoNormaId: number | null
   }
 
@@ -10662,6 +10669,9 @@ export namespace Prisma {
     modo_verificacion: number
     contenido_entregable: number
     activo: number
+    referencia: number
+    aplicabilidad: number
+    naturaleza: number
     grupoNormaId: number
     _all: number
   }
@@ -10688,6 +10698,9 @@ export namespace Prisma {
     modo_verificacion?: true
     contenido_entregable?: true
     activo?: true
+    referencia?: true
+    aplicabilidad?: true
+    naturaleza?: true
     grupoNormaId?: true
   }
 
@@ -10700,6 +10713,9 @@ export namespace Prisma {
     modo_verificacion?: true
     contenido_entregable?: true
     activo?: true
+    referencia?: true
+    aplicabilidad?: true
+    naturaleza?: true
     grupoNormaId?: true
   }
 
@@ -10712,6 +10728,9 @@ export namespace Prisma {
     modo_verificacion?: true
     contenido_entregable?: true
     activo?: true
+    referencia?: true
+    aplicabilidad?: true
+    naturaleza?: true
     grupoNormaId?: true
     _all?: true
   }
@@ -10811,6 +10830,9 @@ export namespace Prisma {
     modo_verificacion: string | null
     contenido_entregable: string | null
     activo: boolean
+    referencia: string | null
+    aplicabilidad: string | null
+    naturaleza: string | null
     grupoNormaId: number | null
     _count: ArticuloCountAggregateOutputType | null
     _avg: ArticuloAvgAggregateOutputType | null
@@ -10842,6 +10864,9 @@ export namespace Prisma {
     modo_verificacion?: boolean
     contenido_entregable?: boolean
     activo?: boolean
+    referencia?: boolean
+    aplicabilidad?: boolean
+    naturaleza?: boolean
     grupoNormaId?: boolean
     grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
@@ -10859,6 +10884,9 @@ export namespace Prisma {
     modo_verificacion?: boolean
     contenido_entregable?: boolean
     activo?: boolean
+    referencia?: boolean
+    aplicabilidad?: boolean
+    naturaleza?: boolean
     grupoNormaId?: boolean
     grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
@@ -10873,6 +10901,9 @@ export namespace Prisma {
     modo_verificacion?: boolean
     contenido_entregable?: boolean
     activo?: boolean
+    referencia?: boolean
+    aplicabilidad?: boolean
+    naturaleza?: boolean
     grupoNormaId?: boolean
     grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
@@ -10887,10 +10918,13 @@ export namespace Prisma {
     modo_verificacion?: boolean
     contenido_entregable?: boolean
     activo?: boolean
+    referencia?: boolean
+    aplicabilidad?: boolean
+    naturaleza?: boolean
     grupoNormaId?: boolean
   }
 
-  export type ArticuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "normaId" | "numero" | "titulo" | "texto" | "modo_verificacion" | "contenido_entregable" | "activo" | "grupoNormaId", ExtArgs["result"]["articulo"]>
+  export type ArticuloOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "normaId" | "numero" | "titulo" | "texto" | "modo_verificacion" | "contenido_entregable" | "activo" | "referencia" | "aplicabilidad" | "naturaleza" | "grupoNormaId", ExtArgs["result"]["articulo"]>
   export type ArticuloInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     grupo?: boolean | Articulo$grupoArgs<ExtArgs>
     norma?: boolean | NormaDefaultArgs<ExtArgs>
@@ -10924,6 +10958,9 @@ export namespace Prisma {
       modo_verificacion: string | null
       contenido_entregable: string | null
       activo: boolean
+      referencia: string | null
+      aplicabilidad: string | null
+      naturaleza: string | null
       grupoNormaId: number | null
     }, ExtArgs["result"]["articulo"]>
     composites: {}
@@ -11360,6 +11397,9 @@ export namespace Prisma {
     readonly modo_verificacion: FieldRef<"Articulo", 'String'>
     readonly contenido_entregable: FieldRef<"Articulo", 'String'>
     readonly activo: FieldRef<"Articulo", 'Boolean'>
+    readonly referencia: FieldRef<"Articulo", 'String'>
+    readonly aplicabilidad: FieldRef<"Articulo", 'String'>
+    readonly naturaleza: FieldRef<"Articulo", 'String'>
     readonly grupoNormaId: FieldRef<"Articulo", 'Int'>
   }
     
@@ -16656,6 +16696,9 @@ export namespace Prisma {
     evaluadorId: number | null
     lugar: string | null
     creadoEn: Date | null
+    origen: string | null
+    archivoOrigen: Uint8Array | null
+    archivoOrigenNombre: string | null
     estadoId: number | null
   }
 
@@ -16666,6 +16709,9 @@ export namespace Prisma {
     evaluadorId: number | null
     lugar: string | null
     creadoEn: Date | null
+    origen: string | null
+    archivoOrigen: Uint8Array | null
+    archivoOrigenNombre: string | null
     estadoId: number | null
   }
 
@@ -16676,6 +16722,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: number
     creadoEn: number
+    encabezado: number
+    origen: number
+    archivoOrigen: number
+    archivoOrigenNombre: number
     estadoId: number
     _all: number
   }
@@ -16704,6 +16754,9 @@ export namespace Prisma {
     evaluadorId?: true
     lugar?: true
     creadoEn?: true
+    origen?: true
+    archivoOrigen?: true
+    archivoOrigenNombre?: true
     estadoId?: true
   }
 
@@ -16714,6 +16767,9 @@ export namespace Prisma {
     evaluadorId?: true
     lugar?: true
     creadoEn?: true
+    origen?: true
+    archivoOrigen?: true
+    archivoOrigenNombre?: true
     estadoId?: true
   }
 
@@ -16724,6 +16780,10 @@ export namespace Prisma {
     evaluadorId?: true
     lugar?: true
     creadoEn?: true
+    encabezado?: true
+    origen?: true
+    archivoOrigen?: true
+    archivoOrigenNombre?: true
     estadoId?: true
     _all?: true
   }
@@ -16821,6 +16881,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn: Date
+    encabezado: JsonValue | null
+    origen: string | null
+    archivoOrigen: Uint8Array | null
+    archivoOrigenNombre: string | null
     estadoId: number | null
     _count: EvaluacionCountAggregateOutputType | null
     _avg: EvaluacionAvgAggregateOutputType | null
@@ -16850,6 +16914,10 @@ export namespace Prisma {
     evaluadorId?: boolean
     lugar?: boolean
     creadoEn?: boolean
+    encabezado?: boolean
+    origen?: boolean
+    archivoOrigen?: boolean
+    archivoOrigenNombre?: boolean
     estadoId?: boolean
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -16868,6 +16936,10 @@ export namespace Prisma {
     evaluadorId?: boolean
     lugar?: boolean
     creadoEn?: boolean
+    encabezado?: boolean
+    origen?: boolean
+    archivoOrigen?: boolean
+    archivoOrigenNombre?: boolean
     estadoId?: boolean
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -16882,6 +16954,10 @@ export namespace Prisma {
     evaluadorId?: boolean
     lugar?: boolean
     creadoEn?: boolean
+    encabezado?: boolean
+    origen?: boolean
+    archivoOrigen?: boolean
+    archivoOrigenNombre?: boolean
     estadoId?: boolean
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -16896,10 +16972,14 @@ export namespace Prisma {
     evaluadorId?: boolean
     lugar?: boolean
     creadoEn?: boolean
+    encabezado?: boolean
+    origen?: boolean
+    archivoOrigen?: boolean
+    archivoOrigenNombre?: boolean
     estadoId?: boolean
   }
 
-  export type EvaluacionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "normaId" | "evaluadorId" | "lugar" | "creadoEn" | "estadoId", ExtArgs["result"]["evaluacion"]>
+  export type EvaluacionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clienteId" | "normaId" | "evaluadorId" | "lugar" | "creadoEn" | "encabezado" | "origen" | "archivoOrigen" | "archivoOrigenNombre" | "estadoId", ExtArgs["result"]["evaluacion"]>
   export type EvaluacionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     cliente?: boolean | ClienteDefaultArgs<ExtArgs>
     evaluador?: boolean | UsuarioDefaultArgs<ExtArgs>
@@ -16941,6 +17021,10 @@ export namespace Prisma {
       evaluadorId: number
       lugar: string
       creadoEn: Date
+      encabezado: Prisma.JsonValue | null
+      origen: string | null
+      archivoOrigen: Uint8Array | null
+      archivoOrigenNombre: string | null
       estadoId: number | null
     }, ExtArgs["result"]["evaluacion"]>
     composites: {}
@@ -17378,6 +17462,10 @@ export namespace Prisma {
     readonly evaluadorId: FieldRef<"Evaluacion", 'Int'>
     readonly lugar: FieldRef<"Evaluacion", 'String'>
     readonly creadoEn: FieldRef<"Evaluacion", 'DateTime'>
+    readonly encabezado: FieldRef<"Evaluacion", 'Json'>
+    readonly origen: FieldRef<"Evaluacion", 'String'>
+    readonly archivoOrigen: FieldRef<"Evaluacion", 'Bytes'>
+    readonly archivoOrigenNombre: FieldRef<"Evaluacion", 'String'>
     readonly estadoId: FieldRef<"Evaluacion", 'Int'>
   }
     
@@ -20452,6 +20540,9 @@ export namespace Prisma {
     modo_verificacion: 'modo_verificacion',
     contenido_entregable: 'contenido_entregable',
     activo: 'activo',
+    referencia: 'referencia',
+    aplicabilidad: 'aplicabilidad',
+    naturaleza: 'naturaleza',
     grupoNormaId: 'grupoNormaId'
   };
 
@@ -20515,6 +20606,10 @@ export namespace Prisma {
     evaluadorId: 'evaluadorId',
     lugar: 'lugar',
     creadoEn: 'creadoEn',
+    encabezado: 'encabezado',
+    origen: 'origen',
+    archivoOrigen: 'archivoOrigen',
+    archivoOrigenNombre: 'archivoOrigenNombre',
     estadoId: 'estadoId'
   };
 
@@ -20561,6 +20656,14 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
@@ -20575,6 +20678,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -20632,6 +20744,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -20656,20 +20796,6 @@ export namespace Prisma {
    * Reference to a field of type 'Resultado3[]'
    */
   export type ListEnumResultado3FieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Resultado3[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Bytes'
-   */
-  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
-    
-
-
-  /**
-   * Reference to a field of type 'Bytes[]'
-   */
-  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
   /**
    * Deep Input Types
@@ -21105,6 +21231,9 @@ export namespace Prisma {
     modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
     contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
     activo?: BoolFilter<"Articulo"> | boolean
+    referencia?: StringNullableFilter<"Articulo"> | string | null
+    aplicabilidad?: StringNullableFilter<"Articulo"> | string | null
+    naturaleza?: StringNullableFilter<"Articulo"> | string | null
     grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
     grupo?: XOR<NormaGrupoNullableScalarRelationFilter, NormaGrupoWhereInput> | null
     norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
@@ -21121,6 +21250,9 @@ export namespace Prisma {
     modo_verificacion?: SortOrderInput | SortOrder
     contenido_entregable?: SortOrderInput | SortOrder
     activo?: SortOrder
+    referencia?: SortOrderInput | SortOrder
+    aplicabilidad?: SortOrderInput | SortOrder
+    naturaleza?: SortOrderInput | SortOrder
     grupoNormaId?: SortOrderInput | SortOrder
     grupo?: NormaGrupoOrderByWithRelationInput
     norma?: NormaOrderByWithRelationInput
@@ -21140,6 +21272,9 @@ export namespace Prisma {
     modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
     contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
     activo?: BoolFilter<"Articulo"> | boolean
+    referencia?: StringNullableFilter<"Articulo"> | string | null
+    aplicabilidad?: StringNullableFilter<"Articulo"> | string | null
+    naturaleza?: StringNullableFilter<"Articulo"> | string | null
     grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
     grupo?: XOR<NormaGrupoNullableScalarRelationFilter, NormaGrupoWhereInput> | null
     norma?: XOR<NormaScalarRelationFilter, NormaWhereInput>
@@ -21156,6 +21291,9 @@ export namespace Prisma {
     modo_verificacion?: SortOrderInput | SortOrder
     contenido_entregable?: SortOrderInput | SortOrder
     activo?: SortOrder
+    referencia?: SortOrderInput | SortOrder
+    aplicabilidad?: SortOrderInput | SortOrder
+    naturaleza?: SortOrderInput | SortOrder
     grupoNormaId?: SortOrderInput | SortOrder
     _count?: ArticuloCountOrderByAggregateInput
     _avg?: ArticuloAvgOrderByAggregateInput
@@ -21176,6 +21314,9 @@ export namespace Prisma {
     modo_verificacion?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
     contenido_entregable?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
     activo?: BoolWithAggregatesFilter<"Articulo"> | boolean
+    referencia?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
+    aplicabilidad?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
+    naturaleza?: StringNullableWithAggregatesFilter<"Articulo"> | string | null
     grupoNormaId?: IntNullableWithAggregatesFilter<"Articulo"> | number | null
   }
 
@@ -21484,6 +21625,10 @@ export namespace Prisma {
     evaluadorId?: IntFilter<"Evaluacion"> | number
     lugar?: StringFilter<"Evaluacion"> | string
     creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    encabezado?: JsonNullableFilter<"Evaluacion">
+    origen?: StringNullableFilter<"Evaluacion"> | string | null
+    archivoOrigen?: BytesNullableFilter<"Evaluacion"> | Uint8Array | null
+    archivoOrigenNombre?: StringNullableFilter<"Evaluacion"> | string | null
     estadoId?: IntNullableFilter<"Evaluacion"> | number | null
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     evaluador?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -21501,6 +21646,10 @@ export namespace Prisma {
     evaluadorId?: SortOrder
     lugar?: SortOrder
     creadoEn?: SortOrder
+    encabezado?: SortOrderInput | SortOrder
+    origen?: SortOrderInput | SortOrder
+    archivoOrigen?: SortOrderInput | SortOrder
+    archivoOrigenNombre?: SortOrderInput | SortOrder
     estadoId?: SortOrderInput | SortOrder
     cliente?: ClienteOrderByWithRelationInput
     evaluador?: UsuarioOrderByWithRelationInput
@@ -21521,6 +21670,10 @@ export namespace Prisma {
     evaluadorId?: IntFilter<"Evaluacion"> | number
     lugar?: StringFilter<"Evaluacion"> | string
     creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    encabezado?: JsonNullableFilter<"Evaluacion">
+    origen?: StringNullableFilter<"Evaluacion"> | string | null
+    archivoOrigen?: BytesNullableFilter<"Evaluacion"> | Uint8Array | null
+    archivoOrigenNombre?: StringNullableFilter<"Evaluacion"> | string | null
     estadoId?: IntNullableFilter<"Evaluacion"> | number | null
     cliente?: XOR<ClienteScalarRelationFilter, ClienteWhereInput>
     evaluador?: XOR<UsuarioScalarRelationFilter, UsuarioWhereInput>
@@ -21538,6 +21691,10 @@ export namespace Prisma {
     evaluadorId?: SortOrder
     lugar?: SortOrder
     creadoEn?: SortOrder
+    encabezado?: SortOrderInput | SortOrder
+    origen?: SortOrderInput | SortOrder
+    archivoOrigen?: SortOrderInput | SortOrder
+    archivoOrigenNombre?: SortOrderInput | SortOrder
     estadoId?: SortOrderInput | SortOrder
     _count?: EvaluacionCountOrderByAggregateInput
     _avg?: EvaluacionAvgOrderByAggregateInput
@@ -21556,6 +21713,10 @@ export namespace Prisma {
     evaluadorId?: IntWithAggregatesFilter<"Evaluacion"> | number
     lugar?: StringWithAggregatesFilter<"Evaluacion"> | string
     creadoEn?: DateTimeWithAggregatesFilter<"Evaluacion"> | Date | string
+    encabezado?: JsonNullableWithAggregatesFilter<"Evaluacion">
+    origen?: StringNullableWithAggregatesFilter<"Evaluacion"> | string | null
+    archivoOrigen?: BytesNullableWithAggregatesFilter<"Evaluacion"> | Uint8Array | null
+    archivoOrigenNombre?: StringNullableWithAggregatesFilter<"Evaluacion"> | string | null
     estadoId?: IntNullableWithAggregatesFilter<"Evaluacion"> | number | null
   }
 
@@ -22136,6 +22297,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
     norma: NormaCreateNestedOneWithoutArticulosInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
@@ -22151,6 +22315,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
@@ -22163,6 +22330,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
@@ -22178,6 +22348,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
@@ -22192,6 +22365,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
   }
 
@@ -22202,6 +22378,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ArticuloUncheckedUpdateManyInput = {
@@ -22213,6 +22392,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -22492,6 +22674,10 @@ export namespace Prisma {
   export type EvaluacionCreateInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
@@ -22508,6 +22694,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -22517,6 +22707,10 @@ export namespace Prisma {
   export type EvaluacionUpdateInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
@@ -22533,6 +22727,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -22546,12 +22744,20 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
   }
 
   export type EvaluacionUpdateManyMutationInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type EvaluacionUncheckedUpdateManyInput = {
@@ -22561,6 +22767,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -23295,6 +23505,9 @@ export namespace Prisma {
     modo_verificacion?: SortOrder
     contenido_entregable?: SortOrder
     activo?: SortOrder
+    referencia?: SortOrder
+    aplicabilidad?: SortOrder
+    naturaleza?: SortOrder
     grupoNormaId?: SortOrder
   }
 
@@ -23313,6 +23526,9 @@ export namespace Prisma {
     modo_verificacion?: SortOrder
     contenido_entregable?: SortOrder
     activo?: SortOrder
+    referencia?: SortOrder
+    aplicabilidad?: SortOrder
+    naturaleza?: SortOrder
     grupoNormaId?: SortOrder
   }
 
@@ -23325,6 +23541,9 @@ export namespace Prisma {
     modo_verificacion?: SortOrder
     contenido_entregable?: SortOrder
     activo?: SortOrder
+    referencia?: SortOrder
+    aplicabilidad?: SortOrder
+    naturaleza?: SortOrder
     grupoNormaId?: SortOrder
   }
 
@@ -23552,6 +23771,36 @@ export namespace Prisma {
     estadoNuevo?: SortOrder
     usuarioId?: SortOrder
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type BytesNullableFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
+  }
 
   export type GrupoEvaluacionListRelationFilter = {
     every?: GrupoEvaluacionWhereInput
@@ -23570,6 +23819,10 @@ export namespace Prisma {
     evaluadorId?: SortOrder
     lugar?: SortOrder
     creadoEn?: SortOrder
+    encabezado?: SortOrder
+    origen?: SortOrder
+    archivoOrigen?: SortOrder
+    archivoOrigenNombre?: SortOrder
     estadoId?: SortOrder
   }
 
@@ -23588,6 +23841,9 @@ export namespace Prisma {
     evaluadorId?: SortOrder
     lugar?: SortOrder
     creadoEn?: SortOrder
+    origen?: SortOrder
+    archivoOrigen?: SortOrder
+    archivoOrigenNombre?: SortOrder
     estadoId?: SortOrder
   }
 
@@ -23598,6 +23854,9 @@ export namespace Prisma {
     evaluadorId?: SortOrder
     lugar?: SortOrder
     creadoEn?: SortOrder
+    origen?: SortOrder
+    archivoOrigen?: SortOrder
+    archivoOrigenNombre?: SortOrder
     estadoId?: SortOrder
   }
 
@@ -23607,6 +23866,42 @@ export namespace Prisma {
     normaId?: SortOrder
     evaluadorId?: SortOrder
     estadoId?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
+  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
   export type FloatNullableFilter<$PrismaModel = never> = {
@@ -23689,13 +23984,6 @@ export namespace Prisma {
     in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
     notIn?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
     not?: NestedEnumResultado3NullableFilter<$PrismaModel> | $Enums.Resultado3 | null
-  }
-
-  export type BytesNullableFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
   }
 
   export type GrupoEvaluacionNullableScalarRelationFilter = {
@@ -23786,16 +24074,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumResultado3NullableFilter<$PrismaModel>
     _max?: NestedEnumResultado3NullableFilter<$PrismaModel>
-  }
-
-  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBytesNullableFilter<$PrismaModel>
-    _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
   export type UsuarioCreateNestedManyWithoutRolInput = {
@@ -25076,6 +25354,10 @@ export namespace Prisma {
     connect?: GrupoEvaluacionWhereUniqueInput | GrupoEvaluacionWhereUniqueInput[]
   }
 
+  export type NullableBytesFieldUpdateOperationsInput = {
+    set?: Uint8Array | null
+  }
+
   export type ClienteUpdateOneRequiredWithoutEvaluacionNestedInput = {
     create?: XOR<ClienteCreateWithoutEvaluacionInput, ClienteUncheckedCreateWithoutEvaluacionInput>
     connectOrCreate?: ClienteCreateOrConnectWithoutEvaluacionInput
@@ -25284,10 +25566,6 @@ export namespace Prisma {
 
   export type NullableEnumResultado3FieldUpdateOperationsInput = {
     set?: $Enums.Resultado3 | null
-  }
-
-  export type NullableBytesFieldUpdateOperationsInput = {
-    set?: Uint8Array | null
   }
 
   export type GrupoEvaluacionUpdateOneWithoutItemsNestedInput = {
@@ -25544,6 +25822,46 @@ export namespace Prisma {
     _max?: NestedBoolNullableFilter<$PrismaModel>
   }
 
+  export type NestedBytesNullableFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
+  }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
+    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
   export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel> | null
     in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
@@ -25567,13 +25885,6 @@ export namespace Prisma {
     not?: NestedEnumResultado3NullableFilter<$PrismaModel> | $Enums.Resultado3 | null
   }
 
-  export type NestedBytesNullableFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
-  }
-
   export type NestedEnumResultado3NullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Resultado3 | EnumResultado3FieldRefInput<$PrismaModel> | null
     in?: $Enums.Resultado3[] | ListEnumResultado3FieldRefInput<$PrismaModel> | null
@@ -25582,16 +25893,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumResultado3NullableFilter<$PrismaModel>
     _max?: NestedEnumResultado3NullableFilter<$PrismaModel>
-  }
-
-  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBytesNullableFilter<$PrismaModel>
-    _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
   export type UsuarioCreateWithoutRolInput = {
@@ -25720,6 +26021,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutClienteInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
@@ -25734,6 +26039,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -25864,6 +26173,10 @@ export namespace Prisma {
     evaluadorId?: IntFilter<"Evaluacion"> | number
     lugar?: StringFilter<"Evaluacion"> | string
     creadoEn?: DateTimeFilter<"Evaluacion"> | Date | string
+    encabezado?: JsonNullableFilter<"Evaluacion">
+    origen?: StringNullableFilter<"Evaluacion"> | string | null
+    archivoOrigen?: BytesNullableFilter<"Evaluacion"> | Uint8Array | null
+    archivoOrigenNombre?: StringNullableFilter<"Evaluacion"> | string | null
     estadoId?: IntNullableFilter<"Evaluacion"> | number | null
   }
 
@@ -25968,6 +26281,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutEvaluadorInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
@@ -25982,6 +26299,10 @@ export namespace Prisma {
     normaId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -26420,6 +26741,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
@@ -26433,6 +26757,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
@@ -26451,6 +26778,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutNormaInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutEvaluacionInput
@@ -26465,6 +26796,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -26550,6 +26885,9 @@ export namespace Prisma {
     modo_verificacion?: StringNullableFilter<"Articulo"> | string | null
     contenido_entregable?: StringNullableFilter<"Articulo"> | string | null
     activo?: BoolFilter<"Articulo"> | boolean
+    referencia?: StringNullableFilter<"Articulo"> | string | null
+    aplicabilidad?: StringNullableFilter<"Articulo"> | string | null
+    naturaleza?: StringNullableFilter<"Articulo"> | string | null
     grupoNormaId?: IntNullableFilter<"Articulo"> | number | null
   }
 
@@ -26894,6 +27232,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     norma: NormaCreateNestedOneWithoutArticulosInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
@@ -26908,6 +27249,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
     requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
   }
@@ -27105,6 +27449,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutEstadoInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
@@ -27120,6 +27468,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
     Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -27247,6 +27599,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
     norma: NormaCreateNestedOneWithoutArticulosInput
     EvaluacionArticulo?: EvaluacionArticuloCreateNestedManyWithoutArticuloInput
@@ -27261,6 +27616,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutArticuloInput
   }
@@ -27329,6 +27687,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutRequisitoClienteInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
@@ -27344,6 +27706,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -27388,6 +27754,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
@@ -27402,6 +27771,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
   }
@@ -27488,6 +27860,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutRequisitoClienteInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
@@ -27503,6 +27879,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28171,6 +28551,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutGruposInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
@@ -28186,6 +28570,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedCreateNestedManyWithoutEvaluacionInput
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -28253,6 +28641,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutGruposInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
@@ -28268,6 +28660,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28316,6 +28712,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupo?: NormaGrupoCreateNestedOneWithoutArticulosInput
     norma: NormaCreateNestedOneWithoutArticulosInput
     requisitosCliente?: RequisitoClienteCreateNestedManyWithoutArticuloInput
@@ -28330,6 +28729,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
     requisitosCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutArticuloInput
   }
@@ -28368,6 +28770,10 @@ export namespace Prisma {
   export type EvaluacionCreateWithoutEvaluacionArticuloInput = {
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     cliente: ClienteCreateNestedOneWithoutEvaluacionInput
     evaluador: UsuarioCreateNestedOneWithoutEvaluacionesInput
     norma: NormaCreateNestedOneWithoutEvaluacionesInput
@@ -28383,6 +28789,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
     RequisitoCliente?: RequisitoClienteUncheckedCreateNestedManyWithoutEvaluacionInput
     Grupos?: GrupoEvaluacionUncheckedCreateNestedManyWithoutEvaluacionInput
@@ -28437,6 +28847,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
     requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
@@ -28451,6 +28864,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
   }
@@ -28501,6 +28917,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutEvaluacionArticuloInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
@@ -28516,6 +28936,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
     Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28566,6 +28990,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
   }
 
@@ -28597,6 +29025,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutClienteInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
@@ -28611,6 +29043,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28623,6 +29059,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -28723,6 +29163,10 @@ export namespace Prisma {
     normaId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
   }
 
@@ -28762,6 +29206,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutEvaluadorInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
@@ -28776,6 +29224,10 @@ export namespace Prisma {
     normaId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28788,6 +29240,10 @@ export namespace Prisma {
     normaId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -28869,6 +29325,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
     grupoNormaId?: number | null
   }
 
@@ -28878,6 +29337,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
     estadoId?: number | null
   }
 
@@ -28895,6 +29358,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupo?: NormaGrupoUpdateOneWithoutArticulosNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
@@ -28908,6 +29374,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
@@ -28921,12 +29390,19 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     grupoNormaId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type EvaluacionUpdateWithoutNormaInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutEvaluacionNestedInput
@@ -28941,6 +29417,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -28953,6 +29433,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     estadoId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -29107,6 +29591,9 @@ export namespace Prisma {
     modo_verificacion?: string | null
     contenido_entregable?: string | null
     activo?: boolean
+    referencia?: string | null
+    aplicabilidad?: string | null
+    naturaleza?: string | null
   }
 
   export type ArticuloUpdateWithoutGrupoInput = {
@@ -29116,6 +29603,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     norma?: NormaUpdateOneRequiredWithoutArticulosNestedInput
     EvaluacionArticulo?: EvaluacionArticuloUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUpdateManyWithoutArticuloNestedInput
@@ -29130,6 +29620,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutArticuloNestedInput
     requisitosCliente?: RequisitoClienteUncheckedUpdateManyWithoutArticuloNestedInput
   }
@@ -29143,6 +29636,9 @@ export namespace Prisma {
     modo_verificacion?: NullableStringFieldUpdateOperationsInput | string | null
     contenido_entregable?: NullableStringFieldUpdateOperationsInput | string | null
     activo?: BoolFieldUpdateOperationsInput | boolean
+    referencia?: NullableStringFieldUpdateOperationsInput | string | null
+    aplicabilidad?: NullableStringFieldUpdateOperationsInput | string | null
+    naturaleza?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BitacoraEstadoCreateManyAnteriorInput = {
@@ -29198,6 +29694,10 @@ export namespace Prisma {
     evaluadorId: number
     lugar: string
     creadoEn?: Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: string | null
+    archivoOrigen?: Uint8Array | null
+    archivoOrigenNombre?: string | null
   }
 
   export type BitacoraEstadoUpdateWithoutAnteriorInput = {
@@ -29339,6 +29839,10 @@ export namespace Prisma {
   export type EvaluacionUpdateWithoutEstadoInput = {
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     cliente?: ClienteUpdateOneRequiredWithoutEvaluacionNestedInput
     evaluador?: UsuarioUpdateOneRequiredWithoutEvaluacionesNestedInput
     norma?: NormaUpdateOneRequiredWithoutEvaluacionesNestedInput
@@ -29354,6 +29858,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
     EvaluacionArticulo?: EvaluacionArticuloUncheckedUpdateManyWithoutEvaluacionNestedInput
     RequisitoCliente?: RequisitoClienteUncheckedUpdateManyWithoutEvaluacionNestedInput
     Grupos?: GrupoEvaluacionUncheckedUpdateManyWithoutEvaluacionNestedInput
@@ -29366,6 +29874,10 @@ export namespace Prisma {
     evaluadorId?: IntFieldUpdateOperationsInput | number
     lugar?: StringFieldUpdateOperationsInput | string
     creadoEn?: DateTimeFieldUpdateOperationsInput | Date | string
+    encabezado?: NullableJsonNullValueInput | InputJsonValue
+    origen?: NullableStringFieldUpdateOperationsInput | string | null
+    archivoOrigen?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    archivoOrigenNombre?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type BitacoraEstadoCreateManyRequisitoInput = {

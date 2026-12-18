@@ -39,6 +39,12 @@ const confirmLogout = () => {
             </router-link>
           </li>
           <li>
+            <router-link to="/lex/importar">
+              <font-awesome-icon :icon="['fas', 'file-arrow-up']" />
+              <small>Cargar Excel</small>
+            </router-link>
+          </li>
+          <li>
             <router-link to="/lex/requisito">
               <font-awesome-icon :icon="['fas', 'gavel']" />
               <small>Requisito</small>

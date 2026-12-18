@@ -176,3 +176,28 @@ Auditoría local final: flujo completo por la API (31 verificaciones) y recorrid
 6. **Verificar en producción**: login, Requisito, una evaluación con adjunto y la descarga de un PDF.
 
 Si algo falla en el paso 6: revertir el merge en `main`. Las columnas nuevas no afectan a la versión anterior.
+
+## 10. Fase 2: cargar el Excel de una auditoría (cualquier requisito) y obtener el informe (en local, 18/12/2026)
+
+**Decisión del 18/12:** la prioridad es cargar el Excel diligenciado y obtener el "Informe de evaluación" que Audita ya genera. El formato del Excel es fijo; solo cambian los valores. **Corrección del usuario:** no es solo la Res. 1811; la carga debe servir para cualquier requisito de la lista de Requisitos.
+
+**Implementado y probado en local:**
+- Menú **Cargar Excel** (`/lex/importar`). Se sube el .xlsx, se muestra una vista previa con el encabezado, el resumen y los criterios con sus hallazgos, se eligen el **requisito**, el cliente y el evaluador, y se guarda.
+- **Requisito:** la app sugiere el que tenga en su código o título el número de resolución del Excel (1811, 40234…). Las filas se emparejan con los criterios del requisito **por su número** ("01" = "1", "1.1 " = "1.1"). La vista previa muestra cuántos coinciden, cuáles del Excel no existen en el requisito (casilla "Agregarlos al requisito") y cuáles del requisito no vienen en el Excel (no se incluyen). Si no coincide ninguno, avisa y no deja guardar.
+- **Requisito vacío** (como las 40234/40306 vacías): se llena con los criterios del Excel. También se puede **crear un requisito nuevo** desde el Excel (título, código y tipo prellenados).
+- Nunca se modifican ni borran criterios existentes; solo se agregan los que falten, si se pide.
+- **Todos los tipos de requisito se pueden evaluar** (antes solo Auditoría y PESV; la norma ISO del 18/12 no se podía evaluar).
+- **Backend:**
+  - `services/listaChequeo.js` lee la hoja ubicando columnas y campos por su título, no por la celda.
+  - `routes/importacion.route.js`: vista previa, guardar, opciones y descarga del Excel original.
+- **Capítulos de los criterios nuevos:** para la Res. 1811, 6 capítulos por número (01–09, 10–15, 16–22, 23–27, 28–31, 32–38); para otros Excel, por la columna "Componente" si se repite, o un solo grupo "Criterios". Los capítulos se pueden cambiar en el editor.
+- **Nuevo estado "No aplica"** en toda la app: no entra en el porcentaje del informe ni en los indicadores del dashboard, y está disponible en la pantalla de evaluación.
+- **Parcial cuenta la mitad,** como ya lo hacía el informe.
+- **Duplicados:** si el código de auditoría ya existe, se avisa y se bloquea, salvo que se confirme.
+- **El Excel original queda guardado** en la auditoría.
+- **Informe:**
+  - se agregan los "Datos de la auditoría" (encabezado del Excel), el resumen por resultado y la referencia normativa de cada criterio;
+  - se corrigieron el gráfico (que se dibujaba mal en todos los informes), el ancho de la columna de observaciones y los espacios en blanco; el informe de Bavaria pasó de 19 a 11 páginas.
+- **Migración `importacion_excel`:** solo agrega columnas y el valor del enum.
+
+**Pendiente para publicar:** el mismo procedimiento de la Fase 1: ensayo en Neon `dev-fernando`, `migrate deploy` en `main`, commit y merge a `main`.

@@ -12,6 +12,7 @@ import Seguridad from './views/Seguridad.vue'
 import Evaluacion from './views/Evaluacion.vue'
 import Norma from './views/Norma.vue' 
 import NuevaAsignacion from './views/NuevaAsignacion.vue'
+import ImportarExcel from './views/ImportarExcel.vue'
 import { isAuthenticated, isAdmin } from './auth'
 
 const routes = [
@@ -28,6 +29,7 @@ const routes = [
       { path: 'dashboard', component: Dashboard },
       { path: 'asignaciones', component: Asignaciones },
       { path: 'asignaciones/nueva', component: NuevaAsignacion },
+      { path: 'importar', component: ImportarExcel },
       { path: 'requisito', component: Requisito },
       { path: 'requisito/:id', component: Norma }, 
       { path: 'reportes', component: Reportes },

@@ -106,7 +106,9 @@ router.get("/estadisticas", async (req, res) => {
       },
     });
 
-    const totalRequisitos = items.length;
+    // "No aplica" no cuenta para ningún indicador (ni como respondido ni como pendiente)
+    const noAplica = items.filter((it) => it.resultado3 === "NO_APLICA").length;
+    const totalRequisitos = items.length - noAplica;
 
     let cumple = 0;
     let parcial = 0;
@@ -120,6 +122,8 @@ router.get("/estadisticas", async (req, res) => {
         parcial += 1;
       } else if (it.resultado3 === "NO_CUMPLE" || it.cumple === false) {
         noCumple += 1;
+      } else if (it.resultado3 === "NO_APLICA") {
+        // no cuenta
       } else {
         sinResponder += 1;
       }
@@ -135,6 +139,7 @@ router.get("/estadisticas", async (req, res) => {
 
     const porNormaMap = new Map();
     for (const it of items) {
+      if (it.resultado3 === "NO_APLICA") continue;
       const nombreNorma = it.Articulo?.norma?.titulo || "Sin norma";
       if (!porNormaMap.has(nombreNorma)) {
         porNormaMap.set(nombreNorma, { nombre: nombreNorma, total: 0, cumple: 0 });
@@ -166,6 +171,7 @@ router.get("/estadisticas", async (req, res) => {
         parcial,
         noCumple,
         sinResponder,
+        noAplica,
       },
       porNorma,
     });

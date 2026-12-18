@@ -45,8 +45,13 @@ process.env.PUPPETEER_CACHE_DIR = PUPPETEER_CACHE_DIR;
 let chromeInstallAttempted = false;
 
 /** Genera un gráfico con quickchart y lo retorna en base64 (con verificación de status) */
-function chartToBase64(chartConfig) {
-  const chartUrl = `https://quickchart.io/chart?c=${encodeURIComponent(
+function chartToBase64(chartConfig, { version, width, height } = {}) {
+  const extra = [
+    version ? `v=${version}` : "",
+    width ? `w=${width}` : "",
+    height ? `h=${height}` : "",
+  ].filter(Boolean).join("&");
+  const chartUrl = `https://quickchart.io/chart?${extra ? extra + "&" : ""}c=${encodeURIComponent(
     JSON.stringify(chartConfig)
   )}`;
 
@@ -69,6 +74,19 @@ function chartToBase64(chartConfig) {
         this.destroy(new Error("QuickChart no respondió en 15 s"));
       });
   });
+}
+
+// Parte un texto largo en líneas de ~34 caracteres (las etiquetas del gráfico se cortaban)
+function partirEtiqueta(texto, max = 34) {
+  const palabras = String(texto || "").split(/\s+/);
+  const lineas = [];
+  let actual = "";
+  for (const p of palabras) {
+    if (actual && (actual + " " + p).length > max) { lineas.push(actual); actual = p; }
+    else actual = actual ? actual + " " + p : p;
+  }
+  if (actual) lineas.push(actual);
+  return lineas.length > 1 ? lineas : lineas[0] || "";
 }
 
 async function resolveChromiumExecutablePath() {
@@ -258,7 +276,11 @@ function getGroupName(grupo) {
   return "Sin grupo asignado";
 }
 
+// Todas las normas se evalúan con Cumple / Parcial / No cumple / No aplica: la única pantalla
+// de evaluación que existe usa ese formato y ninguna evaluación usa el antiguo Sí/No (verificado
+// el 18/12/2026). Antes solo las de tipo Auditoría o PESV se podían evaluar.
 function isThreeStateNorm(norma) {
+  if (norma) return true;
   if (!norma) return false;
 
   const tipoNombre = String(norma.tipo?.nombre || "").toLowerCase();
@@ -358,6 +380,7 @@ router.get("/:id/descargar", async (req, res) => {
                 texto: true,               // 👈 “Ítem” (enunciado)
                 modo_verificacion: true,
                 contenido_entregable: true,
+                referencia: true,
                 normaId: true,
               },
             },
@@ -369,7 +392,7 @@ router.get("/:id/descargar", async (req, res) => {
 
     if (!evaluacion) return res.status(404).send("Evaluación no encontrada");
 
-    const { cliente, evaluador, norma, EvaluacionArticulo, creadoEn, lugar } = evaluacion;
+    const { cliente, evaluador, norma, EvaluacionArticulo, creadoEn, lugar, encabezado } = evaluacion;
     const fecha = new Date(creadoEn).toLocaleDateString("es-CO", {
       year: "numeric",
       month: "2-digit",
@@ -381,12 +404,13 @@ router.get("/:id/descargar", async (req, res) => {
     let html;
 
     if (esAuditoria) {
-      // ===== AUDITORÍA (CUMPLE=2, PARCIAL=1, NO_CUMPLE=0) =====
+      // ===== AUDITORÍA (CUMPLE=2, PARCIAL=1, NO_CUMPLE=0; NO_APLICA no cuenta) =====
       const score = { CUMPLE: 2, PARCIAL: 1, NO_CUMPLE: 0 };
       const estadoEtiqueta = (r) =>
         r === "CUMPLE" ? "Cumple" :
         r === "PARCIAL" ? "Cumple parcialmente" :
-        r === "NO_CUMPLE" ? "No cumple" : "Sin revisar";
+        r === "NO_CUMPLE" ? "No cumple" :
+        r === "NO_APLICA" ? "No aplica" : "Sin revisar";
 
       const orderedEvaluacionArticulos = [...EvaluacionArticulo].sort((a, b) => {
         const groupOrderDiff = getGroupOrder(a.grupo) - getGroupOrder(b.grupo);
@@ -430,6 +454,7 @@ router.get("/:id/descargar", async (req, res) => {
           numero: numeroArticulo,
           titulo: ea.Articulo?.titulo ?? "",
           item: ea.Articulo?.texto ?? "",
+          referencia: ea.Articulo?.referencia ?? "",
           estado: estadoEtiqueta(r),
           resultado3: r,
           puntaje: score[r] ?? 0,
@@ -458,11 +483,12 @@ router.get("/:id/descargar", async (req, res) => {
       });
 
       for (const g of detalleGrupos) {
-        const posible = g.items.length * 2;
-        const obtenido = g.items.reduce((acc, it) => acc + (it.puntaje ?? 0), 0);
+        const aplicables = g.items.filter((it) => it.resultado3 !== "NO_APLICA");
+        const posible = aplicables.length * 2;
+        const obtenido = aplicables.reduce((acc, it) => acc + (it.puntaje ?? 0), 0);
         const pct = posible ? Math.round((obtenido / posible) * 100) : 0;
 
-        filas.push({ elemento: g.nombre, posible, obtenido, pct });
+        filas.push({ elemento: g.nombre, posible, obtenido, pct, pctTexto: posible ? `${pct}%` : "No aplica" });
         totalPosible += posible;
         totalObtenido += obtenido;
       }
@@ -477,21 +503,45 @@ router.get("/:id/descargar", async (req, res) => {
       graficoBarras = await chartToBase64({
         type: "bar",
         data: {
-          labels: filas.map((f) => f.elemento),
+          labels: filas.map((f) => partirEtiqueta(f.elemento)),
           datasets: [
-            { label: "% de cumplimiento", data: filas.map((f) => f.pct) },
+            { label: "% de cumplimiento", data: filas.map((f) => (f.posible ? f.pct : null)), backgroundColor: "#4e79a7" },
           ],
         },
         options: {
           indexAxis: "y",
-          plugins: { legend: { display: false } },
-          scales: { x: { suggestedMin: 0, suggestedMax: 100, ticks: { stepSize: 10 } } },
-          layout: { padding: 8 },
+          plugins: {
+            legend: { display: false },
+            datalabels: { anchor: "end", align: "end", color: "#1e3a5f", font: { weight: "bold" } },
+          },
+          scales: { x: { min: 0, max: 100, ticks: { stepSize: 10 } } },
+          layout: { padding: { right: 40, left: 8, top: 8, bottom: 8 } },
         },
-      });
+      }, { version: 3, width: 700, height: 80 + filas.length * 45 });
       } catch (chartErr) {
         console.warn("QuickChart no disponible; se genera el informe sin gráfico.", chartErr?.message || chartErr);
       }
+
+      // Auditorías cargadas desde Excel: datos del encabezado y conteo por resultado
+      const ETIQUETAS_ENCABEZADO = [
+        ["codigo", "Código de auditoría"], ["sede", "Sede"], ["titular", "Titular de la licencia"],
+        ["proceso", "Proceso / área"], ["encargadoPR", "Encargado de protección radiológica"],
+        ["categoria", "Categoría autorizada"], ["auditor", "Auditor"], ["auditora", "Auditora"],
+        ["objetivo", "Objetivo"], ["alcance", "Alcance y límites"],
+      ];
+      const datosAuditoria = encabezado && typeof encabezado === "object"
+        ? ETIQUETAS_ENCABEZADO.filter(([k]) => String(encabezado[k] ?? "").trim())
+            .map(([k, etiqueta]) => ({ etiqueta, valor: String(encabezado[k]).trim() }))
+        : [];
+      const todos = detalleGrupos.flatMap((g) => g.items);
+      const conteo = (v) => todos.filter((it) => it.resultado3 === v).length;
+      const resumenResultados = [
+        { etiqueta: "Cumple", n: conteo("CUMPLE") },
+        { etiqueta: "Cumple parcialmente", n: conteo("PARCIAL") },
+        { etiqueta: "No cumple", n: conteo("NO_CUMPLE") },
+        { etiqueta: "No aplica", n: conteo("NO_APLICA") },
+        { etiqueta: "Sin revisar", n: todos.filter((it) => !it.resultado3).length },
+      ].filter((x) => x.n > 0);
 
       const templatePath = path.join(TEMPLATES_DIR, "auditoriaCPR.html");
       const source = fs.readFileSync(templatePath, "utf-8");
@@ -510,6 +560,9 @@ router.get("/:id/descargar", async (req, res) => {
         total: { posible: totalPosible, obtenido: totalObtenido, pct: pctFinal },
         graficoBarras,
         detalleGrupos,
+        datosAuditoria,
+        resumenResultados: datosAuditoria.length ? resumenResultados : [],
+        totalCriterios: todos.length,
         evidencias,
         evidenciasCount: evidencias.length,
       });

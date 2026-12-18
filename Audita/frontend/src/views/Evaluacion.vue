@@ -39,6 +39,7 @@ const opcionesResultado = [
   { value: "CUMPLE", label: "Cumple" },
   { value: "PARCIAL", label: "Cumple parcialmente" },
   { value: "NO_CUMPLE", label: "No cumple" },
+  { value: "NO_APLICA", label: "No aplica" },
 ];
 
 async function cargarFinalizada() {

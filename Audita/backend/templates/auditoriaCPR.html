@@ -18,17 +18,18 @@
     tr, td, th { page-break-inside: avoid; break-inside: avoid; }
 
     .tabla-detalle-grupo { table-layout: fixed; }
-    .tabla-detalle-grupo th:nth-child(1), .tabla-detalle-grupo td:nth-child(1) { width: 8%; }
-    .tabla-detalle-grupo th:nth-child(2), .tabla-detalle-grupo td:nth-child(2) { width: 24%; }
-    .tabla-detalle-grupo th:nth-child(3), .tabla-detalle-grupo td:nth-child(3) { width: 32%; }
-    .tabla-detalle-grupo th:nth-child(4), .tabla-detalle-grupo td:nth-child(4) { width: 12%; }
-    .tabla-detalle-grupo th:nth-child(5), .tabla-detalle-grupo td:nth-child(5) { width: 24%; }
+    .tabla-detalle-grupo th:nth-child(1), .tabla-detalle-grupo td:nth-child(1) { width: 6%; }
+    .tabla-detalle-grupo th:nth-child(2), .tabla-detalle-grupo td:nth-child(2) { width: 15%; }
+    .tabla-detalle-grupo th:nth-child(3), .tabla-detalle-grupo td:nth-child(3) { width: 28%; }
+    .tabla-detalle-grupo th:nth-child(4), .tabla-detalle-grupo td:nth-child(4) { width: 10%; }
+    .tabla-detalle-grupo th:nth-child(5), .tabla-detalle-grupo td:nth-child(5) { width: 41%; }
 
     .seccion { margin-top:18px; }
     .titulo-seccion { font-size:14px; font-weight:bold; margin-top:12px; text-align:left; }
 
     /* Marco de la gráfica */
     .chart-frame {
+      box-sizing: border-box;
       width: 100%;
       max-width: 920px;
       margin: 6px auto;
@@ -77,6 +78,11 @@
     }
     .header-table .uppercase { text-transform: uppercase; }
 
+    .datos-auditoria td { text-align:left; vertical-align:top; white-space:pre-line; }
+    .datos-auditoria td.etiqueta { width:28%; font-weight:bold; background:#f6f8fb; }
+    .resumen-resultados td { font-size:12px; }
+    .resumen-resultados .n { font-size:16px; font-weight:bold; display:block; }
+    .ref { color:#555; font-size:10px; margin-top:4px; font-style:italic; }
     .anexos { margin-top: 18px; }
     .anexo-item { margin: 10px 0 16px; page-break-inside: avoid; }
     .anexo-title { font-size: 12px; font-weight: bold; margin-bottom: 6px; }
@@ -84,8 +90,9 @@
 
     .grupo-bloque {
       margin-top: 12px;
-      break-inside: avoid-page;
-      page-break-inside: avoid;
+      /* un capítulo largo puede seguir en la página siguiente (antes dejaba páginas en blanco) */
+      break-inside: auto;
+      page-break-inside: auto;
     }
     .grupo-titulo {
       font-size: 12px;
@@ -98,7 +105,7 @@
     }
 
     @media print {
-      .grupo-bloque { break-inside: avoid-page; page-break-inside: avoid; }
+      .grupo-bloque { break-inside: auto; page-break-inside: auto; }
       .grupo-titulo { page-break-after: avoid; }
     }
   </style>
@@ -142,6 +149,27 @@
     </tr>
   </table>
 
+  {{#if datosAuditoria.length}}
+  <!-- DATOS DE LA AUDITORÍA (cargada desde la lista de chequeo en Excel) -->
+  <div class="seccion titulo-seccion">Datos de la auditoría</div>
+  <table class="datos-auditoria">
+    {{#each datosAuditoria}}
+    <tr><td class="etiqueta">{{this.etiqueta}}</td><td>{{this.valor}}</td></tr>
+    {{/each}}
+  </table>
+  {{/if}}
+
+  {{#if resumenResultados.length}}
+  <div class="seccion titulo-seccion">Resumen de resultados ({{totalCriterios}} criterios)</div>
+  <table class="resumen-resultados">
+    <tr>
+      {{#each resumenResultados}}
+      <td><span class="n">{{this.n}}</span>{{this.etiqueta}}</td>
+      {{/each}}
+    </tr>
+  </table>
+  {{/if}}
+
   <!-- TABLA DE RESULTADOS -->
   <table id="tabla-grupos">
     <thead>
@@ -158,7 +186,7 @@
         <td class="row-left" data-grupo="{{this.elemento}}">{{this.elemento}}</td>
         <td>{{this.posible}}</td>
         <td>{{this.obtenido}}</td>
-        <td>{{this.pct}}%</td>
+        <td>{{this.pctTexto}}</td>
       </tr>
       {{/each}}
     </tbody>
@@ -202,7 +230,7 @@
           <tr>
             <td>{{this.numero}}</td>
             <td class="row-left">{{this.titulo}}</td>
-            <td class="row-left">{{this.item}}</td>
+            <td class="row-left">{{this.item}}{{#if this.referencia}}<div class="ref">Ref.: {{this.referencia}}</div>{{/if}}</td>
             <td>{{this.estado}}</td>
             <td class="row-left">{{{highlightTags this.observaciones}}}</td>
           </tr>

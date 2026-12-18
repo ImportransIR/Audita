@@ -158,7 +158,11 @@ function clasificarArchivosSubidos({ imagen, adjunto }) {
   return { archivoImagen, archivoAdjunto };
 }
 
+// Todas las normas se evalúan con Cumple / Parcial / No cumple / No aplica: la única pantalla
+// de evaluación que existe usa ese formato y ninguna evaluación usa el antiguo Sí/No (verificado
+// el 18/12/2026). Antes solo las de tipo Auditoría o PESV se podían evaluar.
 function isThreeStateNorm(norma) {
+  if (norma) return true;
   if (!norma) return false;
 
   const tipoNombre = String(norma.tipo?.nombre || "").toLowerCase();
@@ -516,7 +520,7 @@ router.put("/auditoria/item/:idEA", uploadEvidencia, async (req, res) => {
   const idEA = Number(req.params.idEA);
 
   const resultado3Raw = req.body.resultado3 ?? null;
-  const permitidos = [null, "CUMPLE", "PARCIAL", "NO_CUMPLE", "null"];
+  const permitidos = [null, "CUMPLE", "PARCIAL", "NO_CUMPLE", "NO_APLICA", "null"];
   if (!permitidos.includes(resultado3Raw)) {
     return res.status(400).json({ error: "resultado3 inválido" });
   }

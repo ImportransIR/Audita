@@ -181,6 +181,9 @@ exports.Prisma.ArticuloScalarFieldEnum = {
   modo_verificacion: 'modo_verificacion',
   contenido_entregable: 'contenido_entregable',
   activo: 'activo',
+  referencia: 'referencia',
+  aplicabilidad: 'aplicabilidad',
+  naturaleza: 'naturaleza',
   grupoNormaId: 'grupoNormaId'
 };
 
@@ -229,6 +232,10 @@ exports.Prisma.EvaluacionScalarFieldEnum = {
   evaluadorId: 'evaluadorId',
   lugar: 'lugar',
   creadoEn: 'creadoEn',
+  encabezado: 'encabezado',
+  origen: 'origen',
+  archivoOrigen: 'archivoOrigen',
+  archivoOrigenNombre: 'archivoOrigenNombre',
   estadoId: 'estadoId'
 };
 
@@ -263,6 +270,11 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -272,10 +284,17 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
 exports.Resultado3 = exports.$Enums.Resultado3 = {
   CUMPLE: 'CUMPLE',
   PARCIAL: 'PARCIAL',
-  NO_CUMPLE: 'NO_CUMPLE'
+  NO_CUMPLE: 'NO_CUMPLE',
+  NO_APLICA: 'NO_APLICA'
 };
 
 exports.Prisma.ModelName = {

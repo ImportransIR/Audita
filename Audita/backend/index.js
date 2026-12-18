@@ -15,6 +15,7 @@ import auditoriaRoutes from "./routes/auditorias.route.js";
 import clientesRoutes from "./routes/clientes.route.js";
 import authRoutes from "./routes/auth.route.js";
 import usuariosRoutes from "./routes/usuarios.route.js";
+import importacionRoutes from "./routes/importacion.route.js";
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -73,6 +74,7 @@ app.use("/api/auditorias", auditoriaRoutes);
 app.use("/api/clientes", clientesRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/usuarios", usuariosRoutes);
+app.use("/api/importacion", importacionRoutes);
 app.use("/api/seguridad", usuariosRoutes);
 
 // --- Conexión Prisma con reintentos ---

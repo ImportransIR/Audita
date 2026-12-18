@@ -12,6 +12,11 @@ function datosArticulo(a = {}) {
   };
 }
 
+// Campos de listas de chequeo (Res. 1811) que el editor no muestra: se conservan al duplicar
+function extrasArticulo(a = {}) {
+  return { referencia: a.referencia ?? null, aplicabilidad: a.aplicabilidad ?? null, naturaleza: a.naturaleza ?? null };
+}
+
 function datosGrupo(g = {}, idx = 0) {
   return {
     nombre: g.nombre || `Grupo ${idx + 1}`,
@@ -236,14 +241,14 @@ export async function duplicarNorma(req, res) {
           });
           if (g.articulos.length > 0) {
             await tx.articulo.createMany({
-              data: g.articulos.map((a) => ({ ...datosArticulo(a), normaId: nueva.id, grupoNormaId: grupo.id })),
+              data: g.articulos.map((a) => ({ ...datosArticulo(a), ...extrasArticulo(a), normaId: nueva.id, grupoNormaId: grupo.id })),
             });
           }
         }
 
         if (origen.articulos.length > 0) {
           await tx.articulo.createMany({
-            data: origen.articulos.map((a) => ({ ...datosArticulo(a), normaId: nueva.id, grupoNormaId: null })),
+            data: origen.articulos.map((a) => ({ ...datosArticulo(a), ...extrasArticulo(a), normaId: nueva.id, grupoNormaId: null })),
           });
         }
         return nueva;

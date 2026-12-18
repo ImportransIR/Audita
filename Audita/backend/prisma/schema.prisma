@@ -15,6 +15,7 @@ enum Resultado3 {
   CUMPLE
   PARCIAL
   NO_CUMPLE
+  NO_APLICA // no suma ni resta en el porcentaje de cumplimiento
 }
 
 /**
@@ -113,6 +114,11 @@ model Articulo {
   // anteriores. No aparece en el editor ni en asignaciones nuevas; se conserva para el historial.
   activo               Boolean              @default(true)
 
+  // Datos de listas de chequeo tipo Res. 1811 (opcionales)
+  referencia           String? // Referencia normativa (p. ej. "Art. 31")
+  aplicabilidad        String? // Cuándo aplica (p. ej. "Solo categoría II")
+  naturaleza           String? // Legal, Legal / condicional, Control complementario…
+
   // NUEVO: relación al grupo de la norma (nullable para backwards compatibility)
   grupoNormaId         Int?
   grupo                NormaGrupo?          @relation(fields: [grupoNormaId], references: [id], onDelete: SetNull)
@@ -194,6 +200,13 @@ model Evaluacion {
   evaluadorId        Int
   lugar              String
   creadoEn           DateTime             @default(now())
+
+  // Auditorías cargadas desde Excel: datos del encabezado y el archivo original
+  encabezado         Json?
+  origen             String? // "excel" cuando se cargó desde una lista de chequeo
+  archivoOrigen      Bytes?
+  archivoOrigenNombre String?
+
   cliente            Cliente              @relation(fields: [clienteId], references: [id])
   evaluador          Usuario              @relation("EvaluadorUsuario", fields: [evaluadorId], references: [id])
   norma              Norma                @relation(fields: [normaId], references: [id])

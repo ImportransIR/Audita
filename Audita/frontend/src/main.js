@@ -15,7 +15,8 @@ import {
   faFileExport,
   faBuilding,
   faUsers,
-  faShieldHalved
+  faShieldHalved,
+  faFileArrowUp
 } from '@fortawesome/free-solid-svg-icons'
 
 library.add(
@@ -27,7 +28,8 @@ library.add(
   faFileExport,
   faBuilding,
   faUsers,
-  faShieldHalved
+  faShieldHalved,
+  faFileArrowUp
 )
 
 const app = createApp(App)
