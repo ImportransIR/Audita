@@ -34,6 +34,10 @@ function traducirError(msg) {
   if (/desactivado/i.test(msg)) return 'Tu usuario está desactivado. Habla con el administrador.'
   if (/failed to fetch|networkerror|load failed/i.test(msg))
     return 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.'
+  if (/^Error (502|503|504)$/.test(msg))
+    return 'El servidor está iniciando. Espera unos segundos e intenta de nuevo.'
+  if (/^Error 5\d\d$/.test(msg))
+    return 'El servidor tuvo un problema. Intenta de nuevo en un momento.'
   return msg
 }
 
