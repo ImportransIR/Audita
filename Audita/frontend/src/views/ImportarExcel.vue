@@ -377,6 +377,11 @@ function reiniciar() {
             <div v-if="cruce.faltantes.length" class="cruce-linea">
               <strong>{{ cruce.faltantes.length }}</strong> criterios del requisito no vienen en el Excel y no se incluirán: {{ listaCorta(cruce.faltantes) }}.
             </div>
+            <div v-if="cruce.textoDistinto?.length" class="cruce-alerta">
+              ⚠ {{ cruce.textoDistinto.length }} {{ cruce.textoDistinto.length === 1 ? "criterio tiene" : "criterios tienen" }} el mismo número pero otra pregunta
+              ({{ listaCorta(cruce.textoDistinto) }}): sus resultados quedarían en criterios que no corresponden.
+              Revise que sea el requisito correcto o cree uno nuevo.
+            </div>
             <div v-if="cruce.coinciden === 0" class="cruce-alerta">
               Ningún número coincide: probablemente no es el requisito correcto.
             </div>

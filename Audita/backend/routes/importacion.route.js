@@ -73,7 +73,10 @@ async function sugerirNorma(normas, criterios, numeros) {
   });
   puntajes.sort((a, b) => b.numero - a.numero || b.texto - a.texto || b.mencion - a.mencion || b.n.criterios - a.n.criterios || a.n.id - b.n.id);
   const mejor = puntajes[0];
-  if (mejor && mejor.numero > 0) return mejor.n.id;
+  // Solo se sugiere si comparte de verdad los criterios: la mitad por número o un tercio por texto.
+  // (Antes bastaba un número: un requisito con un solo criterio "1" se sugería para cualquier Excel.)
+  const total = criterios.length || 1;
+  if (mejor && (mejor.numero >= total / 2 || mejor.texto >= total / 3)) return mejor.n.id;
   const porTitulo = puntajes.filter((p) => p.mencion).sort((a, b) => b.n.criterios - a.n.criterios || a.n.id - b.n.id)[0];
   return porTitulo?.n.id ?? null;
 }
@@ -82,7 +85,7 @@ async function sugerirNorma(normas, criterios, numeros) {
 async function cruzar(normaId, criterios) {
   const articulos = await prisma.articulo.findMany({
     where: { normaId, activo: true },
-    select: { id: true, numero: true },
+    select: { id: true, numero: true, texto: true },
     orderBy: { id: "asc" },
   });
   const porClave = new Map();
@@ -95,6 +98,15 @@ async function cruzar(normaId, criterios) {
     normaId,
     criteriosRequisito: articulos.length,
     coinciden: criterios.filter((c) => porClave.has(c.clave)).length,
+    // mismo número pero la pregunta es otra: probablemente no es el requisito correcto
+    textoDistinto: criterios
+      .filter((c) => {
+        const a = porClave.get(c.clave);
+        if (!a) return false;
+        const t1 = textoBase(a.texto), t2 = textoBase(c.pregunta);
+        return t1 && t2 && t1.slice(0, 25) !== t2.slice(0, 25);
+      })
+      .map((c) => c.id),
     nuevos: criterios.filter((c) => !porClave.has(c.clave)).map((c) => c.id),
     faltantes: articulos.filter((a) => !claves.has(normalizarNumero(a.numero))).map((a) => (a.numero || "").trim() || `#${a.id}`),
   };
