@@ -1,6 +1,7 @@
 import "./api/fetch-patch";
 import { createApp } from 'vue'
 import App from './App.vue'
+import './style.css'
 import router from './router'
 
 // Font Awesome
@@ -16,7 +17,36 @@ import {
   faBuilding,
   faUsers,
   faShieldHalved,
-  faFileArrowUp
+  faFileArrowUp,
+  faBars,
+  faXmark,
+  faMagnifyingGlass,
+  faChevronRight,
+  faChevronDown,
+  faCircleCheck,
+  faTriangleExclamation,
+  faClipboardCheck,
+  faGaugeHigh,
+  faArrowRight,
+  faRotateLeft,
+  faCalendarDays,
+  faFilter,
+  faPlus,
+  faPen,
+  faTrash,
+  faDownload,
+  faSpinner,
+  faSort,
+  faSortUp,
+  faSortDown,
+  faFilePdf,
+  faInbox,
+  faUserCheck,
+  faUserSlash,
+  faUserPlus,
+  faLayerGroup,
+  faEnvelope,
+  faPhone
 } from '@fortawesome/free-solid-svg-icons'
 
 library.add(
@@ -29,7 +59,36 @@ library.add(
   faBuilding,
   faUsers,
   faShieldHalved,
-  faFileArrowUp
+  faFileArrowUp,
+  faBars,
+  faXmark,
+  faMagnifyingGlass,
+  faChevronRight,
+  faChevronDown,
+  faCircleCheck,
+  faTriangleExclamation,
+  faClipboardCheck,
+  faGaugeHigh,
+  faArrowRight,
+  faRotateLeft,
+  faCalendarDays,
+  faFilter,
+  faPlus,
+  faPen,
+  faTrash,
+  faDownload,
+  faSpinner,
+  faSort,
+  faSortUp,
+  faSortDown,
+  faFilePdf,
+  faInbox,
+  faUserCheck,
+  faUserSlash,
+  faUserPlus,
+  faLayerGroup,
+  faEnvelope,
+  faPhone
 )
 
 const app = createApp(App)

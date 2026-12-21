@@ -176,6 +176,7 @@ h2 {
   gap: 16px;
 }
 .form-row label {
+  flex: none;
   width: 145px;
   font-weight: 600;
   margin-top: 0.3rem;
@@ -184,6 +185,7 @@ h2 {
 }
 .input-form, .form-row select {
   flex: 1;
+  min-width: 0;
   padding: 0.67rem 1.1rem;
   border-radius: 10px;
   border: 1.5px solid #bfcbe7;

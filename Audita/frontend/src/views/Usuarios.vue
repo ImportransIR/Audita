@@ -1,153 +1,213 @@
 <template>
-  <div class="contenedor">
-    <div class="encabezado">
-      <div class="encabezado-izq">
+  <section class="a-pagina">
+    <header class="a-cabecera">
+      <div>
         <h2>Clientes</h2>
+        <p>Empresas a las que se les hacen auditorías y sus datos de contacto.</p>
       </div>
-    </div>
-
-    <div class="acciones">
-      <button class="btn-nueva" @click="abrirModal(null)">Nueva</button>
-      <button class="btn-buscar">Buscar</button>
-    </div>
-
-    <div class="tabla-contenedor">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Nombre</th>
-            <th>NIT</th>
-            <th>Email Contacto</th>
-            <th>Teléfono</th>
-            <th>Usuario Asoc.</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(cliente, index) in clientes" :key="cliente.id">
-            <td>{{ index + 1 }}</td>
-            <td>{{ cliente.nombre }}</td>
-            <td>{{ cliente.nit || '-' }}</td>
-            <td>{{ cliente.contactoEmail || '-' }}</td>
-            <td>{{ cliente.contactoTel || '-' }}</td>
-            <td>
-              <span v-if="cliente.usuarios && cliente.usuarios.length">
-                {{ cliente.usuarios[0].email }}
-              </span>
-              <span v-else class="text-muted">Sin usuario</span>
-            </td>
-            <td>
-              <button class="btn-icon edit" @click="abrirModal(cliente)" title="Editar">✏️</button>
-              <button class="btn-icon delete" @click="confirmarEliminar(cliente.id)" title="Eliminar">🗑️</button>
-            </td>
-          </tr>
-          <tr v-if="clientes.length === 0">
-            <td colspan="7" class="text-center">No hay clientes registrados.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Modal Formulario -->
-    <div v-if="mostrarModal" class="modal-overlay">
-      <div class="modal-content">
-        <h2>{{ editando ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
-        
-        <form @submit.prevent="guardar">
-          <div class="form-section">
-            <h3>Información General</h3>
-            <div class="form-group">
-              <label>Nombre del Cliente *</label>
-              <input v-model="form.nombre" required placeholder="Ej: Acerías S.A." />
-            </div>
-            <div class="form-group">
-              <label>NIT</label>
-              <input v-model="form.nit" placeholder="900.123.456-1" />
-            </div>
-            <div class="form-group">
-              <label>Dirección</label>
-              <input v-model="form.direccion" placeholder="Calle 123 # 45-67" />
-            </div>
-          </div>
-
-          <div class="form-section">
-            <h3>Contacto</h3>
-            <div class="form-group">
-              <label>Nombre del Contacto</label>
-              <input v-model="form.contactoNombre" placeholder="Nombre completo" />
-            </div>
-            <div class="form-group">
-              <label>Email del Contacto</label>
-              <input v-model="form.contactoEmail" type="email" placeholder="correo@ejemplo.com" />
-            </div>
-            <div class="form-group">
-              <label>Teléfono del Contacto</label>
-              <input v-model="form.contactoTel" placeholder="+57 321..." />
-            </div>
-          </div>
-
-          <!-- SECCIÓN SEGURIDAD (Solo Admin) -->
-          <div v-if="isAdmin" class="form-section security-section">
-            <h3>Seguridad (Acceso al Sistema)</h3>
-            <p class="section-desc">Credenciales para que el cliente acceda a la plataforma.</p>
-            <div class="form-group">
-              <label>Usuario (Email de acceso)</label>
-              <input v-model="form.usuario" type="email" placeholder="usuario@audita.com" />
-            </div>
-            <div class="form-group">
-              <label>Contraseña {{ editando ? '(dejar en blanco para no cambiar)' : '' }}</label>
-              <input v-model="form.clave" type="password" placeholder="********" />
-            </div>
-          </div>
-
-          <div class="modal-actions">
-            <button type="button" class="btn-cancel" @click="cerrarModal">Cancelar</button>
-            <button type="submit" class="btn-save" :disabled="cargando">
-              {{ cargando ? 'Guardando...' : 'Guardar Cliente' }}
-            </button>
-          </div>
-        </form>
+      <div class="a-cabecera-acciones">
+        <button class="a-btn a-btn-primario" @click="abrirModal(null)">
+          <font-awesome-icon :icon="['fas', 'plus']" /> Nuevo cliente
+        </button>
       </div>
+    </header>
+
+    <div class="a-tarjeta a-tabla-caja">
+      <div class="a-herramientas">
+        <label class="a-buscador">
+          <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
+          <input v-model="busqueda" type="search" placeholder="Buscar por nombre, NIT, correo o teléfono…" aria-label="Buscar" />
+          <button v-if="busqueda" class="a-buscador-borrar" @click="busqueda = ''" aria-label="Borrar búsqueda">
+            <font-awesome-icon :icon="['fas', 'xmark']" />
+          </button>
+        </label>
+      </div>
+
+      <div class="a-tabla-scroll">
+        <table class="a-tabla">
+          <thead>
+            <tr>
+              <th v-for="c in COLUMNAS" :key="c.campo" class="ordenable" :class="{ ordenado: orden.campo === c.campo }"
+                  @click="ordenarPor(c.campo)">
+                {{ c.texto }} <font-awesome-icon :icon="['fas', iconoOrden(c.campo)]" class="orden" />
+              </th>
+              <th>Acceso al sistema</th>
+              <th class="acciones">Acciones</th>
+            </tr>
+          </thead>
+          <tbody v-if="cargandoLista">
+            <tr v-for="i in 5" :key="i"><td colspan="6"><div class="a-esqueleto" style="height: 22px"></div></td></tr>
+          </tbody>
+          <tbody v-else>
+            <tr v-for="cliente in resultado" :key="cliente.id">
+              <td data-etiqueta="Cliente">
+                <span class="cliente">
+                  <span class="inicial">{{ (cliente.nombre || '?').charAt(0) }}</span>
+                  <span>
+                    <span class="principal">{{ cliente.nombre }}</span>
+                    <span class="secundario" v-if="cliente.contactoNombre">{{ cliente.contactoNombre }}</span>
+                  </span>
+                </span>
+              </td>
+              <td data-etiqueta="NIT" :class="{ apagado: !cliente.nit }">{{ cliente.nit || '—' }}</td>
+              <td data-etiqueta="Contacto">
+                <span v-if="cliente.contactoEmail" class="dato">
+                  <font-awesome-icon :icon="['fas', 'envelope']" /> {{ cliente.contactoEmail }}
+                </span>
+                <span v-if="cliente.contactoTel" class="dato">
+                  <font-awesome-icon :icon="['fas', 'phone']" /> {{ cliente.contactoTel }}
+                </span>
+                <span v-if="!cliente.contactoEmail && !cliente.contactoTel" class="apagado">—</span>
+              </td>
+              <td data-etiqueta="Acceso al sistema">
+                <span v-if="cliente.usuarios && cliente.usuarios.length" class="a-chip a-chip-cumple">
+                  {{ cliente.usuarios[0].email }}
+                </span>
+                <span v-else class="a-chip a-chip-pendiente">Sin usuario</span>
+              </td>
+              <td class="acciones">
+                <button class="a-btn-icono" @click="abrirModal(cliente)" title="Editar" aria-label="Editar cliente">
+                  <font-awesome-icon :icon="['fas', 'pen']" />
+                </button>
+                <button class="a-btn-icono peligro" @click="confirmarEliminar(cliente)" title="Eliminar" aria-label="Eliminar cliente">
+                  <font-awesome-icon :icon="['fas', 'trash']" />
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-if="!cargandoLista && !resultado.length" class="a-vacio">
+          <font-awesome-icon :icon="['fas', 'inbox']" />
+          <p><b>No hay clientes</b> {{ busqueda ? 'que coincidan con la búsqueda.' : 'registrados.' }}</p>
+        </div>
+      </div>
+      <div class="a-pie-tabla" v-if="!cargandoLista">Mostrando {{ resultado.length }} de {{ clientes.length }} clientes</div>
     </div>
-  </div>
+
+    <!-- Formulario -->
+    <div v-if="mostrarModal" class="a-modal-fondo" @click.self="cerrarModal">
+      <form class="a-modal" @submit.prevent="guardar" role="dialog" aria-modal="true">
+        <div class="a-modal-cabeza">
+          <h3>{{ editando ? 'Editar cliente' : 'Nuevo cliente' }}</h3>
+          <button type="button" class="a-btn-icono" @click="cerrarModal" aria-label="Cerrar">
+            <font-awesome-icon :icon="['fas', 'xmark']" />
+          </button>
+        </div>
+
+        <div class="a-modal-cuerpo">
+          <p class="a-grupo-form">Información general</p>
+          <div class="a-campos">
+            <div class="a-campo ancho">
+              <label for="cli-nombre">Nombre del cliente *</label>
+              <input id="cli-nombre" v-model="form.nombre" required placeholder="Ej: Acerías S.A." />
+            </div>
+            <div class="a-campo">
+              <label for="cli-nit">NIT</label>
+              <input id="cli-nit" v-model="form.nit" placeholder="900.123.456-1" />
+            </div>
+            <div class="a-campo">
+              <label for="cli-dir">Dirección</label>
+              <input id="cli-dir" v-model="form.direccion" placeholder="Calle 123 # 45-67" />
+            </div>
+          </div>
+
+          <p class="a-grupo-form">Contacto</p>
+          <div class="a-campos">
+            <div class="a-campo ancho">
+              <label for="cli-contacto">Nombre del contacto</label>
+              <input id="cli-contacto" v-model="form.contactoNombre" placeholder="Nombre completo" />
+            </div>
+            <div class="a-campo">
+              <label for="cli-email">Correo</label>
+              <input id="cli-email" v-model="form.contactoEmail" type="email" placeholder="correo@ejemplo.com" />
+            </div>
+            <div class="a-campo">
+              <label for="cli-tel">Teléfono</label>
+              <input id="cli-tel" v-model="form.contactoTel" placeholder="+57 321…" />
+            </div>
+          </div>
+
+          <template v-if="isAdmin">
+            <p class="a-grupo-form">
+              Acceso al sistema
+              <small>Credenciales para que el cliente entre a la plataforma.</small>
+            </p>
+            <div class="a-campos">
+              <div class="a-campo">
+                <label for="cli-usuario">Correo de acceso</label>
+                <input id="cli-usuario" v-model="form.usuario" type="email" placeholder="usuario@empresa.com" autocomplete="off" />
+              </div>
+              <div class="a-campo">
+                <label for="cli-clave">Contraseña {{ editando ? '(opcional)' : '' }}</label>
+                <input id="cli-clave" v-model="form.clave" type="password" placeholder="••••••••" autocomplete="new-password" />
+              </div>
+            </div>
+          </template>
+
+          <p v-if="errorForm" class="a-error" role="alert">
+            <font-awesome-icon :icon="['fas', 'triangle-exclamation']" /> {{ errorForm }}
+          </p>
+        </div>
+
+        <div class="a-modal-pie">
+          <button type="button" class="a-btn a-btn-secundario" @click="cerrarModal">Cancelar</button>
+          <button type="submit" class="a-btn a-btn-primario" :disabled="cargando">
+            <font-awesome-icon v-if="cargando" :icon="['fas', 'spinner']" spin />
+            {{ cargando ? 'Guardando…' : 'Guardar cliente' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue';
 import { listarClientesAPI, crearClienteAPI, actualizarClienteAPI, eliminarClienteAPI } from '../api';
 import { getRole } from '../auth';
+import { useTabla } from '@/components/useTabla';
 
 const clientes = ref([]);
+const cargandoLista = ref(true);
 const mostrarModal = ref(false);
 const editando = ref(false);
 const cargando = ref(false);
 const clienteIdEdit = ref(null);
+const errorForm = ref('');
 
-const isAdmin = computed(() => {
-  return getRole() === 'admin';
-});
+const isAdmin = computed(() => getRole() === 'admin');
 
-const form = ref({
-  nombre: '',
-  nit: '',
-  direccion: '',
-  contactoNombre: '',
-  contactoEmail: '',
-  contactoTel: '',
-  usuario: '',
-  clave: ''
+const formVacio = () => ({
+  nombre: '', nit: '', direccion: '',
+  contactoNombre: '', contactoEmail: '', contactoTel: '',
+  usuario: '', clave: '',
 });
+const form = ref(formVacio());
+
+const { busqueda, orden, ordenarPor, resultado, iconoOrden } = useTabla(
+  clientes,
+  (c) => [c.nombre, c.nit, c.contactoNombre, c.contactoEmail, c.contactoTel, c.usuarios?.[0]?.email],
+  { campo: 'nombre' }
+);
+
+const COLUMNAS = [
+  { campo: 'nombre', texto: 'Cliente' },
+  { campo: 'nit', texto: 'NIT' },
+  { campo: 'contactoEmail', texto: 'Contacto' },
+];
 
 const cargarClientes = async () => {
-    try {
-        clientes.value = await listarClientesAPI();
-    } catch (e) {
-        console.error(e);
-    }
+  try {
+    clientes.value = await listarClientesAPI();
+  } catch (e) {
+    console.error(e);
+  } finally {
+    cargandoLista.value = false;
+  }
 };
 
 const abrirModal = (cliente = null) => {
+  errorForm.value = '';
   if (cliente) {
     editando.value = true;
     clienteIdEdit.value = cliente.id;
@@ -159,16 +219,12 @@ const abrirModal = (cliente = null) => {
       contactoEmail: cliente.contactoEmail || '',
       contactoTel: cliente.contactoTel || '',
       usuario: cliente.usuarios && cliente.usuarios.length ? cliente.usuarios[0].email : '',
-      clave: '' // No mostramos el hash
+      clave: '', // No mostramos el hash
     };
   } else {
     editando.value = false;
     clienteIdEdit.value = null;
-    form.value = {
-      nombre: '', nit: '', direccion: '',
-      contactoNombre: '', contactoEmail: '', contactoTel: '',
-      usuario: '', clave: ''
-    };
+    form.value = formVacio();
   }
   mostrarModal.value = true;
 };
@@ -180,6 +236,7 @@ const cerrarModal = () => {
 const guardar = async () => {
   try {
     cargando.value = true;
+    errorForm.value = '';
     if (editando.value) {
       await actualizarClienteAPI(clienteIdEdit.value, form.value);
     } else {
@@ -188,237 +245,46 @@ const guardar = async () => {
     await cargarClientes();
     cerrarModal();
   } catch (error) {
-    alert('Error: ' + error.message);
+    errorForm.value = error.message || 'No se pudo guardar el cliente.';
   } finally {
     cargando.value = false;
   }
 };
 
-const confirmarEliminar = async (id) => {
-  if (confirm('¿Estás seguro de eliminar este cliente? Esta acción no se puede deshacer.')) {
+const confirmarEliminar = async (cliente) => {
+  if (confirm(`¿Eliminar el cliente «${cliente.nombre}»? Esta acción no se puede deshacer.`)) {
     try {
-      await eliminarClienteAPI(id);
+      await eliminarClienteAPI(cliente.id);
       await cargarClientes();
     } catch (error) {
-      alert('Error al eliminar');
+      alert('No se pudo eliminar el cliente. Puede que tenga auditorías asociadas.');
     }
   }
 };
 
-onMounted(() => {
-    cargarClientes();
-});
+onMounted(cargarClientes);
 </script>
 
 <style scoped>
-.contenedor {
-  padding: 2rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fdfdfd;
-  min-height: 100vh;
-}
-
-h2 {
-  font-size: 26px;
-  margin-bottom: 1rem;
-  color: #2c3e50;
-}
-
-.encabezado {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-.encabezado-izq {
-  flex: 1;
-  display: flex;
-  align-items: flex-start;
-}
-
-.acciones {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  margin-left: 0.2rem;
-}
-
-.btn-nueva,
-.btn-buscar {
-  margin: 0.5rem 1rem 1.5rem 0;
-  padding: 0.5rem 1.2rem;
-  border-radius: 16px;
-  border: none;
-  background-color: #212f55;
-  color: #fff;
-  font-weight: 600;
-  transition: background 0.2s;
-  cursor: pointer;
-}
-
-.btn-buscar {
-  background-color: #ffe66d;
-  color: #222;
-  border: 1px solid #d8c200;
-}
-
-.tabla-contenedor {
-  margin-top: 1.5rem;
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #fff;
+.cliente { display: flex; align-items: center; gap: 0.75rem; }
+.inicial {
+  flex: none;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--azul-600);
+  background: var(--azul-100);
 }
-
-th,
-td {
-  text-align: center;
-  padding: 0.75rem;
-}
-
-th {
-  background-color: #e0e5e9;
-  font-weight: bold;
-  border-bottom: 1px solid #ddd;
-}
-
-td {
-  border-bottom: 1px solid #eee;
-}
-
-tbody tr {
-  transition: background-color 0.2s ease;
-}
-
-tbody tr:hover td {
-  background-color: #eef4ff;
-}
-
-.btn-icon {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
-  cursor: pointer;
-  margin-right: 0.5rem;
-  transition: transform 0.2s;
-}
-
-.btn-icon:hover {
-    transform: scale(1.2);
-}
-
-/* Modales */
-.modal-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.4);
-  backdrop-filter: blur(2px);
+.dato {
   display: flex;
-  justify-content: center;
   align-items: center;
-  z-index: 2000;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: var(--texto-2);
+  white-space: nowrap;
 }
-
-.modal-content {
-  background: white;
-  padding: 2.5rem;
-  border-radius: 10px;
-  width: 95%;
-  max-width: 700px;
-  max-height: 85vh;
-  overflow-y: auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-}
-
-.modal-content h2 {
-    margin-bottom: 2rem;
-    color: #2c3e50;
-}
-
-.form-section {
-  margin-bottom: 2rem;
-  background: #fff;
-}
-
-.form-section h3 {
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
-  color: #2c3e50;
-  border-left: 4px solid #212f55;
-  padding-left: 0.75rem;
-}
-
-.form-group {
-  margin-bottom: 1.25rem;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 0.4rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: #555;
-}
-
-.form-group input {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  font-size: 1rem;
-}
-
-.security-section {
-  background: #f7f9fc;
-  padding: 1.5rem;
-  border: 1px dashed #212f55;
-  border-radius: 10px;
-}
-
-.section-desc {
-  font-size: 0.85rem;
-  color: #777;
-  margin-bottom: 1.25rem;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
-  margin-top: 2.5rem;
-  border-top: 1px solid #eee;
-  padding-top: 1.5rem;
-}
-
-.btn-cancel {
-  background: #e9ecef;
-  color: #495057;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.btn-save {
-  background: #212f55;
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 16px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.text-muted { color: #aaa; }
-.text-center { text-align: center; padding: 3rem; }
+.dato svg { font-size: 0.72rem; color: var(--texto-3); }
 </style>
-

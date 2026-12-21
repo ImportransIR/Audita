@@ -1,15 +1,88 @@
 <script setup>
-import { useRouter } from "vue-router";
-import logo from "../assets/logoBlanco.png";
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import { clearSession, getUser, isAdmin } from "../auth";
 
 const router = useRouter();
+const route = useRoute();
 const user = computed(() => getUser());
 const admin = computed(() => isAdmin());
+const menuAbierto = ref(false);
+
+const secciones = computed(() => [
+  {
+    titulo: "Operación",
+    items: [
+      { to: "/lex/dashboard", icono: "gauge-high", texto: "Panel" },
+      { to: "/lex/asignaciones", icono: "clipboard-check", texto: "Asignaciones" },
+      { to: "/lex/importar", icono: "file-arrow-up", texto: "Cargar Excel" },
+      { to: "/lex/reportes", icono: "file-export", texto: "Reportes" },
+    ],
+  },
+  {
+    titulo: "Configuración",
+    items: [
+      { to: "/lex/requisito", icono: "gavel", texto: "Requisitos" },
+      { to: "/lex/clientes", icono: "building", texto: "Clientes" },
+      ...(admin.value ? [{ to: "/lex/seguridad", icono: "users", texto: "Usuarios" }] : []),
+    ],
+  },
+]);
+
+const TITULOS = [
+  ["/lex/dashboard", "Panel"],
+  ["/lex/asignaciones/nueva", "Nueva asignación"],
+  ["/lex/asignaciones", "Asignaciones"],
+  ["/lex/importar", "Cargar Excel"],
+  ["/lex/requisito/", "Editar requisito"],
+  ["/lex/requisito", "Requisitos"],
+  ["/lex/reportes", "Reportes"],
+  ["/lex/clientes", "Clientes"],
+  ["/lex/seguridad", "Usuarios"],
+  ["/lex/usuarios", "Usuarios"],
+  ["/lex/evaluacion", "Evaluación"],
+];
+const tituloPagina = computed(
+  () => TITULOS.find(([p]) => route.path.startsWith(p))?.[1] ?? "AUDITA"
+);
+
+const iniciales = computed(() => {
+  const n = (user.value?.nombre || "").trim().split(/\s+/).filter(Boolean);
+  return ((n[0]?.[0] || "") + (n[1]?.[0] || "")).toUpperCase() || "?";
+});
+
+const fechaTexto = new Intl.DateTimeFormat("es-CO", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+}).format(new Date());
+const fechaHoy = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+
+// Al navegar, el menú se esconde solo (en computador queda la franja de íconos).
+watch(() => route.fullPath, () => (menuAbierto.value = false));
+
+// En computador, un clic en la franja angosta (fuera de un enlace) abre el menú.
+const abrirDesdeFranja = (e) => {
+  if (!menuAbierto.value && !e.target.closest("a, button")) menuAbierto.value = true;
+};
+
+// En computador, pasar el mouse por la franja despliega el menú y sacarlo lo esconde.
+const esComputador = () =>
+  window.matchMedia("(min-width: 961px) and (hover: hover)").matches;
+let espera = null;
+const alEntrar = () => {
+  if (!esComputador()) return;
+  clearTimeout(espera);
+  espera = setTimeout(() => (menuAbierto.value = true), 120);
+};
+const alSalir = () => {
+  if (!esComputador()) return;
+  clearTimeout(espera);
+  menuAbierto.value = false;
+};
 
 const confirmLogout = () => {
-  if (confirm("¿Estás seguro de que deseas cerrar sesión?")) {
+  if (confirm("¿Seguro que quieres cerrar sesión?")) {
     clearSession();
     router.push("/login");
   }
@@ -17,254 +90,389 @@ const confirmLogout = () => {
 </script>
 
 <template>
-  <input type="checkbox" id="menu-toggle" />
-  <div class="sidebar">
-    <div class="side-content">
-      <div class="profile">
-        <img :src="logo" alt="Logo IR" class="logo-camion" />
-      </div>
+  <div class="app" :class="{ 'menu-abierto': menuAbierto }">
+    <aside class="lateral" aria-label="Menú principal" @click="abrirDesdeFranja" @mouseenter="alEntrar" @mouseleave="alSalir">
+      <router-link to="/lex/dashboard" class="marca">
+        <svg class="marca-lupa" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lay-mango" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b6e36a" />
+              <stop offset="1" stop-color="#5f9a1f" />
+            </linearGradient>
+          </defs>
+          <circle cx="26" cy="26" r="17" fill="rgba(120,160,255,0.14)" />
+          <path d="m17.5 26.5 6 6 11-12" fill="none" stroke="#8dc63f" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="26" cy="26" r="17" fill="none" stroke="#fff" stroke-width="4.5" />
+          <path d="M38.5 38.5 52 52" stroke="url(#lay-mango)" stroke-width="7.5" stroke-linecap="round" />
+        </svg>
+        <span class="marca-texto">AUDITA<sup>2.0</sup></span>
+      </router-link>
 
-      <div class="side-menu">
-        <ul>
-          <li>
-            <router-link to="/lex/dashboard">
-              <font-awesome-icon :icon="['fas', 'square-poll-vertical']" />
-              <small>Dashboard</small>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/lex/asignaciones">
-              <font-awesome-icon :icon="['fas', 'sheet-plastic']" />
-              <small>Asignaciones</small>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/lex/importar">
-              <font-awesome-icon :icon="['fas', 'file-arrow-up']" />
-              <small>Cargar Excel</small>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/lex/requisito">
-              <font-awesome-icon :icon="['fas', 'gavel']" />
-              <small>Requisito</small>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/lex/reportes">
-              <font-awesome-icon :icon="['fas', 'file-export']" />
-              <small>Reportes</small>
-            </router-link>
-          </li>
-          <li>
-            <router-link to="/lex/clientes">
-              <font-awesome-icon :icon="['fas', 'building']" />
-              <small>Clientes</small>
-            </router-link>
-          </li>
-          <li v-if="admin">
-            <router-link to="/lex/seguridad">
-              <font-awesome-icon :icon="['fas', 'users']" />
-              <small>Usuarios</small>
-            </router-link>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="main-content">
-    <header class="header-dash">
-      <!-- IZQUIERDA -->
-      <div class="menu-toggle">
-        <label for="menu-toggle">
-          <i class="fa-solid fa-bars" style="color: #ffffff"></i>
-        </label>
-      </div>
-
-      <!-- DERECHA -->
-      <div class="header-menu">
-        <div class="user-meta" v-if="user">
-          <span>{{ user.nombre }}</span>
-          <small>{{ user.rol }}</small>
+      <nav class="menu">
+        <div v-for="s in secciones" :key="s.titulo" class="menu-grupo">
+          <p class="menu-titulo">{{ s.titulo }}</p>
+          <router-link v-for="it in s.items" :key="it.to" :to="it.to" class="menu-item" :title="it.texto" @click="menuAbierto = false">
+            <font-awesome-icon :icon="['fas', it.icono]" class="menu-icono" fixed-width />
+            <span class="menu-texto">{{ it.texto }}</span>
+          </router-link>
         </div>
+      </nav>
 
-        <router-link to="/lex/dashboard" class="user-icon">
-          <font-awesome-icon :icon="['fas', 'user']" />
-        </router-link>
-
-        <button @click="confirmLogout" class="logout-btn">
+      <div class="lateral-pie">
+        <div class="usuario" v-if="user">
+          <span class="avatar">{{ iniciales }}</span>
+          <div class="usuario-datos">
+            <strong>{{ user.nombre }}</strong>
+            <small>{{ user.rol }}</small>
+          </div>
+        </div>
+        <button class="salir" @click="confirmLogout" title="Cerrar sesión">
           <font-awesome-icon :icon="['fas', 'right-from-bracket']" />
-          <span>Salir</span>
+          <span class="salir-texto">Salir</span>
         </button>
+        <p class="empresa">IR Importrans · Radiactivos</p>
       </div>
-    </header>
+    </aside>
 
-    <main>
-      <router-view />
-    </main>
+    <div class="velo" @click="menuAbierto = false" aria-hidden="true"></div>
+
+    <div class="principal">
+      <header class="barra">
+        <button class="hamburguesa" @click="menuAbierto = !menuAbierto" :aria-label="menuAbierto ? 'Cerrar menú' : 'Abrir menú'">
+          <font-awesome-icon :icon="['fas', menuAbierto ? 'xmark' : 'bars']" />
+        </button>
+        <div class="barra-titulo">
+          <h1>{{ tituloPagina }}</h1>
+          <span class="barra-fecha">{{ fechaHoy }}</span>
+        </div>
+        <div class="barra-usuario" v-if="user">
+          <span class="avatar avatar-chico">{{ iniciales }}</span>
+        </div>
+      </header>
+
+      <main class="contenido">
+        <router-view />
+      </main>
+    </div>
   </div>
 </template>
 
 <style scoped>
-body {
-  font-family: "Poppins", sans-serif;
-  margin: 0;
-  padding: 0;
+.app {
+  --ancho-menu: 248px;
+  min-height: 100vh;
+  background: var(--fondo);
 }
 
-.sidebar,
-.side-menu a,
-.side-menu small {
-  font-family: "Poppins", sans-serif;
-}
-
-#menu-toggle {
-  display: none;
-}
-
-.sidebar {
+/* ---------- Menú lateral ---------- */
+.lateral {
   position: fixed;
-  height: 100%;
-  width: 165px;
-  left: 0;
-  top: 0;
-  z-index: 100;
-  background-color: #d9d9d9;
-  overflow: hidden;
-}
-
-.side-content {
-  height: calc(100vh - 5vh);
-  overflow: hidden;
-}
-
-.profile {
-  height: 150px;
+  inset: 0 auto 0 0;
+  width: var(--ancho-menu);
+  z-index: 120;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
-  background-color: #0d1e3f;
+  flex-direction: column;
+  padding: 1.25rem 0.9rem 1rem;
+  color: #fff;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(47, 91, 183, 0.35), transparent 60%),
+    linear-gradient(180deg, var(--azul-800) 0%, var(--azul-900) 100%);
+  box-shadow: 4px 0 24px rgba(10, 22, 48, 0.18);
+  transition: transform 0.28s ease;
 }
 
-.profile img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.side-menu ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  text-align: center;
-}
-
-.side-menu li {
-  margin: 1rem 0;
-  text-align: center;
-  padding: 0.8rem;
-  border-radius: 8px;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.side-menu a {
+.marca {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.8rem;
+  gap: 0.6rem;
+  padding: 0.2rem 0.55rem 1.3rem;
   text-decoration: none;
-  color: #0d1e3f;
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding-left: 1.2rem;
+  color: #fff;
+}
+.marca-lupa {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(141, 198, 63, 0.35));
+}
+.marca-texto {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+.marca-texto sup {
+  margin-left: 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--azul-900);
+  background: var(--lima);
+  padding: 0.12rem 0.32rem;
+  border-radius: 6px;
+  vertical-align: 0.9rem;
 }
 
-.side-menu li:hover {
-  background-color: #0d1e3f;
-  transform: translateX(2px);
-}
-
-.side-menu li:hover a {
-  color: #ffffff;
-}
-
-.side-menu li:hover font-awesome-icon {
-  color: #ffba08;
-}
-
-.main-content {
-  margin-left: 165px;
-  transition: margin-left 300ms;
-}
-
-.header-dash {
-  position: fixed;
-  top: 0;
-  left: 165px;
-  right: 0;
-  height: 60px;
-  background-color: #0d1e3f;
+.menu {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.menu-titulo {
+  margin: 0 0 0.35rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+}
+.menu-item {
+  position: relative;
+  display: flex;
   align-items: center;
-  padding: 0 1.5rem;
-  z-index: 100;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  gap: 0.75rem;
+  padding: 0.68rem 0.75rem;
+  margin-bottom: 0.15rem;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.93rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.menu-icono {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.15s ease;
+}
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.menu-item.router-link-active {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+  font-weight: 600;
+}
+.menu-item.router-link-active .menu-icono {
+  color: var(--lima);
+}
+.menu-item.router-link-active::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 22%;
+  bottom: 22%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--lima);
+  box-shadow: 0 0 12px rgba(141, 198, 63, 0.7);
 }
 
-.menu-toggle i {
-  font-size: 1.5rem;
+.lateral-pie {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.35rem;
+  min-width: 0;
+}
+.avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--azul-900);
+  background: linear-gradient(135deg, #c9ec8f, var(--lima));
+}
+.usuario-datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.usuario-datos strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.usuario-datos small {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.salir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  font-size: 0.85rem;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.salir:hover {
+  background: rgba(220, 38, 38, 0.18);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: #fff;
+}
+.empresa {
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.04em;
 }
 
-.header-menu {
+.menu::-webkit-scrollbar { display: none; }
+
+/* ---------- Barra superior ---------- */
+.principal {
+  margin-left: var(--ancho-menu);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 90;
   display: flex;
   align-items: center;
   gap: 1rem;
+  height: 64px;
+  padding: 0 2rem;
+  background: rgba(243, 245, 250, 0.82);
+  backdrop-filter: saturate(160%) blur(10px);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  border-bottom: 1px solid var(--borde);
 }
-
-.user-meta {
+.barra-titulo {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  color: #fff;
-  line-height: 1.1;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
 }
-
-.user-meta small {
-  color: #cfd6df;
-  text-transform: uppercase;
-  font-size: 0.72rem;
+.barra-titulo h1 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--texto);
+  white-space: nowrap;
 }
-
-.user-icon,
-.logout-btn {
-  display: flex;
-  align-items: center;
-  color: white;
-  font-weight: bold;
-  background: none;
-  border: none;
+.barra-fecha {
+  font-size: 0.82rem;
+  color: var(--texto-3);
+  white-space: nowrap;
+}
+.barra-usuario { display: none; }
+.hamburguesa {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 1.05rem;
   cursor: pointer;
-  gap: 0.5rem;
-  font-size: 1rem;
 }
 
-.user-icon:hover,
-.logout-btn:hover {
-  background-color: #ffba08;
-  color: #0d1e3f;
-  padding: 0.4rem 0.6rem;
-  border-radius: 6px;
-  transition: background-color 0.3s ease, color 0.3s ease;
+.contenido {
+  flex: 1;
+  min-width: 0;
 }
 
-main {
-  margin-top: 60px;
-  min-height: calc(100vh - 60px);
-  background-color: #fff;
+.velo { display: none; }
+
+/* ---------- Computador: menú que se esconde solo ---------- */
+@media (min-width: 961px) {
+  .app { --ancho-franja: 76px; }
+  .principal { margin-left: var(--ancho-franja); }
+  .hamburguesa { display: grid; place-items: center; }
+  .lateral {
+    transition: width 0.24s ease, box-shadow 0.24s ease;
+    overflow: hidden;
+  }
+  .app:not(.menu-abierto) .lateral {
+    width: var(--ancho-franja);
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    cursor: pointer;
+  }
+  .app:not(.menu-abierto) .marca { padding-left: 0.2rem; padding-right: 0; }
+  .app:not(.menu-abierto) .marca-texto,
+  .app:not(.menu-abierto) .menu-texto,
+  .app:not(.menu-abierto) .usuario-datos,
+  .app:not(.menu-abierto) .salir-texto,
+  .app:not(.menu-abierto) .empresa { display: none; }
+  .app:not(.menu-abierto) .menu-titulo {
+    visibility: hidden;
+    height: 0.4rem;
+    margin: 0;
+  }
+  .app:not(.menu-abierto) .menu-item { justify-content: center; padding: 0.7rem 0; }
+  .app:not(.menu-abierto) .menu-item.router-link-active::before { left: -0.7rem; }
+  .app:not(.menu-abierto) .usuario { justify-content: center; padding: 0; }
+  .menu-abierto .lateral { box-shadow: 12px 0 40px rgba(10, 22, 48, 0.28); }
+  .velo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(10, 22, 48, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .menu-abierto .velo { opacity: 1; pointer-events: auto; }
+}
+
+/* ---------- Celular y tableta ---------- */
+@media (max-width: 960px) {
+  .lateral { transform: translateX(-100%); }
+  .menu-abierto .lateral { transform: none; }
+  .principal { margin-left: 0; }
+  .hamburguesa { display: grid; place-items: center; }
+  .barra { padding: 0 1rem; }
+  .barra-usuario { display: block; }
+  .velo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(10, 22, 48, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .menu-abierto .velo { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 520px) {
+  .barra-fecha { display: none; }
 }
 </style>

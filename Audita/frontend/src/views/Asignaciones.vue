@@ -1,65 +1,24 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
-import { obtenerAsignaciones, obtenerResumenAsignaciones } from "@/api";
-import { Chart, PieController, ArcElement, Tooltip, Legend } from "chart.js";
+import { obtenerAsignaciones } from "@/api";
+import { useTabla } from "@/components/useTabla";
 
-Chart.register(PieController, ArcElement, Tooltip, Legend);
-
-const asignaciones = ref([]);
-const totalAsignaciones = ref(0);
-const dataPorTipo = ref([]);
-const chartInstance = ref(null);
 const router = useRouter();
+const asignaciones = ref([]);
+const cargando = ref(true);
+const error = ref("");
+const filtroEstado = ref("");
 
 async function cargarDatos() {
   try {
     asignaciones.value = await obtenerAsignaciones();
-    const resumen = await obtenerResumenAsignaciones();
-    totalAsignaciones.value = resumen.total;
-    dataPorTipo.value = resumen.detalle;
-
-    // Donut
-    if (chartInstance.value) {
-      chartInstance.value.data.labels = dataPorTipo.value.map((d) => d.nombre);
-      chartInstance.value.data.datasets[0].data = dataPorTipo.value.map(
-        (d) => d.cantidad
-      );
-      chartInstance.value.update();
-    } else {
-      const ctx = document
-        .getElementById("graficoTipoAsignacion")
-        .getContext("2d");
-      chartInstance.value = new Chart(ctx, {
-        type: "pie",
-        data: {
-          labels: dataPorTipo.value.map((d) => d.nombre),
-          datasets: [
-            {
-              data: dataPorTipo.value.map((d) => d.cantidad),
-              backgroundColor: [
-                "#f39c12",
-                "#3498db",
-                "#2ecc71",
-                "#9b59b6",
-                "#1abc9c",
-              ],
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: {
-              position: "bottom",
-              labels: { color: "#333", font: { size: 14 } },
-            },
-          },
-        },
-      });
-    }
-  } catch (error) {
-    console.error("Error al cargar datos:", error);
+    error.value = "";
+  } catch (e) {
+    console.error("Error al cargar datos:", e);
+    error.value = "No se pudieron cargar las asignaciones. Intenta de nuevo en unos segundos.";
+  } finally {
+    cargando.value = false;
   }
 }
 
@@ -72,219 +31,125 @@ onUnmounted(() => {
   if (intervalo) clearInterval(intervalo);
 });
 
+const ESTADOS = ["Sin iniciar", "En proceso", "Terminado"];
+const conteo = computed(() => {
+  const r = { "": asignaciones.value.length };
+  for (const e of ESTADOS) r[e] = 0;
+  for (const a of asignaciones.value) r[a.estado] = (r[a.estado] || 0) + 1;
+  return r;
+});
+
+const { busqueda, orden, ordenarPor, resultado, iconoOrden } = useTabla(
+  asignaciones,
+  (a) => [a.cliente, a.norma, a.evaluador, a.estado],
+  { campo: "fecha", dir: -1, extraFiltro: () => (a) => !filtroEstado.value || a.estado === filtroEstado.value }
+);
+
+const COLUMNAS = [
+  { campo: "cliente", texto: "Cliente" },
+  { campo: "norma", texto: "Requisito" },
+  { campo: "evaluador", texto: "Evaluador" },
+  { campo: "fecha", texto: "Fecha" },
+  { campo: "estado", texto: "Estado" },
+];
+
+const claseEstado = (e) => (e === "Terminado" ? "cumple" : e === "En proceso" ? "proceso" : "pendiente");
+const fecha = (f) =>
+  f ? new Date(f).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" }) : "—";
+
 async function irAEvaluacion(id) {
   try {
     const res = await fetch(`/api/evaluacion/${id}/progreso`);
     if (!res.ok) throw new Error("No se pudo obtener el progreso");
-
     const { articuloId } = await res.json();
-    router.push({
-      path: `/lex/evaluacion/${id}`,
-      query: { a: articuloId }, // redirige al artículo en progreso
-    });
-  } catch (error) {
-    console.error("Error obteniendo el progreso:", error);
-    router.push(`/lex/evaluacion/${id}`); // si falla, redirige al inicio
+    router.push({ path: `/lex/evaluacion/${id}`, query: { a: articuloId } });
+  } catch (e) {
+    console.error("Error obteniendo el progreso:", e);
+    router.push(`/lex/evaluacion/${id}`);
   }
 }
-
 </script>
 
 <template>
-  <div class="contenedor">
-    <div class="encabezado">
-      <div class="encabezado-izq">
+  <section class="a-pagina">
+    <header class="a-cabecera">
+      <div>
         <h2>Asignaciones</h2>
+        <p>Auditorías asignadas a cada cliente. Haz clic en una para abrirla.</p>
       </div>
-      <div class="panel-graficos">
-        <div class="grafico">
-          <canvas id="graficoTipoAsignacion" width="180" height="180"></canvas>
-        </div>
-        <div class="kpi-card">
-          <p>N° Asignaciones</p>
-          <strong>{{ totalAsignaciones }}</strong>
-        </div>
+      <div class="a-cabecera-acciones">
+        <button class="a-btn a-btn-secundario" @click="router.push('/lex/importar')">
+          <font-awesome-icon :icon="['fas', 'file-arrow-up']" /> Cargar Excel
+        </button>
+        <button class="a-btn a-btn-primario" @click="router.push('/lex/asignaciones/nueva')">
+          <font-awesome-icon :icon="['fas', 'plus']" /> Nueva asignación
+        </button>
       </div>
-    </div>
-    <div class="acciones">
-      <button
-        class="btn-nueva"
-        @click="$router.push('/lex/asignaciones/nueva')"
-      >
-        Nueva
-      </button>
-      <button class="btn-buscar">Buscar</button>
-    </div>
+    </header>
 
-    <div class="tabla-contenedor">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Cliente</th>
-            <th>Requisito</th>
-            <th>Evaluador</th>
-            <th>Fecha</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="(asig, index) in asignaciones"
-            :key="asig.id"
-            @click="irAEvaluacion(asig.id)"
-          >
-            <td>{{ index + 1 }}</td>
-            <td>{{ asig.cliente }}</td>
-            <td>{{ asig.norma }}</td>
-            <td>{{ asig.evaluador }}</td>
-            <td>{{ new Date(asig.fecha).toLocaleDateString() }}</td>
-            <td>
-              <span
-                class="estado-pill"
-                :style="{
-                  backgroundColor:
-                    asig.estado === 'Terminado'
-                      ? '#b6e9cc'
-                      : asig.estado === 'En proceso'
-                      ? '#fff8cc'
-                      : '#e7e7e7',
-                  color:
-                    asig.estado === 'Terminado'
-                      ? '#217a4b'
-                      : asig.estado === 'En proceso'
-                      ? '#ab8800'
-                      : '#333',
-                }"
-                >{{ asig.estado }}</span
-              >
-            </td>
-          </tr>
-        </tbody>
-      </table>
+    <p v-if="error" class="a-error" role="alert">
+      <font-awesome-icon :icon="['fas', 'triangle-exclamation']" /> {{ error }}
+    </p>
+
+    <div class="a-tarjeta a-tabla-caja">
+      <div class="a-herramientas">
+        <label class="a-buscador">
+          <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
+          <input v-model="busqueda" type="search" placeholder="Buscar cliente, requisito o evaluador…" aria-label="Buscar" />
+          <button v-if="busqueda" class="a-buscador-borrar" @click="busqueda = ''" aria-label="Borrar búsqueda">
+            <font-awesome-icon :icon="['fas', 'xmark']" />
+          </button>
+        </label>
+        <div class="a-segmentos" role="group" aria-label="Filtrar por estado">
+          <button :class="{ activo: !filtroEstado }" @click="filtroEstado = ''">Todas<small>{{ conteo[''] }}</small></button>
+          <button v-for="e in ESTADOS" :key="e" :class="{ activo: filtroEstado === e }" @click="filtroEstado = e">
+            {{ e }}<small>{{ conteo[e] }}</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="a-tabla-scroll">
+        <table class="a-tabla">
+          <thead>
+            <tr>
+              <th v-for="c in COLUMNAS" :key="c.campo" class="ordenable"
+                  :class="{ ordenado: orden.campo === c.campo }" @click="ordenarPor(c.campo)"
+                  :aria-sort="orden.campo === c.campo ? (orden.dir === 1 ? 'ascending' : 'descending') : 'none'">
+                {{ c.texto }} <font-awesome-icon :icon="['fas', iconoOrden(c.campo)]" class="orden" />
+              </th>
+              <th aria-label="Abrir"></th>
+            </tr>
+          </thead>
+          <tbody v-if="cargando">
+            <tr v-for="i in 6" :key="i">
+              <td colspan="6"><div class="a-esqueleto" style="height: 22px"></div></td>
+            </tr>
+          </tbody>
+          <tbody v-else>
+            <tr v-for="a in resultado" :key="a.id" class="clic" tabindex="0"
+                @click="irAEvaluacion(a.id)" @keydown.enter="irAEvaluacion(a.id)">
+              <td data-etiqueta="Cliente" class="principal">{{ a.cliente }}</td>
+              <td data-etiqueta="Requisito" class="requisito">{{ a.norma }}</td>
+              <td data-etiqueta="Evaluador">{{ a.evaluador || "—" }}</td>
+              <td data-etiqueta="Fecha" class="sin-salto">{{ fecha(a.fecha) }}</td>
+              <td data-etiqueta="Estado"><span :class="`a-chip a-chip-${claseEstado(a.estado)}`">{{ a.estado }}</span></td>
+              <td class="acciones solo-escritorio"><font-awesome-icon :icon="['fas', 'chevron-right']" class="flecha" /></td>
+            </tr>
+          </tbody>
+        </table>
+        <div v-if="!cargando && !resultado.length" class="a-vacio">
+          <font-awesome-icon :icon="['fas', 'inbox']" />
+          <p><b>No hay asignaciones</b> {{ busqueda || filtroEstado ? "con esos filtros." : "todavía." }}</p>
+        </div>
+      </div>
+      <div class="a-pie-tabla" v-if="!cargando">
+        Mostrando {{ resultado.length }} de {{ asignaciones.length }} asignaciones
+      </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped>
-.contenedor {
-  padding: 2rem;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #fdfdfd;
-  min-height: 100vh;
-}
-
-h2 {
-  font-size: 26px;
-  margin-bottom: 1rem;
-  color: #2c3e50;
-}
-.encabezado {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-.encabezado-izq {
-  flex: 1;
-  display: flex;
-  align-items: flex-start;
-}
-.panel-graficos {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-}
-.grafico {
-  background-color: #fff;
-  border-radius: 10px;
-  padding: 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-.kpi-card {
-  background-color: #e0e5e9;
-  padding: 1rem 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
-  text-align: center;
-  font-size: 18px;
-  color: #2c3e50;
-  min-width: 100px;
-}
-
-.kpi-card strong {
-  font-size: 28px;
-  display: block;
-  margin-top: 0.25rem;
-  color: #2c3e50;
-}
-.acciones {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  margin-left: 0.2rem;
-}
-.btn-nueva,
-.btn-buscar {
-  margin: 0.5rem 1rem 1.5rem 0;
-  padding: 0.5rem 1.2rem;
-  border-radius: 16px;
-  border: none;
-  background-color: #212f55;
-  color: #fff;
-  font-weight: 600;
-  transition: background 0.2s;
-  cursor: pointer;
-}
-
-.btn-nueva {
-  background-color: #212f55;
-  color: #fff;
-}
-.btn-buscar {
-  background-color: #ffe66d;
-  color: #222;
-  border: 1px solid #d8c200;
-}
-.tabla-contenedor {
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.09);
-}
-th,
-td {
-  text-align: center;
-  padding: 0.75rem;
-}
-th {
-  background-color: #e0e5e9;
-  font-weight: bold;
-  border-bottom: 1px solid #ddd;
-}
-td {
-  border-bottom: 1px solid #eee;
-}
-tbody tr {
-  transition: background-color 0.15s;
-  cursor: pointer;
-}
-tbody tr:hover td {
-  background-color: #eef4ff;
-}
-.estado-pill {
-  padding: 0.36em 1.1em;
-  border-radius: 17px;
-  font-size: 1rem;
-  font-weight: bold;
-  display: inline-block;
-  min-width: 88px;
-}
+.requisito { max-width: 420px; }
+.sin-salto { white-space: nowrap; }
 </style>
