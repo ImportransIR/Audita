@@ -121,6 +121,8 @@ function alternarTodos() {
 
 // ---------- Edición ----------
 const tieneContenido = (a) => [a.numero, a.titulo, a.descripcion, a.entregable, a.contenido_entregable].some(v => String(v || '').trim());
+// Criterio nuevo sin título ni texto (aunque traiga el número sugerido): no se guarda
+const nuevoVacio = (a) => !a.id && ![a.titulo, a.descripcion, a.entregable, a.contenido_entregable].some(v => String(v || '').trim());
 
 async function agregarGrupo() {
   normaForm.value.grupos.push(grupoVacio());
@@ -194,7 +196,10 @@ async function guardar() {
       codigo: normaForm.value.codigo,
       tipoId: Number(normaForm.value.tipoId),
       descripcion: normaForm.value.descripcion,
-      grupos: normaForm.value.grupos.map((g, gi) => ({
+      grupos: normaForm.value.grupos
+        .map(g => ({ ...g, articulos: g.articulos.filter(a => !nuevoVacio(a)) }))
+        .filter(g => g.id || String(g.nombre || '').trim() || g.articulos.length)
+        .map((g, gi) => ({
         id: g.id,
         nombre: g.nombre || `Grupo ${gi + 1}`,
         orden: gi + 1,
