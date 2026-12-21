@@ -52,7 +52,16 @@ import {
   faFloppyDisk,
   faCircleInfo,
   faAnglesDown,
-  faAnglesUp
+  faAnglesUp,
+  faPaperclip,
+  faImage,
+  faListUl,
+  faCircleXmark,
+  faCircleHalfStroke,
+  faBan,
+  faFlagCheckered,
+  faCloudArrowUp,
+  faEye
 } from '@fortawesome/free-solid-svg-icons'
 
 library.add(
@@ -101,6 +110,17 @@ library.add(
   faCircleInfo,
   faAnglesDown,
   faAnglesUp
+)
+library.add(
+  faPaperclip,
+  faImage,
+  faListUl,
+  faCircleXmark,
+  faCircleHalfStroke,
+  faBan,
+  faFlagCheckered,
+  faCloudArrowUp,
+  faEye
 )
 
 const app = createApp(App)
