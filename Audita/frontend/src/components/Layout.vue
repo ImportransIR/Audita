@@ -348,6 +348,12 @@ const confirmLogout = () => {
 
 .menu::-webkit-scrollbar { display: none; }
 
+/* Dentro del menú el mouse es una lupa (centro de la lente = punto de clic). */
+.lateral,
+.lateral * {
+  cursor: url("/cursor-lupa.svg") 12 12, pointer !important;
+}
+
 /* ---------- Barra superior ---------- */
 .principal {
   margin-left: var(--ancho-menu);
