@@ -46,7 +46,13 @@ import {
   faUserPlus,
   faLayerGroup,
   faEnvelope,
-  faPhone
+  faPhone,
+  faCopy,
+  faArrowLeft,
+  faFloppyDisk,
+  faCircleInfo,
+  faAnglesDown,
+  faAnglesUp
 } from '@fortawesome/free-solid-svg-icons'
 
 library.add(
@@ -88,7 +94,13 @@ library.add(
   faUserPlus,
   faLayerGroup,
   faEnvelope,
-  faPhone
+  faPhone,
+  faCopy,
+  faArrowLeft,
+  faFloppyDisk,
+  faCircleInfo,
+  faAnglesDown,
+  faAnglesUp
 )
 
 const app = createApp(App)
