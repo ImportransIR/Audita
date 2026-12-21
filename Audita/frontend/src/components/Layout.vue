@@ -371,6 +371,7 @@ const confirmLogout = () => {
 }
 .barra-titulo {
   flex: 1;
+  user-select: none;
   display: flex;
   align-items: baseline;
   gap: 0.9rem;

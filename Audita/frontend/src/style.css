@@ -67,6 +67,14 @@ body {
 #app {
   width: 100%;
   min-height: 100vh;
+  /* Sin cursor de escritura sobre texto que no se edita (p. ej. con F7 activo). */
+  caret-color: transparent;
+}
+#app input,
+#app textarea,
+#app select,
+#app [contenteditable="true"] {
+  caret-color: auto;
 }
 
 button,
