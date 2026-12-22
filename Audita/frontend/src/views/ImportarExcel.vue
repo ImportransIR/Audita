@@ -243,39 +243,57 @@ function reiniciar() {
 </script>
 
 <template>
-  <div class="importar">
-    <h2>Cargar auditoría desde Excel</h2>
-    <p class="sub">
-      Suba la lista de chequeo ya diligenciada (.xlsx) de cualquier requisito (Res. 1811, 40234, 40595…).
-      Antes de guardar verá lo que se leyó del archivo y cómo coincide con el requisito.
-    </p>
+  <div class="a-pagina importar">
+    <header class="a-cabecera">
+      <div>
+        <h2>Cargar Excel</h2>
+        <p>
+          Sube la lista de chequeo ya diligenciada (.xlsx) de cualquier requisito. Antes de guardar verás lo que se leyó
+          del archivo y cómo coincide con el requisito.
+        </p>
+      </div>
+    </header>
 
-    <div v-if="error" class="alerta alerta-error">{{ error }}</div>
+    <!-- Pasos -->
+    <ol class="pasos">
+      <li :class="{ hecho: archivo || guardada, actual: !archivo && !guardada }"><span>1</span> Subir Excel</li>
+      <li :class="{ hecho: guardada, actual: vista && !guardada }"><span>2</span> Revisar</li>
+      <li :class="{ hecho: guardada, actual: false }"><span>3</span> Guardar</li>
+    </ol>
+
+    <div v-if="error" class="nota-caja nota-roja">
+      <font-awesome-icon icon="triangle-exclamation" /> <span>{{ error }}</span>
+    </div>
 
     <!-- 3. GUARDADA -->
-    <section v-if="guardada" class="tarjeta exito">
-      <div class="exito-icono">✓</div>
+    <section v-if="guardada" class="a-tarjeta exito">
+      <div class="exito-icono"><font-awesome-icon icon="circle-check" /></div>
       <div class="exito-texto">
         <h3>Auditoría #{{ guardada.id }} guardada</h3>
-        <p>
-          Estado: <strong>{{ guardada.estado }}</strong> ·
-          Cumplimiento: <strong>{{ guardada.resumen?.cumplimiento }}%</strong> ·
-          {{ guardada.resumen?.total }} criterios
-        </p>
-        <p>Requisito: <strong>{{ guardada.normaTitulo }}</strong></p>
+        <p class="exito-requisito">{{ guardada.normaTitulo }}</p>
+        <div class="exito-cifras">
+          <span><b>{{ guardada.resumen?.cumplimiento }}%</b> cumplimiento</span>
+          <span><b>{{ guardada.resumen?.total }}</b> criterios</span>
+          <span class="a-chip" :class="guardada.estado === 'Terminado' ? 'a-chip-cumple' : 'a-chip-parcial'">{{ guardada.estado }}</span>
+        </div>
         <p v-if="guardada.criteriosAgregados" class="nota">
           Se agregaron {{ guardada.criteriosAgregados }} criterios nuevos al requisito.
         </p>
         <p v-if="guardada.estado !== 'Terminado'" class="nota">
-          Tiene criterios pendientes: complételos en la evaluación para que aparezca en Reportes.
+          Tiene criterios pendientes: complétalos en la evaluación para que aparezca en Reportes.
         </p>
       </div>
       <div class="exito-acciones">
-        <button v-if="guardada.estado === 'Terminado'" class="btn-principal" :disabled="generandoPdf" @click="descargarPdf">
+        <button v-if="guardada.estado === 'Terminado'" class="a-btn a-btn-primario" :disabled="generandoPdf" @click="descargarPdf">
+          <font-awesome-icon :icon="generandoPdf ? 'spinner' : 'file-pdf'" :spin="generandoPdf" />
           {{ generandoPdf ? "Generando informe…" : "Descargar informe PDF" }}
         </button>
-        <button class="btn-secundario" @click="router.push(`/lex/evaluacion/${guardada.id}`)">Ver la evaluación</button>
-        <button class="btn-secundario" @click="reiniciar">Cargar otro Excel</button>
+        <button class="a-btn a-btn-secundario" @click="router.push(`/lex/evaluacion/${guardada.id}`)">
+          <font-awesome-icon icon="eye" /> Ver la evaluación
+        </button>
+        <button class="a-btn a-btn-fantasma" @click="reiniciar">
+          <font-awesome-icon icon="file-arrow-up" /> Cargar otro Excel
+        </button>
       </div>
     </section>
 
@@ -283,93 +301,155 @@ function reiniciar() {
     <label
       v-if="!guardada"
       class="zona"
-      :class="{ arrastrando, cargado: !!archivo }"
+      :class="{ arrastrando, cargado: !!archivo, leyendo }"
       @dragover.prevent="arrastrando = true"
       @dragleave.prevent="arrastrando = false"
       @drop.prevent="soltar"
     >
       <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" @change="elegir" hidden />
-      <span v-if="leyendo" class="zona-titulo">Leyendo el Excel…</span>
-      <template v-else-if="archivo">
-        <span class="zona-titulo">📄 {{ archivo.name }}</span>
-        <span class="zona-ayuda">Haga clic o arrastre otro archivo para cambiarlo</span>
-      </template>
-      <template v-else>
-        <span class="zona-titulo">Arrastre aquí el Excel o haga clic para elegirlo</span>
-        <span class="zona-ayuda">Lista de chequeo de cualquier requisito · formato .xlsx</span>
-      </template>
+      <span class="zona-icono">
+        <font-awesome-icon :icon="leyendo ? 'spinner' : archivo ? 'circle-check' : 'file-arrow-up'" :spin="leyendo" />
+      </span>
+      <span v-if="leyendo" class="zona-texto">
+        <strong>Leyendo el Excel…</strong>
+        <small>Esto tarda unos segundos</small>
+      </span>
+      <span v-else-if="archivo" class="zona-texto">
+        <strong>{{ archivo.name }}</strong>
+        <small>Haz clic o arrastra otro archivo para cambiarlo</small>
+      </span>
+      <span v-else class="zona-texto">
+        <strong>Arrastra aquí el Excel o haz clic para elegirlo</strong>
+        <small>Lista de chequeo de cualquier requisito · formato .xlsx</small>
+      </span>
     </label>
 
     <!-- 2. VISTA PREVIA -->
-    <template v-if="vista && !guardada">
-      <section class="tarjeta">
-        <h3>Datos de la auditoría</h3>
-        <div class="datos">
-          <div><span>Código</span>{{ enc.codigo || "—" }}</div>
-          <div><span>Fecha</span>{{ fechaTexto }}</div>
-          <div class="ancho"><span>Sede</span>{{ enc.sede || "—" }}</div>
-          <div><span>Titular de la licencia</span>{{ enc.titular || "—" }}</div>
-          <div><span>Categoría</span>{{ enc.categoria || "—" }}</div>
-          <div><span>Proceso / área</span>{{ enc.proceso || "—" }}</div>
-          <div><span>Encargado de protección radiológica</span>{{ enc.encargadoPR || "—" }}</div>
-          <div class="ancho"><span>Auditor(es)</span>{{ auditores }}</div>
-        </div>
-      </section>
+    <div v-if="vista && !guardada" class="rejilla">
+      <div class="columna">
+        <section class="a-tarjeta bloque">
+          <h3 class="bloque-titulo">Datos de la auditoría</h3>
+          <dl class="datos">
+            <div><dt>Código</dt><dd>{{ enc.codigo || "—" }}</dd></div>
+            <div><dt>Fecha</dt><dd>{{ fechaTexto }}</dd></div>
+            <div class="ancho"><dt>Sede</dt><dd>{{ enc.sede || "—" }}</dd></div>
+            <div><dt>Titular de la licencia</dt><dd>{{ enc.titular || "—" }}</dd></div>
+            <div><dt>Categoría</dt><dd>{{ enc.categoria || "—" }}</dd></div>
+            <div><dt>Proceso / área</dt><dd>{{ enc.proceso || "—" }}</dd></div>
+            <div><dt>Encargado de protección radiológica</dt><dd>{{ enc.encargadoPR || "—" }}</dd></div>
+            <div class="ancho"><dt>Auditor(es)</dt><dd>{{ auditores }}</dd></div>
+          </dl>
+        </section>
 
-      <section class="tarjeta">
-        <h3>Resultados</h3>
-        <div class="chips">
-          <div class="chip r-cumple"><b>{{ res.CUMPLE }}</b>Cumple</div>
-          <div class="chip r-parcial"><b>{{ res.PARCIAL }}</b>Parcial</div>
-          <div class="chip r-nocumple"><b>{{ res.NO_CUMPLE }}</b>No cumple</div>
-          <div class="chip r-noaplica"><b>{{ res.NO_APLICA }}</b>No aplica</div>
-          <div v-if="res.PENDIENTE" class="chip r-pendiente"><b>{{ res.PENDIENTE }}</b>Pendiente</div>
-          <div class="chip total"><b>{{ res.cumplimiento }}%</b>Cumplimiento</div>
-        </div>
-        <p class="nota">Parcial cuenta la mitad; "No aplica" no entra en el cálculo.</p>
-      </section>
+        <section class="a-tarjeta bloque">
+          <div class="resultados-cabeza">
+            <h3 class="bloque-titulo">Resultados</h3>
+            <div class="cumplimiento"><b>{{ res.cumplimiento }}%</b> cumplimiento</div>
+          </div>
+          <div class="barra-res" v-if="vista.criterios.length">
+            <span class="cumple" :style="{ flex: res.CUMPLE || 0 }"></span>
+            <span class="parcial" :style="{ flex: res.PARCIAL || 0 }"></span>
+            <span class="nocumple" :style="{ flex: res.NO_CUMPLE || 0 }"></span>
+            <span class="noaplica" :style="{ flex: res.NO_APLICA || 0 }"></span>
+            <span class="pendiente" :style="{ flex: res.PENDIENTE || 0 }"></span>
+          </div>
+          <ul class="cifras">
+            <li><i class="cumple"></i><b>{{ res.CUMPLE }}</b> Cumple</li>
+            <li><i class="parcial"></i><b>{{ res.PARCIAL }}</b> Parcial</li>
+            <li><i class="nocumple"></i><b>{{ res.NO_CUMPLE }}</b> No cumple</li>
+            <li><i class="noaplica"></i><b>{{ res.NO_APLICA }}</b> No aplica</li>
+            <li v-if="res.PENDIENTE"><i class="pendiente"></i><b>{{ res.PENDIENTE }}</b> Pendiente</li>
+          </ul>
+          <p class="nota">Parcial cuenta la mitad; «No aplica» no entra en el cálculo.</p>
+        </section>
 
-      <div v-for="(a, i) in vista.advertencias" :key="'a' + i" class="alerta alerta-aviso">⚠ {{ a }}</div>
-      <div v-if="hayDuplicado" class="alerta alerta-error">
-        Ya existe una auditoría con el código <strong>{{ enc.codigo }}</strong>
-        (#{{ vista.duplicadas.map((d) => d.id).join(", #") }}). Si guarda, quedará repetida.
-        <label class="check"><input type="checkbox" v-model="permitirDuplicado" /> Guardarla de todas formas</label>
+        <div v-for="(a, i) in vista.advertencias" :key="'a' + i" class="nota-caja nota-amarilla">
+          <font-awesome-icon icon="triangle-exclamation" /> <span>{{ a }}</span>
+        </div>
+
+        <section class="a-tarjeta bloque">
+          <div class="tabla-cabecera">
+            <h3 class="bloque-titulo">Criterios <small>{{ vista.criterios.length }}</small></h3>
+            <div class="a-buscador">
+              <font-awesome-icon icon="magnifying-glass" />
+              <input v-model="filtro" type="search" placeholder="Buscar en criterios u observaciones…" aria-label="Buscar criterios" />
+            </div>
+          </div>
+          <div class="criterios">
+            <template v-for="cap in capitulos" :key="cap.nombre">
+              <h4 class="capitulo">{{ cap.nombre }}</h4>
+              <article v-for="c in cap.items" :key="c.id" class="criterio">
+                <span class="crit-id">{{ c.id }}</span>
+                <div class="crit-cuerpo">
+                  <div class="crit-cabeza">
+                    <div>
+                      <div class="comp">{{ c.componente }}</div>
+                      <div class="preg">{{ c.pregunta }}</div>
+                      <div v-if="c.referencia" class="ref">{{ c.referencia }}</div>
+                    </div>
+                    <span class="badge" :class="RESULTADOS[c.resultado || 'PENDIENTE'].clase">{{ RESULTADOS[c.resultado || 'PENDIENTE'].texto }}</span>
+                  </div>
+                  <div v-if="c.hallazgo" class="hallazgo">
+                    <div :class="{ recortado: !abiertos.has(c.id) }">{{ c.hallazgo }}</div>
+                    <button v-if="c.hallazgo.length > 220" class="ver-mas" @click="alternar(c.id)">
+                      {{ abiertos.has(c.id) ? "Ver menos" : "Ver más" }}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </template>
+            <p v-if="!capitulos.length" class="vacio">Ningún criterio coincide con la búsqueda.</p>
+          </div>
+        </section>
       </div>
 
-      <section class="tarjeta guardar">
-        <h3>Guardar en Audita</h3>
-        <div class="form-row">
-          <label>Requisito</label>
-          <select v-model="normaId" class="input-form" @change="cambiarNorma">
-            <option value="">Seleccione…</option>
+      <!-- Panel para guardar -->
+      <aside class="a-tarjeta panel">
+        <h3 class="bloque-titulo">Guardar en Audita</h3>
+
+        <div v-if="hayDuplicado" class="nota-caja nota-roja">
+          <font-awesome-icon icon="triangle-exclamation" />
+          <span>
+            Ya existe una auditoría con el código <strong>{{ enc.codigo }}</strong>
+            (#{{ vista.duplicadas.map((d) => d.id).join(", #") }}). Si guardas, quedará repetida.
+            <label class="check"><input type="checkbox" v-model="permitirDuplicado" /> Guardarla de todas formas</label>
+          </span>
+        </div>
+
+        <div class="a-campo">
+          <label for="i-req">Requisito</label>
+          <select id="i-req" v-model="normaId" @change="cambiarNorma">
+            <option value="">Selecciona…</option>
             <option v-for="n in normas" :key="n.id" :value="n.id">
               {{ n.titulo }} ({{ n.codigo }}) · {{ n.criterios ? n.criterios + " criterios" : "vacío" }}{{ n.id === vista.sugerida ? " · sugerido" : "" }}
             </option>
-            <option value="nueva">➕ Crear requisito nuevo con este Excel</option>
+            <option value="nueva">+ Crear requisito nuevo con este Excel</option>
           </select>
         </div>
 
         <div v-if="esNueva" class="nueva">
-          <div class="form-row"><label>Título</label><input v-model="nuevaTitulo" class="input-form" /></div>
-          <div class="form-row"><label>Código</label><input v-model="nuevaCodigo" class="input-form" /></div>
-          <div class="form-row">
-            <label>Tipo</label>
-            <select v-model="nuevaTipoId" class="input-form">
-              <option value="">Seleccione…</option>
+          <div class="a-campo"><label for="i-ntit">Título</label><input id="i-ntit" v-model="nuevaTitulo" /></div>
+          <div class="a-campo"><label for="i-ncod">Código</label><input id="i-ncod" v-model="nuevaCodigo" /></div>
+          <div class="a-campo">
+            <label for="i-ntipo">Tipo</label>
+            <select id="i-ntipo" v-model="nuevaTipoId">
+              <option value="">Selecciona…</option>
               <option v-for="t in tipos" :key="t.id" :value="t.id">{{ t.nombre }}</option>
             </select>
           </div>
           <p class="nota">Se creará el requisito con los {{ vista.criterios.length }} criterios del Excel.</p>
         </div>
 
-        <div v-else-if="cruzando" class="cruce">Comparando con el requisito…</div>
+        <div v-else-if="cruzando" class="cruce"><font-awesome-icon icon="spinner" spin /> Comparando con el requisito…</div>
         <div v-else-if="cruce" class="cruce">
           <template v-if="cruce.criteriosRequisito === 0">
             El requisito <strong>{{ normaElegida?.titulo }}</strong> está vacío: se llenará con los
             <strong>{{ vista.criterios.length }}</strong> criterios del Excel.
           </template>
           <template v-else>
-            <div><strong>{{ cruce.coinciden }}</strong> de {{ vista.criterios.length }} criterios del Excel coinciden con el requisito (por su número).</div>
+            <div class="cruce-cifra">
+              <b>{{ cruce.coinciden }}</b> de {{ vista.criterios.length }} criterios del Excel coinciden con el requisito (por su número).
+            </div>
             <div v-if="cruce.nuevos.length" class="cruce-linea">
               <strong>{{ cruce.nuevos.length }}</strong> no existen en el requisito: {{ listaCorta(cruce.nuevos) }}.
               <label class="check"><input type="checkbox" v-model="agregarNuevos" /> Agregarlos al requisito</label>
@@ -378,177 +458,221 @@ function reiniciar() {
               <strong>{{ cruce.faltantes.length }}</strong> criterios del requisito no vienen en el Excel y no se incluirán: {{ listaCorta(cruce.faltantes) }}.
             </div>
             <div v-if="cruce.textoDistinto?.length" class="cruce-alerta">
-              ⚠ {{ cruce.textoDistinto.length }} {{ cruce.textoDistinto.length === 1 ? "criterio tiene" : "criterios tienen" }} el mismo número pero otra pregunta
+              <font-awesome-icon icon="triangle-exclamation" />
+              {{ cruce.textoDistinto.length }} {{ cruce.textoDistinto.length === 1 ? "criterio tiene" : "criterios tienen" }} el mismo número pero otra pregunta
               ({{ listaCorta(cruce.textoDistinto) }}): sus resultados quedarían en criterios que no corresponden.
-              Revise que sea el requisito correcto o cree uno nuevo.
+              Revisa que sea el requisito correcto o crea uno nuevo.
             </div>
             <div v-if="cruce.coinciden === 0" class="cruce-alerta">
+              <font-awesome-icon icon="triangle-exclamation" />
               Ningún número coincide: probablemente no es el requisito correcto.
             </div>
           </template>
-          <div class="nota">La auditoría tendrá {{ incluidos }} criterios.</div>
+          <div class="nota">La auditoría tendrá <strong>{{ incluidos }}</strong> criterios.</div>
         </div>
 
-        <div class="form-row">
-          <label>Cliente</label>
-          <select v-model="clienteId" class="input-form">
-            <option value="">Seleccione…</option>
+        <div class="a-campo">
+          <label for="i-cli">Cliente</label>
+          <select id="i-cli" v-model="clienteId">
+            <option value="">Selecciona…</option>
             <option v-for="c in clientes" :key="c.id" :value="c.id">{{ c.nombre }}</option>
           </select>
         </div>
-        <div class="form-row">
-          <label>Evaluador</label>
-          <select v-model="evaluadorId" class="input-form">
-            <option value="">Seleccione…</option>
+        <div class="a-campo">
+          <label for="i-eva">Evaluador</label>
+          <select id="i-eva" v-model="evaluadorId">
+            <option value="">Selecciona…</option>
             <option v-for="e in evaluadores" :key="e.id" :value="e.id">{{ e.nombre }}</option>
           </select>
         </div>
+
         <div class="acciones">
-          <button class="btn-secundario" @click="reiniciar">Cancelar</button>
-          <button class="btn-principal" :disabled="!puedeGuardar" @click="guardar">
+          <button class="a-btn a-btn-primario guardar" :disabled="!puedeGuardar" @click="guardar">
+            <font-awesome-icon :icon="guardando ? 'spinner' : 'floppy-disk'" :spin="guardando" />
             {{ guardando ? "Guardando…" : "Guardar auditoría" }}
           </button>
+          <button class="a-btn a-btn-fantasma" @click="reiniciar">Cancelar</button>
         </div>
-      </section>
-      <section class="tarjeta">
-        <div class="tabla-cabecera">
-          <h3>Criterios ({{ vista.criterios.length }})</h3>
-          <input v-model="filtro" class="input-form buscar" placeholder="Buscar en criterios u observaciones…" />
-        </div>
-        <table class="tabla">
-          <thead>
-            <tr><th>ID</th><th>Criterio</th><th>Resultado</th><th>Hallazgo / observaciones</th></tr>
-          </thead>
-          <tbody>
-            <template v-for="cap in capitulos" :key="cap.nombre">
-              <tr class="capitulo"><td colspan="4">{{ cap.nombre }}</td></tr>
-              <tr v-for="c in cap.items" :key="c.id">
-                <td class="id">{{ c.id }}</td>
-                <td>
-                  <div class="comp">{{ c.componente }}</div>
-                  <div class="preg">{{ c.pregunta }}</div>
-                  <div v-if="c.referencia" class="ref">{{ c.referencia }}</div>
-                </td>
-                <td><span class="badge" :class="RESULTADOS[c.resultado || 'PENDIENTE'].clase">{{ RESULTADOS[c.resultado || 'PENDIENTE'].texto }}</span></td>
-                <td class="hallazgo">
-                  <div :class="{ recortado: !abiertos.has(c.id) }">{{ c.hallazgo || "—" }}</div>
-                  <button v-if="c.hallazgo && c.hallazgo.length > 220" class="ver-mas" @click="alternar(c.id)">
-                    {{ abiertos.has(c.id) ? "Ver menos" : "Ver más" }}
-                  </button>
-                </td>
-              </tr>
-            </template>
-            <tr v-if="!capitulos.length"><td colspan="4" class="vacio">Ningún criterio coincide con la búsqueda.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-    </template>
+        <p v-if="!puedeGuardar && !guardando" class="nota falta-texto">
+          <template v-if="!normaId">Elige el requisito, el cliente y el evaluador para guardar.</template>
+          <template v-else-if="!clienteId || !evaluadorId">Elige el cliente y el evaluador para guardar.</template>
+          <template v-else-if="hayDuplicado && !permitirDuplicado">Marca «Guardarla de todas formas» para continuar.</template>
+        </p>
+      </aside>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.importar {
-  max-width: 1100px;
-  margin: 0 auto;
-  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  color: #2c3e50;
+.importar { max-width: 1280px; }
+.a-cabecera p { max-width: 760px; }
+
+/* Pasos */
+.pasos { list-style: none; display: flex; gap: 0.5rem; margin: 0 0 1.1rem; padding: 0; flex-wrap: wrap; }
+.pasos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texto-3);
 }
-h2 { margin: 0.5rem 0 0.3rem; font-size: 2.1rem; color: #233c7a; }
-h3 { margin: 0 0 0.9rem; color: #233c7a; font-size: 1.2rem; }
-.sub { margin: 0 0 1.4rem; color: #5b6b82; }
-.tarjeta {
-  background: #fff;
-  border-radius: 16px;
-  padding: 1.5rem 1.8rem;
-  box-shadow: 0 2px 13px rgba(44, 62, 80, 0.1);
-  margin-bottom: 1.2rem;
+.pasos li span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  background: var(--pendiente-suave);
+  color: var(--texto-2);
 }
+.pasos li.actual { border-color: var(--azul-500); color: var(--azul-600); }
+.pasos li.actual span { background: var(--azul-600); color: #fff; }
+.pasos li.hecho { color: #11743a; border-color: #bbe5c9; background: #f3fbf6; }
+.pasos li.hecho span { background: var(--cumple); color: #fff; }
+
+/* Avisos */
+.nota-caja { display: flex; gap: 0.55rem; align-items: flex-start; padding: 0.8rem 1rem; margin-bottom: 1rem; border-radius: 12px; font-size: 0.9rem; line-height: 1.45; }
+.nota-caja > svg { margin-top: 0.15rem; flex: none; }
+.nota-roja { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.nota-amarilla { background: var(--parcial-suave); color: #8a4b05; border: 1px solid #f6d9a8; }
+.nota { color: var(--texto-3); font-size: 0.86rem; margin: 0.7rem 0 0; line-height: 1.45; }
+.check { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; font-weight: 600; cursor: pointer; }
+
+/* Zona de carga */
 .zona {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 2.2rem 1rem;
-  border: 2px dashed #9fb4e0;
-  border-radius: 16px;
-  background: #f8fbff;
-  cursor: pointer;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.8rem 1.2rem;
   margin-bottom: 1.2rem;
-  transition: background 0.15s, border-color 0.15s;
+  border: 2px dashed var(--borde-fuerte);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.zona:hover, .zona.arrastrando { background: #eef4ff; border-color: #4469c8; }
-.zona.cargado { border-style: solid; }
-.zona-titulo { font-size: 1.15rem; font-weight: 600; color: #233c7a; }
-.zona-ayuda { color: #6b7a90; font-size: 0.95rem; }
-.datos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem 1.6rem; }
-.datos div { white-space: pre-line; }
-.datos .ancho { grid-column: span 2; }
-.datos span { display: block; font-size: 0.8rem; font-weight: 600; color: #6b7a90; text-transform: uppercase; letter-spacing: 0.02em; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-.chip { min-width: 110px; padding: 0.7rem 1rem; border-radius: 12px; text-align: center; font-size: 0.95rem; }
-.chip b { display: block; font-size: 1.6rem; }
-.chip.total { background: #233c7a; color: #fff; }
-.r-cumple { background: #e5f6e8; color: #1e7b34; }
-.r-parcial { background: #fff4dd; color: #9a6400; }
-.r-nocumple { background: #fde8e6; color: #b0281a; }
-.r-noaplica { background: #eef0f3; color: #556070; }
-.r-pendiente { background: #e9eefc; color: #3651a0; }
-.nota { color: #6b7a90; font-size: 0.9rem; margin: 0.8rem 0 0; }
-.alerta { border-radius: 12px; padding: 0.8rem 1.1rem; margin-bottom: 1rem; }
-.alerta-error { background: #fde8e6; color: #8e2216; }
-.alerta-aviso { background: #fff4dd; color: #7a5200; }
-.cruce { background: #f3f7ff; border-radius: 12px; padding: 0.8rem 1.1rem; margin: -0.2rem 0 1rem; color: #2c3e50; }
-.cruce .nota { margin-top: 0.5rem; }
-.cruce-linea { margin-top: 0.4rem; }
-.cruce-alerta { margin-top: 0.5rem; color: #8e2216; font-weight: 600; }
-.nueva { border-left: 3px solid #9fb4e0; padding-left: 1rem; margin-bottom: 1rem; }
-.check { display: block; margin-top: 0.5rem; font-weight: 600; cursor: pointer; }
-.tabla-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
-.tabla-cabecera h3 { margin: 0; }
-.buscar { max-width: 360px; }
-.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-.tabla th { text-align: left; background: #eaf1ff; color: #233c7a; padding: 0.55rem 0.6rem; position: sticky; top: 0; }
-.tabla td { border-top: 1px solid #e6ebf3; padding: 0.6rem; vertical-align: top; }
-.tabla .capitulo td { background: #f6f8fb; font-weight: 700; color: #233c7a; }
-.tabla .id { font-weight: 700; width: 42px; }
-.comp { font-weight: 600; }
-.preg { color: #44546a; margin-top: 0.2rem; }
-.ref { color: #6b7a90; font-style: italic; font-size: 0.85rem; margin-top: 0.25rem; }
-.hallazgo { white-space: pre-line; color: #44546a; width: 46%; }
+.zona:hover, .zona.arrastrando { background: #f2f9ee; border-color: #1d7a3e; }
+.zona.cargado { border-style: solid; border-color: #bbe5c9; background: #f7fcf8; padding: 1rem 1.2rem; justify-content: flex-start; }
+.zona-icono {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  color: #fff;
+  background: #1d7a3e; /* verde Excel */
+  box-shadow: 0 6px 16px rgba(29, 122, 62, 0.25);
+}
+.zona.cargado .zona-icono { width: 42px; height: 42px; font-size: 1.15rem; }
+.zona-texto { display: grid; gap: 0.2rem; min-width: 0; }
+.zona-texto strong { font-size: 1.05rem; color: var(--texto); overflow-wrap: anywhere; }
+.zona-texto small { color: var(--texto-3); font-size: 0.86rem; }
+
+/* Rejilla */
+.rejilla { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.25rem; align-items: start; }
+.columna { min-width: 0; }
+.bloque { padding: 1.2rem 1.4rem 1.35rem; margin-bottom: 1.1rem; }
+.bloque-titulo { margin: 0 0 0.9rem; font-family: var(--fuente-titulos); font-size: 1.05rem; font-weight: 600; color: var(--texto); }
+.bloque-titulo small { margin-left: 0.35rem; font-family: var(--fuente); font-size: 0.82rem; font-weight: 600; color: var(--texto-3); }
+
+.datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1.6rem; margin: 0; }
+.datos .ancho { grid-column: 1 / -1; }
+.datos dt { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-3); }
+.datos dd { margin: 0.15rem 0 0; color: var(--texto); white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Resultados */
+.resultados-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.cumplimiento { color: var(--texto-2); font-size: 0.9rem; }
+.cumplimiento b { font-family: var(--fuente-titulos); font-size: 1.6rem; color: var(--azul-700); margin-right: 0.2rem; }
+.barra-res { display: flex; gap: 2px; height: 12px; border-radius: 999px; overflow: hidden; background: var(--pendiente-suave); margin: 0.2rem 0 0.9rem; }
+.cifras { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cifras li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem; border-radius: 10px; background: #f6f8fd; font-size: 0.88rem; color: var(--texto-2); }
+.cifras b { font-size: 1.05rem; color: var(--texto); }
+.cifras i { width: 10px; height: 10px; border-radius: 50%; }
+.cumple { background: var(--cumple); }
+.parcial { background: var(--parcial); }
+.nocumple { background: var(--nocumple); }
+.noaplica { background: #64748b; }
+.pendiente { background: var(--azul-500); }
+
+/* Criterios */
+.tabla-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.tabla-cabecera .bloque-titulo { margin: 0; }
+.tabla-cabecera .a-buscador { width: 320px; max-width: 100%; }
+.capitulo {
+  margin: 1rem 0 0.2rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f8faff, #f1f5fc);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--azul-600);
+}
+.criterio { display: flex; gap: 0.8rem; padding: 0.85rem 0.2rem; border-bottom: 1px dashed var(--borde); }
+.criterio:last-child { border-bottom: none; }
+.crit-id { flex: none; min-width: 2.4rem; font-weight: 700; color: var(--azul-600); font-variant-numeric: tabular-nums; }
+.crit-cuerpo { flex: 1; min-width: 0; }
+.crit-cabeza { display: flex; justify-content: space-between; gap: 0.8rem; align-items: flex-start; }
+.comp { font-weight: 600; color: var(--texto); }
+.preg { color: var(--texto-2); margin-top: 0.2rem; line-height: 1.5; }
+.ref { color: var(--texto-3); font-style: italic; font-size: 0.84rem; margin-top: 0.25rem; }
+.hallazgo { margin-top: 0.55rem; padding: 0.6rem 0.8rem; border-radius: 8px; background: #fafbfe; border-left: 3px solid var(--borde-fuerte); color: var(--texto-2); font-size: 0.9rem; line-height: 1.5; white-space: pre-line; }
 .recortado { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-.ver-mas { background: none; color: #4469c8; padding: 0.2rem 0; font-size: 0.85rem; font-weight: 600; }
-.badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; white-space: nowrap; }
-.vacio { text-align: center; color: #6b7a90; }
-.form-row { display: flex; align-items: center; gap: 16px; margin-bottom: 1rem; }
-.form-row label { width: 110px; font-weight: 600; }
-.input-form {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  text-overflow: ellipsis;
-  padding: 0.6rem 1rem;
-  border-radius: 10px;
-  border: 1.5px solid #bfcbe7;
-  background: #f8fbff;
-  color: #233c7a;
-  font-size: 1rem;
-  font-family: inherit;
+.ver-mas { margin-top: 0.3rem; padding: 0; border: none; background: none; font: inherit; font-size: 0.84rem; font-weight: 600; color: var(--azul-500); cursor: pointer; }
+.badge { flex: none; display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+.r-cumple { background: var(--cumple-suave); color: #11743a; }
+.r-parcial { background: var(--parcial-suave); color: #9a5405; }
+.r-nocumple { background: var(--nocumple-suave); color: #a51d1d; }
+.r-noaplica { background: #eef0f3; color: #4a5568; }
+.r-pendiente { background: var(--azul-100); color: var(--azul-600); }
+.vacio { text-align: center; color: var(--texto-3); margin: 1rem 0; }
+
+/* Panel */
+.panel { position: sticky; top: 84px; padding: 1.2rem 1.3rem 1.3rem; display: grid; gap: 0.9rem; }
+.panel .bloque-titulo { margin: 0; }
+.nueva { display: grid; gap: 0.75rem; padding-left: 0.9rem; border-left: 3px solid var(--azul-100); }
+.nueva .nota { margin: 0; }
+.cruce { padding: 0.8rem 0.95rem; border-radius: 12px; background: #f3f6fd; color: var(--texto); font-size: 0.88rem; line-height: 1.5; }
+.cruce-cifra b { font-size: 1.05rem; color: var(--azul-700); }
+.cruce-linea { margin-top: 0.5rem; }
+.cruce-alerta { margin-top: 0.55rem; color: #991b1b; font-weight: 600; }
+.cruce .nota { margin-top: 0.55rem; }
+.acciones { display: grid; gap: 0.4rem; margin-top: 0.2rem; }
+.guardar { justify-content: center; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.guardar:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.falta-texto { margin: 0; text-align: center; }
+
+/* Éxito */
+.exito { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; padding: 1.4rem 1.6rem; border: 1px solid #bbe5c9; }
+.exito-icono { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; color: #fff; background: var(--cumple); box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28); }
+.exito-texto { flex: 1; min-width: 240px; }
+.exito-texto h3 { margin: 0; font-family: var(--fuente-titulos); font-size: 1.2rem; color: var(--texto); }
+.exito-requisito { margin: 0.2rem 0 0.5rem; color: var(--texto-2); }
+.exito-cifras { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; color: var(--texto-2); font-size: 0.9rem; }
+.exito-cifras b { font-size: 1.1rem; color: var(--texto); }
+.exito-acciones { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+@media (max-width: 1060px) {
+  .rejilla { grid-template-columns: minmax(0, 1fr); }
+  .panel { position: static; order: -1; }
 }
-.acciones, .exito-acciones { display: flex; justify-content: flex-end; gap: 0.8rem; flex-wrap: wrap; }
-button { border: none; border-radius: 9px; padding: 0.6rem 1.6rem; font-size: 1rem; cursor: pointer; font-family: inherit; }
-.btn-principal { background: #8dc63f; color: #fff; font-weight: 600; }
-.btn-secundario { background: #e9eefc; color: #233c7a; }
-button[disabled] { background: #b4b4b4; color: #fff; cursor: not-allowed; }
-.exito { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
-.exito-icono { width: 54px; height: 54px; border-radius: 50%; background: #8dc63f; color: #fff; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; }
-.exito-texto { flex: 1; min-width: 260px; }
-.exito-texto h3 { margin-bottom: 0.3rem; }
-.exito-texto p { margin: 0.2rem 0; }
-@media (max-width: 760px) {
-  .datos { grid-template-columns: 1fr; }
-  .datos .ancho { grid-column: span 1; }
-  .tabla-cabecera { flex-direction: column; align-items: stretch; }
-  .buscar { max-width: none; }
+@media (max-width: 700px) {
+  .datos { grid-template-columns: minmax(0, 1fr); }
+  .tabla-cabecera .a-buscador { width: 100%; }
+  .crit-cabeza { flex-direction: column-reverse; gap: 0.4rem; }
+  .zona { flex-direction: column; text-align: center; }
+  .zona.cargado { flex-direction: row; text-align: left; }
+  .exito-acciones, .exito-acciones .a-btn { width: 100%; justify-content: center; }
 }
 </style>

@@ -403,18 +403,45 @@ textarea {
   .a-tabla tbody tr:last-child { border-bottom: none; }
   .a-tabla td { padding: 0.2rem 0; border: none; text-align: left !important; }
   .a-tabla tbody tr:hover td { background: transparent; }
+  /* Etiqueta a la izquierda y valor a la derecha: tarjetas más cortas */
+  .a-tabla td[data-etiqueta] {
+    display: flow-root; /* la fila crece si la etiqueta ocupa dos renglones */
+    padding: 0.3rem 0 0.3rem 104px;
+  }
+  .a-tabla td, .a-tabla td * { overflow-wrap: anywhere; }
+  .a-tabla td span:not(.a-chip) { white-space: normal; }
   .a-tabla td[data-etiqueta]::before {
     content: attr(data-etiqueta);
-    display: block;
-    font-size: 0.7rem;
+    float: left;
+    margin: 0.2rem 0 0 -104px;
+    width: 92px;
+    line-height: 1.25;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--texto-3);
-    margin-top: 0.35rem;
   }
   .a-tabla td.solo-escritorio { display: none; }
   .a-tabla .acciones { padding-top: 0.6rem; }
+  /* Filtros de segmentos: se deslizan de lado en vez de partirse */
+  .a-segmentos {
+    display: flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .a-segmentos::-webkit-scrollbar { display: none; }
+  .a-segmentos button { flex: none; }
+}
+
+/* Pantallas táctiles: botones con tamaño cómodo para el dedo */
+@media (pointer: coarse) {
+  .a-btn { min-height: 40px; }
+  .a-btn-icono { min-width: 40px; min-height: 40px; }
+  .a-segmentos button { min-height: 36px; }
+  .a-buscador input, .a-campo input, .a-campo select { min-height: 42px; }
 }
 
 /* ---------- Ventana emergente y formularios ---------- */
