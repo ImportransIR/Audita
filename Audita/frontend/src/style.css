@@ -422,8 +422,16 @@ textarea {
     text-transform: uppercase;
     color: var(--texto-3);
   }
+  /* El primer dato (el nombre) va arriba, sin etiqueta: se entiende solo */
+  .a-tabla td[data-etiqueta]:first-child {
+    padding: 0 0 0.45rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .a-tabla td[data-etiqueta]:first-child::before { display: none; }
+  .a-tabla tr { padding: 0.95rem 1.1rem; }
   .a-tabla td.solo-escritorio { display: none; }
-  .a-tabla .acciones { padding-top: 0.6rem; }
+  .a-tabla .acciones { padding-top: 0.7rem; display: flex; justify-content: flex-end; gap: 0.5rem; }
   /* Filtros de segmentos: se deslizan de lado en vez de partirse */
   .a-segmentos {
     display: flex;

@@ -137,6 +137,31 @@ async function irAEvaluacion(id) {
             </tr>
           </tbody>
         </table>
+        <!-- Celular: tarjetas compactas -->
+        <ul class="fichas">
+          <template v-if="cargando">
+            <li v-for="i in 5" :key="'e' + i" class="ficha-esqueleto"><div class="a-esqueleto" style="height: 58px"></div></li>
+          </template>
+          <template v-else>
+          <li v-for="a in resultado" :key="'f' + a.id">
+            <button class="ficha" @click="irAEvaluacion(a.id)">
+              <span class="ficha-inicial" :class="claseEstado(a.estado)">{{ (a.cliente || "?").charAt(0).toUpperCase() }}</span>
+              <span class="ficha-cuerpo">
+                <span class="ficha-arriba">
+                  <strong>{{ a.cliente }}</strong>
+                  <span :class="`a-chip a-chip-${claseEstado(a.estado)}`">{{ a.estado }}</span>
+                </span>
+                <span class="ficha-req">{{ a.norma }}</span>
+                <span class="ficha-meta">
+                  <span><font-awesome-icon :icon="['fas', 'user']" /> {{ a.evaluador || "Sin evaluador" }}</span>
+                  <span><font-awesome-icon :icon="['fas', 'calendar-days']" /> {{ fecha(a.fecha) }}</span>
+                </span>
+              </span>
+              <font-awesome-icon :icon="['fas', 'chevron-right']" class="ficha-flecha" />
+            </button>
+          </li>
+          </template>
+        </ul>
         <div v-if="!cargando && !resultado.length" class="a-vacio">
           <font-awesome-icon :icon="['fas', 'inbox']" />
           <p><b>No hay asignaciones</b> {{ busqueda || filtroEstado ? "con esos filtros." : "todavía." }}</p>
@@ -146,10 +171,103 @@ async function irAEvaluacion(id) {
         Mostrando {{ resultado.length }} de {{ asignaciones.length }} asignaciones
       </div>
     </div>
+
+    <button class="fab" @click="router.push('/lex/asignaciones/nueva')" aria-label="Nueva asignación">
+      <font-awesome-icon :icon="['fas', 'plus']" />
+    </button>
   </section>
 </template>
 
 <style scoped>
 .requisito { max-width: 420px; }
 .sin-salto { white-space: nowrap; }
+.fichas, .fab { display: none; }
+
+@media (max-width: 760px) {
+  .a-cabecera-acciones { display: none; }
+  .a-cabecera p { display: none; }
+  .a-tabla { display: none; }
+  .fichas { display: block; list-style: none; margin: 0; padding: 0.3rem 0.5rem; }
+  .ficha-esqueleto { padding: 0.4rem 0.5rem; }
+  .ficha {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 0.6rem;
+    border: none;
+    border-bottom: 1px solid var(--borde);
+    background: none;
+    text-align: left;
+    font: inherit;
+    color: var(--texto);
+    cursor: pointer;
+    border-radius: 12px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease;
+  }
+  .fichas li:last-child .ficha { border-bottom: none; }
+  .ficha:active { background: var(--azul-100, #eef3fc); }
+  .ficha-inicial {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--pendiente);
+    background: var(--pendiente-suave);
+  }
+  .ficha-inicial.cumple { color: var(--cumple); background: var(--cumple-suave); }
+  .ficha-inicial.proceso { color: var(--azul-500, #2f5bb7); background: var(--azul-100, #eef3fc); }
+  .ficha-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.18rem; }
+  .ficha-arriba { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .ficha-arriba strong {
+    font-size: 0.98rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ficha-arriba .a-chip { flex: none; font-size: 0.7rem; }
+  .ficha-req {
+    font-size: 0.86rem;
+    color: var(--texto-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ficha-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.9rem;
+    font-size: 0.76rem;
+    color: var(--texto-3);
+  }
+  .ficha-meta svg { font-size: 0.7rem; margin-right: 0.15rem; opacity: 0.8; }
+  .ficha-flecha { flex: none; font-size: 0.8rem; color: var(--borde-fuerte); }
+
+  .fab {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    right: 1.1rem;
+    bottom: calc(64px + env(safe-area-inset-bottom) + 1rem);
+    z-index: 100;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 18px;
+    background: var(--azul-900);
+    color: var(--lima);
+    font-size: 1.35rem;
+    box-shadow: 0 10px 24px rgba(10, 22, 48, 0.32);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+  .fab:active { transform: scale(0.92); }
+}
 </style>

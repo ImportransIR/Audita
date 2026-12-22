@@ -58,6 +58,21 @@ const fechaTexto = new Intl.DateTimeFormat("es-CO", {
 }).format(new Date());
 const fechaHoy = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
 
+// Celular: barra de navegación abajo, como en una app.
+const PESTANAS = [
+  { to: "/lex/dashboard", icono: "gauge-high", texto: "Panel" },
+  { to: "/lex/asignaciones", icono: "clipboard-check", texto: "Asignaciones" },
+  { to: "/lex/importar", icono: "file-arrow-up", texto: "Excel" },
+  { to: "/lex/reportes", icono: "file-export", texto: "Reportes" },
+];
+// Pantallas que ya tienen su propia barra fija abajo (guardar).
+const sinPestanas = computed(
+  () => route.path.startsWith("/lex/evaluacion") || /^\/lex\/requisito\/.+/.test(route.path)
+);
+const enMas = computed(
+  () => !PESTANAS.some((p) => route.path.startsWith(p.to))
+);
+
 // Al navegar, el menú se esconde solo (en computador queda la franja de íconos).
 watch(() => route.fullPath, () => (menuAbierto.value = false));
 
@@ -90,7 +105,7 @@ const confirmLogout = () => {
 </script>
 
 <template>
-  <div class="app" :class="{ 'menu-abierto': menuAbierto }">
+  <div class="app" :class="{ 'menu-abierto': menuAbierto, 'con-pestanas': !sinPestanas }">
     <aside class="lateral" aria-label="Menú principal" @click="abrirDesdeFranja" @mouseenter="alEntrar" @mouseleave="alSalir">
       <router-link to="/lex/dashboard" class="marca">
         <svg class="marca-lupa" viewBox="0 0 64 64" aria-hidden="true">
@@ -141,6 +156,15 @@ const confirmLogout = () => {
         <button class="hamburguesa" @click="menuAbierto = !menuAbierto" :aria-label="menuAbierto ? 'Cerrar menú' : 'Abrir menú'">
           <font-awesome-icon :icon="['fas', menuAbierto ? 'xmark' : 'bars']" />
         </button>
+        <router-link to="/lex/dashboard" class="barra-marca" aria-label="AUDITA, ir al panel">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="26" cy="26" r="17" fill="rgba(47,91,183,0.10)" />
+            <path d="m17.5 26.5 6 6 11-12" fill="none" stroke="#6fae2a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="26" cy="26" r="17" fill="none" stroke="#14254a" stroke-width="4.8" />
+            <path d="M38.5 38.5 52 52" stroke="#6fae2a" stroke-width="7.5" stroke-linecap="round" />
+          </svg>
+          <span>AUDITA</span>
+        </router-link>
         <div class="barra-titulo">
           <h1>{{ tituloPagina }}</h1>
           <span class="barra-fecha">{{ fechaHoy }}</span>
@@ -154,6 +178,18 @@ const confirmLogout = () => {
         <router-view />
       </main>
     </div>
+
+    <nav v-if="!sinPestanas" class="pestanas" aria-label="Navegación rápida">
+      <router-link v-for="p in PESTANAS" :key="p.to" :to="p.to" class="pestana">
+        <span class="pestana-icono"><font-awesome-icon :icon="['fas', p.icono]" /></span>
+        <span class="pestana-texto">{{ p.texto }}</span>
+      </router-link>
+      <button class="pestana" :class="{ activa: enMas || menuAbierto }" @click="menuAbierto = !menuAbierto"
+              :aria-label="menuAbierto ? 'Cerrar menú' : 'Más opciones'">
+        <span class="pestana-icono"><font-awesome-icon :icon="['fas', menuAbierto ? 'xmark' : 'bars']" /></span>
+        <span class="pestana-texto">Más</span>
+      </button>
+    </nav>
   </div>
 </template>
 
@@ -481,5 +517,95 @@ const confirmLogout = () => {
 }
 @media (max-width: 520px) {
   .barra-fecha { display: none; }
+}
+
+/* ---------- Celular: barra de pestañas abajo ---------- */
+.barra-marca,
+.pestanas { display: none; }
+
+@media (max-width: 760px) {
+  .app { --alto-pestanas: calc(64px + env(safe-area-inset-bottom)); }
+  .barra {
+    height: calc(56px + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+  }
+  /* En el celular la barra muestra la marca; el título ya está en la página */
+  .barra-titulo { visibility: hidden; }
+  .barra-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: var(--azul-900);
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: 0.06em;
+  }
+  .barra-marca svg { width: 28px; height: 28px; }
+  .barra-marca { min-height: 40px; }
+  .con-pestanas .hamburguesa { display: none; }
+
+  .con-pestanas .contenido { padding-bottom: calc(var(--alto-pestanas) + 0.5rem); }
+  .con-pestanas .lateral { bottom: var(--alto-pestanas); border-bottom-right-radius: 18px; }
+
+  .pestanas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 125;
+    height: var(--alto-pestanas);
+    padding: 0 0.3rem env(safe-area-inset-bottom);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(170%) blur(14px);
+    -webkit-backdrop-filter: saturate(170%) blur(14px);
+    border-top: 1px solid var(--borde);
+    box-shadow: 0 -6px 24px rgba(10, 22, 48, 0.07);
+  }
+  .pestana {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-width: 0;
+    border: none;
+    background: none;
+    padding: 0;
+    text-decoration: none;
+    color: var(--texto-3);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pestana-icono {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 30px;
+    border-radius: 999px;
+    font-size: 1.08rem;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .pestana-texto {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .pestana:active .pestana-icono { transform: scale(0.9); }
+  .app:not(.menu-abierto) .lateral { box-shadow: none; }
+  .menu-abierto .pestana.router-link-active { color: var(--texto-3); }
+  .menu-abierto .pestana.router-link-active .pestana-icono { background: none; color: inherit; }
+  .pestana.router-link-active,
+  .pestana.activa { color: var(--azul-900); }
+  .pestana.router-link-active .pestana-icono,
+  .pestana.activa .pestana-icono {
+    background: var(--azul-900);
+    color: var(--lima);
+  }
 }
 </style>
