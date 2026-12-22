@@ -180,11 +180,11 @@ const confirmLogout = () => {
     </div>
 
     <nav v-if="!sinPestanas" class="pestanas" aria-label="Navegación rápida">
-      <router-link v-for="p in PESTANAS" :key="p.to" :to="p.to" class="pestana">
+      <router-link v-for="p in PESTANAS" :key="p.to" :to="p.to" class="pestana" :class="{ activa: !menuAbierto && route.path.startsWith(p.to) }">
         <span class="pestana-icono"><font-awesome-icon :icon="['fas', p.icono]" /></span>
         <span class="pestana-texto">{{ p.texto }}</span>
       </router-link>
-      <button class="pestana" :class="{ activa: enMas || menuAbierto }" @click="menuAbierto = !menuAbierto"
+      <button class="pestana" :class="{ activa: (enMas && !menuAbierto) || menuAbierto }" @click="menuAbierto = !menuAbierto"
               :aria-label="menuAbierto ? 'Cerrar menú' : 'Más opciones'">
         <span class="pestana-icono"><font-awesome-icon :icon="['fas', menuAbierto ? 'xmark' : 'bars']" /></span>
         <span class="pestana-texto">Más</span>
@@ -519,18 +519,27 @@ const confirmLogout = () => {
   .barra-fecha { display: none; }
 }
 
-/* ---------- Celular: barra de pestañas abajo ---------- */
+/* Celular acostado: barras más bajas para dejar espacio al contenido */
+@media (max-width: 960px) and (max-height: 500px) {
+  .app { --alto-pestanas: calc(48px + env(safe-area-inset-bottom)) !important; }
+  .barra { height: calc(48px + env(safe-area-inset-top)) !important; }
+  .pestana { flex-direction: row !important; gap: 0.45rem !important; }
+  .pestana-icono { width: 40px !important; height: 28px !important; }
+  .pestana-texto { font-size: 0.75rem !important; }
+}
+
+/* ---------- Celular y tableta: barra de pestañas abajo ---------- */
 .barra-marca,
 .pestanas { display: none; }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .app { --alto-pestanas: calc(64px + env(safe-area-inset-bottom)); }
   .barra {
     height: calc(56px + env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
   }
   /* En el celular la barra muestra la marca; el título ya está en la página */
-  .barra-titulo { visibility: hidden; }
+  .barra-titulo { visibility: hidden; overflow: hidden; }
   .barra-marca {
     display: flex;
     align-items: center;
@@ -598,11 +607,7 @@ const confirmLogout = () => {
   }
   .pestana:active .pestana-icono { transform: scale(0.9); }
   .app:not(.menu-abierto) .lateral { box-shadow: none; }
-  .menu-abierto .pestana.router-link-active { color: var(--texto-3); }
-  .menu-abierto .pestana.router-link-active .pestana-icono { background: none; color: inherit; }
-  .pestana.router-link-active,
   .pestana.activa { color: var(--azul-900); }
-  .pestana.router-link-active .pestana-icono,
   .pestana.activa .pestana-icono {
     background: var(--azul-900);
     color: var(--lima);

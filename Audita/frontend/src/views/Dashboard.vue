@@ -767,6 +767,9 @@ function abrirAsignacion(id) {
   text-decoration: none;
 }
 .ver-todo:hover { text-decoration: underline; }
+@media (pointer: coarse) {
+  .ver-todo { padding: 0.65rem 0 0.65rem 0.6rem; margin: -0.65rem 0; }
+}
 
 .estados {
   display: grid;

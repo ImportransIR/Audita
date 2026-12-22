@@ -319,7 +319,8 @@ function reiniciar() {
         <small>Haz clic o arrastra otro archivo para cambiarlo</small>
       </span>
       <span v-else class="zona-texto">
-        <strong>Arrastra aquí el Excel o haz clic para elegirlo</strong>
+        <strong class="solo-raton">Arrastra aquí el Excel o haz clic para elegirlo</strong>
+        <strong class="solo-tactil">Toca aquí para elegir el Excel</strong>
         <small>Lista de chequeo de cualquier requisito · formato .xlsx</small>
       </span>
     </label>
@@ -674,5 +675,10 @@ function reiniciar() {
   .zona { flex-direction: column; text-align: center; }
   .zona.cargado { flex-direction: row; text-align: left; }
   .exito-acciones, .exito-acciones .a-btn { width: 100%; justify-content: center; }
+}
+.solo-tactil { display: none; }
+@media (pointer: coarse) {
+  .solo-raton { display: none; }
+  .solo-tactil { display: block; }
 }
 </style>

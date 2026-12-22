@@ -183,7 +183,7 @@ async function irAEvaluacion(id) {
 .sin-salto { white-space: nowrap; }
 .fichas, .fab { display: none; }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .a-cabecera-acciones { display: none; }
   .a-cabecera p { display: none; }
   .a-tabla { display: none; }
@@ -269,5 +269,14 @@ async function irAEvaluacion(id) {
     transition: transform 0.15s ease;
   }
   .fab:active { transform: scale(0.92); }
+  .a-pie-tabla { padding-bottom: 4.6rem; }
+}
+/* Celulares angostos: el estado baja debajo del requisito para que el nombre se lea entero */
+@media (max-width: 400px) {
+  .ficha-arriba { display: contents; }
+  .ficha-arriba strong { order: 1; white-space: normal; }
+  .ficha-req { order: 2; }
+  .ficha-arriba .a-chip { order: 3; align-self: flex-start; margin: 0.15rem 0 0.05rem; }
+  .ficha-meta { order: 4; }
 }
 </style>

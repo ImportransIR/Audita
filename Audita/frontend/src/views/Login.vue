@@ -578,6 +578,10 @@ onBeforeUnmount(() => clearTimeout(temporizadorLento))
 }
 .olvido:hover { color: #fff; }
 .olvido:hover::after { transform: scaleX(1); transform-origin: left; }
+@media (pointer: coarse) {
+  .olvido { display: inline-block; padding: 0.65rem 0; margin: -0.65rem 0; }
+  .olvido::after { bottom: 0.55rem; }
+}
 
 /* ---------- Botón principal ---------- */
 .boton {
