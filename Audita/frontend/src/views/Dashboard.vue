@@ -9,6 +9,7 @@ import {
   obtenerAsignaciones,
 } from '@/api';
 import { getUser } from '@/auth';
+import { recordar, guardarEnMemoria } from '@/components/memoria';
 import { horaEscena, saludo } from '@/components/escenaHora';
 
 const router = useRouter();
@@ -37,17 +38,27 @@ const textoSaludo = saludo(horaEscena());
 
 /* ---------- Carga de datos ---------- */
 onMounted(async () => {
-  try {
-    const [cli, asig] = await Promise.all([
-      obtenerClientes(),
-      obtenerAsignaciones().catch(() => []),
-    ]);
-    clientes.value = cli;
-    asignaciones.value = asig;
-  } catch (e) {
-    console.error(e);
-  }
-  await cargarDashboard();
+  // Lo de la vez anterior aparece al instante; lo nuevo llega por detrás
+  clientes.value = recordar('panel:clientes') || [];
+  asignaciones.value = recordar('panel:asignaciones') || [];
+  // Indicadores y listas se piden al mismo tiempo
+  await Promise.all([
+    (async () => {
+      try {
+        const [cli, asig] = await Promise.all([
+          obtenerClientes(),
+          obtenerAsignaciones().catch(() => asignaciones.value),
+        ]);
+        clientes.value = cli;
+        asignaciones.value = asig;
+        guardarEnMemoria('panel:clientes', cli);
+        guardarEnMemoria('panel:asignaciones', asig);
+      } catch (e) {
+        console.error(e);
+      }
+    })(),
+    cargarDashboard(),
+  ]);
 });
 
 watch(clienteId, async () => {
@@ -67,18 +78,34 @@ watch(normaId, async () => {
 
 watch(evaluadorId, () => cargarDashboard());
 
+let pedido = 0;
 async function cargarDashboard() {
+  const mio = ++pedido;
+  const clave = `panel:stats:${clienteId.value}:${normaId.value}:${evaluadorId.value}`;
   cargando.value = true;
   error.value = '';
-  try {
-    stats.value = await obtenerEstadisticasDashboard(clienteId.value, normaId.value, evaluadorId.value);
+  const anterior = recordar(clave);
+  if (anterior) {
+    stats.value = anterior;
     animarNumeros();
+    primeraCarga.value = false;
+  }
+  try {
+    const nuevos = await obtenerEstadisticasDashboard(clienteId.value, normaId.value, evaluadorId.value);
+    if (mio !== pedido) return; // llegó tarde: ya se cambiaron los filtros
+    guardarEnMemoria(clave, nuevos);
+    if (JSON.stringify(nuevos) !== JSON.stringify(stats.value)) {
+      stats.value = nuevos;
+      animarNumeros();
+    }
   } catch (e) {
     console.error(e);
-    error.value = 'No se pudieron cargar los indicadores. Intenta de nuevo en unos segundos.';
+    if (mio === pedido) error.value = 'No se pudieron cargar los indicadores. Intenta de nuevo en unos segundos.';
   } finally {
-    cargando.value = false;
-    primeraCarga.value = false;
+    if (mio === pedido) {
+      cargando.value = false;
+      primeraCarga.value = false;
+    }
   }
 }
 

@@ -1,6 +1,9 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/prisma"
+  provider        = "prisma-client-js"
+  output          = "../generated/prisma"
+  // Trae las relaciones (include/select anidados) en una sola consulta con JOIN.
+  // La base está lejos del servidor: cada viaje cuesta ~200 ms, así que menos viajes = más rápido.
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {

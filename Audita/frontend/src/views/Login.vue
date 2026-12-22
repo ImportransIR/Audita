@@ -3,6 +3,7 @@ import { ref, computed, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import { setSession } from '../auth'
 import { API_URL } from '../config/api'
+import { despertarServidor } from '../api/fetch-patch'
 import VideoLogin from '../components/VideoLogin.vue'
 import { horaEscena, saludo } from '../components/escenaHora'
 
@@ -20,6 +21,10 @@ const escena3d = ref(null)
 const textoSaludo = saludo(horaEscena())
 
 let temporizadorLento = null
+
+// El servidor gratuito se duerme si nadie lo usa. Se despierta (junto con la base de datos)
+// apenas se abre el login, mientras la persona escribe su correo y su clave.
+despertarServidor()
 
 const textoBoton = computed(() => {
   if (exito.value) return '¡Bienvenido!'

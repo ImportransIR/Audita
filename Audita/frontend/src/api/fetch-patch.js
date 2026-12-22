@@ -25,6 +25,12 @@ function normalizarUrl(rawUrl) {
   return url;
 }
 
+// Despierta el servidor (y la base de datos) sin esperar respuesta. Va directo al servidor con el
+// fetch original: no pasa por el proxy /api ni por el manejo de sesión vencida de abajo.
+export function despertarServidor() {
+  origFetch(`${API_URL}/test-db`, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+}
+
 let redirigiendo = false;
 
 window.fetch = async (input, init = {}) => {

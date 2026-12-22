@@ -189,23 +189,25 @@ const ESTADO = {
 
 // Calcula el estado a partir de los ítems (no escribe en DB)
 async function calcularEstado(evaluacionId) {
-  const total = await prisma.evaluacionArticulo.count({
-    where: { evaluacionid: evaluacionId },
-  });
+  // Los dos conteos van a la base al mismo tiempo (cada viaje cuesta ~200 ms)
+  const [total, respondidos] = await Promise.all([
+    prisma.evaluacionArticulo.count({
+      where: { evaluacionid: evaluacionId },
+    }),
+    prisma.evaluacionArticulo.count({
+      where: {
+        evaluacionid: evaluacionId,
+        OR: [
+          { NOT: { resultado3: null } }, // Auditoría (CUMPLE | PARCIAL | NO_CUMPLE)
+          { NOT: { cumple: null } },     // Sí/No (true | false)
+        ],
+      },
+    }),
+  ]);
 
   if (total === 0) {
     return { id: ESTADO.SIN_INICIAR, nombre: "Sin iniciar" };
   }
-
-  const respondidos = await prisma.evaluacionArticulo.count({
-    where: {
-      evaluacionid: evaluacionId,
-      OR: [
-        { NOT: { resultado3: null } }, // Auditoría (CUMPLE | PARCIAL | NO_CUMPLE)
-        { NOT: { cumple: null } },     // Sí/No (true | false)
-      ],
-    },
-  });
 
   if (respondidos === 0) return { id: ESTADO.SIN_INICIAR, nombre: "Sin iniciar" };
   if (respondidos < total) return { id: ESTADO.EN_PROCESO, nombre: "En proceso" };
@@ -218,6 +220,7 @@ async function actualizarEstadoEvaluacion(evaluacionId) {
   await prisma.evaluacion.update({
     where: { id: evaluacionId },
     data: { estadoId: estado.id }, // @map("estadoid") en Prisma
+    select: { id: true },
   });
   return estado;
 }
@@ -358,14 +361,15 @@ router.get("/:id/progreso", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const evaluacion = await prisma.evaluacion.findUnique({ where: { id: evaluacionId } });
+    const [evaluacion, articulosEvaluacion] = await Promise.all([
+      prisma.evaluacion.findUnique({ where: { id: evaluacionId }, select: { normaId: true } }),
+      prisma.evaluacionArticulo.findMany({
+        where: { evaluacionid: evaluacionId },
+        orderBy: { articuloid: "asc" },
+        select: { articuloid: true, cumple: true, resultado3: true },
+      }),
+    ]);
     if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
-
-    const articulosEvaluacion = await prisma.evaluacionArticulo.findMany({
-      where: { evaluacionid: evaluacionId },
-      orderBy: { articuloid: "asc" },
-      select: { articuloid: true, cumple: true, resultado3: true },
-    });
 
     if (articulosEvaluacion.length === 0) {
       const primero = await prisma.articulo.findFirst({
@@ -389,12 +393,13 @@ router.get("/:id/finalizada", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const total = await prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } });
+    const [total, contestadas] = await Promise.all([
+      prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } }),
+      prisma.evaluacionArticulo.count({
+        where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
+      }),
+    ]);
     if (total === 0) return res.json({ finalizada: false });
-
-    const contestadas = await prisma.evaluacionArticulo.count({
-      where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
-    });
 
     res.json({ finalizada: total > 0 && total === contestadas });
   } catch (e) {
@@ -407,12 +412,13 @@ router.get("/:id/auditoria/finalizada", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const total = await prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } });
+    const [total, contestadas] = await Promise.all([
+      prisma.evaluacionArticulo.count({ where: { evaluacionid: evaluacionId } }),
+      prisma.evaluacionArticulo.count({
+        where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
+      }),
+    ]);
     if (total === 0) return res.json({ finalizada: false });
-
-    const contestadas = await prisma.evaluacionArticulo.count({
-      where: { evaluacionid: evaluacionId, OR: [{ NOT: { cumple: null } }, { NOT: { resultado3: null } }] },
-    });
 
     res.json({ finalizada: total > 0 && total === contestadas });
   } catch (e) {
@@ -448,33 +454,41 @@ router.get("/:id/auditoria/articulos", async (req, res) => {
   const evaluacionId = Number(req.params.id);
 
   try {
-    const evaluacion = await prisma.evaluacion.findUnique({
-      where: { id: evaluacionId },
-      include: { norma: { include: { tipo: true } } },
-    });
+    // Las tres consultas van a la base al mismo tiempo (cada viaje cuesta ~200 ms).
+    // Para saber si hay imagen basta con sus primeros bytes: no se descargan las imágenes completas.
+    const [evaluacion, cabeceras, rows] = await Promise.all([
+      prisma.evaluacion.findUnique({
+        where: { id: evaluacionId },
+        include: { norma: { include: { tipo: true } } },
+      }),
+      prisma.$queryRaw`
+        SELECT id, substring(imagen from 1 for 16) AS cabecera
+        FROM "EvaluacionArticulo"
+        WHERE evaluacionid = ${evaluacionId} AND imagen IS NOT NULL`,
+      prisma.evaluacionArticulo.findMany({
+        where: { evaluacionid: evaluacionId },
+        omit: { adjunto: true, imagen: true },
+        include: {
+          Articulo: {
+            select: {
+              id: true, numero: true, titulo: true, texto: true,
+              modo_verificacion: true, contenido_entregable: true,
+            },
+          },
+          grupo: { select: { id: true, nombre: true, orden: true } },
+        },
+        orderBy: [{ grupo: { orden: "asc" } }, { Articulo: { id: "asc" } }],
+      }),
+    ]);
     if (!evaluacion) return res.status(404).json({ error: "Evaluación no encontrada" });
 
     const esAuditoria = isThreeStateNorm(evaluacion.norma);
     if (!esAuditoria) return res.status(400).json({ error: "Solo aplica para normas de auditoría o PESV" });
-
-    const rows = await prisma.evaluacionArticulo.findMany({
-      where: { evaluacionid: evaluacionId },
-      omit: { adjunto: true },
-      include: {
-        Articulo: {
-          select: {
-            id: true, numero: true, titulo: true, texto: true,
-            modo_verificacion: true, contenido_entregable: true,
-          },
-        },
-        grupo: { select: { id: true, nombre: true, orden: true } },
-      },
-      orderBy: [{ grupo: { orden: "asc" } }, { Articulo: { id: "asc" } }],
-    });
+    const cabeceraPor = new Map(cabeceras.map((c) => [c.id, c.cabecera]));
 
     const items = rows.map((e) => {
       const evidencia = parseEvidencia(e.evidencia || "");
-      const mimeImagen = guessMimeFromBuffer(e.imagen);
+      const mimeImagen = guessMimeFromBuffer(cabeceraPor.get(e.id));
 
       return {
       idEA: e.id,
@@ -552,7 +566,8 @@ router.put("/auditoria/item/:idEA", uploadEvidencia, async (req, res) => {
       ...(archivoImagen ? { imagen: archivoImagen.buffer } : {}),
     };
 
-    await prisma.evaluacionArticulo.update({ where: { id: idEA }, data });
+    // select: no devolver la fila (traería de vuelta la imagen y el adjunto)
+    await prisma.evaluacionArticulo.update({ where: { id: idEA }, data, select: { id: true } });
 
     const estado = await actualizarEstadoEvaluacion(ea.evaluacionid);
     return res.status(200).json({ ok: true, estado });

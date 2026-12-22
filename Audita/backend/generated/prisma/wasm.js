@@ -125,6 +125,11 @@ exports.Prisma.RolScalarFieldEnum = {
   nombre: 'nombre'
 };
 
+exports.Prisma.RelationLoadStrategy = {
+  query: 'query',
+  join: 'join'
+};
+
 exports.Prisma.RefreshTokenScalarFieldEnum = {
   id: 'id',
   usuarioId: 'usuarioId',

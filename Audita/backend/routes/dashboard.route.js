@@ -1,6 +1,7 @@
 // backend/routes/dashboard.route.js
 import express from "express";
 import { prisma } from "../prisma.js";  // ✅ usa el singleton, nada de new PrismaClient aquí
+import { Prisma } from "../generated/prisma/index.js";
 
 const router = express.Router();
 // Filtro de clientes
@@ -86,25 +87,28 @@ router.get("/estadisticas", async (req, res) => {
     if (normaId) evalWhere.normaId = Number(normaId);
     if (evaluadorId) evalWhere.evaluadorId = Number(evaluadorId);
 
-    const items = await prisma.evaluacionArticulo.findMany({
-      where: {
-        evaluacionid: { not: null },
-        ...(Object.keys(evalWhere).length ? { Evaluacion: evalWhere } : {}),
-      },
-      select: {
-        cumple: true,
-        resultado3: true,
-        Articulo: {
-          select: {
-            norma: {
-              select: {
-                titulo: true,
-              },
-            },
-          },
-        },
-      },
-    });
+    // La base cuenta las respuestas agrupadas por requisito y resultado: viajan unas pocas
+    // filas en vez de todas las respuestas de todas las evaluaciones.
+    const filtros = [Prisma.sql`ea.evaluacionid IS NOT NULL`];
+    if (evalWhere.clienteId) filtros.push(Prisma.sql`e."clienteId" = ${evalWhere.clienteId}`);
+    if (evalWhere.normaId) filtros.push(Prisma.sql`e."normaId" = ${evalWhere.normaId}`);
+    if (evalWhere.evaluadorId) filtros.push(Prisma.sql`e."evaluadorId" = ${evalWhere.evaluadorId}`);
+    const grupos = await prisma.$queryRaw`
+      SELECT n.titulo AS norma, ea.cumple, ea.resultado3::text AS resultado3, count(*)::int AS n
+      FROM "EvaluacionArticulo" ea
+      LEFT JOIN "Evaluacion" e ON e.id = ea.evaluacionid
+      LEFT JOIN "Articulo" a ON a.id = ea.articuloid
+      LEFT JOIN "Norma" n ON n.id = a."normaId"
+      WHERE ${Prisma.join(filtros, " AND ")}
+      GROUP BY n.titulo, ea.cumple, ea.resultado3`;
+    // Misma forma que antes (una entrada por respuesta), para no cambiar los cálculos de abajo
+    const items = grupos.flatMap((g) =>
+      Array.from({ length: g.n }, () => ({
+        cumple: g.cumple,
+        resultado3: g.resultado3,
+        Articulo: g.norma == null ? null : { norma: { titulo: g.norma } },
+      }))
+    );
 
     // "No aplica" no cuenta para ningún indicador (ni como respondido ni como pendiente)
     const noAplica = items.filter((it) => it.resultado3 === "NO_APLICA").length;

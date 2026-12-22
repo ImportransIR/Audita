@@ -1,12 +1,16 @@
+import { olvidarTodo } from './components/memoria';
+
 const TOKEN_KEY = 'lex_token';
 const USER_KEY = 'lex_user';
 
 export function setSession(token, user) {
+  olvidarTodo();
   localStorage.setItem(TOKEN_KEY, token);
   localStorage.setItem(USER_KEY, JSON.stringify(user));
 }
 
 export function clearSession() {
+  olvidarTodo();
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
 }

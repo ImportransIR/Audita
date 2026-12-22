@@ -10,29 +10,35 @@ router.post("/", nuevaAsignacionController.crearAsignacion);
 
 router.get("/", async (req, res) => {
   try {
-    const asignaciones = await prisma.evaluacion.findMany({
-      include: {
-        cliente: true,
-        norma: {
-          include: {
-            tipo: true,
-            articulos: true
-          }
+    // Solo lo que muestra la lista. Antes se traían los criterios completos de cada
+    // requisito y las respuestas con sus imágenes, y la lista tardaba más de un minuto.
+    const [asignaciones, totales, respondidos, estados] = await Promise.all([
+      prisma.evaluacion.findMany({
+        select: {
+          id: true,
+          creadoEn: true,
+          cliente: { select: { nombre: true } },
+          norma: { select: { titulo: true, tipo: { select: { nombre: true } } } },
+          evaluador: { select: { nombre: true } },
         },
-        evaluador: true,
-        EvaluacionArticulo: true, // Para saber el avance
-      },
-      orderBy: { creadoEn: 'desc' }
-    });
-
-    // Consulta los estados para usar los colores
-    const estados = await prisma.estado.findMany();
+        orderBy: { creadoEn: "desc" },
+      }),
+      // Avance: cuántos criterios tiene cada evaluación y cuántos están respondidos
+      prisma.evaluacionArticulo.groupBy({ by: ["evaluacionid"], _count: { _all: true } }),
+      prisma.evaluacionArticulo.groupBy({
+        by: ["evaluacionid"],
+        where: { OR: [{ cumple: { not: null } }, { resultado3: { not: null } }] },
+        _count: { _all: true },
+      }),
+      // Los estados, para usar sus colores
+      prisma.estado.findMany(),
+    ]);
+    const totalPor = new Map(totales.map((t) => [t.evaluacionid, t._count._all]));
+    const respondidosPor = new Map(respondidos.map((t) => [t.evaluacionid, t._count._all]));
 
     const data = asignaciones.map(evaluacion => {
-      const totalArticulos = evaluacion.EvaluacionArticulo.length;
-      const evaluados = evaluacion.EvaluacionArticulo.filter(
-        (a) => a.cumple !== null || a.resultado3 !== null
-      ).length;
+      const totalArticulos = totalPor.get(evaluacion.id) || 0;
+      const evaluados = respondidosPor.get(evaluacion.id) || 0;
 
       // Determina el estado
       let estadoNombre = "Sin iniciar";

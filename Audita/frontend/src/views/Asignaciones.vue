@@ -3,16 +3,20 @@ import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { obtenerAsignaciones } from "@/api";
 import { useTabla } from "@/components/useTabla";
+import { recordar, guardarEnMemoria } from "@/components/memoria";
 
 const router = useRouter();
-const asignaciones = ref([]);
-const cargando = ref(true);
+// Lo de la vez anterior aparece al instante; lo nuevo llega por detrás
+const anteriores = recordar("asignaciones");
+const asignaciones = ref(anteriores || []);
+const cargando = ref(!anteriores);
 const error = ref("");
 const filtroEstado = ref("");
 
 async function cargarDatos() {
   try {
     asignaciones.value = await obtenerAsignaciones();
+    guardarEnMemoria("asignaciones", asignaciones.value);
     error.value = "";
   } catch (e) {
     console.error("Error al cargar datos:", e);
